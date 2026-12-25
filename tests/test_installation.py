@@ -35,7 +35,8 @@ async def test_nothing_is_detected_by_itself(client, usos):
     usos.answer("services/terms/term", {"id": "2026-Z"})
     await client.term_service.get_term("2026-Z")
     assert len(usos.calls) == 1
-    assert client.installation is None
+    assert client.installation == Installation(usos.base_url)
+    assert client.installation.has_method("terms/term") is None
 
 
 async def test_missing_method_without_a_description(client, usos):
@@ -65,12 +66,9 @@ async def test_saved_description(anonymous, older_server, tmp_path):
     (await anonymous.detect_installation()).save(file)
     installation = Installation.load(file)
     assert installation == anonymous.installation
-    async with USOSClient(
-        older_server.base_url,
-        CONSUMER_KEY,
-        CONSUMER_SECRET,
-        installation=installation,
-    ) as client:
+    async with USOSClient(installation, CONSUMER_KEY, CONSUMER_SECRET) as client:
+        assert client.connection.base_address == older_server.base_url
+        assert client.connection.auth_manager.base_address == older_server.base_url
         with pytest.raises(MethodNotAvailableException):
             await client.connection.get("services/committees/committee")
 
@@ -78,9 +76,33 @@ async def test_saved_description(anonymous, older_server, tmp_path):
 async def test_description_by_hand(anonymous, usos):
     """A description without a list of methods must not block anything."""
     anonymous.connection.installation = Installation(usos.base_url, version="8.0")
+    assert anonymous.installation.version == "8.0"
     assert anonymous.installation.has_method("terms/term") is None
     usos.answer("services/terms/term", {"id": "2026-Z"})
     assert (await anonymous.term_service.get_term("2026-Z")).id == "2026-Z"
+
+
+def test_the_address_and_the_description_cannot_disagree():
+    client = USOSClient("https://usos.example", "key", "secret")
+    client.connection.installation = Installation("https://usos.example/", "Uczelnia")
+    assert client.installation.name == "Uczelnia"
+    with pytest.raises(ValueError, match="https://other.example/.*https://usos.exampl"):
+        client.connection.installation = Installation("https://other.example/")
+    with pytest.raises(AttributeError):
+        client.connection.base_address = "https://other.example/"
+    assert client.connection.base_address == "https://usos.example/"
+
+
+def test_descriptions_have_a_checked_address(tmp_path):
+    assert Installation("https://usos.example").base_url == "https://usos.example/"
+    with pytest.raises(ValueError, match="not encrypted"):
+        Installation("http://usos.example/")
+    file = tmp_path / "old.json"
+    file.write_text(
+        '{"base_url": "http://usos.example/", "name": null, "version": null, "methods": null}'
+    )
+    with pytest.raises(ValueError, match="not encrypted"):
+        Installation.load(file)
 
 
 async def test_missing_field(client, usos):

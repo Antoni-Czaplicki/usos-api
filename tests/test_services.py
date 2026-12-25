@@ -181,3 +181,51 @@ async def test_groups_of_another_person(client, usos, who):
     with pytest.warns(UserWarning, match="user_id has no effect"):
         await getattr(client.group_service, f"get_groups_for_{who}")(user_id=1)
     assert "user_id" not in usos.last.params
+
+
+async def test_legacy_exam_reports_of_a_course_edition(client, usos):
+    service = client.exam_report_service
+    usos.answer(
+        "services/examrep/course_edition",
+        {"course_exam": None, "course_units_exams": {"123": {"id": "9"}, "124": None}},
+    )
+    reports = await service.get_course_edition_exam_report("C", "2026Z")
+    assert reports["course_exam"] is None
+    assert reports["course_units_exams"]["123"].id == "9"
+    assert reports["course_units_exams"]["124"] is None
+
+    usos.answer(
+        "services/examrep/course_edition2",
+        {"course_exams": [{"id": "8"}], "course_units_exams": {"123": [{"id": "9"}]}},
+    )
+    reports = await service.get_course_edition_exam_reports("C", "2026Z")
+    assert reports["course_exams"][0].id == "8"
+    assert reports["course_units_exams"]["123"][0].id == "9"
+
+
+async def test_legacy_exam_reports_of_a_user(client, usos):
+    answer = {
+        "course_grades": [{"id": "8"}],
+        "course_units_grades": {"123": {"id": "10"}},
+    }
+    usos.answer("services/examrep/user", {"2026Z": {"C": answer}})
+    reports = await client.exam_report_service.get_legacy_user_exam_reports("2026Z")
+    assert reports["2026Z"]["C"]["course_grades"][0].id == "8"
+    assert reports["2026Z"]["C"]["course_units_grades"]["123"].id == "10"
+
+
+async def test_class_group_keeps_the_grades_of_all_sessions(client, usos):
+    def grade(symbol, session):
+        return {
+            "user": {"id": "7"},
+            "grade_value": {"symbol": symbol},
+            "examrep_session": {"id": "1", "number": session},
+        }
+
+    usos.answer(
+        "services/examrep2/class_group",
+        {"grades": [grade("2", 1), grade("4", 2)]},
+    )
+    group = await client.exam_report_service.get_class_group(1, "U", 1, ["grades"])
+    assert [g.grade_value.symbol for g in group.student_grades] == ["2", "4"]
+    assert group.grades["7"].grade_value.symbol == "4"  # as in 0.5.0
