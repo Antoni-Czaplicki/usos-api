@@ -38,6 +38,7 @@ from .services import (
     UserGroupService,
     UserService,
 )
+from .transport import DEFAULT_TIMEOUT
 
 _LOGGER = get_logger("USOSClient")
 
@@ -82,25 +83,29 @@ class USOSClient:
 
     def __init__(
         self,
-        api_base_address: str,
+        api_base_address: str | Installation,
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
-        installation: Installation | None = None,
+        *,
+        timeout: float | None = DEFAULT_TIMEOUT,
     ) -> None:
         """
         Initialize the USOS API client.
 
-        :param api_base_address: The base address of the USOS API.
+        :param api_base_address: The base address of the USOS API, for example ``https://apps.usos.edu.pl/``, or the description of the server, see :meth:`detect_installation`.
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
-        :param installation: What is known about the server, see :meth:`detect_installation`. The client works without it.
+        :param timeout: The time in seconds after which a request is given up, None for no limit.
         """
         self.connection = USOSAPIConnection(
-            api_base_address, consumer_key, consumer_secret, trust_env
+            api_base_address,
+            consumer_key,
+            consumer_secret,
+            trust_env,
+            timeout=timeout,
         )
-        self.connection.installation = installation
         self.user_service = UserService(self.connection)
         self.group_service = GroupService(self.connection)
         self.course_service = CourseService(self.connection)
@@ -166,8 +171,8 @@ class USOSClient:
         await self.connection.open()
 
     @property
-    def installation(self) -> Installation | None:
-        """What is known about the server, None if nobody has asked or told the client."""
+    def installation(self) -> Installation:
+        """What is known about the server. It is only the address until somebody asks or tells the client."""
         return self.connection.installation
 
     async def detect_installation(self) -> Installation:
@@ -176,8 +181,8 @@ class USOSClient:
 
         This takes two requests and needs no access token. Afterwards a method that the server does not have raises
         :class:`~usos_api.exceptions.MethodNotAvailableException` without a request. Save the result with
-        :meth:`Installation.save() <usos_api.installation.Installation.save>` and pass it to the next client, so that
-        the server is asked only once.
+        :meth:`Installation.save() <usos_api.installation.Installation.save>` and make the next client with
+        it, ``USOSClient(Installation.load(file), consumer_key, consumer_secret)``, so that the server is asked only once.
 
         USOS API: `apisrv/installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__.
         USOS API: `apiref/method_index <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#method_index>`__.

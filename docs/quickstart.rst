@@ -194,12 +194,59 @@ To know that before you call a method, let the client ask the server once and ke
     installation.version  # "7.3.1.1-2"
     installation.has_method("attendance/get_qr_code")  # True
 
-    # Next time, without a request
-    client = USOSClient(base_url, key, secret, installation=Installation.load("pwr.json"))
+    # Next time, without a request: the description takes the place of the address
+    client = USOSClient(Installation.load("pwr.json"), consumer_key, consumer_secret)
 
-You can also write the description by hand: ``Installation(base_url, version="7.3.1.1-2")``. Detect it again after the
-university has updated USOS. :doc:`installations` lists the known servers and what they lack.
+Detect it again after the university has updated USOS. Only a detected description has the list of methods. One that you
+write by hand, ``Installation(address, name="…", version="…")``, adds the name and the version to the errors and changes
+nothing else. :doc:`installations` lists the known servers and what they lack.
 
-If Python on macOS reports ``CERTIFICATE_VERIFY_FAILED`` for a server that works in the browser, its list of
-certificate authorities is old. Install ``certifi`` and set the environment variable ``SSL_CERT_FILE`` to the path
-that ``python -m certifi`` prints. Do not turn the check off.
+Errors
+------
+
+All errors that come from the server or from the connection are kinds of ``USOSAPIException``:
+
+.. code-block:: python
+
+   from usos_api import ConnectionFailedException, USOSAPIException
+
+   try:
+       user = await client.user_service.get_user()
+   except ConnectionFailedException:
+       ...  # no answer: the server is down, the time limit is over, the certificate was not accepted
+   except USOSAPIException as error:
+       print(error.status, error.error, error.reason)  # for example 400 method_forbidden scope_missing
+
+The library sends every request once and does not try again. If you repeat a request after a
+``ConnectionFailedException``, do it only for functions that read: the server may have carried out a change although its
+answer got lost.
+
+A request is given up after 5 minutes. Some answers of USOS take long, but a web application will want a lower limit, in
+seconds:
+
+.. code-block:: python
+
+   client = USOSClient(api_base_address, consumer_key, consumer_secret, timeout=30)
+
+The address of the server has to start with ``https://``, because every request carries the access token. Addresses with
+``http://`` are accepted only for ``localhost``.
+
+Certificates
+------------
+
+``CERTIFICATE_VERIFY_FAILED`` means that your Python does not know the authority that signed the certificate of the
+server. Do not switch the verification off: the access token would go to whoever answers. Give Python a current list of
+authorities instead.
+
+It happens on macOS, where some builds of Python (for example those installed by ``uv``) read ``/etc/ssl/cert.pem``.
+That list lacks authorities which sign the certificates of many Polish universities, among them ``HARICA TLS RSA Root CA
+2021``. In December 2026 this concerned 13 of 45 servers, including ``apps.usos.pwr.edu.pl``. The servers are set up
+correctly. Install the list that Firefox uses, and set the variable before Python starts:
+
+.. code-block:: bash
+
+   pip install certifi
+   export SSL_CERT_FILE="$(python -m certifi)"
+
+Python from python.org has no list until you run ``Install Certificates.command`` from its folder in Applications. In
+a Linux container, install or update the package ``ca-certificates``.

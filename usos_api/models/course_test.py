@@ -106,7 +106,7 @@ class CourseTestNode(USOSModel):
     description: LangDict | None = None
     results_visible_to_students: bool | None = None
     rules_visible_to_students: bool | None = None
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     my_permissions: list[dict[str, Any]] | None = None
     permissions: dict[str, Any] | None = None
     subnodes: Optional[list["CourseTestNode"]] = None

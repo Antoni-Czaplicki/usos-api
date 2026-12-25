@@ -12,12 +12,12 @@ class Card(USOSModel):
 
     described_by = ("cards/card",)
 
-    user: Unconfirmed[User] | None = None
+    user: User | None = None
     id: str | None = None
     contact_chip_uid: str | None = None
     contactless_chip_uid: str | None = None
     barcode_number: Unconfirmed[str] | None = None
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     expiration_date: Unconfirmed[datetime] | None = None
     date_of_issue: Unconfirmed[datetime] | None = None
     student_number: Unconfirmed[str] | None = None
@@ -32,7 +32,7 @@ class MobileCardOrder(USOSModel):
 
     id: str | None = None
     order_date: datetime | None = None
-    status: Unconfirmed[str] | None = None
+    status: str | None = None
     token: Unconfirmed[str] | None = None
     distribution_pass: Unconfirmed[str] | None = None
     student_number: Unconfirmed[str] | None = None

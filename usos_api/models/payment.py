@@ -47,9 +47,9 @@ class Payment(USOSModel):
     who_chose_plan: User | None = None
     date_of_plan_choice: Unconfirmed[datetime] | None = None
     available_installment_plans: list[InstallmentPlan] | None = None
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     description: LangDict | None = None
-    state: Unconfirmed[str] | None = None
+    state: str | None = None
     account_number: Unconfirmed[str] | None = None
     payment_deadline: Unconfirmed[datetime] | None = None
     bonus_deadline: Unconfirmed[datetime] | None = None
@@ -60,7 +60,7 @@ class Payment(USOSModel):
     currency: Unconfirmed[str] | None = None
     faculty: Unconfirmed[Faculty] | None = None
     default_choice_date: Unconfirmed[datetime] | None = None
-    debt_type: Unconfirmed[str] | None = None
+    debt_type: str | None = None
 
 
 class Remittance(USOSModel):

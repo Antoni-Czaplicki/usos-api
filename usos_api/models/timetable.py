@@ -11,7 +11,7 @@ class Activity(USOSModel):
 
     described_by = ("tt/classgroup",)
 
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     start_time: datetime | None = None
     end_time: datetime | None = None
     name: LangDict | None = None
@@ -24,7 +24,7 @@ class Activity(USOSModel):
     classgroup_profile_url: str | None = None
     building_name: LangDict | None = None
     building_id: str | None = None
-    room_number: Unconfirmed[str] | None = None
+    room_number: str | None = None
     room_id: str | None = None
     unit_id: str | None = None
     classtype_id: str | None = None

@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from .programme import Faculty
-from .base import Unconfirmed, USOSModel
+from .base import USOSModel
 from .lang_dict import LangDict
 
 
@@ -28,7 +28,7 @@ class ArticleEvent(USOSModel):
     city: str | None = None
     address: str | None = None
     geo_lat: float | None = None
-    geo_long: Unconfirmed[float] | None = None
+    geo_long: float | None = None
 
 
 class Article(USOSModel):
@@ -46,7 +46,7 @@ class Article(USOSModel):
     content_html: LangDict | None = None
     expiry_date: datetime | None = None
     category: ArticleCategory | None = None
-    faculty: Unconfirmed[Faculty] | None = None
+    faculty: Faculty | None = None
     image_urls: dict[str, str | None] | None = None
     image_description: LangDict | None = None
     event: ArticleEvent | None = None

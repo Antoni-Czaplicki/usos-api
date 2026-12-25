@@ -24,10 +24,10 @@ class Preference(USOSModel):
     described_by = ("uprefs/preference",)
 
     id: str | None = None
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     title: LangDict | None = None
     summary: LangDict | None = None
     enabled: bool | None = None
     value: Unconfirmed[bool | str] | None = None
-    list_items: Unconfirmed[list[PreferenceItem]] | None = None
+    list_items: list[PreferenceItem] | None = None
     entries: Optional[list["Preference"]] = None

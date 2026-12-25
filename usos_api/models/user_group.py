@@ -13,9 +13,9 @@ class PrimaryGroup(USOSModel):
     described_by = ("prgroups/primary_group",)
 
     id: str | None = None
-    access: Unconfirmed[str] | None = None
+    access: str | None = None
     auto_assigned: Unconfirmed[bool] | None = None
-    admin_access: Unconfirmed[str] | None = None
+    admin_access: str | None = None
     name: LangDict | None = None
     subgroups: Optional[list["PrimaryGroup"]] = None
     subgroups_deep: Optional[list["PrimaryGroup"]] = None
