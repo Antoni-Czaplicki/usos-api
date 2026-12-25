@@ -53,7 +53,7 @@ class TimetableService(Service):
 
     async def get_staff_timetable(
         self,
-        user_id: str | None = None,
+        user_id: str | int | None = None,
         start: date | None = None,
         days: int | None = None,
         fields: Fields = None,
@@ -256,7 +256,7 @@ class TimetableService(Service):
 
     async def get_calendar_file(
         self,
-        user_id: str,
+        user_id: str | int,
         lang: str,
         key: str | None = None,
     ) -> bytes:
