@@ -1,4 +1,4 @@
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 
 from .client import USOSClient
 from .exceptions import (
@@ -10,7 +10,10 @@ from .exceptions import (
 from .installation import Installation
 from .logger import get_logger
 
-__version__ = version("usos-api")
+try:
+    __version__ = version("usos-api")
+except PackageNotFoundError:  # the source was copied and not installed
+    __version__ = "0+unknown"
 
 __all__ = [
     "ConnectionFailedException",

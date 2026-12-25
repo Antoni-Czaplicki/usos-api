@@ -1,6 +1,7 @@
+import importlib
 import re
 import sys
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import pytest
@@ -48,3 +49,13 @@ def test_version_stands_in_one_place():
 
     assert usos_api.__version__ == version("usos-api") == current
     assert f"\n## {current} " in (ROOT / "CHANGELOG.md").read_text()
+
+
+def test_source_that_is_not_installed(monkeypatch):
+    def missing(name):
+        raise PackageNotFoundError(name)
+
+    with monkeypatch.context() as patch:
+        patch.setattr("importlib.metadata.version", missing)
+        assert importlib.reload(usos_api).__version__ == "0+unknown"
+    assert importlib.reload(usos_api).__version__ == version("usos-api")
