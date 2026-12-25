@@ -1,33 +1,81 @@
-name: Publish Python Package
+name: Publish
 
+# A pushed tag such as 0.6.0 publishes this version. Started by hand, the workflow only builds and checks the package.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - run: uv sync --locked
+      - name: Compare the tag, the version and the changelog
+        if: github.event_name == 'push'
+        run: uv run --no-sync python scripts/release_notes.py "$GITHUB_REF_NAME" > release-notes.md
+      - run: uv run --no-sync pytest
+      - run: uv run --no-sync python scripts/reference.py check
+      - run: uv build
+      - name: Import the package from the built file
+        run: uv run --isolated --no-project --with dist/*.whl python -I -c "import usos_api; print(usos_api.__version__, usos_api.__file__)"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name == 'push'
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
 
-    - name: Install uv
-      uses: astral-sh/setup-uv@v5
+  pypi:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/usos-api/${{ github.ref_name }}/
+    permissions:
+      id-token: write # PyPI trusts this workflow, no token is stored
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
-
-    - name: Install dependencies
-      run: |
-        uv sync
-
-    - name: Build and publish package
-      env:
-        UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
-      run: |
-        uv build
-        uv publish
+  github:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: release-notes
+      - name: Create the release, or complete one that was made by hand
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "$TAG" --notes-file release-notes.md --verify-tag
+          fi
