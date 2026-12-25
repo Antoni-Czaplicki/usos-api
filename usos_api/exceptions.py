@@ -35,6 +35,30 @@ class USOSAPIException(Exception):
         return self.details.get("reason")
 
 
+class ConnectionFailedException(USOSAPIException):
+    """
+    There was no complete answer: the server could not be reached, its certificate was not accepted, or the time limit
+    was over. The library does not repeat the request. The original error is in ``__cause__``.
+    """
+
+
+def decode_answer(service: str, body: bytes) -> Any:
+    """
+    Read the JSON of a successful answer.
+
+    :param service: The service that was called.
+    :param body: The body of the answer.
+    :return: The answer.
+    :raises USOSAPIException: If the answer is not JSON.
+    """
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise USOSAPIException(
+            f"The answer of {service} is not JSON.", status=200
+        ) from None
+
+
 def error_from_response(status: int, text: str) -> USOSAPIException:
     """
     Describe an unsuccessful answer of the server.

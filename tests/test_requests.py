@@ -1,9 +1,15 @@
+import asyncio
+import ssl
 import stat
 from datetime import date, datetime
 
+import aiohttp
 import pytest
 
-from usos_api import USOSAPIException, USOSClient
+from usos_api import ConnectionFailedException, USOSAPIException, USOSClient
+from usos_api.auth import AuthManager
+from usos_api.connection import USOSAPIConnection
+from usos_api.transport import send
 
 from .conftest import REQUEST_TOKEN, REQUEST_TOKEN_SECRET, TOKEN, TOKEN_SECRET
 
@@ -121,6 +127,133 @@ async def test_client_that_is_not_open():
         await client.connection.post("services/x/y")
     with pytest.raises(USOSAPIException, match="open"):
         await client.get_authorization_url()
+
+
+@pytest.fixture
+async def silent_server():
+    """The address of a server that accepts connections and never answers."""
+    finished = asyncio.Event()
+
+    async def wait(reader, writer):
+        await finished.wait()
+        writer.close()
+
+    server = await asyncio.start_server(wait, "127.0.0.1", 0)
+    yield f"http://127.0.0.1:{server.sockets[0].getsockname()[1]}/"
+    finished.set()
+    server.close()
+
+
+@pytest.fixture
+async def address_without_a_server():
+    server = await asyncio.start_server(lambda reader, writer: None, "127.0.0.1", 0)
+    port = server.sockets[0].getsockname()[1]
+    server.close()
+    await server.wait_closed()
+    return f"http://localhost:{port}/"
+
+
+async def test_server_that_cannot_be_reached(address_without_a_server):
+    async with USOSClient(address_without_a_server, "key", "secret") as client:
+        assert await client.connection.test_connection() is False
+        client.load_access_token(TOKEN, TOKEN_SECRET)
+        for call in (
+            client.user_service.get_user(),
+            client.connection.get("services/x/y"),
+            client.get_authorization_url(),
+            client.authorize("12345"),
+            client.connection.auth_manager.logout(),
+        ):
+            with pytest.raises(ConnectionFailedException, match="localhost") as e:
+                await call
+            assert isinstance(e.value, USOSAPIException)
+            assert e.value.status is None
+            assert e.value.__cause__ is not None
+
+
+async def test_server_that_does_not_answer_in_time(silent_server):
+    async with USOSClient(silent_server, "key", "secret", timeout=0.05) as client:
+        assert await client.connection.test_connection() is False
+        with pytest.raises(ConnectionFailedException, match="0.05 s"):
+            await client.connection.post("services/x/y")
+        with pytest.raises(ConnectionFailedException, match="0.05 s"):
+            await client.get_authorization_url()
+
+
+async def test_a_failed_request_is_sent_once(client, usos):
+    usos.answer("services/x/y", {"message": "Busy."}, status=503)
+    with pytest.raises(USOSAPIException, match="Busy"):
+        await client.connection.post("services/x/y")
+    assert len(usos.calls) == 1
+
+
+async def test_certificate_that_is_not_accepted():
+    key = aiohttp.client_reqrep.ConnectionKey(
+        "usos.example", 443, True, True, None, None, None
+    )
+    error = aiohttp.ClientConnectorCertificateError(key, ssl.SSLError("self-signed"))
+
+    class Session:
+        def request(self, *args, **kwargs):
+            raise error
+
+    with pytest.raises(ConnectionFailedException, match="self-signed.*#certificates"):
+        async with send(Session(), "GET", "https://usos.example/services/x/y"):
+            pass
+
+
+@pytest.mark.parametrize("page", ["<html>Welcome</html>", "", "oauth_token=only"])
+async def test_sign_in_at_an_address_that_is_not_usos(anonymous, usos, page):
+    usos.answer("services/oauth/request_token", page)
+    usos.answer("services/oauth/access_token", page)
+    with pytest.raises(USOSAPIException, match="request_token has no token"):
+        await anonymous.get_authorization_url()
+    with pytest.raises(USOSAPIException, match="access_token has no token"):
+        await anonymous.authorize("12345", REQUEST_TOKEN, REQUEST_TOKEN_SECRET)
+
+
+@pytest.mark.parametrize("http_method", ["get", "post"])
+async def test_answer_that_is_not_json(client, usos, http_method):
+    usos.answer("services/x/y", "<html>Maintenance</html>")
+    with pytest.raises(USOSAPIException, match="services/x/y is not JSON"):
+        await getattr(client.connection, http_method)("services/x/y")
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "http://apps.usos.example/",
+        "HTTP://apps.usos.example",
+        "http://localhost.usos.example/",
+        "http://127.0.0.1.usos.example/",
+        "http://localhost@usos.example/",
+    ],
+)
+def test_addresses_without_encryption_are_refused(address):
+    for kind in (USOSClient, USOSAPIConnection, AuthManager):
+        with pytest.raises(ValueError, match="not encrypted.*https://"):
+            kind(address, "key", "secret")
+
+
+@pytest.mark.parametrize("address", ["apps.usos.example", "", None, "ftp://a.example/"])
+def test_addresses_that_are_not_addresses(address):
+    with pytest.raises(ValueError, match="is not the address of a USOS API server"):
+        USOSClient(address, "key", "secret")
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "https://apps.usos.example",
+        "https://api.usos.example/usosapps/",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080/",
+        "http://[::1]:8080/",
+    ],
+)
+def test_addresses_that_are_accepted(address):
+    client = USOSClient(address, "key", "secret")
+    assert client.connection.base_address == address.rstrip("/") + "/"
 
 
 async def test_token_file_is_private(client, tmp_path):
