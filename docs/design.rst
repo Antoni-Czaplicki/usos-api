@@ -30,8 +30,8 @@ Rules
   ``tests/answers``. These may be about courses, rooms and grades, never about people.
 - *Null*: every field can be ``None``, lists that were never ``None`` in older versions are empty instead.
 - *The address* of the server is only in the ``Installation`` of the connection.
-- *Requests* go through ``usos_api/transport.py``, which checks the address, limits the time and turns every problem
-  with the connection into a ``ConnectionFailedException``. Nothing is sent twice.
+- *Requests* go through ``usos_api/transport.py``, which checks the address and the certificate, limits the
+  time and turns every problem with the connection into a ``ConnectionFailedException``. Nothing is sent twice.
 - *Unknown fields* in an answer are ignored. The API adds fields without notice.
 
 Methods without a function

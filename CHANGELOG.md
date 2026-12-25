@@ -24,7 +24,8 @@ answers have changed, see "Changes that can break an application".
 - `MethodNotAvailableException` and `FieldNotAvailableException`, both kinds of `USOSAPIException`, name the method or
   the field that a server does not have. All errors of the API contain its message.
 - `ConnectionFailedException`, also a `USOSAPIException`, when there is no answer: the server cannot be reached, the
-  time is over, or the certificate is not accepted. The quick start explains how to repair the certificates of Python.
+  time is over, or the certificate is not accepted.
+- `USOSClient(…, ssl_context=context)` takes your own settings for checking certificates.
 - The types of the fields are checked against the reference of the API. The package has type hints for mypy and other
   type checkers (`py.typed`).
 - `usos_api.__version__`.
@@ -39,7 +40,9 @@ answers have changed, see "Changes that can break an application".
 - `exam_report_service.get_class_group()` kept one grade of a user who has grades in two sessions. All grades are in
   the new field `student_grades`; `grades` stays as it was.
 - `Group.relationship_type` tells if the current user is a participant or a lecturer.
-- `connection.test_connection()` returns `False` when the server cannot be reached.
+- `connection.test_connection()` returns `False` when the server cannot be reached, and logs the reason as a warning.
+- `CERTIFICATE_VERIFY_FAILED` on macOS for 13 of 45 servers, among them Wrocław Tech. The certificate authorities of
+  [certifi](https://pypi.org/project/certifi/), a new dependency, are accepted in addition to those of the computer.
 - Signing in at an address that is not a USOS API server raises a `USOSAPIException` that says so.
 - Files with saved tokens can be read only by their owner.
 - Updated dependencies with known security problems.
