@@ -3,6 +3,7 @@ from typing import Annotated, Any, ClassVar, Generic, TypeVar
 from pydantic import (
     BaseModel,
     ConfigDict,
+    Field,
     ValidatorFunctionWrapHandler,
     WrapValidator,
     model_validator,
@@ -50,6 +51,9 @@ def _keep_other_values(value: Any, handler: ValidatorFunctionWrapHandler) -> Any
 #: The type of a field for which the reference gives no exact type. ``Unconfirmed[int]`` is most likely an ``int``;
 #: a value that is something else is kept as it came, so that the rest of the answer can still be used.
 Unconfirmed = Annotated[T, WrapValidator(_keep_other_values)]
+
+#: One of the known values, or the text itself if a server sends a value that is new.
+OrText = Annotated[T | str, Field(union_mode="left_to_right")]
 
 
 class Page(USOSModel, Generic[T]):

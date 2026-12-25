@@ -2,6 +2,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from .transport import check_base_address
+
 
 @dataclass(frozen=True)
 class Installation:
@@ -14,7 +16,11 @@ class Installation:
 
         Installation("https://apps.usos.pwr.edu.pl/", version="7.3.1.1-2")
 
-    :ivar base_url: The base address of the server.
+    and give it to the client in place of the address::
+
+        USOSClient(installation, consumer_key, consumer_secret)
+
+    :ivar base_url: The base address of the server. It has to start with ``https://``, except for ``localhost``.
     :ivar name: The name of the university.
     :ivar version: The version of USOS API, for example ``7.3.1.1-2``.
     :ivar methods: The names of all methods, for example ``services/users/user``; None if they are not known.
@@ -24,6 +30,10 @@ class Installation:
     name: str | None = None
     version: str | None = None
     methods: frozenset[str] | None = None
+
+    def __post_init__(self) -> None:
+        # The class is frozen, so the checked address cannot be assigned in the usual way.
+        object.__setattr__(self, "base_url", check_base_address(self.base_url))
 
     def has_method(self, method: str) -> bool | None:
         """

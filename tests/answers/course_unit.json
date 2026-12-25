@@ -1,0 +1,50 @@
+{
+ "server": "apps.usos.pwr.edu.pl",
+ "method": "services/courses/course_unit",
+ "answer": {
+  "id": "119170",
+  "homepage_url": null,
+  "profile_url": "https://web.usos.pwr.edu.pl/kontroler.php?_action=katalog2/przedmioty/pokazGrupyZajec&zaj_cyk_id=119170",
+  "learning_outcomes": {
+   "pl": "",
+   "en": ""
+  },
+  "assessment_criteria": {
+   "pl": "",
+   "en": ""
+  },
+  "topics": {
+   "pl": "",
+   "en": ""
+  },
+  "teaching_methods": {
+   "pl": "",
+   "en": ""
+  },
+  "bibliography": {
+   "pl": "",
+   "en": ""
+  },
+  "course_edition": {
+   "course": {
+    "id": "04INS3-25S104O00210L",
+    "name": {
+     "pl": "Akwizycja i analiza strumieni danych",
+     "en": "Acquisition and Analysis of Data Streams"
+    }
+   },
+   "term": {
+    "id": "2027/28-L",
+    "name": {
+     "pl": "Semestr letni 2027/28",
+     "en": "Summer semestr 2027/28"
+    },
+    "date_from": "2028-02-28",
+    "date_to": "2028-06-22",
+    "order_key": 390.0,
+    "is_active": true
+   }
+  },
+  "class_groups": []
+ }
+}

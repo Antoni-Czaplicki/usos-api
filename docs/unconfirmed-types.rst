@@ -3,45 +3,33 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 77 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 48 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
-- ``Activity``: type, group_number, room_number, slot_number
-- ``ClassGroup``: number
+- ``Activity``: group_number, slot_number
 - ``Consumer``: name, email, is_verified
-- ``Country``: id
-- ``CourseEdition``: passing_status
-- ``CourseEditionConducted``: id, course, term
-- ``CoursesCart``: user_registration_status, choice_number, registrations_count, registration_status
+- ``CourseEditionConducted``: id
+- ``CoursesCart``: choice_number, registrations_count
 - ``DeprecatedInfo``: present_until
-- ``EmploymentFunction``: faculty
 - ``ExamReport``: type_id
 - ``ExamReport2``: edit_access
 - ``ExamReport2Session``: number, status
-- ``ExamReport2StudentGrade``: comment, private_comment, why_cannot_edit
+- ``ExamReport2StudentGrade``: comment, private_comment
 - ``ExamReport2UserGrade``: comment
 - ``ExamReportGradeDistributionItem``: grade_symbol, percentage
 - ``ExamReportIssuerGrade``: value_symbol, exam_session_number, comment, private_comment
 - ``ExamReportSession``: number, status
-- ``ExamReportSessionAccess``: cause
 - ``ExternalIds``: orcid
-- ``FacultyPhoneNumber``: comment, type
 - ``Grade``: value_symbol, exam_session_number, comment, private_comment
-- ``GradeValue``: decimal_value
-- ``Group``: group_number
-- ``Link``: programme, stage
 - ``PhoneType``: id, description
 - ``Position``: name
-- ``PostalAddress``: type
-- ``PreviousName``: first_name, last_name, until
 - ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
 - ``Registration``: www_instance
 - ``RegistrationCourse``: limits, www_instance
-- ``RegistrationRound``: status, registration_mode, rank_code
+- ``RegistrationRound``: rank_code
 - ``RoomAttribute``: count
-- ``StudentProgramme``: status, admission_date
-- ``Title``: before, after
-- ``User``: first_name, middle_names, last_name, sex, email_access, email, alt_email
+- ``StudentProgramme``: admission_date
+- ``User``: first_name, middle_names, last_name, email, alt_email
 
 Other types than in the reference
 ---------------------------------
@@ -51,6 +39,7 @@ Other types than in the reference
 - ``FacultyMatch.match``: in the default value of the argument fields
 - ``ProgrammeStage.code``: was in 0.5.0
 - ``ProgrammeStage.description``: was in 0.5.0
+- ``GradeValue.decimal_value``: a text in grades/grade_type, with the word None for no number; read as a number
 - ``User.id``: text according to the reference, but it was a number in 0.5.0
 - ``Grade.exam_id``: text according to the reference, but it was a number in 0.5.0
 - ``Grade.modification_author``: an ID according to the reference, read as a user with this ID

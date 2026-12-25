@@ -1,0 +1,103 @@
+{
+ "server": "usosapps.po.edu.pl",
+ "method": "services/examrep2/grade_type",
+ "answer": {
+  "id": "STD",
+  "name": {
+   "pl": "Skala ocen standardowa",
+   "en": ""
+  },
+  "values": [
+   {
+    "symbol": "zal",
+    "name": {
+     "pl": "zaliczony",
+     "en": ""
+    },
+    "order_key": 2.0,
+    "passes": true,
+    "decimal_value": null
+   },
+   {
+    "symbol": "nz",
+    "name": {
+     "pl": "niezaliczony",
+     "en": "niezaliczony"
+    },
+    "order_key": 3.0,
+    "passes": false,
+    "decimal_value": null
+   },
+   {
+    "symbol": "nb",
+    "name": {
+     "pl": "nieobecny",
+     "en": ""
+    },
+    "order_key": 4.0,
+    "passes": false,
+    "decimal_value": null
+   },
+   {
+    "symbol": "2,0",
+    "name": {
+     "pl": "niedostateczny",
+     "en": "fail"
+    },
+    "order_key": 6.0,
+    "passes": false,
+    "decimal_value": 2.0
+   },
+   {
+    "symbol": "3,0",
+    "name": {
+     "pl": "dostateczny",
+     "en": "sufficient"
+    },
+    "order_key": 7.0,
+    "passes": true,
+    "decimal_value": 3.0
+   },
+   {
+    "symbol": "3,5",
+    "name": {
+     "pl": "dostateczny plus",
+     "en": "satisfactory"
+    },
+    "order_key": 8.0,
+    "passes": true,
+    "decimal_value": 3.5
+   },
+   {
+    "symbol": "4,0",
+    "name": {
+     "pl": "dobry",
+     "en": "good"
+    },
+    "order_key": 9.0,
+    "passes": true,
+    "decimal_value": 4.0
+   },
+   {
+    "symbol": "4,5",
+    "name": {
+     "pl": "dobry plus",
+     "en": "very good"
+    },
+    "order_key": 10.0,
+    "passes": true,
+    "decimal_value": 4.5
+   },
+   {
+    "symbol": "5,0",
+    "name": {
+     "pl": "bardzo dobry",
+     "en": "excellent"
+    },
+    "order_key": 11.0,
+    "passes": true,
+    "decimal_value": 5.0
+   }
+  ]
+ }
+}
