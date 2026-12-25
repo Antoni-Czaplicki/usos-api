@@ -201,7 +201,7 @@ def check_calls(methods: dict[str, dict[str, Any]]) -> Iterator[str]:
 # How the reference words the types that it does give, the first match counts.
 WORDINGS = {
     "list": r"(an? |the )?(ordered |sorted )?(list|array)\b",
-    "LangDict": r".*\blan[dgi]+(uage)? ?dict",
+    "LangDict": r"(?!string).*\blan[dgi]+(uage)? ?dict",
     "bool": r"(true|false) (if|when)\b|.*\bboolean\b",
     "datetime": r"(an? )?date ?time\b|.*yyyy-mm-dd hh|.*\bdate ?time string",
     "date": r".*yyyy-mm-dd|.*\bdate string|.*a date on which",

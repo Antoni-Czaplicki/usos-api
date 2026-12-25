@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime
 
 import pytest
@@ -259,3 +260,47 @@ async def test_objects_that_do_not_exist_are_left_out(anonymous, usos):
     usos.answer("services/geo/buildings2", {"D-1": {"id": "D-1"}, "NOPE": None})
     buildings = await anonymous.building_service.get_buildings(["D-1", "NOPE"])
     assert list(buildings) == ["D-1"]
+
+
+async def test_theses_of_a_user(client, usos):
+    usos.answer("services/theses/user", {"authored_theses": [{"id": "1"}]})
+
+    [thesis] = await client.thesis_service.get_user_theses(7, fields=["id", "titles"])
+
+    assert thesis.id == "1"
+    assert usos.last.params["fields"] == "authored_theses[id|titles]"
+
+
+async def test_tree_of_a_course_test(client, usos):
+    points = {"points": "4.5", "comment": None}
+    task = {"id": 3, "type": "task", "students_points": points, "subnodes": None}
+    folder = {"id": 2, "type": "folder", "subnodes": [task]}
+    usos.answer("services/crstests/node2", {"id": 1, "subnodes": [folder]})
+
+    root = await client.course_test_service.get_node("1")
+
+    [folder] = root.subnodes
+    [task] = folder.subnodes
+    assert task.id == "3"
+    assert task.students_points.points == 4.5
+
+
+async def test_answers_to_a_survey(client, usos):
+    answers = {"12": {"answers": ["34"], "comment": None}}
+    usos.answer("services/surveys/fill_out2", {})
+
+    assert await client.survey_service.fill_out_survey("5", answers) is None
+
+    assert json.loads(usos.last.params["answers"]) == answers
+
+
+async def test_points_with_the_time_of_the_last_change(client, usos):
+    usos.answer("services/crstests/update_points", {"success": True})
+    changed = datetime(2026, 12, 1, 10, 30)
+
+    await client.course_test_service.update_points(
+        node_id="3", new_points={"7": {"points": 5, "last_changed": changed}}
+    )
+
+    sent = json.loads(usos.last.params["new_points"])
+    assert sent["7"]["last_changed"] == "2026-12-01 10:30:00"

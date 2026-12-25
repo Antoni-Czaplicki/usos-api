@@ -22,7 +22,7 @@ def encode_value(value: Any) -> str:
     if isinstance(value, datetime):
         return value.strftime("%Y-%m-%d %H:%M:%S")
     if isinstance(value, Mapping):
-        return json.dumps(value, ensure_ascii=False)
+        return json.dumps(value, ensure_ascii=False, default=encode_value)
     if isinstance(value, list | tuple | set | frozenset):
         return "|".join(encode_value(item) for item in value)
     return str(value)

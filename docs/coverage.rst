@@ -5,7 +5,7 @@ Coverage
 
 The reference of https://apps.usos.pwr.edu.pl/ (version 7.3.1.1-2, 2026-12-25) has 598 methods.
 470 of them can be used by an ordinary application and are not deprecated.
-116 of these have their own function. Every other method can be called with
+167 of these have their own function. Every other method can be called with
 :meth:`client.call() <usos_api.client.USOSClient.call>`.
 
 Notes: *beta* methods may change; *administrator* methods need a consumer key with administrative rights;
@@ -211,7 +211,7 @@ crstests
    "`change_task_node_permissions <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_task_node_permissions>`__","","beta"
    "`change_task_node_properties <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_task_node_properties>`__","","beta"
    "`connect_template_to_course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#connect_template_to_course_edition>`__","","administrator, beta"
-   "`course_test <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#course_test>`__","",""
+   "`course_test <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#course_test>`__","``course_test_service.get_test``",""
    "`create_folder_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#create_folder_node>`__","","administrator, beta"
    "`create_grade_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#create_grade_node>`__","","administrator, beta"
    "`create_root_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#create_root_node>`__","","administrator, beta"
@@ -219,34 +219,34 @@ crstests
    "`delete_subtree <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#delete_subtree>`__","","administrator, beta"
    "`duplicate_subtree <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#duplicate_subtree>`__","","administrator, beta"
    "`duplicate_tree <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#duplicate_tree>`__","","administrator, beta"
-   "`examinee <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#examinee>`__","",""
+   "`examinee <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#examinee>`__","``course_test_service.get_tests_of_student``",""
    "`folder_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#folder_node>`__","","beta"
    "`folder_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#folder_node_details>`__","",""
    "`grade_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#grade_node>`__","","beta"
    "`grade_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#grade_node_details>`__","",""
    "`groups <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#groups>`__","","beta"
    "`lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#lecturer>`__","","beta"
-   "`lecturer2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#lecturer2>`__","",""
+   "`lecturer2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#lecturer2>`__","``course_test_service.get_lecturer_tests``",""
    "`move_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#move_node>`__","","administrator, beta"
    "`node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node>`__","","deprecated"
-   "`node2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node2>`__","",""
+   "`node2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node2>`__","``course_test_service.get_node``",""
    "`node_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node_grades>`__","","administrator, beta"
    "`node_points <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node_points>`__","","administrator, beta"
    "`node_stats <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node_stats>`__","",""
    "`participant <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#participant>`__","","beta"
-   "`participant2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#participant2>`__","",""
+   "`participant2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#participant2>`__","``course_test_service.get_student_tests``",""
    "`public_templates <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#public_templates>`__","","beta"
    "`root_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#root_node>`__","","beta"
    "`root_nodes <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#root_nodes>`__","","beta"
-   "`student_grade <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#student_grade>`__","",""
-   "`student_point <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#student_point>`__","",""
+   "`student_grade <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#student_grade>`__","``course_test_service.get_grade``",""
+   "`student_point <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#student_point>`__","``course_test_service.get_points``",""
    "`subscribe <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#subscribe>`__","","beta"
    "`task_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#task_node>`__","","beta"
    "`task_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#task_node_details>`__","",""
    "`test_algorithm <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#test_algorithm>`__","","41 / 45"
    "`unsubscribe <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#unsubscribe>`__","","beta"
-   "`update_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_grades>`__","","beta"
-   "`update_points <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_points>`__","","beta"
+   "`update_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_grades>`__","``course_test_service.update_grades``","beta"
+   "`update_points <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_points>`__","``course_test_service.update_points``","beta"
    "`user_grade <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#user_grade>`__","","beta"
    "`user_grade_modified <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#user_grade_modified>`__","","administrator, beta"
    "`user_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#user_grades>`__","","beta"
@@ -379,17 +379,17 @@ exams
    "`batch_register_exam <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#batch_register_exam>`__","","administrator, beta"
    "`batch_registration <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#batch_registration>`__","","administrator, beta"
    "`batch_unregister_exam <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#batch_unregister_exam>`__","","administrator, beta"
-   "`condition <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#condition>`__","","beta"
-   "`exam <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exam>`__","","beta"
-   "`exam_group <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exam_group>`__","","beta"
-   "`examination_session <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#examination_session>`__","","beta"
-   "`examination_sessions <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#examination_sessions>`__","","beta"
-   "`exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exams>`__","","beta"
+   "`condition <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#condition>`__","``exam_service.get_admission_condition``","beta"
+   "`exam <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exam>`__","``exam_service.get_exam``","beta"
+   "`exam_group <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exam_group>`__","``exam_service.get_exam_group_with_attendees``","beta"
+   "`examination_session <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#examination_session>`__","``exam_service.get_examination_session``","beta"
+   "`examination_sessions <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#examination_sessions>`__","``exam_service.get_examination_sessions``","beta"
+   "`exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exams>`__","``exam_service.get_exams``","beta"
    "`faculty_examination_sessions <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#faculty_examination_sessions>`__","","administrator, beta"
-   "`group <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#group>`__","","beta"
-   "`search_exams_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#search_exams_registrations>`__","","beta"
-   "`slot <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#slot>`__","","beta"
-   "`student_exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#student_exams>`__","","beta"
+   "`group <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#group>`__","``exam_service.get_exam_group``","beta"
+   "`search_exams_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#search_exams_registrations>`__","``exam_service.search_exams``","beta"
+   "`slot <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#slot>`__","``exam_service.get_exam_slot``","beta"
+   "`student_exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#student_exams>`__","``exam_service.get_student_exams``","beta"
    "`user <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#user>`__","","administrator, beta"
 
 fac
@@ -793,12 +793,12 @@ plctests
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`test <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#test>`__","","beta"
-   "`test_result <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#test_result>`__","","beta"
-   "`tests_index <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#tests_index>`__","","beta"
+   "`test <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#test>`__","``placement_test_service.get_test``","beta"
+   "`test_result <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#test_result>`__","``placement_test_service.get_result``","beta"
+   "`tests_index <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#tests_index>`__","``placement_test_service.get_test_ids``","beta"
    "`update_result <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#update_result>`__","","administrator, beta"
    "`update_results <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#update_results>`__","","administrator, beta"
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#user>`__","","beta"
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#user>`__","``placement_test_service.get_results``","beta"
 
 prgroups
 --------
@@ -853,24 +853,24 @@ registrations
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`course_registration_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#course_registration_rounds>`__","",""
+   "`course_registration_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#course_registration_rounds>`__","``registration_service.get_registration_rounds``",""
    "`courses_cart <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#courses_cart>`__","``registration_service.get_courses_cart``",""
-   "`faculty_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#faculty_registrations>`__","",""
-   "`faculty_token_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#faculty_token_registrations>`__","",""
-   "`ranking <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#ranking>`__","",""
+   "`faculty_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#faculty_registrations>`__","``registration_service.get_faculty_registrations``",""
+   "`faculty_token_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#faculty_token_registrations>`__","``registration_service.get_faculty_token_registrations``",""
+   "`ranking <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#ranking>`__","``registration_service.get_ranking``",""
    "`register <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#register>`__","``registration_service.register_to_course``",""
    "`registration <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration>`__","``registration_service.get_registration``",""
-   "`registration_course <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_course>`__","",""
-   "`registration_round <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_round>`__","",""
-   "`registration_round_courses <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_round_courses>`__","",""
-   "`search_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#search_rounds>`__","",""
-   "`search_token_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#search_token_rounds>`__","",""
-   "`token_registration <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration>`__","",""
-   "`token_registration_course <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration_course>`__","",""
-   "`token_registration_round <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration_round>`__","",""
-   "`unregister <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#unregister>`__","",""
+   "`registration_course <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_course>`__","``registration_service.get_registration_course``",""
+   "`registration_round <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_round>`__","``registration_service.get_registration_round``",""
+   "`registration_round_courses <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_round_courses>`__","``registration_service.get_round_courses``",""
+   "`search_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#search_rounds>`__","``registration_service.search_rounds``",""
+   "`search_token_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#search_token_rounds>`__","``registration_service.search_token_rounds``",""
+   "`token_registration <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration>`__","``registration_service.get_token_registration``",""
+   "`token_registration_course <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration_course>`__","``registration_service.get_token_registration_course``",""
+   "`token_registration_round <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration_round>`__","``registration_service.get_token_registration_round``",""
+   "`unregister <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#unregister>`__","``registration_service.unregister_from_course``",""
    "`user_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#user_registrations>`__","``registration_service.get_user_registrations``",""
-   "`user_token_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#user_token_registrations>`__","",""
+   "`user_token_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#user_token_registrations>`__","``registration_service.get_user_token_registrations``",""
 
 slips
 -----
@@ -930,15 +930,15 @@ surveys
    :widths: 35 45 20
 
    "`fill_out <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#fill_out>`__","","deprecated"
-   "`fill_out2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#fill_out2>`__","","beta"
+   "`fill_out2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#fill_out2>`__","``survey_service.fill_out_survey``","beta"
    "`survey <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#survey>`__","","deprecated"
-   "`survey2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#survey2>`__","","beta"
+   "`survey2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#survey2>`__","``survey_service.get_survey``","beta"
    "`surveys <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys>`__","","deprecated"
-   "`surveys2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys2>`__","","beta"
+   "`surveys2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys2>`__","``survey_service.get_surveys``","beta"
    "`surveys_about_me <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_about_me>`__","","deprecated"
-   "`surveys_about_me2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_about_me2>`__","","beta"
+   "`surveys_about_me2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_about_me2>`__","``survey_service.get_surveys_about_me``","beta"
    "`surveys_to_fill <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_to_fill>`__","","deprecated"
-   "`surveys_to_fill2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_to_fill2>`__","","beta"
+   "`surveys_to_fill2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_to_fill2>`__","``survey_service.get_surveys_to_fill``","beta"
 
 terms
 -----
@@ -960,15 +960,15 @@ theses
    :widths: 35 45 20
 
    "`authorship_preference <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#authorship_preference>`__","","administrator"
-   "`exam_report <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#exam_report>`__","","beta"
-   "`exam_reports <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#exam_reports>`__","","beta"
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#search>`__","",""
-   "`search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#search_history_affect>`__","",""
-   "`sign_report <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#sign_report>`__","","beta"
-   "`signable_reports <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#signable_reports>`__","","beta"
-   "`theses <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#theses>`__","",""
-   "`thesis <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#thesis>`__","",""
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#user>`__","",""
+   "`exam_report <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#exam_report>`__","``thesis_service.get_exam_report``","beta"
+   "`exam_reports <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#exam_reports>`__","``thesis_service.get_exam_reports``","beta"
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#search>`__","``thesis_service.search_theses``",""
+   "`search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#search_history_affect>`__","``thesis_service.add_to_search_history``",""
+   "`sign_report <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#sign_report>`__","``thesis_service.sign_exam_report``","beta"
+   "`signable_reports <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#signable_reports>`__","``thesis_service.get_signable_exam_reports``","beta"
+   "`theses <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#theses>`__","``thesis_service.get_theses``",""
+   "`thesis <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#thesis>`__","``thesis_service.get_thesis``",""
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#user>`__","``thesis_service.get_user_theses``",""
    "`users <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#users>`__","",""
 
 tt

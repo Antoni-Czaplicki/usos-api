@@ -11,13 +11,18 @@ from .services import (
     APIServerService,
     BuildingService,
     CourseService,
+    CourseTestService,
     ExamReportService,
+    ExamService,
     FacultyService,
     GradeService,
     GroupService,
+    PlacementTestService,
     ProgrammeService,
     RegistrationService,
+    SurveyService,
     TermService,
+    ThesisService,
     TimetableService,
     UserService,
 )
@@ -42,6 +47,11 @@ class USOSClient:
     :var TimetableService timetable_service: Timetables of people, rooms, groups and courses.
     :var FacultyService faculty_service: Faculties and other units of the university.
     :var BuildingService building_service: Buildings, rooms and phone numbers of the university.
+    :var ExamService exam_service: Exams for which students register, with their groups and time slots.
+    :var CourseTestService course_test_service: Course tests: the points and grades that students get during a course.
+    :var ThesisService thesis_service: Theses and the reports of diploma exams.
+    :var SurveyService survey_service: Surveys about courses and lecturers.
+    :var PlacementTestService placement_test_service: Placement tests, for example in foreign languages.
 
     :ivar USOSAPIConnection connection: The connection to the USOS API, used for making requests.
     """
@@ -80,6 +90,11 @@ class USOSClient:
         self.timetable_service = TimetableService(self.connection)
         self.faculty_service = FacultyService(self.connection)
         self.building_service = BuildingService(self.connection)
+        self.exam_service = ExamService(self.connection)
+        self.course_test_service = CourseTestService(self.connection)
+        self.thesis_service = ThesisService(self.connection)
+        self.survey_service = SurveyService(self.connection)
+        self.placement_test_service = PlacementTestService(self.connection)
 
         self.helper = APIHelper(self)
 
