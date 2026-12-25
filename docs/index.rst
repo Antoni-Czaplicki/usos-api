@@ -21,6 +21,7 @@ Setup Instructions
 
    quickstart
    full-docs
+   installations
    coverage
    unconfirmed-types
    design

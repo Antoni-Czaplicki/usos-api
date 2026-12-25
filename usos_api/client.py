@@ -4,6 +4,7 @@ from typing import Any
 
 from .connection import USOSAPIConnection
 from .helper import APIHelper
+from .installation import Installation, full_method_name
 from .logger import get_logger
 from .services import (
     APIDocumentationService,
@@ -19,10 +20,6 @@ from .services import (
 )
 
 _LOGGER = get_logger("USOSClient")
-
-
-def _full_name(method: str) -> str:
-    return f"services/{method.strip('/').removeprefix('services/')}"
 
 
 class USOSClient:
@@ -49,6 +46,7 @@ class USOSClient:
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
+        installation: Installation | None = None,
     ) -> None:
         """
         Initialize the USOS API client.
@@ -57,10 +55,12 @@ class USOSClient:
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
+        :param installation: What is known about the server, see :meth:`detect_installation`. The client works without it.
         """
         self.connection = USOSAPIConnection(
             api_base_address, consumer_key, consumer_secret, trust_env
         )
+        self.connection.installation = installation
         self.user_service = UserService(self.connection)
         self.group_service = GroupService(self.connection)
         self.course_service = CourseService(self.connection)
@@ -105,6 +105,39 @@ class USOSClient:
         """
         await self.connection.open()
 
+    @property
+    def installation(self) -> Installation | None:
+        """What is known about the server, None if nobody has asked or told the client."""
+        return self.connection.installation
+
+    async def detect_installation(self) -> Installation:
+        """
+        Ask the server for its version and its methods, and remember the answer.
+
+        This takes two requests and needs no access token. Afterwards a method that the server does not have raises
+        :class:`~usos_api.exceptions.MethodNotAvailableException` without a request. Save the result with
+        :meth:`Installation.save() <usos_api.installation.Installation.save>` and pass it to the next client, so that
+        the server is asked only once.
+
+        USOS API: `apisrv/installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__.
+        USOS API: `apiref/method_index <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#method_index>`__.
+
+        :return: The description of the server.
+        """
+        about = await self.connection.post(
+            "services/apisrv/installation",
+            fields=["institution_name", "machine_version"],
+        )
+        index = await self.connection.post("services/apiref/method_index")
+        name = about["institution_name"] or {}
+        self.connection.installation = Installation(
+            base_url=self.connection.base_address,
+            name=name.get("en") or name.get("pl"),
+            version=about["machine_version"],
+            methods=frozenset(method["name"] for method in index),
+        )
+        return self.connection.installation
+
     async def call(self, method: str, /, **params: Any) -> Any:
         """
         Call any method of the USOS API, also one that has no function in this library.
@@ -118,7 +151,7 @@ class USOSClient:
         :param params: The parameters of the method.
         :return: The answer as it came: dictionaries, lists, text and numbers.
         """
-        return await self.connection.post(_full_name(method), **params)
+        return await self.connection.post(full_method_name(method), **params)
 
     async def download(self, method: str, /, **params: Any) -> bytes:
         """
@@ -128,7 +161,7 @@ class USOSClient:
         :param params: The parameters of the method.
         :return: The content of the file.
         """
-        return await self.connection.download(_full_name(method), **params)
+        return await self.connection.download(full_method_name(method), **params)
 
     def set_scopes(self, scopes: list[str]) -> None:
         """

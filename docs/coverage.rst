@@ -5,7 +5,7 @@ Coverage
 
 The reference of https://apps.usos.pwr.edu.pl/ (version 7.3.1.1-2, 2026-12-25) has 598 methods.
 470 of them can be used by an ordinary application and are not deprecated.
-46 of these have their own function. Every other method can be called with
+47 of these have their own function. Every other method can be called with
 :meth:`client.call() <usos_api.client.USOSClient.call>`.
 
 Notes: *beta* methods may change; *administrator* methods need a consumer key with administrative rights;
@@ -45,7 +45,7 @@ apisrv
    :widths: 35 45 20
 
    "`consumer <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#consumer>`__","``api_server_service.get_consumer_info``",""
-   "`installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__","",""
+   "`installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__","``detect_installation``",""
    "`installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__","",""
    "`mobile_usos_config <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__","","38 / 45"
    "`now <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#now>`__","``test_connection``",""

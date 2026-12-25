@@ -7,7 +7,12 @@ from yarl import URL
 
 from .auth import AuthManager
 from .encoding import encode_params
-from .exceptions import USOSAPIException, error_from_response
+from .exceptions import (
+    MethodNotAvailableException,
+    USOSAPIException,
+    error_from_response,
+)
+from .installation import Installation
 from .logger import get_logger
 
 _LOGGER = get_logger("usos-api")
@@ -38,6 +43,7 @@ class USOSAPIConnection:
         self.auth_manager = AuthManager(
             self.base_address, consumer_key, consumer_secret, trust_env
         )
+        self.installation: Installation | None = None
         self._session: aiohttp.ClientSession | None = None
         self.trust_env = trust_env
 
@@ -101,6 +107,7 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
+        self._check_method(service)
         url = f"{self.base_address}{service}"
         params = encode_params(kwargs)
         if params:
@@ -110,7 +117,7 @@ class USOSAPIConnection:
         async with self._open_session.get(
             URL(url, encoded=True), headers=headers
         ) as response:
-            await self._handle_response_errors(response)
+            await self._handle_response_errors(response, service)
             return await response.json()
 
     async def post(self, service: str, **kwargs: Any) -> Any:
@@ -143,6 +150,7 @@ class USOSAPIConnection:
         return await self._post(service, kwargs)
 
     async def _post(self, service: str, params: dict[str, Any]) -> bytes:
+        self._check_method(service)
         url, headers, body = self.auth_manager.sign_request(
             f"{self.base_address}{service}",
             http_method="POST",
@@ -150,15 +158,30 @@ class USOSAPIConnection:
             headers={"Content-Type": "application/x-www-form-urlencoded"},
         )
         async with self._open_session.post(url, data=body, headers=headers) as response:
-            await self._handle_response_errors(response)
+            await self._handle_response_errors(response, service)
             return await response.read()
 
-    async def _handle_response_errors(self, response: aiohttp.ClientResponse) -> None:
+    def _check_method(self, service: str) -> None:
+        """
+        Refuse a method that the server is known not to have.
+        """
+        if self.installation and self.installation.has_method(service) is False:
+            raise MethodNotAvailableException(service, str(self.installation))
+
+    async def _handle_response_errors(
+        self, response: aiohttp.ClientResponse, service: str
+    ) -> None:
         """
         Handle errors in the response.
 
         :param response: The response to handle.
+        :param service: The service that was called.
         :raises USOSAPIException: If an error occurred.
         """
         if response.status != 200:
-            raise error_from_response(response.status, await response.text())
+            raise error_from_response(
+                response.status,
+                await response.text(),
+                service,
+                str(self.installation or self.base_address),
+            )

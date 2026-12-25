@@ -35,21 +35,61 @@ class USOSAPIException(Exception):
         return self.details.get("reason")
 
 
-def error_from_response(status: int, text: str) -> USOSAPIException:
+class MethodNotAvailableException(USOSAPIException):
+    """
+    The server does not have the method. Servers run different versions of the USOS API.
+
+    :ivar method: The name of the method.
+    """
+
+    def __init__(self, method: str, server: str, *, status: int | None = None) -> None:
+        super().__init__(f"{method} is not available on {server}.", status=status)
+        self.method = method
+
+
+class FieldNotAvailableException(USOSAPIException):
+    """
+    The server does not know a field that was asked for.
+
+    :ivar method: The name of the method.
+    :ivar field: The name of the field.
+    """
+
+    def __init__(self, method: str, server: str, details: dict[str, Any]) -> None:
+        self.method = method
+        self.field: str = details.get("field_name", "")
+        super().__init__(
+            f"{method} has no field {self.field!r} on {server}. "
+            f"HTTP 400: Bad request: {details.get('message', '')}",
+            status=400,
+            details=details,
+        )
+
+
+def error_from_response(
+    status: int, text: str, method: str | None = None, server: str = "this server"
+) -> USOSAPIException:
     """
     Describe an unsuccessful answer of the server.
 
     :param status: The HTTP status.
     :param text: The body of the answer.
+    :param method: The name of the method that was called.
+    :param server: The server that was asked.
     :return: The exception to raise.
     """
     try:
         details = json.loads(text)
     except ValueError:
         details = None
+    if method and status == 404 and details is None:
+        # An unknown method is answered with an empty page. Errors of a method are JSON.
+        return MethodNotAvailableException(method, server, status=status)
     if not isinstance(details, dict):
         details = {}
         text = text[:_MAX_TEXT_LENGTH]
+    if method and details.get("error") == "field_not_found":
+        return FieldNotAvailableException(method, server, details)
     if status == 401:
         message = f"HTTP 401: Unauthorized. Your access key probably expired. {text}"
     elif status == 400:
