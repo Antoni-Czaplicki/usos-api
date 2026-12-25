@@ -18,6 +18,8 @@ class APIServerService:
         """
         Get information on the Consumer.
 
+        USOS API: `apisrv/consumer <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#consumer>`__.
+
         :param fields: The fields to include in the response.
         :return: A dictionary of fields you have asked for.
         """

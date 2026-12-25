@@ -172,3 +172,12 @@ async def test_method_info_with_fields(client, usos):
         "users/user", fields=["name", "arguments"]
     )
     assert usos.last.params["fields"] == "name|arguments"
+
+
+@pytest.mark.parametrize("who", ["participant", "user"])
+async def test_groups_of_another_person(client, usos, who):
+    """The API has no such parameter and would silently answer with one's own groups."""
+    usos.answer(f"services/groups/{who}", {"groups": {}, "terms": []})
+    with pytest.warns(UserWarning, match="user_id has no effect"):
+        await getattr(client.group_service, f"get_groups_for_{who}")(user_id=1)
+    assert "user_id" not in usos.last.params

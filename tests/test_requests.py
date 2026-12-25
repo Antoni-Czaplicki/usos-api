@@ -133,3 +133,30 @@ async def test_token_file_is_private(client, tmp_path):
     other = USOSClient("https://usos.example/", "key", "secret")
     await other.load_access_token_from_file(str(path))
     assert other.connection.auth_manager.get_access_token() == (TOKEN, TOKEN_SECRET)
+
+
+async def test_call_any_method(client, usos):
+    usos.answer("services/tt/student", [{"name": {"en": "Lecture"}}])
+    for name in ("tt/student", "services/tt/student"):
+        answer = await client.call(
+            name, start=date(2026, 10, 1), days=3, fields=["name", "url"], lang=None
+        )
+        assert answer == [{"name": {"en": "Lecture"}}]
+        assert usos.last.params == {
+            "start": "2026-10-01",
+            "days": "3",
+            "fields": "name|url",
+        }
+
+
+async def test_parameter_named_method(client, usos):
+    usos.answer("services/attendance/register_attendance", {})
+    await client.call("attendance/register_attendance", method="qr")
+    assert usos.last.params == {"method": "qr"}
+
+
+async def test_download(client, usos):
+    usos.answer("services/tt/upcoming_ical", "BEGIN:VCALENDAR")
+    assert await client.download("tt/upcoming_ical", user_id="1") == b"BEGIN:VCALENDAR"
+    with pytest.raises(USOSAPIException, match="tt/upcoming_ical is not JSON"):
+        await client.call("tt/upcoming_ical", user_id="1")

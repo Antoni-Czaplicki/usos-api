@@ -1,5 +1,6 @@
 import json
 import os
+from typing import Any
 
 from .connection import USOSAPIConnection
 from .helper import APIHelper
@@ -18,6 +19,10 @@ from .services import (
 )
 
 _LOGGER = get_logger("USOSClient")
+
+
+def _full_name(method: str) -> str:
+    return f"services/{method.strip('/').removeprefix('services/')}"
 
 
 class USOSClient:
@@ -99,6 +104,31 @@ class USOSClient:
         Open the client.
         """
         await self.connection.open()
+
+    async def call(self, method: str, /, **params: Any) -> Any:
+        """
+        Call any method of the USOS API, also one that has no function in this library.
+
+        The `reference <https://apps.usos.pwr.edu.pl/developers/api/>`_ lists the methods with their parameters. Booleans,
+        dates, lists and dictionaries are written the way the API expects them, parameters that are None are left out::
+
+            await client.call("tt/student", start=date.today(), days=3, fields=["start_time", "name"])
+
+        :param method: The name of the method, for example ``tt/student``.
+        :param params: The parameters of the method.
+        :return: The answer as it came: dictionaries, lists, text and numbers.
+        """
+        return await self.connection.post(_full_name(method), **params)
+
+    async def download(self, method: str, /, **params: Any) -> bytes:
+        """
+        Call a method of the USOS API that answers with a file instead of JSON, for example ``tt/upcoming_ical``.
+
+        :param method: The name of the method.
+        :param params: The parameters of the method.
+        :return: The content of the file.
+        """
+        return await self.connection.download(_full_name(method), **params)
 
     def set_scopes(self, scopes: list[str]) -> None:
         """

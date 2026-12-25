@@ -1,3 +1,5 @@
+import warnings
+
 from ..connection import USOSAPIConnection
 from ..logger import get_logger
 from ..models import Group, Term
@@ -15,6 +17,14 @@ def _filter_ongoing_terms(terms: list[Term]) -> list[Term]:
 
 def _deserialize_term(data: dict) -> Term:
     return Term(**data)
+
+
+def _warn_about_user_id(user_id: int | None) -> None:
+    if user_id is not None:
+        warnings.warn(
+            "user_id has no effect, the API always returns the groups of the current user",
+            stacklevel=3,
+        )
 
 
 def _with_fields(fields: list[str], *required: str) -> list[str]:
@@ -49,6 +59,8 @@ class GroupService:
         """
         Get groups by their IDs.
 
+        USOS API: `groups/groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#groups>`__.
+
         :param group_ids: The IDs of the groups to get. Each ID should be a tuple of course unit ID and group number.
         :param fields: The fields to include in the response.
         :return: The groups; those that do not exist are left out.
@@ -70,6 +82,8 @@ class GroupService:
     ) -> Group:
         """
         Get a group by its number and course unit.
+
+        USOS API: `groups/group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#group>`__.
 
         :param group_id: The number of the group, unique within the course unit.
         :param course_unit_id: The ID of the course unit.
@@ -97,6 +111,8 @@ class GroupService:
     ) -> list[Group]:
         """
         Get groups for a lecturer.
+
+        USOS API: `groups/lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#lecturer>`__.
 
         :param user_id: The ID of the lecturer to get groups for, or None to get groups for the current user.
         :param active_terms_only: Whether to only get groups from active terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
@@ -141,13 +157,16 @@ class GroupService:
         """
         Get groups for a participant.
 
-        :param user_id: The ID of the participant to get groups for, or None to get groups for the current user.
+        USOS API: `groups/participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#participant>`__, scopes: ``studies``.
+
+        :param user_id: Has no effect, the API always returns the groups of the current user. Leave it out.
         :param active_terms_only: Whether to only get groups from active terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
         :param ongoing_terms_only: Whether to only get groups from ongoing terms (filtered locally based on start and finish dates).
         :param fields: The fields to include in the response.
         :param lang: Either pl or en - resulting list of groups will be sorted by the course name in the specified language.
         :return: The groups.
         """
+        _warn_about_user_id(user_id)
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name", "term_id"]
         fields = _with_fields(fields, "term_id")
@@ -157,7 +176,6 @@ class GroupService:
             )
         response = await self.connection.post(
             "services/groups/participant",
-            user_id=user_id,
             active_terms=active_terms_only,
             fields=fields,
             lang=lang,
@@ -184,13 +202,16 @@ class GroupService:
         """
         Get groups for a user.
 
-        :param user_id: The ID of the user to get groups for, or None to get groups for the current user.
+        USOS API: `groups/user <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#user>`__.
+
+        :param user_id: Has no effect, the API always returns the groups of the current user. Leave it out.
         :param active_terms_only: Whether to only get groups from active terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
         :param ongoing_terms_only: Whether to only get groups from ongoing terms (filtered locally based on start and finish dates).
         :param fields: The fields to include in the response.
         :param lang: Either pl or en - resulting list of groups will be sorted by the course name in the specified language.
         :return: The groups.
         """
+        _warn_about_user_id(user_id)
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name", "term_id"]
         fields = _with_fields(fields, "term_id")
@@ -200,7 +221,6 @@ class GroupService:
             )
         response = await self.connection.post(
             "services/groups/user",
-            user_id=user_id,
             active_terms=active_terms_only,
             fields=fields,
             lang=lang,
