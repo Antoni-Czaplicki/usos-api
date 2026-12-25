@@ -3,7 +3,7 @@
 Installations
 =============
 
-Asked on 2026-12-25. 45 servers answered, 9 did not. See :doc:`quickstart` for how to work with different servers.
+The servers from the list of https://apps.usos.pwr.edu.pl/, asked on 2026-12-25. Other servers list more, see ``api_server_service.get_installations()``. 45 servers answered, 9 did not. See :doc:`quickstart` for how to work with different servers.
 
 .. csv-table::
    :header: University, Address, Version, Missing methods, Own methods
