@@ -5,7 +5,7 @@ Coverage
 
 The reference of https://apps.usos.pwr.edu.pl/ (version 7.3.1.1-2, 2026-12-25) has 598 methods.
 470 of them can be used by an ordinary application and are not deprecated.
-167 of these have their own function. Every other method can be called with
+202 of these have their own function. Every other method can be called with
 :meth:`client.call() <usos_api.client.USOSClient.call>`.
 
 Notes: *beta* methods may change; *administrator* methods need a consumer key with administrative rights;
@@ -18,12 +18,12 @@ adm_documents
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`document <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#document>`__","",""
-   "`generate_code <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#generate_code>`__","",""
-   "`get_upd <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#get_upd>`__","",""
-   "`get_upo <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#get_upo>`__","",""
-   "`receive <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#receive>`__","",""
-   "`user_documents <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#user_documents>`__","",""
+   "`document <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#document>`__","``document_service.get_document``",""
+   "`generate_code <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#generate_code>`__","``document_service.send_code``",""
+   "`get_upd <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#get_upd>`__","``document_service.get_delivery_confirmation``",""
+   "`get_upo <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#get_upo>`__","``document_service.get_receipt``",""
+   "`receive <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#receive>`__","``document_service.receive_document``",""
+   "`user_documents <https://apps.usos.pwr.edu.pl/developers/api/services/adm_documents/#user_documents>`__","``document_service.get_documents``",""
 
 apiref
 ------
@@ -123,8 +123,8 @@ calendar
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`calendar_event <https://apps.usos.pwr.edu.pl/developers/api/services/calendar/#calendar_event>`__","","beta"
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/calendar/#search>`__","","beta"
+   "`calendar_event <https://apps.usos.pwr.edu.pl/developers/api/services/calendar/#calendar_event>`__","``calendar_service.get_event``","beta"
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/calendar/#search>`__","``calendar_service.search_events``","beta"
 
 cards
 -----
@@ -135,15 +135,15 @@ cards
 
    "`card <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#card>`__","","administrator"
    "`check_orders_status <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#check_orders_status>`__","","administrator"
-   "`make_mcard_order <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#make_mcard_order>`__","",""
+   "`make_mcard_order <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#make_mcard_order>`__","``card_service.order_mobile_card``",""
    "`mark_student_card_prolonged <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mark_student_card_prolonged>`__","","administrator"
    "`mcard <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard>`__","","deprecated"
-   "`mcard2 <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard2>`__","",""
+   "`mcard2 <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard2>`__","``card_service.get_mobile_card``",""
    "`mcard_order <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard_order>`__","","deprecated"
-   "`mcard_order2 <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard_order2>`__","",""
-   "`revoke_mcard <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#revoke_mcard>`__","",""
+   "`mcard_order2 <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard_order2>`__","``card_service.get_mobile_card_order``",""
+   "`revoke_mcard <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#revoke_mcard>`__","``card_service.revoke_mobile_card``",""
    "`student_card_data <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#student_card_data>`__","","administrator"
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user>`__","",""
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user>`__","``card_service.get_cards``",""
    "`user_cards <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user_cards>`__","",""
 
 committees
@@ -492,13 +492,13 @@ guide
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`chapter <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#chapter>`__","","beta"
-   "`chapters <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#chapters>`__","","beta"
-   "`entries <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#entries>`__","","beta"
-   "`entry <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#entry>`__","","beta"
-   "`guide <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#guide>`__","","beta"
-   "`page <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#page>`__","","beta"
-   "`pages <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#pages>`__","","beta"
+   "`chapter <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#chapter>`__","``guide_service.get_chapter``","beta"
+   "`chapters <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#chapters>`__","``guide_service.get_chapters``","beta"
+   "`entries <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#entries>`__","``guide_service.get_entries``","beta"
+   "`entry <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#entry>`__","``guide_service.get_entry``","beta"
+   "`guide <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#guide>`__","``guide_service.get_guide``","beta"
+   "`page <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#page>`__","``guide_service.get_page``","beta"
+   "`pages <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#pages>`__","``guide_service.get_pages``","beta"
 
 housing
 -------
@@ -705,10 +705,10 @@ news
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`article <https://apps.usos.pwr.edu.pl/developers/api/services/news/#article>`__","","beta"
-   "`articles <https://apps.usos.pwr.edu.pl/developers/api/services/news/#articles>`__","","beta"
-   "`category_index <https://apps.usos.pwr.edu.pl/developers/api/services/news/#category_index>`__","","beta"
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/news/#search>`__","","beta"
+   "`article <https://apps.usos.pwr.edu.pl/developers/api/services/news/#article>`__","``news_service.get_article``","beta"
+   "`articles <https://apps.usos.pwr.edu.pl/developers/api/services/news/#articles>`__","``news_service.get_articles``","beta"
+   "`category_index <https://apps.usos.pwr.edu.pl/developers/api/services/news/#category_index>`__","``news_service.get_categories_index``","beta"
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/news/#search>`__","``news_service.search_articles``","beta"
 
 oauth
 -----
@@ -740,14 +740,14 @@ payments
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`choose_installment_plan <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#choose_installment_plan>`__","",""
-   "`installment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#installment>`__","",""
-   "`installment_plan <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#installment_plan>`__","",""
-   "`payment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#payment>`__","",""
-   "`remittance <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#remittance>`__","",""
-   "`user_accounts <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_accounts>`__","",""
-   "`user_payments <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_payments>`__","",""
-   "`user_remittances <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_remittances>`__","",""
+   "`choose_installment_plan <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#choose_installment_plan>`__","``payment_service.choose_installment_plan``",""
+   "`installment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#installment>`__","``payment_service.get_installment``",""
+   "`installment_plan <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#installment_plan>`__","``payment_service.get_installment_plan``",""
+   "`payment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#payment>`__","``payment_service.get_payment``",""
+   "`remittance <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#remittance>`__","``payment_service.get_remittance``",""
+   "`user_accounts <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_accounts>`__","``payment_service.get_user_accounts``",""
+   "`user_payments <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_payments>`__","``payment_service.get_user_payments``",""
+   "`user_remittances <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_remittances>`__","``payment_service.get_user_remittances``",""
 
 phones
 ------
@@ -768,10 +768,10 @@ photos
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`can_see_photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#can_see_photo>`__","","beta"
+   "`can_see_photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#can_see_photo>`__","``user_service.can_see_photo``","beta"
    "`delete_photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#delete_photo>`__","","administrator, beta"
-   "`my_photo_visibility <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#my_photo_visibility>`__","",""
-   "`photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#photo>`__","","beta"
+   "`my_photo_visibility <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#my_photo_visibility>`__","``user_service.get_photo_visibility``",""
+   "`photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#photo>`__","``user_service.get_photo``","beta"
    "`settings <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#settings>`__","","administrator, beta"
    "`update_photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#update_photo>`__","","administrator, beta"
 

@@ -3,11 +3,16 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 132 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 189 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
 - ``Activity``: type, group_number, room_number, slot_number
 - ``AdmissionCondition``: grade_value
+- ``Article``: faculty
+- ``ArticleEvent``: geo_long
+- ``BankAccount``: account_number, account_owner, name, title_prefix, faculty, currency, swift
+- ``CalendarEvent``: id, type
+- ``Card``: user, barcode_number, type, expiration_date, date_of_issue, student_number
 - ``ClassGroup``: number
 - ``CommonGroup``: my_role, his_role
 - ``Consumer``: name, email, is_verified
@@ -19,6 +24,7 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``CoursesCart``: user_registration_status, choice_number, registrations_count, registration_status
 - ``DeprecatedInfo``: present_until
 - ``DiplomaExamReport``: status
+- ``Document``: published_date, delivered_date, type
 - ``EmploymentFunction``: faculty
 - ``Exam``: code, preferences_limit, micro_round_length, micro_break_length, students_count
 - ``ExamGroup``: number, capacity, number_of_slots
@@ -40,7 +46,14 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``GradeNodeDetails``: grade_type
 - ``GradeValue``: decimal_value
 - ``Group``: group_number
+- ``GuideEntry``: title, image_urls
+- ``GuidePage``: title
+- ``Installment``: amount, payment_date, number
+- ``InstallmentPlan``: currency
 - ``Link``: programme, stage
+- ``MobileCard``: expected_expiration_date
+- ``MobileCardOrder``: status, token, distribution_pass, student_number, expiration_date
+- ``Payment``: id, saldo_amount, date_of_plan_choice, type, state, account_number, payment_deadline, bonus_deadline, bonus_amount, has_bonus, interest, total_amount, currency, faculty, default_choice_date, debt_type
 - ``PhoneType``: id, description
 - ``PlacementTestResult``: value
 - ``Position``: name
@@ -52,6 +65,7 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``RegistrationCourse``: limits, www_instance
 - ``RegistrationRound``: status, registration_mode, rank_code
 - ``RegistrationRoundCourse``: status, registrations_count, user_registration_status, user_choice_number
+- ``Remittance``: remaining, description, amount, status, is_settled, date, currency, faculty
 - ``RoomAttribute``: count
 - ``StudentPoints``: points, automatic_points, automatic_error, comment, last_changed
 - ``StudentProgramme``: status, admission_date

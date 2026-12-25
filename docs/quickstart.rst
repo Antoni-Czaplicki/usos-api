@@ -136,6 +136,19 @@ answers with a short default set, and the other fields stay ``None``.
     for test in await client.course_test_service.get_student_tests():
         root = await client.course_test_service.get_node(test.root.id, fields=["name", "subnodes_deep"])
 
+    # The latest news with their texts; the texts are HTML written by many people, clean them before you show them
+    page = await client.news_service.search_articles(num=10, fields="items[article[title|content_html]]|next_page")
+
+    # The breaks and holidays of the next weeks
+    today = date.today()
+    events = await client.calendar_service.search_events("W4", start_date=today, end_date=today + timedelta(days=30))
+
+    # What the current user has to pay
+    payments = await client.payment_service.get_user_payments()
+
+    # A photo
+    photo = await client.user_service.get_photo(user.id)
+
     # A room and its building
     room = await client.building_service.get_room("123", fields=["number", "building[id|name]"])
 

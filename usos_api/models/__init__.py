@@ -110,6 +110,12 @@ from .registration import (
 from .thesis import Thesis, ThesisMatch, DiplomaExamReport
 from .survey import SurveyAnswer, SurveyQuestion, Survey
 from .placement_test import PlacementTest, PlacementTestResult
+from .payment import Installment, InstallmentPlan, Payment, Remittance, BankAccount
+from .card import Card, MobileCardOrder, MobileCard
+from .document import Document
+from .news import ArticleCategory, ArticleEvent, Article, ArticleMatch
+from .calendar import CalendarEvent
+from .guide import GuideEntry, GuidePage, GuideChapter
 
 # Fix for circular imports
 CourseAttribute.model_rebuild()
@@ -120,8 +126,27 @@ Grade.model_rebuild()
 Group.model_rebuild()
 Room.model_rebuild()
 CourseTestNode.model_rebuild()
+GuideEntry.model_rebuild()
+GuidePage.model_rebuild()
 
 __all__ = [
+    "GuideEntry",
+    "GuidePage",
+    "GuideChapter",
+    "CalendarEvent",
+    "ArticleCategory",
+    "ArticleEvent",
+    "Article",
+    "ArticleMatch",
+    "Document",
+    "Card",
+    "MobileCardOrder",
+    "MobileCard",
+    "Installment",
+    "InstallmentPlan",
+    "Payment",
+    "Remittance",
+    "BankAccount",
     "PlacementTest",
     "PlacementTestResult",
     "SurveyAnswer",
