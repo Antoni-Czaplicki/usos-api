@@ -5,6 +5,7 @@ from oauthlib.oauth1 import Client
 
 from .exceptions import USOSAPIException, error_from_response
 from .logger import get_logger
+from .transport import DEFAULT_TIMEOUT, check_base_address, new_session, send
 
 _LOGGER = get_logger("AuthManager")
 
@@ -27,6 +28,8 @@ class AuthManager:
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
+        *,
+        timeout: float | None = DEFAULT_TIMEOUT,
     ):
         """
         Initialize the authentication manager.
@@ -35,8 +38,9 @@ class AuthManager:
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
+        :param timeout: The time in seconds after which a request is given up, None for no limit.
         """
-        self.base_address = api_base_address.rstrip("/") + "/"
+        self.base_address = check_base_address(api_base_address)
         self.consumer_key = consumer_key
         self.consumer_secret = consumer_secret
         self.access_token = None
@@ -45,6 +49,7 @@ class AuthManager:
         self._request_token_secret = None
         self._session = None
         self.trust_env = trust_env
+        self.timeout = timeout
         self._oauth_client = Client(consumer_key, consumer_secret)
 
     async def __aenter__(self) -> "AuthManager":
@@ -70,7 +75,7 @@ class AuthManager:
         """
         Open the manager.
         """
-        self._session = aiohttp.ClientSession(trust_env=self.trust_env)
+        self._session = new_session(self.trust_env, self.timeout)
 
     async def close(self):
         """
@@ -102,9 +107,11 @@ class AuthManager:
         ).sign(
             url, http_method="POST", body=params, headers=headers
         )  # Use a new client to avoid using the access token if it's set
-        async with self._open_session.post(url, data=body, headers=headers) as response:
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
             await self._handle_response_errors(response)
-            data = dict(parse_qsl(await response.text()))
+            data = await self._read_token(response)
             self._request_token = data["oauth_token"]
             self._request_token_secret = data["oauth_token_secret"]
             self._oauth_client.resource_owner_key = self._request_token
@@ -142,9 +149,11 @@ class AuthManager:
             self._oauth_client.resource_owner_secret = request_token_secret
         url = f"{self.base_address}{self.ACCESS_TOKEN_SUFFIX}"
         url, headers, body = self._oauth_client.sign(url, http_method="POST")
-        async with self._open_session.post(url, data=body, headers=headers) as response:
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
             await self._handle_response_errors(response)
-            data = dict(parse_qsl(await response.text()))
+            data = await self._read_token(response)
             self.load_access_token(data["oauth_token"], data["oauth_token_secret"])
             _LOGGER.debug("Authorization successful, received access token")
             return self.access_token, self.access_token_secret
@@ -208,13 +217,32 @@ class AuthManager:
                 )
             raise error_from_response(response.status, text)
 
+    async def _read_token(self, response: aiohttp.ClientResponse) -> dict[str, str]:
+        """
+        Read the token from an answer.
+
+        :param response: The response to read.
+        :return: The answer, with ``oauth_token`` and ``oauth_token_secret``.
+        :raises USOSAPIException: If the answer has no token, for example because it is an ordinary page.
+        """
+        data = dict(parse_qsl((await response.read()).decode(errors="replace")))
+        if not data.get("oauth_token") or not data.get("oauth_token_secret"):
+            raise USOSAPIException(
+                f"The answer of {response.url.path} has no token. "
+                f"Is {self.base_address} the address of a USOS API server?",
+                status=response.status,
+            )
+        return data
+
     async def _revoke_token(self):
         """
         Revoke the current access token.
         """
         url = f"{self.base_address}{self.REVOKE_TOKEN_SUFFIX}"
         url, headers, body = self._oauth_client.sign(url, http_method="POST")
-        async with self._open_session.post(url, data=body, headers=headers) as response:
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
             await self._handle_response_errors(response)
             _LOGGER.info("Token revoked successfully.")
 
