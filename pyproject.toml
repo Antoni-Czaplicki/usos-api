@@ -9,6 +9,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "aiohttp>=3.14.5",
+    "certifi>=2026.1.4",
     "oauthlib>=3.3",
     "pydantic>=2.12",
     "python-dotenv>=1.2"
@@ -25,7 +26,8 @@ dev = [
     "isort",
     "pytest",
     "pytest-asyncio",
-    "ruff"
+    "ruff",
+    "trustme"
 ]
 docs = [
     "readthedocs-sphinx-search",
