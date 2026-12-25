@@ -89,7 +89,7 @@ class UserService(Service):
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param query: The text to search for.
-        :param among: Groups of people to search, joined with ``|``: ``all``, ``students``, ``current_students``, ``staff``, ``current_staff``, ``current_teachers``; all if left out.
+        :param among: Groups of people to search: ``all``, ``students``, ``current_students``, ``staff``, ``current_staff``, ``current_teachers``; all if left out.
         :param num: The number of results, usually at most 20.
         :param start: The index of the first result, 0 by default.
         :param fields: The fields you want to get.
