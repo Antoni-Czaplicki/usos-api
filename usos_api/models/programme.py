@@ -14,8 +14,8 @@ class FacultyPhoneNumber(USOSModel):
     described_by = ("fac/faculty.phone_numbers2",)
 
     number: str | None = None
-    comment: Unconfirmed[str] | None = None
-    type: Unconfirmed[str] | None = None
+    comment: str | None = None
+    type: str | None = None
 
 
 class FacultyStats(USOSModel):
@@ -50,9 +50,9 @@ class Faculty(USOSModel):
     phone_numbers2: list[FacultyPhoneNumber] | None = None
     stats: FacultyStats | None = None
     path: list["Faculty"] | None = None
-    static_map_urls: dict[str, str] | None | None = None
-    logo_urls: dict[str, str] | None | None = None
-    cover_urls: dict[str, str] | None | None = None
+    static_map_urls: dict[str, str | None] | None = None
+    logo_urls: dict[str, str | None] | None = None
+    cover_urls: dict[str, str | None] | None = None
     pdf_factsheet_url: str | None = None
 
 
@@ -108,7 +108,7 @@ class StudentProgramme(USOSModel):
     id: str | None = None
     user: dict[str, Any] | None = None
     programme: Programme | None = None
-    status: Unconfirmed[str] | None = None
+    status: str | None = None
     admission_date: Unconfirmed[date] | None = None
     stages: list[ProgrammeStage] | None = []
     is_primary: bool | None = None
@@ -122,4 +122,4 @@ class ProgrammeMatch(USOSModel):
     described_by = ("progs/search.items",)
 
     programme: Programme | None = None
-    match: Unconfirmed[str] | None = None
+    match: str | None = None

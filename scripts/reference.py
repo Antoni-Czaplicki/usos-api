@@ -40,12 +40,17 @@ INSTALLATIONS = ROOT / "docs" / "installations.rst"
 PAGES = "https://apps.usos.pwr.edu.pl/developers/api"
 
 # Fields that the library adds itself.
-LOCAL_FIELDS = {"Grade.value", "Grade.weight"}
+LOCAL_FIELDS = {
+    "ExamReport2ClassGroup.student_grades",
+    "Grade.value",
+    "Grade.weight",
+}
 
 # Fields that the reference does not name, and how we know them.
 _ANSWERS = "in the public answers, see scripts/observe_types.py"
 _OLD = "was in 0.5.0"
 NOT_IN_REFERENCE = {
+    "Group.relationship_type": "in the text about the answer of groups/user",
     "CourseAttribute2.value_type": _ANSWERS,
     "CourseAttributeValue.label": _ANSWERS,
     "FacultyMatch.match": "in the default value of the argument fields",
@@ -58,6 +63,7 @@ _0_5_0 = "text according to the reference, but it was a number in 0.5.0"
 _BY_USER = "a dictionary with the grades by user, as in 0.5.0"
 _AUTHOR = "an ID according to the reference, read as a user with this ID"
 DIFFERENT = {
+    "GradeValue.decimal_value": "a text in grades/grade_type, with the word None for no number; read as a number",
     "User.id": _0_5_0,
     "Grade.exam_id": _0_5_0,
     "Grade.modification_author": _AUTHOR,
@@ -72,8 +78,44 @@ DIFFERENT = {
 # The same for arguments.
 _ID = "an ID is text everywhere else, and it is sent as text anyway"
 DIFFERENT_ARGUMENTS = {
+    "course_service.get_course.course_id": "one course; the reference repeats the text of courses/courses",
     "group_service.get_group_by_id.group_id": _ID,
     "group_service.get_group_by_id.course_unit_id": _ID,
+}
+
+# Fields whose type the reference gives in other words than WORDINGS knows: the type and those words.
+_USER_TITLES = ("str", "either plain-text string or null")
+_NAME = ("str", "fields: first_name, last_name and until")
+_CONDUCTED = ("object", "id|course[id|name]|term[id|name]")
+_GROUP_NUMBER = ("int", "number of the group unique with regard to the course unit")
+_FACULTY = ("object", "services/fac/faculty method")
+_HIGHLIGHTED = ("str", "matching fragments highlighted with HTML")
+IN_OTHER_WORDS = {
+    "Activity.room_number": ("str", "or empty string if unknown"),
+    "AdmissionCondition.grade_value": (
+        "object",
+        "Null or dictionary of the following structure",
+    ),
+    "ClassGroup.number": _GROUP_NUMBER,
+    "Country.id": ("str", "an ISO 3166-1 code of the country"),
+    "CourseMatch.course_id": ("str", "same as id"),
+    "CourseEditionConducted.course": _CONDUCTED,
+    "CourseEditionConducted.term": _CONDUCTED,
+    "EmploymentFunction.faculty": ("object", "faculty (id and name fields only)"),
+    "Group.group_number": _GROUP_NUMBER,
+    "Link.programme": ("object", "as in services/progs/programme"),
+    "Link.stage": ("object", "may contain following fields"),
+    "PreviousName.first_name": _NAME,
+    "PreviousName.last_name": _NAME,
+    "PreviousName.until": ("date", "until - a date on which the name was changed"),
+    "ProgrammeMatch.match": _HIGHLIGHTED,
+    "Survey.faculty": _FACULTY,
+    "Thesis.faculty": _FACULTY,
+    "ThesisMatch.match": _HIGHLIGHTED,
+    "Title.after": _USER_TITLES,
+    "Title.before": _USER_TITLES,
+    "UserMatch.match": _HIGHLIGHTED,
+    "User.sex": ("str", "capital M for male, F for female"),
 }
 _UNKNOWN = {"type": None, "default": None, "text": ""}
 
@@ -130,7 +172,7 @@ def stated_argument_type(argument: dict[str, Any]) -> str | None:
     if "pipe-separated" in argument["text"].lower():
         return "list"
     kind = stated_type(argument["text"])
-    return kind if kind in ("bool", "date", "datetime") else None
+    return kind if kind in ("bool", "date", "datetime", "list") else None
 
 
 def find_calls() -> Iterator[Call]:
@@ -205,12 +247,19 @@ WORDINGS = {
     "bool": r"(true|false) (if|when)\b|.*\bboolean\b",
     "datetime": r"(an? )?date ?time\b|.*yyyy-mm-dd hh|.*\bdate ?time string",
     "date": r".*yyyy-mm-dd|.*\bdate string|.*a date on which",
-    "int": r"(an? )?(long )?int(eger)?\b",
+    "int": r"(an? )?(long |positive )?int(eger)?\b",
     "float": r"(an? )?(float|decimal)\b",
     "object": r"((an?|the) )?(\"?\w+\"? )?(dictionary|dict|object)\b",
     "str": r"((an?|either|the) )?(html |plain-text )?string\b|.*\burl\b(?! (of|with) a list)"
     r"|((an?|the) )?(unique )?(id|identifier) (of|o a)\b|(\S+ ){0,2}id(,? or null.*)?$",
 }
+
+# A field with a list of possible values is a text: the values are codes like ``active``.
+POSSIBLE_VALUES = re.compile(
+    r"possible (values|vlaues)|(one|any) of (the )?following (values|codes)|\bone of: '"
+    r"|\beither (be )?\w+(, \w+)*,? or \w+(\.|$)",
+    re.IGNORECASE,
+)
 
 
 def stated_type(text: str) -> str | None:
@@ -226,11 +275,11 @@ def stated_type(text: str) -> str | None:
                 if name == "str" and "yyyy-mm-dd" in text:
                     return "date"
                 return name
-    return None
+    return "str" if POSSIBLE_VALUES.search(text) else None
 
 
 def listed_fields(text: str, path: list[str]) -> dict[str, Any]:
-    """Read the fields from a list in a text: ``- name - what it is``.
+    """Read the fields from a list in a text: ``- name - what it is`` or ``- name: what it is``.
 
     With a path only the items below the item with that name are read. Without it the items at the top are the fields,
     and those further down are kept as possible ones, because some lists depend on the type of the object.
@@ -242,7 +291,9 @@ def listed_fields(text: str, path: list[str]) -> dict[str, Any]:
         level = (len(line) - len(line.lstrip())) // 2
         if not item:
             continue
-        name, _, description = (part.strip() for part in item[1].partition("-"))
+        name, _, description = (
+            part.strip() for part in re.sub(r"^(\w+):", r"\1 -", item[1]).partition("-")
+        )
         if parents[:level] == path or not path:
             if re.fullmatch(r"\w+", name):
                 fields.setdefault(
@@ -372,6 +423,10 @@ def check_models(
             for metadata in info.metadata:
                 annotation.unconfirmed |= metadata is get_args(Unconfirmed)[1]
             stated = stated_type(description["text"])
+            if where in IN_OTHER_WORDS:
+                stated, words = IN_OTHER_WORDS[where]
+                if words not in description["text"] + texts:
+                    problems.append(f"{where}: the reference does not say {words!r}")
             wanted = kinds[name] or ({stated} if stated else set())
             if where in DIFFERENT:
                 continue

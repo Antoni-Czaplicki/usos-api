@@ -1,0 +1,94 @@
+{
+ "server": "usosapps.uw.edu.pl",
+ "method": "services/grades/grade_type",
+ "answer": {
+  "id": "STD",
+  "name": {
+   "pl": "Skala ocen standardowa",
+   "en": "Grading"
+  },
+  "is_current": true,
+  "values": [
+   {
+    "symbol": "NK",
+    "passes": false,
+    "decimal_value": "None",
+    "name": {
+     "pl": "nie klasyfikowany",
+     "en": "Unassessed"
+    },
+    "order_key": 0
+   },
+   {
+    "symbol": "2",
+    "passes": false,
+    "decimal_value": "2.00",
+    "name": {
+     "pl": "niedostateczny",
+     "en": "Fail"
+    },
+    "order_key": 10
+   },
+   {
+    "symbol": "3",
+    "passes": true,
+    "decimal_value": "3.00",
+    "name": {
+     "pl": "dostateczny",
+     "en": "Sufficient"
+    },
+    "order_key": 20
+   },
+   {
+    "symbol": "3,5",
+    "passes": true,
+    "decimal_value": "3.50",
+    "name": {
+     "pl": "dostateczny plus",
+     "en": "Satisfactory"
+    },
+    "order_key": 30
+   },
+   {
+    "symbol": "4",
+    "passes": true,
+    "decimal_value": "4.00",
+    "name": {
+     "pl": "dobry",
+     "en": "Good"
+    },
+    "order_key": 40
+   },
+   {
+    "symbol": "4,5",
+    "passes": true,
+    "decimal_value": "4.50",
+    "name": {
+     "pl": "dobry plus",
+     "en": "Better than good"
+    },
+    "order_key": 50
+   },
+   {
+    "symbol": "5",
+    "passes": true,
+    "decimal_value": "5.00",
+    "name": {
+     "pl": "bardzo dobry",
+     "en": "Very good"
+    },
+    "order_key": 60
+   },
+   {
+    "symbol": "5!",
+    "passes": true,
+    "decimal_value": "5.00",
+    "name": {
+     "pl": "celujący",
+     "en": "Excellent"
+    },
+    "order_key": 70
+   }
+  ]
+ }
+}

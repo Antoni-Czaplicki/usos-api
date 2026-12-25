@@ -1,0 +1,73 @@
+{
+ "server": "apps.usos.pwr.edu.pl",
+ "method": "services/courses/course",
+ "answer": {
+  "id": "W04INS-SI0819L",
+  "name": {
+   "pl": "Akwizycja i analiza strumieni danych",
+   "en": "Acquisition and analysis of data streams"
+  },
+  "homepage_url": "",
+  "profile_url": "https://web.usos.pwr.edu.pl/kontroler.php?_action=katalog2/przedmioty/pokazPrzedmiot&prz_kod=W04INS-SI0819L",
+  "is_currently_conducted": true,
+  "fac_id": "W4N",
+  "lang_id": "POL",
+  "description": {
+   "pl": "",
+   "en": ""
+  },
+  "bibliography": {
+   "pl": "",
+   "en": ""
+  },
+  "learning_outcomes": {
+   "pl": "",
+   "en": ""
+  },
+  "assessment_criteria": {
+   "pl": "",
+   "en": ""
+  },
+  "practical_placement": {
+   "pl": "",
+   "en": ""
+  },
+  "terms": [
+   {
+    "id": "2022/23-Z"
+   }
+  ],
+  "attributes": [
+   {
+    "name": {
+     "pl": "Kod JSOS",
+     "en": "JSOS code"
+    },
+    "values": [
+     {
+      "pl": "IZK00819L",
+      "en": "IZK00819L"
+     }
+    ]
+   }
+  ],
+  "attributes2": [
+   {
+    "name": {
+     "pl": "Kod JSOS",
+     "en": "JSOS code"
+    },
+    "values": [
+     {
+      "label": {
+       "pl": "IZK00819L",
+       "en": "IZK00819L"
+      }
+     }
+    ],
+    "value_type": "string"
+   }
+  ],
+  "ects_credits_simplified": 2.0
+ }
+}

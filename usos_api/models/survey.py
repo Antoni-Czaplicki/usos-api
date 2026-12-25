@@ -52,7 +52,7 @@ class Survey(USOSModel):
     group: Group | None = None
     groups_conducted: list[Group] | None = None
     lecturer: User | None = None
-    faculty: Unconfirmed[Faculty] | None = None
+    faculty: Faculty | None = None
     programme: Programme | None = None
     filled_out_count: int | None = None
     entitled_count: int | None = None

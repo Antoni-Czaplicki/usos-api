@@ -61,7 +61,7 @@ class ProgrammeService(Service):
 
     async def get_programmes(
         self,
-        programme_ids: str,
+        programme_ids: list[str] | str,
         fields: Fields = None,
     ) -> dict[str, Programme]:
         """

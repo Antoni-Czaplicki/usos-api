@@ -119,11 +119,11 @@ class CourseService(Service):
 
     async def get_course(
         self,
-        course_id: list[str],
+        course_id: str,
         fields: Fields = None,
     ) -> Course:
         """
-        Get a course.
+        Get a course. For several courses use :meth:`get_courses`.
 
         USOS API: `courses/course <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course>`__.
 
