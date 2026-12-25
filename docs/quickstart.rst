@@ -234,19 +234,15 @@ The address of the server has to start with ``https://``, because every request 
 Certificates
 ------------
 
-``CERTIFICATE_VERIFY_FAILED`` means that your Python does not know the authority that signed the certificate of the
-server. Do not switch the verification off: the access token would go to whoever answers. Give Python a current list of
-authorities instead.
+The library accepts the certificate authorities of your computer and those of `certifi <https://pypi.org/project/certifi/>`_,
+the list that Firefox uses. You need no settings for that, also on macOS, where the list of some builds of Python is too
+old for several universities. If ``CERTIFICATE_VERIFY_FAILED`` appears anyway, update ``certifi``.
 
-It happens on macOS, where some builds of Python (for example those installed by ``uv``) read ``/etc/ssl/cert.pem``.
-That list lacks authorities which sign the certificates of many Polish universities, among them ``HARICA TLS RSA Root CA
-2021``. In December 2026 this concerned 13 of 45 servers, including ``apps.usos.pwr.edu.pl``. The servers are set up
-correctly. Install the list that Firefox uses, and set the variable before Python starts:
+In a network with an authority of its own, add it to your computer or name its file in the variable ``SSL_CERT_FILE``.
+For everything else make your own ``ssl.SSLContext``:
 
-.. code-block:: bash
+.. code-block:: python
 
-   pip install certifi
-   export SSL_CERT_FILE="$(python -m certifi)"
+   client = USOSClient(api_base_address, consumer_key, consumer_secret, ssl_context=context)
 
-Python from python.org has no list until you run ``Install Certificates.command`` from its folder in Applications. In
-a Linux container, install or update the package ``ca-certificates``.
+Do not switch the verification off: the access token would go to whoever answers.
