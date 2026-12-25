@@ -6,7 +6,7 @@ from pydantic import ConfigDict
 
 
 from .course import CourseEditionConducted
-from .base import Unconfirmed, USOSModel
+from .base import OrText, Unconfirmed, USOSModel
 from .lang_dict import LangDict
 from .geo import Room
 from .programme import Faculty, StudentProgramme
@@ -19,9 +19,9 @@ class PreviousName(USOSModel):
 
     described_by = ("users/user.previous_names",)
 
-    first_name: Unconfirmed[str] | None = None
-    last_name: Unconfirmed[str] | None = None
-    until: Unconfirmed[date] | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    until: date | None = None
 
 
 class Title(USOSModel):
@@ -31,8 +31,8 @@ class Title(USOSModel):
 
     described_by = ("users/user.titles",)
 
-    before: Unconfirmed[str] | None = None
-    after: Unconfirmed[str] | None = None
+    before: str | None = None
+    after: str | None = None
 
 
 class EmailAccess(Enum):
@@ -54,7 +54,7 @@ class EmploymentFunction(USOSModel):
     described_by = ("users/employment_functions",)
 
     function: LangDict | None = None
-    faculty: Unconfirmed[dict[str, Any]] | None = None
+    faculty: dict[str, Any] | None = None
     is_official: bool | None = None
 
 
@@ -88,7 +88,7 @@ class PostalAddress(USOSModel):
 
     described_by = ("users/user.postal_addresses",)
 
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     type_name: LangDict | None = None
     address: str | None = None
 
@@ -140,7 +140,7 @@ class Country(USOSModel):
 
     described_by = ("users/user.citizenship",)
 
-    id: Unconfirmed[str] | None = None  # ISO 3166-1 code
+    id: str | None = None  # ISO 3166-1 code
 
 
 class BirthCertificateData(USOSModel):
@@ -166,11 +166,11 @@ class User(USOSModel):
     middle_names: Unconfirmed[str] | None = None
     last_name: Unconfirmed[str] | None = None
     previous_names: list[PreviousName] = []
-    sex: Unconfirmed[Sex] | None = None
+    sex: OrText[Sex] | None = None
     titles: Title | None = None
     student_status: StudentStatus | None = None
     staff_status: StaffStatus | None = None
-    email_access: Unconfirmed[EmailAccess] | None = None
+    email_access: OrText[EmailAccess] | None = None
     email: Unconfirmed[str] | None = None
     email_url: str | None = None
     has_email: bool | None = None
@@ -181,7 +181,7 @@ class User(USOSModel):
     office_hours: LangDict | None = None
     interests: LangDict | None = None
     has_photo: bool | None = None
-    photo_urls: dict[str, str] = {}
+    photo_urls: dict[str, str | None] = {}
     student_number: str | None = None
     pesel: str | None = None
     birth_date: date | None = None

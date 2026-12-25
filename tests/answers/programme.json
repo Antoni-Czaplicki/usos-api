@@ -1,0 +1,41 @@
+{
+ "server": "apps.usos.pwr.edu.pl",
+ "method": "services/progs/programme",
+ "answer": {
+  "id": "FJG-IPRP-000P-PSIJ7",
+  "name": {
+   "pl": "informatyka przemysłowa, pierwszego stopnia, stacjonarne",
+   "en": "Industrial Computer Science, first-level studies, full-time studies"
+  },
+  "description": {
+   "pl": "informatyka przemysłowa, pierwszego stopnia, stacjonarne",
+   "en": "Industrial Computer Science, first-level studies, full-time studies"
+  },
+  "mode_of_studies": {
+   "pl": "stacjonarne",
+   "en": "full-time studies"
+  },
+  "level_of_studies": {
+   "pl": "pierwszego stopnia",
+   "en": "first-level studies"
+  },
+  "level": "first_cycle",
+  "duration": {
+   "pl": "7 semestrów",
+   "en": "7 semesters"
+  },
+  "professional_status": {
+   "pl": "",
+   "en": ""
+  },
+  "all_faculties": [
+   {
+    "id": "FJG",
+    "name": {
+     "pl": "Filia w Jeleniej Górze",
+     "en": "Branch in Jelenia Góra"
+    }
+   }
+  ]
+ }
+}

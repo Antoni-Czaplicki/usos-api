@@ -115,7 +115,7 @@ class CourseEdition(USOSModel):
     profile_url: str | None = None
     coordinators: list[dict[str, Any]] | None = None
     lecturers: list[dict[str, Any]] | None = None
-    passing_status: Unconfirmed[str] | None = None  # passed, failed, not_yet_passed
+    passing_status: str | None = None  # passed, failed, not_yet_passed
     user_groups: list[Group] | None = None
 
     description: LangDict | None = None
@@ -138,5 +138,5 @@ class CourseEditionConducted(USOSModel):
     described_by = ("users/user.course_editions_conducted",)
 
     id: Unconfirmed[str] | None = None
-    course: Unconfirmed[Course] | None = None
-    term: Unconfirmed[Term] | None = None
+    course: Course | None = None
+    term: Term | None = None

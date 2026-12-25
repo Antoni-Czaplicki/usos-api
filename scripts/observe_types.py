@@ -1,5 +1,5 @@
 """
-Look which types the fields have in public answers of a server.
+Look which types the fields have in public answers of two servers.
 
 The reference does not give a type for every field. This script calls methods that need no key for a few courses,
 buildings, faculties and so on, and saves the *types* of the values in ``reference/observed.json``. The values
@@ -21,6 +21,7 @@ from reference import load
 from update_reference import DEFAULT_SERVER, REFERENCE, get, write
 
 METHODS = load()
+SECOND_SERVER = "https://usosapps.uw.edu.pl/"
 SAMPLE = 4  # objects per method
 # Fields that are about the user of a token, or about other people.
 PRIVATE = {"grades", "participants", "passing_status", "staff", "user_groups"}
@@ -40,8 +41,8 @@ def kind(value: Any) -> str | None:
 
 
 class Observer:
-    def __init__(self, server: str, cache: Path) -> None:
-        self.server = server
+    def __init__(self, cache: Path) -> None:
+        self.server = DEFAULT_SERVER
         self.cache = cache
         self.kinds: dict[str, dict[str, set[str]]] = defaultdict(
             lambda: defaultdict(set)
@@ -116,6 +117,34 @@ class Observer:
         return [item for item in items if item]
 
 
+def observe_faculties(o: Observer, ids: list[str]) -> None:
+    o.objects(
+        "fac/faculty",
+        ({"fac_id": i} for i in ids),
+        fields="id name profile_url homepage_url phone_numbers phone_numbers2 postal_address email is_public"
+        " stats[course_count|programme_count|staff_count|subfaculty_count|public_subfaculty_count]"
+        " path[id|name|profile_url] static_map_urls[100x100] logo_urls[100x100] cover_urls[screen]"
+        " pdf_factsheet_url",
+    )
+
+
+def observe_grade_types(o: Observer) -> None:
+    types = o.index("grades/grade_type_index", "grades/grade_type")
+    o.objects("grades/grade_type", ({"grade_type_id": str(t["id"])} for t in types))
+    o.objects(
+        "examrep2/grade_type",
+        ({"grade_type_id": str(t["id"])} for t in types),
+        fields="id name values[symbol|name|order_key|passes|decimal_value]",
+    )
+
+
+def observe_second_server(o: Observer) -> None:
+    """Look only at what the first server leaves empty, for example the phone numbers of faculties."""
+    observe_grade_types(o)
+    found = o.call("fac/search", lang="pl", query="wydział", num="8")
+    observe_faculties(o, [str(item["id"]) for item in found["items"]])
+
+
 def observe(o: Observer) -> None:
     buildings = o.index("geo/building_index", "geo/building2")
     details = o.objects(
@@ -154,22 +183,13 @@ def observe(o: Observer) -> None:
     )
 
     faculties = {str(course["fac_id"]) for course in courses if course.get("fac_id")}
-    o.objects(
-        "fac/faculty",
-        ({"fac_id": i} for i in sorted(faculties)),
-        fields="id name profile_url homepage_url phone_numbers phone_numbers2 postal_address email is_public"
-        " stats[course_count|programme_count|staff_count|subfaculty_count|public_subfaculty_count]"
-        " path[id|name|profile_url] static_map_urls[100x100] logo_urls[100x100] cover_urls[screen]"
-        " pdf_factsheet_url",
-    )
+    observe_faculties(o, sorted(faculties))
 
     found = o.call("progs/search", lang="pl", query="informatyka", num="10")
     programmes = [str(item["programme"]["id"]) for item in found["items"]]
     o.objects("progs/programme", ({"programme_id": i} for i in programmes))
 
-    types = o.index("grades/grade_type_index", "grades/grade_type")
-    o.objects("grades/grade_type", ({"grade_type_id": str(t["id"])} for t in types))
-    o.objects("examrep2/grade_type", ({"grade_type_id": str(t["id"])} for t in types))
+    observe_grade_types(o)
 
     o.index("terms/terms_index", "terms/term")
     o.index("committees/committees_index", "committees/committee")
@@ -201,11 +221,12 @@ def observe(o: Observer) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--server", default=DEFAULT_SERVER)
     parser.add_argument("--cache", type=Path, required=True)
     options = parser.parse_args()
-    observer = Observer(options.server, options.cache)
+    observer = Observer(options.cache)
     observe(observer)
+    observer.server = SECOND_SERVER
+    observe_second_server(observer)
     write(
         REFERENCE / "observed.json",
         {

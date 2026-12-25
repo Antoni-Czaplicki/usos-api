@@ -51,6 +51,8 @@ class ExamReportService(Service):
         """
         Get class group and grades in given group for given exam report.
 
+        ``student_grades`` of the result has the grades of all sessions. ``grades`` keeps only the last one of each user.
+
         USOS API: `examrep2/class_group <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#class_group>`__, scopes: ``grades``.
 
         :param examrep_id: ID of exam report.
