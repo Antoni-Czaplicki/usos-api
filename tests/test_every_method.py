@@ -24,6 +24,7 @@ METHODS = reference.load()
 
 # Functions whose answer has another form than their result, with that answer.
 ANSWERS: dict[str, Any] = {
+    "api_server_service.get_server_time": "2026-10-01 08:15:00.000123",
     "timetable_service.get_calendar_address": {"webcal_url": "text"},
 }
 # Functions that turn a dictionary of objects into a list.
@@ -31,7 +32,9 @@ BY_ID = {"course_service.get_courses"}
 # Tested in test_services.py or test_requests.py.
 ELSEWHERE = {
     "api_documentation_service.get_method_info",
+    "api_server_service.get_installations",
     "course_service.get_user_course_editions",
+    "grade_service.get_course_edition_grades",
     "grade_service.get_grades_by_terms",
     "group_service.get_group_by_id",
     "group_service.get_groups_by_ids",

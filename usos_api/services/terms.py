@@ -1,3 +1,5 @@
+from datetime import date
+
 from ..models import Term
 from .base import Service
 
@@ -33,3 +35,46 @@ class TermService(Service):
 
         response = await self.connection.post("services/terms/terms", term_ids=term_ids)
         return [Term.model_validate(term) for term in response.values() if term]
+
+    async def get_terms_index(
+        self,
+        term_type: str | None = None,
+        active_only: bool | None = None,
+    ) -> list[Term]:
+        """
+        Get all terms, the oldest first.
+
+        USOS API: `terms/terms_index <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#terms_index>`__.
+
+        :param term_type: One of: ``year``, ``semester``, ``trimester``; all if left out.
+        :param active_only: Only active terms.
+        :return: The terms.
+        """
+        response = await self.connection.post(
+            "services/terms/terms_index", term_type=term_type, active_only=active_only
+        )
+        return [Term.model_validate(item) for item in response]
+
+    async def search_terms(
+        self,
+        query: str | None = None,
+        min_finish_date: date | None = None,
+        max_start_date: date | None = None,
+    ) -> list[Term]:
+        """
+        Search the terms by name, ID and dates.
+
+        USOS API: `terms/search <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#search>`__.
+
+        :param query: A part of the name or ID of the term.
+        :param min_finish_date: Only terms that finish on this day or later.
+        :param max_start_date: Only terms that start on this day or earlier.
+        :return: The terms.
+        """
+        response = await self.connection.post(
+            "services/terms/search",
+            query=query,
+            min_finish_date=min_finish_date,
+            max_start_date=max_start_date,
+        )
+        return [Term.model_validate(item) for item in response]

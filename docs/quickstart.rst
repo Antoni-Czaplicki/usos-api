@@ -116,6 +116,15 @@ answers with a short default set, and the other fields stay ``None``.
     if page.next_page:
         page = await client.faculty_service.search_faculties("en", query="computer science", num=20, start=20)
 
+    # The latest grades and the grades of one course
+    fields = ["value_symbol", "course_edition[course_name]"]
+    for grade in await client.grade_service.get_latest_grades(days=30, fields=fields):
+        print(grade.value, grade.course_edition.course_name.en)
+    grades = await client.grade_service.get_course_edition_grades("W04-ALG", "2026/27-Z")
+
+    # A course with its description
+    course = await client.course_service.get_course("W04-ALG", fields=["name", "description", "ects_credits_simplified"])
+
     # A room and its building
     room = await client.building_service.get_room("123", fields=["number", "building[id|name]"])
 

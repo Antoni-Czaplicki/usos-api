@@ -3,15 +3,17 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 77 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 82 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
 - ``Activity``: type, group_number, room_number, slot_number
 - ``ClassGroup``: number
+- ``CommonGroup``: my_role, his_role
 - ``Consumer``: name, email, is_verified
 - ``Country``: id
 - ``CourseEdition``: passing_status
 - ``CourseEditionConducted``: id, course, term
+- ``CourseMatch``: course_id
 - ``CoursesCart``: user_registration_status, choice_number, registrations_count, registration_status
 - ``DeprecatedInfo``: present_until
 - ``EmploymentFunction``: faculty
@@ -34,6 +36,7 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``Position``: name
 - ``PostalAddress``: type
 - ``PreviousName``: first_name, last_name, until
+- ``ProgrammeMatch``: match
 - ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
 - ``Registration``: www_instance
 - ``RegistrationCourse``: limits, www_instance
@@ -42,6 +45,7 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``StudentProgramme``: status, admission_date
 - ``Title``: before, after
 - ``User``: first_name, middle_names, last_name, sex, email_access, email, alt_email
+- ``UserMatch``: match
 
 Other types than in the reference
 ---------------------------------

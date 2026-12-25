@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any, ClassVar, Optional
 
 from pydantic import field_validator
 
@@ -49,7 +49,7 @@ class Course(USOSModel):
     Class representing a course.
     """
 
-    described_by = ("courses/course", "courses/course2")
+    described_by: ClassVar[tuple[str, ...]] = ("courses/course", "courses/course2")
 
     id: str | None = None
     name: LangDict | None = None
@@ -67,6 +67,17 @@ class Course(USOSModel):
     practical_placement: LangDict | None = None
     attributes: list[CourseAttribute] | None = None
     attributes2: list[CourseAttribute2] | None = None
+
+
+class CourseMatch(Course):
+    """
+    Class representing a course that was found in a search.
+    """
+
+    described_by: ClassVar[tuple[str, ...]] = ("courses/course", "courses/search.items")
+
+    course_id: Unconfirmed[str] | None = None  # The same as id
+    match: str | None = None  # HTML with the found text in <b>
 
 
 class CourseUnit(USOSModel):
@@ -140,3 +151,14 @@ class CourseEditionConducted(USOSModel):
     id: Unconfirmed[str] | None = None
     course: Unconfirmed[Course] | None = None
     term: Unconfirmed[Term] | None = None
+
+
+class ClassType(USOSModel):
+    """
+    Class representing a type of classes, for example a lecture.
+    """
+
+    described_by = ("courses/classtype",)
+
+    id: str | None = None
+    name: LangDict | None = None

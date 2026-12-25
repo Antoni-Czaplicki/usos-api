@@ -1,3 +1,6 @@
+from datetime import datetime
+
+from usos_api.installation import Installation
 from usos_api.models.consumer import Consumer
 
 from .base import Service
@@ -28,3 +31,35 @@ class APIServerService(Service):
             ]
         response = await self.connection.post("services/apisrv/consumer", fields=fields)
         return Consumer.model_validate(response)
+
+    async def get_server_time(
+        self,
+    ) -> datetime:
+        """
+        Get the local time of the server.
+
+        USOS API: `apisrv/now <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#now>`__.
+
+        :return: The time, without a time zone.
+        """
+        response = await self.connection.post("services/apisrv/now")
+        return datetime.fromisoformat(response)
+
+    async def get_installations(self) -> list[Installation]:
+        """
+        Get the public USOS API servers of all universities. Every server knows the whole list.
+
+        USOS API: `apisrv/installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__.
+
+        :return: The servers with their names and versions, without the lists of their methods.
+        """
+        response = await self.connection.post("services/apisrv/installations")
+        return [
+            Installation(
+                base_url=server["base_url"],
+                name=server["institution_name"]["en"]
+                or server["institution_name"]["pl"],
+                version=server["version"],
+            )
+            for server in response
+        ]

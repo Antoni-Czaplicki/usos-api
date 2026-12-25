@@ -136,6 +136,39 @@ async def test_grades_with_gaps(client, usos):
     assert courses["WF-1"] == {"course_grades": [], "course_units_grades": {}}
 
 
+async def test_grades_of_a_course_edition(client, usos):
+    lecture, lab = {"value_symbol": "4,5"}, {"value_symbol": "5"}
+    usos.answer(
+        "services/grades/course_edition2",
+        {
+            "course_grades": [{"1": None, "2": lecture}],
+            "course_units_grades": {"10": [{"1": lecture}, {"1": lab}], "11": None},
+        },
+    )
+
+    grades = await client.grade_service.get_course_edition_grades("ALG", "2026Z")
+
+    assert [grade.value for grade in grades.course_grades] == [4.5]
+    # Both exam reports have a first session, and neither grade is lost
+    assert [grade.value for grade in grades.course_units_grades["10"]] == [4.5, 5]
+    assert grades.course_units_grades["11"] == []
+
+
+async def test_grade_that_does_not_exist(client, usos):
+    usos.answer("services/grades/grade", None)
+
+    assert await client.grade_service.get_grade("1", 1) is None
+
+
+async def test_staff_page_by_page(client, usos):
+    usos.answer("services/users/staff_index", {"users": [{"id": "1"}], "total": 9})
+
+    page = await client.user_service.get_staff_index(["W4"], num=1)
+
+    assert [user.id for user in page.items] == [1]
+    assert page.total == 9
+
+
 async def test_end_grades_with_weights(client, usos):
     usos.answer(
         "services/courses/user_ects_points",

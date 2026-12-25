@@ -51,3 +51,15 @@ class Group(USOSModel):
     course_bibliography: LangDict | None = None
     course_assessment_criteria: LangDict | None = None
     course_practical_placement: LangDict | None = None
+
+
+class CommonGroup(USOSModel):
+    """
+    Class representing a group that the current user shares with another user.
+    """
+
+    described_by = ("groups/common_groups",)
+
+    group: Group | None = None
+    my_role: Unconfirmed[str] | None = None
+    his_role: Unconfirmed[str] | None = None

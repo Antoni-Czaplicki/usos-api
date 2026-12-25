@@ -58,3 +58,30 @@ class Grade(USOSModel):
         if isinstance(value, str | int):
             return User.model_validate({"id": value})
         raise ValueError("Expected user object, user id or None.")
+
+
+class CourseEditionGrades(USOSModel):
+    """
+    Class representing the grades of a user from a course edition.
+    """
+
+    described_by = ("grades/course_edition2",)
+
+    course_grades: list[Grade] = []
+    course_units_grades: dict[str, list[Grade]] = {}  # By the ID of the course unit
+
+    @field_validator("course_grades", mode="before")
+    @classmethod
+    def _join_sessions(cls, value: Any) -> Any:
+        """The API sends a dictionary for each exam report: the grades by session number."""
+        return _grades(value)
+
+    @field_validator("course_units_grades", mode="before")
+    @classmethod
+    def _join_sessions_of_units(cls, value: Any) -> Any:
+        return {unit: _grades(reports) for unit, reports in (value or {}).items()}
+
+
+def _grades(reports: list[dict[str, Any]] | None) -> list[Any]:
+    """Join the grades from the sessions of several exam reports; sessions without a grade are left out."""
+    return [grade for report in reports or [] for grade in report.values() if grade]
