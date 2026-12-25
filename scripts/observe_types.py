@@ -1,0 +1,220 @@
+"""
+Look which types the fields have in public answers of a server.
+
+The reference does not give a type for every field. This script calls methods that need no key for a few courses,
+buildings, faculties and so on, and saves the *types* of the values in ``reference/observed.json``. The values
+themselves are not saved.
+
+    uv run scripts/observe_types.py --cache /tmp/usos-observed
+"""
+
+import argparse
+import itertools
+import re
+from collections import defaultdict
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+from urllib.error import HTTPError
+
+from reference import load
+from update_reference import DEFAULT_SERVER, REFERENCE, get, write
+
+METHODS = load()
+SAMPLE = 4  # objects per method
+# Fields that are about the user of a token, or about other people.
+PRIVATE = {"grades", "participants", "passing_status", "staff", "user_groups"}
+
+
+def kind(value: Any) -> str | None:
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        return "LangDict" if set(value) == {"pl", "en"} else "object"
+    if isinstance(value, str):
+        if re.fullmatch(r"\d{4}-\d\d-\d\d", value):
+            return "date"
+        if re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(\.\d+)?", value):
+            return "datetime"
+    return type(value).__name__
+
+
+class Observer:
+    def __init__(self, server: str, cache: Path) -> None:
+        self.server = server
+        self.cache = cache
+        self.kinds: dict[str, dict[str, set[str]]] = defaultdict(
+            lambda: defaultdict(set)
+        )
+
+    def call(self, method: str, **params: str) -> Any:
+        try:
+            return get(self.server, f"services/{method}", self.cache, **params)
+        except HTTPError as error:
+            if error.code not in (400, 404):
+                raise  # leave a server alone that has problems
+            answer = error.read().decode()
+            print(f"{method} {params.get('fields', '')[:60]}: {answer[:200]}")
+            if '"object_' in answer:
+                raise LookupError(method) from None
+            return None
+
+    def note(self, name: str, answer: Any) -> None:
+        """Note the types of an object, and of the objects in it.
+
+        ``name`` is the method that describes it, or ``method.field`` for an object without a method.
+        """
+        if isinstance(answer, list):
+            for item in answer:
+                self.note(name, item)
+        if not isinstance(answer, dict):
+            return
+        fields = METHODS[name]["fields"] if name in METHODS else {}
+        for key, value in answer.items():
+            if fields and key not in fields or not key.isidentifier():
+                continue
+            found = kind(value)
+            if found:
+                self.kinds[name][key].add(found)
+            described_by = fields.get(key, {}).get("object")
+            if described_by in METHODS:
+                self.note(described_by, value)
+            elif not described_by and found in ("object", "list"):
+                self.note(f"{name}.{key}", value)
+
+    def objects(
+        self, method: str, all_params: Iterable[dict[str, str]], fields: str = ""
+    ) -> list[Any]:
+        """Get a few objects with all fields that need no token."""
+        full = f"services/{method}"
+        names = fields.split() or [
+            f for f in METHODS[full]["fields"] if f not in PRIVATE
+        ]
+        found = []
+        for params in itertools.islice(all_params, SAMPLE):
+            try:
+                answer = self.call(method, **params, fields="|".join(names))
+            except LookupError:
+                continue
+            if answer is None:  # some field is not public: find the ones that are
+                parts = {f: self.call(method, **params, fields=f) for f in names}
+                names = [f for f, part in parts.items() if part is not None]
+                answer = {
+                    k: v for part in parts.values() for k, v in (part or {}).items()
+                }
+            if not names:
+                break
+            self.note(full, answer)
+            found.append(answer)
+        return found
+
+    def index(self, method: str, described_by: str, **params: str) -> list[Any]:
+        """Get a list of objects that are described by another method."""
+        answer = self.call(method, **params) or []
+        items = list(answer.values()) if isinstance(answer, dict) else answer
+        self.note(f"services/{described_by}", items)
+        return [item for item in items if item]
+
+
+def observe(o: Observer) -> None:
+    buildings = o.index("geo/building_index", "geo/building2")
+    details = o.objects(
+        "geo/building2", ({"building_id": b["id"]} for b in buildings if b["id"])
+    )
+    rooms = [room for building in details for room in building.get("rooms") or []]
+    o.objects("geo/room", ({"room_id": str(room["id"])} for room in rooms[::20]))
+
+    found = o.call("courses/search", lang="pl", name="analiza", num="10")
+    ids = [item["course_id"] for item in found["items"]]
+    # courses/course2 with all of its fields makes the server fail, so it is left out.
+    courses = o.objects("courses/course", ({"course_id": i} for i in ids))
+    editions = [
+        {"course_id": course["id"], "term_id": course["terms"][0]["id"]}
+        for course in courses
+        if course.get("terms")
+    ]
+    o.objects("courses/course_edition", editions)
+    units = [
+        str(unit["id"])
+        for edition in o.objects("courses/course_edition2", editions)
+        for unit in edition.get("course_units") or []
+    ]
+    details = o.objects("courses/unit", ({"unit_id": i} for i in units))
+    o.objects("courses/course_unit", ({"course_unit_id": i} for i in units))
+    groups = [group for unit in details for group in unit.get("groups") or []]
+    o.objects(
+        "groups/group",
+        (
+            {
+                "course_unit_id": str(g["course_unit_id"]),
+                "group_number": str(g["group_number"]),
+            }
+            for g in groups
+        ),
+    )
+
+    faculties = {str(course["fac_id"]) for course in courses if course.get("fac_id")}
+    o.objects(
+        "fac/faculty",
+        ({"fac_id": i} for i in sorted(faculties)),
+        fields="id name profile_url homepage_url phone_numbers phone_numbers2 postal_address email is_public"
+        " stats[course_count|programme_count|staff_count|subfaculty_count|public_subfaculty_count]"
+        " path[id|name|profile_url] static_map_urls[100x100] logo_urls[100x100] cover_urls[screen]"
+        " pdf_factsheet_url",
+    )
+
+    found = o.call("progs/search", lang="pl", query="informatyka", num="10")
+    programmes = [str(item["programme"]["id"]) for item in found["items"]]
+    o.objects("progs/programme", ({"programme_id": i} for i in programmes))
+
+    types = o.index("grades/grade_type_index", "grades/grade_type")
+    o.objects("grades/grade_type", ({"grade_type_id": str(t["id"])} for t in types))
+    o.objects("examrep2/grade_type", ({"grade_type_id": str(t["id"])} for t in types))
+
+    o.index("terms/terms_index", "terms/term")
+    o.index("committees/committees_index", "committees/committee")
+    o.index("users/employment_groups_index", "users/employment_group")
+    o.index("events2/event_types_index", "events2/event_type")
+    o.index("housing/dormitory_index", "housing/dormitory")
+    o.note(
+        "services/apisrv/installation",
+        o.call(
+            "apisrv/installation",
+            fields="|".join(METHODS["services/apisrv/installation"]["fields"]),
+        ),
+    )
+
+    for name in ("terms/terms", "users/search", "grades/latest", "geo/building"):
+        o.note(
+            "services/apiref/method",
+            o.call(
+                "apiref/method",
+                name=f"services/{name}",
+                fields="name|short_name|description|brief_description|ref_url|auth_options|arguments"
+                "|returns|errors|result_fields|beta|deprecated|is_internal",
+            ),
+        )
+    o.note("services/apiref/module", o.call("apiref/module", name="services/tt"))
+    o.note("services/apiref/method_index", o.call("apiref/method_index"))
+    o.note("services/apiref/scopes", o.call("apiref/scopes"))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--server", default=DEFAULT_SERVER)
+    parser.add_argument("--cache", type=Path, required=True)
+    options = parser.parse_args()
+    observer = Observer(options.server, options.cache)
+    observe(observer)
+    write(
+        REFERENCE / "observed.json",
+        {
+            method: {name: sorted(kinds) for name, kinds in sorted(fields.items())}
+            for method, fields in sorted(observer.kinds.items())
+        },
+    )
+    print(sum(map(len, observer.kinds.values())), "fields")
+
+
+if __name__ == "__main__":
+    main()

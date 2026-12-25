@@ -33,4 +33,5 @@ jobs:
       - run: uv sync --locked
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync black --check .
+      - run: uv run --no-sync mypy
       - run: uv run --no-sync python scripts/reference.py check

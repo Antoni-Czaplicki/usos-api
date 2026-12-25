@@ -1,0 +1,754 @@
+{
+ "services/apiref/method": {
+  "arguments": [
+   "list"
+  ],
+  "auth_options": [
+   "object"
+  ],
+  "beta": [
+   "bool"
+  ],
+  "brief_description": [
+   "str"
+  ],
+  "deprecated": [
+   "object"
+  ],
+  "description": [
+   "str"
+  ],
+  "errors": [
+   "str"
+  ],
+  "is_internal": [
+   "bool"
+  ],
+  "name": [
+   "str"
+  ],
+  "ref_url": [
+   "str"
+  ],
+  "result_fields": [
+   "list"
+  ],
+  "returns": [
+   "str"
+  ],
+  "short_name": [
+   "str"
+  ]
+ },
+ "services/apiref/method.arguments": {
+  "default_value": [
+   "str"
+  ],
+  "description": [
+   "str"
+  ],
+  "is_deprecated": [
+   "bool"
+  ],
+  "is_required": [
+   "bool"
+  ],
+  "name": [
+   "str"
+  ],
+  "type": [
+   "str"
+  ]
+ },
+ "services/apiref/method.auth_options": {
+  "administrative_only": [
+   "bool"
+  ],
+  "consumer": [
+   "str"
+  ],
+  "scopes": [
+   "list"
+  ],
+  "ssl_required": [
+   "bool"
+  ],
+  "token": [
+   "str"
+  ]
+ },
+ "services/apiref/method.deprecated": {
+  "deprecated_by": [
+   "str"
+  ]
+ },
+ "services/apiref/method.result_fields": {
+  "description": [
+   "str"
+  ],
+  "is_primary": [
+   "bool"
+  ],
+  "is_secondary": [
+   "bool"
+  ],
+  "name": [
+   "str"
+  ]
+ },
+ "services/apiref/method_index": {
+  "brief_description": [
+   "str"
+  ],
+  "name": [
+   "str"
+  ]
+ },
+ "services/apiref/module": {
+  "beta": [
+   "bool"
+  ],
+  "brief_description": [
+   "str"
+  ],
+  "description": [
+   "str"
+  ],
+  "methods": [
+   "list"
+  ],
+  "name": [
+   "str"
+  ],
+  "submodules": [
+   "list"
+  ],
+  "title": [
+   "str"
+  ]
+ },
+ "services/apiref/scopes": {
+  "developers_description": [
+   "str"
+  ],
+  "key": [
+   "str"
+  ]
+ },
+ "services/apisrv/installation": {
+  "base_url": [
+   "str"
+  ],
+  "contact_emails": [
+   "list"
+  ],
+  "institution": [
+   "object"
+  ],
+  "institution_name": [
+   "LangDict"
+  ],
+  "machine_version": [
+   "str"
+  ],
+  "mcards_support": [
+   "bool"
+  ],
+  "mobile_usos_support": [
+   "bool"
+  ],
+  "schac_id": [
+   "str"
+  ],
+  "usos_schema_version": [
+   "str"
+  ],
+  "version": [
+   "str"
+  ]
+ },
+ "services/apisrv/installation.institution": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ]
+ },
+ "services/committees/committee": {
+  "end_date": [
+   "date"
+  ],
+  "faculty": [
+   "object"
+  ],
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "start_date": [
+   "date"
+  ]
+ },
+ "services/courses/course": {
+  "assessment_criteria": [
+   "LangDict"
+  ],
+  "attributes": [
+   "list"
+  ],
+  "attributes2": [
+   "list"
+  ],
+  "bibliography": [
+   "LangDict"
+  ],
+  "description": [
+   "LangDict"
+  ],
+  "ects_credits_simplified": [
+   "float"
+  ],
+  "fac_id": [
+   "str"
+  ],
+  "homepage_url": [
+   "str"
+  ],
+  "id": [
+   "str"
+  ],
+  "is_currently_conducted": [
+   "bool"
+  ],
+  "lang_id": [
+   "str"
+  ],
+  "learning_outcomes": [
+   "LangDict"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "practical_placement": [
+   "LangDict"
+  ],
+  "profile_url": [
+   "str"
+  ],
+  "terms": [
+   "list"
+  ]
+ },
+ "services/courses/course.attributes": {
+  "name": [
+   "LangDict"
+  ],
+  "values": [
+   "list"
+  ]
+ },
+ "services/courses/course.attributes.values": {
+  "en": [
+   "str"
+  ],
+  "pl": [
+   "str"
+  ]
+ },
+ "services/courses/course.attributes2": {
+  "name": [
+   "LangDict"
+  ],
+  "value_type": [
+   "str"
+  ],
+  "values": [
+   "list"
+  ]
+ },
+ "services/courses/course.attributes2.values": {
+  "label": [
+   "LangDict"
+  ]
+ },
+ "services/courses/course.terms": {
+  "id": [
+   "str"
+  ]
+ },
+ "services/courses/course2": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ]
+ },
+ "services/courses/course_edition": {
+  "attributes": [
+   "list"
+  ],
+  "bibliography": [
+   "LangDict"
+  ],
+  "coordinators": [
+   "list"
+  ],
+  "course_id": [
+   "str"
+  ],
+  "course_name": [
+   "LangDict"
+  ],
+  "course_units_ids": [
+   "list"
+  ],
+  "description": [
+   "LangDict"
+  ],
+  "homepage_url": [
+   "str"
+  ],
+  "lecturers": [
+   "list"
+  ],
+  "notes": [
+   "LangDict"
+  ],
+  "profile_url": [
+   "str"
+  ],
+  "term_id": [
+   "str"
+  ]
+ },
+ "services/courses/course_edition.attributes": {
+  "name": [
+   "LangDict"
+  ],
+  "values": [
+   "list"
+  ]
+ },
+ "services/courses/course_edition.attributes.values": {
+  "en": [
+   "str"
+  ],
+  "pl": [
+   "str"
+  ]
+ },
+ "services/courses/course_edition2": {
+  "bibliography": [
+   "LangDict"
+  ],
+  "course": [
+   "object"
+  ],
+  "course_units": [
+   "list"
+  ],
+  "description": [
+   "LangDict"
+  ],
+  "notes": [
+   "LangDict"
+  ],
+  "term": [
+   "object"
+  ]
+ },
+ "services/courses/course_unit": {
+  "assessment_criteria": [
+   "LangDict"
+  ],
+  "bibliography": [
+   "LangDict"
+  ],
+  "class_groups": [
+   "list"
+  ],
+  "course_edition": [
+   "object"
+  ],
+  "id": [
+   "str"
+  ],
+  "learning_outcomes": [
+   "LangDict"
+  ],
+  "profile_url": [
+   "str"
+  ],
+  "teaching_methods": [
+   "LangDict"
+  ],
+  "topics": [
+   "LangDict"
+  ]
+ },
+ "services/courses/unit": {
+  "assessment_criteria": [
+   "LangDict"
+  ],
+  "bibliography": [
+   "LangDict"
+  ],
+  "classtype_id": [
+   "str"
+  ],
+  "course_id": [
+   "str"
+  ],
+  "course_name": [
+   "LangDict"
+  ],
+  "groups": [
+   "list"
+  ],
+  "homepage_url": [
+   "str"
+  ],
+  "id": [
+   "str"
+  ],
+  "learning_outcomes": [
+   "LangDict"
+  ],
+  "profile_url": [
+   "list"
+  ],
+  "teaching_methods": [
+   "LangDict"
+  ],
+  "term_id": [
+   "str"
+  ],
+  "topics": [
+   "LangDict"
+  ]
+ },
+ "services/events2/event_type": {
+  "description": [
+   "LangDict"
+  ],
+  "id": [
+   "str"
+  ],
+  "is_enabled": [
+   "bool"
+  ],
+  "is_mandatory": [
+   "bool"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "send_by_default": [
+   "bool"
+  ]
+ },
+ "services/examrep2/grade_type": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "values": [
+   "list"
+  ]
+ },
+ "services/examrep2/grade_value": {
+  "name": [
+   "LangDict"
+  ],
+  "order_key": [
+   "float"
+  ],
+  "symbol": [
+   "str"
+  ]
+ },
+ "services/fac/faculty": {
+  "cover_urls": [
+   "object"
+  ],
+  "id": [
+   "str"
+  ],
+  "is_public": [
+   "bool"
+  ],
+  "logo_urls": [
+   "object"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "path": [
+   "list"
+  ],
+  "phone_numbers": [
+   "list"
+  ],
+  "phone_numbers2": [
+   "list"
+  ],
+  "profile_url": [
+   "str"
+  ],
+  "static_map_urls": [
+   "object"
+  ],
+  "stats": [
+   "object"
+  ]
+ },
+ "services/fac/faculty.path": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "profile_url": [
+   "str"
+  ]
+ },
+ "services/fac/faculty.stats": {
+  "course_count": [
+   "int"
+  ],
+  "programme_count": [
+   "int"
+  ],
+  "public_subfaculty_count": [
+   "int"
+  ],
+  "staff_count": [
+   "int"
+  ],
+  "subfaculty_count": [
+   "int"
+  ]
+ },
+ "services/geo/building2": {
+  "all_phone_numbers": [
+   "list"
+  ],
+  "campus_name": [
+   "LangDict"
+  ],
+  "erp_id": [
+   "str"
+  ],
+  "id": [
+   "str"
+  ],
+  "location": [
+   "object"
+  ],
+  "marker_style": [
+   "object"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "phone_numbers": [
+   "list"
+  ],
+  "photo_urls": [
+   "object"
+  ],
+  "postal_address": [
+   "str"
+  ],
+  "profile_url": [
+   "str"
+  ],
+  "related_faculties": [
+   "list"
+  ],
+  "rooms": [
+   "list"
+  ],
+  "static_map_urls": [
+   "object"
+  ]
+ },
+ "services/geo/building2.location": {
+  "lat": [
+   "float"
+  ],
+  "long": [
+   "float"
+  ]
+ },
+ "services/geo/building2.marker_style": {
+  "color": [
+   "str"
+  ]
+ },
+ "services/geo/building2.related_faculties": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ]
+ },
+ "services/geo/room": {
+  "attributes": [
+   "list"
+  ],
+  "building": [
+   "object"
+  ],
+  "building_id": [
+   "str"
+  ],
+  "building_name": [
+   "LangDict"
+  ],
+  "capacity": [
+   "int"
+  ],
+  "id": [
+   "str"
+  ],
+  "number": [
+   "str"
+  ],
+  "type": [
+   "str"
+  ]
+ },
+ "services/geo/room.attributes": {
+  "description": [
+   "LangDict"
+  ],
+  "id": [
+   "str"
+  ]
+ },
+ "services/grades/grade_type": {
+  "id": [
+   "str"
+  ],
+  "is_current": [
+   "bool"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "values": [
+   "list"
+  ]
+ },
+ "services/grades/grade_type.values": {
+  "decimal_value": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "order_key": [
+   "int"
+  ],
+  "passes": [
+   "bool"
+  ],
+  "symbol": [
+   "str"
+  ]
+ },
+ "services/housing/dormitory": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ]
+ },
+ "services/progs/programme": {
+  "all_faculties": [
+   "list"
+  ],
+  "description": [
+   "LangDict"
+  ],
+  "duration": [
+   "LangDict"
+  ],
+  "id": [
+   "str"
+  ],
+  "level": [
+   "str"
+  ],
+  "level_of_studies": [
+   "LangDict"
+  ],
+  "mode_of_studies": [
+   "LangDict"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "professional_status": [
+   "LangDict"
+  ]
+ },
+ "services/progs/programme.all_faculties": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ]
+ },
+ "services/terms/term": {
+  "date_from": [
+   "date"
+  ],
+  "date_to": [
+   "date"
+  ],
+  "end_date": [
+   "date"
+  ],
+  "finish_date": [
+   "date"
+  ],
+  "id": [
+   "str"
+  ],
+  "is_active": [
+   "bool"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "order_key": [
+   "float"
+  ],
+  "start_date": [
+   "date"
+  ]
+ },
+ "services/users/employment_group": {
+  "id": [
+   "str"
+  ],
+  "name": [
+   "LangDict"
+  ],
+  "university_teachers": [
+   "bool"
+  ]
+ }
+}

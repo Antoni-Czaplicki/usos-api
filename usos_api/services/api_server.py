@@ -1,18 +1,11 @@
 from usos_api.models.consumer import Consumer
+from .base import Service
 
 
-class APIServerService:
+class APIServerService(Service):
     """
     A service for APIServer-related operations.
     """
-
-    def __init__(self, connection):
-        """
-        Initialize the APIServerService.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_consumer_info(self, fields: list[str] | None = None) -> Consumer:
         """
@@ -32,9 +25,5 @@ class APIServerService:
                 "administrative_methods",
                 "token_scopes",
             ]
-        fields = "|".join(fields)
         response = await self.connection.post("services/apisrv/consumer", fields=fields)
-        return self._deserialize_consumer(response)
-
-    def _deserialize_consumer(self, data: dict) -> Consumer:
-        return Consumer(**data)
+        return Consumer.model_validate(response)

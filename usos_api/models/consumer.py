@@ -1,16 +1,18 @@
+from .base import Unconfirmed, USOSModel
 from datetime import datetime
 
-from pydantic import BaseModel
 
-
-class Consumer(BaseModel):
+class Consumer(USOSModel):
     """
     Class representing a consumer.
     """
 
-    name: str | None = None
+    described_by = ("apisrv/consumer",)
+
+    name: Unconfirmed[str] | None = None
     url: str | None = None
-    email: str | None = None
+    email: Unconfirmed[str] | None = None
     date_registered: datetime | None = None
     administrative_methods: list[str] | None = None
     token_scopes: list[str] | None = None
+    is_verified: Unconfirmed[bool] | None = None

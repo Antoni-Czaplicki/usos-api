@@ -23,9 +23,11 @@ Documentation = "https://usos-api.readthedocs.io"
 dev = [
     "black",
     "isort",
+    "mypy",
     "pytest",
     "pytest-asyncio",
-    "ruff"
+    "ruff",
+    "types-oauthlib"
 ]
 docs = [
     "readthedocs-sphinx-search",
@@ -45,6 +47,12 @@ exclude = ["/reference", "/docs", "/.github"]
 [tool.ruff.lint]
 # Newer Ruff versions enable more rules by default; keep the ones used so far.
 select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+strict = true
+files = ["usos_api", "scripts"]
+mypy_path = "scripts"
+plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

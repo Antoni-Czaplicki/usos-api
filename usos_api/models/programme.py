@@ -1,14 +1,43 @@
 from datetime import date
+from typing import Any
 
-from pydantic import BaseModel
 
+from .base import Unconfirmed, USOSModel
 from .lang_dict import LangDict
 
 
-class Faculty(BaseModel):
+class FacultyPhoneNumber(USOSModel):
+    """
+    Class representing a phone number of a faculty.
+    """
+
+    described_by = ("fac/faculty.phone_numbers2",)
+
+    number: str | None = None
+    comment: Unconfirmed[str] | None = None
+    type: Unconfirmed[str] | None = None
+
+
+class FacultyStats(USOSModel):
+    """
+    Class representing approximate numbers about a faculty and the faculties below it.
+    """
+
+    described_by = ("fac/faculty.stats",)
+
+    course_count: int | None = None
+    programme_count: int | None = None
+    staff_count: int | None = None
+    subfaculty_count: int | None = None
+    public_subfaculty_count: int | None = None
+
+
+class Faculty(USOSModel):
     """
     Class representing a faculty.
     """
+
+    described_by = ("fac/faculty",)
 
     id: str | None = None
     name: LangDict | None = None
@@ -17,12 +46,22 @@ class Faculty(BaseModel):
     postal_address: str | None = None
     email: str | None = None
     is_public: bool | None = None
+    phone_numbers: list[str] | None = None
+    phone_numbers2: list[FacultyPhoneNumber] | None = None
+    stats: FacultyStats | None = None
+    path: list["Faculty"] | None = None
+    static_map_urls: dict[str, str] | None | None = None
+    logo_urls: dict[str, str] | None | None = None
+    cover_urls: dict[str, str] | None | None = None
+    pdf_factsheet_url: str | None = None
 
 
-class Programme(BaseModel):
+class Programme(USOSModel):
     """
     Class representing a study programme.
     """
+
+    described_by = ("progs/programme",)
 
     id: str | None = None
     name: LangDict | None = None
@@ -36,10 +75,12 @@ class Programme(BaseModel):
     level: str | None = None
 
 
-class ProgrammeStage(BaseModel):
+class ProgrammeStage(USOSModel):
     """
     Class representing a stage of a programme a student is enrolled in.
     """
+
+    described_by = ("progs/stage",)
 
     id: str | None = None
     name: LangDict | None = None
@@ -47,15 +88,17 @@ class ProgrammeStage(BaseModel):
     description: LangDict | None = None
 
 
-class StudentProgramme(BaseModel):
+class StudentProgramme(USOSModel):
     """
     Class representing a student programme a user is enrolled in.
     """
 
+    described_by = ("progs/student_programme",)
+
     id: str | None = None
-    user: dict | None = None
+    user: dict[str, Any] | None = None
     programme: Programme | None = None
-    status: str | None = None
-    admission_date: date | None = None
+    status: Unconfirmed[str] | None = None
+    admission_date: Unconfirmed[date] | None = None
     stages: list[ProgrammeStage] | None = []
     is_primary: bool | None = None

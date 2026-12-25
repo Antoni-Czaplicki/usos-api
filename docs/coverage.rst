@@ -1,4 +1,4 @@
-.. Written by scripts/reference.py coverage, do not edit.
+.. Written by scripts/reference.py docs, do not edit.
 
 Coverage
 ========

@@ -1,19 +1,11 @@
-from ..connection import USOSAPIConnection
 from ..models import StudentProgramme
+from .base import Service
 
 
-class ProgrammeService:
+class ProgrammeService(Service):
     """
     A service for programme-related operations.
     """
-
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the programme service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_student_programmes(
         self,
@@ -46,4 +38,4 @@ class ProgrammeService:
             fields="|".join(fields),
             active_only="true" if active_only else "false",
         )
-        return [StudentProgramme(**programme) for programme in response]
+        return [StudentProgramme.model_validate(programme) for programme in response]

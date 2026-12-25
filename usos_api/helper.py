@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 
 class APIHelper:
-    def __init__(self, client: "USOSClient"):
+    def __init__(self, client: "USOSClient") -> None:
         self.client = client
 
     async def get_user_end_grades_with_weights(
@@ -23,25 +23,21 @@ class APIHelper:
         ects_by_term = await self.client.course_service.get_user_courses_ects()
         terms = await self.client.term_service.get_terms(list(ects_by_term.keys()))
         term_ids = [
-            term.id for term in terms if not current_term_only or term.is_ongoing
+            term.id
+            for term in terms
+            if term.id and (term.is_ongoing or not current_term_only)
         ]
 
         grades_by_term = await self.client.grade_service.get_grades_by_terms(term_ids)
 
         user_grades = []
-        for term in terms:
-            if term.id not in term_ids:
-                continue
-            for course_id, ects in ects_by_term[term.id].items():
-                grades = (
-                    grades_by_term.get(term.id, {})
-                    .get(course_id, {})
-                    .get("course_grades", [])
-                )
-                for grade in grades:
+        for term_id in term_ids:
+            for course_id, ects in ects_by_term[term_id].items():
+                grades = grades_by_term.get(term_id, {}).get(course_id)
+                for grade in grades["course_grades"] if grades else []:
                     grade.weight = ects
                     grade.course_edition = CourseEdition(
-                        course_id=course_id, term_id=term.id
+                        course_id=course_id, term_id=term_id
                     )
                     user_grades.append(grade)
 

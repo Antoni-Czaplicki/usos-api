@@ -10,7 +10,7 @@ for everything would be too much to look after. So the library has three parts:
 2. **Functions and models written by hand** for what applications use, in ``usos_api/services`` and
    ``usos_api/models``.
 3. **A saved copy of the reference** in ``reference/`` and a script that compares the code with it. The tests workflow
-   runs the script, so a wrong name or a missing argument is found without a server.
+   runs the script, so a wrong name, a missing argument or a wrong type is found without a server.
 
 Rules
 -----
@@ -22,6 +22,10 @@ Rules
   zone, because the API sends local time.
 - *Parameters* are written by ``usos_api/encoding.py`` only.
 - *IDs* are text in new models, as the reference asks for.
+- *Types* of the fields are compared with the reference. ``Unconfirmed[int]`` marks a field for which it gives no exact
+  type; a value of another type is kept as it came. A field that differs on purpose stands in ``DIFFERENT`` in the
+  script, with the reason.
+- *Null*: every field can be ``None``, lists that were never ``None`` in older versions are empty instead.
 - *Unknown fields* in an answer are ignored. The API adds fields without notice.
 
 Adding a method
@@ -30,7 +34,7 @@ Adding a method
 1. Read its reference: ``uv run scripts/reference.py show tt/student``.
 2. Write the function next to the others of its module, and a model if it returns a new object.
 3. Add a test with a made-up answer.
-4. Run ``uv run scripts/reference.py check`` and ``uv run scripts/reference.py coverage``.
+4. Run ``uv run scripts/reference.py check`` and ``uv run scripts/reference.py docs``.
 
 Refreshing the reference
 ------------------------

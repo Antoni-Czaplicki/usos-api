@@ -1,16 +1,36 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
-from pydantic import BaseModel
 
+from .base import Unconfirmed, USOSModel
 from .lang_dict import LangDict
 
 if TYPE_CHECKING:
+    from .course import CourseUnit
     from .user import User
 
 
-class Group(BaseModel):
+class ClassGroup(USOSModel):
+    """
+    Class representing a class group as described by the newer methods of the API.
+    """
+
+    described_by = ("groups/class_group",)
+
     course_unit_id: str | None = None
-    group_number: int | None = None
+    number: Unconfirmed[int] | None = None
+    url: str | None = None
+    description: LangDict | None = None
+    literature: LangDict | None = None
+    course_unit: Optional["CourseUnit"] = None
+    lecturers: list["User"] | None = None
+    participants: list["User"] | None = None
+
+
+class Group(USOSModel):
+    described_by = ("groups/group",)
+
+    course_unit_id: str | None = None
+    group_number: Unconfirmed[int] | None = None
     class_type: LangDict | None = None
     class_type_id: str | None = None
     group_url: str | None = None

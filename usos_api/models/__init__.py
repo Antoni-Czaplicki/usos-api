@@ -8,10 +8,13 @@ from .api_documentation import (
     ResultField,
     ScopeInfo,
 )
+from .base import USOSModel
 from .consumer import Consumer
 from .course import (
     Course,
     CourseAttribute,
+    CourseAttribute2,
+    CourseAttributeValue,
     CourseEdition,
     CourseEditionConducted,
     CourseUnit,
@@ -41,13 +44,23 @@ from .exam_report import (
     parse_legacy_user_exam_reports,
     parse_user_exam_reports,
 )
+from .geo import Building, Location, MarkerStyle, Room, RoomAttribute
 from .grade import Grade
-from .group import Group
+from .group import ClassGroup, Group
 from .lang_dict import LangDict
-from .programme import Faculty, Programme, ProgrammeStage, StudentProgramme
+from .phone import PhoneNumber, PhoneType
+from .programme import (
+    Faculty,
+    FacultyPhoneNumber,
+    FacultyStats,
+    Programme,
+    ProgrammeStage,
+    StudentProgramme,
+)
 from .registration import (
     CoursesCart,
     Link,
+    Ranking,
     Registration,
     RegistrationCourse,
     RegistrationRound,
@@ -55,6 +68,8 @@ from .registration import (
 )
 from .term import Term
 from .user import (
+    BirthCertificateData,
+    Country,
     EmailAccess,
     EmploymentFunction,
     EmploymentPosition,
@@ -71,11 +86,30 @@ from .user import (
 
 # Fix for circular imports
 CourseAttribute.model_rebuild()
+CourseUnit.model_rebuild()
 CourseEdition.model_rebuild()
+ClassGroup.model_rebuild()
 Grade.model_rebuild()
 Group.model_rebuild()
+Room.model_rebuild()
 
 __all__ = [
+    "ClassGroup",
+    "CourseAttribute2",
+    "CourseAttributeValue",
+    "Building",
+    "Location",
+    "MarkerStyle",
+    "Room",
+    "RoomAttribute",
+    "PhoneNumber",
+    "PhoneType",
+    "FacultyPhoneNumber",
+    "FacultyStats",
+    "Ranking",
+    "BirthCertificateData",
+    "Country",
+    "USOSModel",
     "User",
     "PreviousName",
     "Title",
