@@ -1,9 +1,12 @@
+from typing import Any
 from urllib.parse import urlencode, urlparse
 
 import aiohttp
+from yarl import URL
 
 from .auth import AuthManager
-from .exceptions import USOSAPIException
+from .encoding import encode_params
+from .exceptions import USOSAPIException, error_from_response
 from .logger import get_logger
 
 _LOGGER = get_logger("usos-api")
@@ -34,7 +37,7 @@ class USOSAPIConnection:
         self.auth_manager = AuthManager(
             self.base_address, consumer_key, consumer_secret, trust_env
         )
-        self._session = None
+        self._session: aiohttp.ClientSession | None = None
         self.trust_env = trust_env
 
     async def __aenter__(self) -> "USOSAPIConnection":
@@ -77,10 +80,16 @@ class USOSAPIConnection:
         :return: True if the connection is successful, False otherwise.
         """
         url = f"{self.base_address}services/apisrv/now"
-        async with self._session.get(url) as response:
+        async with self._open_session.get(url) as response:
             return response.status == 200
 
-    async def get(self, service: str, **kwargs) -> dict:
+    @property
+    def _open_session(self) -> aiohttp.ClientSession:
+        if self._session is None:
+            raise USOSAPIException("The client is not open. Did you forget to open it?")
+        return self._session
+
+    async def get(self, service: str, **kwargs: Any) -> Any:
         """
         Perform a GET request to the USOS API.
 
@@ -91,20 +100,19 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
-        kwargs = {k: str(v) for k, v in kwargs.items() if v is not None}
-        headers = {}
-        url_parts = [f"{self.base_address}{service}"]
-        query_string = urlparse(url_parts[0]).query
-        url_parts.append("&" if query_string else "?")
-        url_parts.append(urlencode(kwargs))
-        url, headers, body = self.auth_manager.sign_request(
-            "".join(url_parts), headers=headers
-        )
-        async with self._session.get(url, params=kwargs, headers=headers) as response:
+        url = f"{self.base_address}{service}"
+        params = encode_params(kwargs)
+        if params:
+            url += ("&" if urlparse(url).query else "?") + urlencode(params)
+        url, headers, body = self.auth_manager.sign_request(url)
+        # The signature covers the query, so it has to be sent exactly as it was signed.
+        async with self._open_session.get(
+            URL(url, encoded=True), headers=headers
+        ) as response:
             await self._handle_response_errors(response)
             return await response.json()
 
-    async def post(self, service: str, **kwargs) -> dict:
+    async def post(self, service: str, **kwargs: Any) -> Any:
         """
         Perform a POST request to the USOS API.
 
@@ -115,13 +123,12 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
-        kwargs = {k: str(v) for k, v in kwargs.items() if v is not None}
         headers = {"Content-Type": "application/x-www-form-urlencoded"}
         url = f"{self.base_address}{service}"
         url, headers, body = self.auth_manager.sign_request(
-            url, http_method="POST", body=kwargs, headers=headers
+            url, http_method="POST", body=encode_params(kwargs), headers=headers
         )
-        async with self._session.post(url, data=body, headers=headers) as response:
+        async with self._open_session.post(url, data=body, headers=headers) as response:
             await self._handle_response_errors(response)
             return await response.json()
 
@@ -133,12 +140,4 @@ class USOSAPIConnection:
         :raises USOSAPIException: If an error occurred.
         """
         if response.status != 200:
-            text = await response.text()
-            if response.status == 401:
-                raise USOSAPIException(
-                    f"HTTP 401: Unauthorized. Your access key probably expired. {text}"
-                )
-            elif response.status == 400:
-                raise USOSAPIException(f"HTTP 400: Bad request: {text}")
-            else:
-                raise USOSAPIException(f"HTTP {response.status}: {text}")
+            raise error_from_response(response.status, await response.text())

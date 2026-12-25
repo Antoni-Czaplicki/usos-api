@@ -1,4 +1,5 @@
 from ..connection import USOSAPIConnection
+from ..exceptions import USOSAPIException
 from ..models.user import User
 
 
@@ -44,6 +45,8 @@ class UserService:
         response = await self.connection.post(
             "services/users/user", user_id=user_id, fields=fields
         )
+        if response is None:
+            raise USOSAPIException(f"The user {user_id} does not exist.")
         return self._deserialize_user(response)
 
     def _deserialize_user(self, data: dict) -> User:

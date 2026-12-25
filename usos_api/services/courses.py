@@ -65,7 +65,7 @@ class CourseService:
             "services/courses/courses", course_ids=course_ids_str, fields=fields_str
         )
 
-        return [Course(**course_data) for course_data in response.values()]
+        return [Course(**course) for course in response.values() if course]
 
     async def get_user_course_editions(
         self,
@@ -80,11 +80,11 @@ class CourseService:
 
         :param active_terms_only: Return only these course editions which are related to the currently active academic terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
         :param ongoing_terms_only: Return only these course editions which are related to the currently ongoing academic terms (filtered locally based on start and finish dates).
-        :return: A dictionary of selected fields and their values.
+        :return: The course editions.
         """
         params = {
             "fields": "course_editions[course_id|course_name|term_id|homepage_url|profile_url|coordinators|lecturers|passing_status|user_groups|grades|attributes]|terms",
-            "active_terms_only": str(active_terms_only).lower(),
+            "active_terms_only": active_terms_only,
         }
 
         response = await self.connection.post("services/courses/user", **params)

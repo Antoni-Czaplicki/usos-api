@@ -1,4 +1,5 @@
 import json
+import os
 
 from .connection import USOSAPIConnection
 from .helper import APIHelper
@@ -198,7 +199,7 @@ class USOSClient:
         self, file_path: str = "usos_api_access_token.json"
     ) -> None:
         """
-        Save the access token and secret to a JSON file.
+        Save the access token and secret to a JSON file that only the current user can read.
 
         :param file_path: The path to the JSON file.
         """
@@ -211,7 +212,9 @@ class USOSClient:
             "access_token": access_token,
             "access_token_secret": access_token_secret,
         }
-        with open(file_path, "w") as file:
+        descriptor = os.open(file_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with open(descriptor, "w") as file:
+            os.chmod(file_path, 0o600)  # The file may have existed before
             json.dump(json_data, file)
 
     async def test_connection(self) -> bool:
