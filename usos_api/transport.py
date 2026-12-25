@@ -1,6 +1,7 @@
 """What every request has in common: the address, the time limit and the errors."""
 
 import asyncio
+import ssl
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from ipaddress import ip_address
@@ -8,6 +9,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import aiohttp
+import certifi
 
 from .exceptions import ConnectionFailedException
 
@@ -48,10 +50,40 @@ def _is_this_computer(host: str) -> bool:
         return False
 
 
-def new_session(trust_env: bool, timeout: float | None) -> aiohttp.ClientSession:
-    """Open a session in which every request has the same time limit."""
+def new_ssl_context() -> ssl.SSLContext:
+    """
+    Make the settings for checking the certificates of servers.
+
+    The authorities of the computer are accepted (also those from ``SSL_CERT_FILE`` and ``SSL_CERT_DIR``) and in
+    addition the list of ``certifi``: the list of macOS, which some builds of Python use, lacks authorities of several
+    USOS API servers.
+    """
+    context = ssl.create_default_context()
+    context.load_verify_locations(cafile=certifi.where())
+    return context
+
+
+def check_ssl_context(context: ssl.SSLContext | None) -> ssl.SSLContext:
+    """
+    Return the given SSL context, or a new one in place of ``None``.
+
+    :raises TypeError: If it is something else. For aiohttp ``False`` would mean not to check certificates at all.
+    """
+    if context is None:
+        return new_ssl_context()
+    if not isinstance(context, ssl.SSLContext):
+        raise TypeError(f"ssl_context has to be an ssl.SSLContext, not {context!r}.")
+    return context
+
+
+def new_session(
+    trust_env: bool, timeout: float | None, ssl_context: ssl.SSLContext
+) -> aiohttp.ClientSession:
+    """Open a session in which every request has the same time limit and the same check of certificates."""
     return aiohttp.ClientSession(
-        trust_env=trust_env, timeout=aiohttp.ClientTimeout(total=timeout)
+        connector=aiohttp.TCPConnector(ssl=ssl_context),
+        trust_env=trust_env,
+        timeout=aiohttp.ClientTimeout(total=timeout),
     )
 
 
@@ -64,7 +96,8 @@ async def send(
 
     :raises ConnectionFailedException: If there is no complete answer.
     """
-    server = urlsplit(str(url)).netloc
+    # Without the part before "@", which could be a password.
+    server = urlsplit(str(url)).netloc.rpartition("@")[2]
     try:
         async with session.request(http_method, url, **kwargs) as response:
             yield response
@@ -78,7 +111,7 @@ async def send(
         )
         if isinstance(error, aiohttp.ClientConnectorCertificateError):
             message += (
-                " Your Python may have an old list of certificate authorities, see "
+                " How certificates are checked: "
                 "https://usos-api.readthedocs.io/en/latest/quickstart.html#certificates"
             )
         raise ConnectionFailedException(message) from error
