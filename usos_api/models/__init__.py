@@ -116,6 +116,24 @@ from .document import Document
 from .news import ArticleCategory, ArticleEvent, Article, ArticleMatch
 from .calendar import CalendarEvent
 from .guide import GuideEntry, GuidePage, GuideChapter
+from .user_group import PrimaryGroup, CustomGroup
+from .mail import (
+    MessageAttachment,
+    InstitutionalAddress,
+    Message,
+    MessageRecipient,
+    RecipientsGroup,
+)
+from .meeting import (
+    MeetingReason,
+    Meeting,
+    MeetingDate,
+    MeetingNote,
+    MeetingParticipant,
+)
+from .committee import CommitteeFunction, CommitteeMember, Committee
+from .preference import PreferenceItem, Preference
+from .notification import EventSubscription, NotificationChannel, Statement
 
 # Fix for circular imports
 CourseAttribute.model_rebuild()
@@ -130,6 +148,26 @@ GuideEntry.model_rebuild()
 GuidePage.model_rebuild()
 
 __all__ = [
+    "EventSubscription",
+    "NotificationChannel",
+    "Statement",
+    "PreferenceItem",
+    "Preference",
+    "CommitteeFunction",
+    "CommitteeMember",
+    "Committee",
+    "MeetingReason",
+    "Meeting",
+    "MeetingDate",
+    "MeetingNote",
+    "MeetingParticipant",
+    "MessageAttachment",
+    "InstitutionalAddress",
+    "Message",
+    "MessageRecipient",
+    "RecipientsGroup",
+    "PrimaryGroup",
+    "CustomGroup",
     "GuideEntry",
     "GuidePage",
     "GuideChapter",

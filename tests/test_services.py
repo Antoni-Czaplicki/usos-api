@@ -339,3 +339,29 @@ async def test_payment_with_amounts_as_text(client, usos):
     assert payment.saldo_amount == -120.5
     # The reference does not say what a currency looks like, so the value is kept as it is
     assert payment.currency == {"id": "PLN"}
+
+
+async def test_custom_group_is_emptied_and_the_rest_stays(client, usos):
+    usos.answer("services/csgroups/update", {})
+
+    await client.user_group_service.update_custom_group("5", emails=[])
+
+    assert usos.last.params == {"custom_group_id": "5", "emails": ""}
+
+
+async def test_groups_in_groups(client, usos):
+    inner = {"id": "2", "name": {"pl": "Rok 1", "en": "Year 1"}}
+    usos.answer("services/prgroups/user", [{"id": "1", "subgroups": [inner]}])
+
+    [group] = await client.user_group_service.get_primary_groups_of_user()
+
+    assert group.subgroups[0].name.en == "Year 1"
+
+
+async def test_preferences_in_groups(client, usos):
+    checkbox = {"id": "news", "type": "checkbox", "value": True}
+    usos.answer("services/uprefs/preference", {"type": "group", "entries": [checkbox]})
+
+    group = await client.preference_service.get_preference("mails")
+
+    assert group.entries[0].value is True

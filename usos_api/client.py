@@ -12,6 +12,7 @@ from .services import (
     BuildingService,
     CalendarService,
     CardService,
+    CommitteeService,
     CourseService,
     CourseTestService,
     DocumentService,
@@ -21,15 +22,20 @@ from .services import (
     GradeService,
     GroupService,
     GuideService,
+    MailService,
+    MeetingService,
     NewsService,
+    NotificationService,
     PaymentService,
     PlacementTestService,
+    PreferenceService,
     ProgrammeService,
     RegistrationService,
     SurveyService,
     TermService,
     ThesisService,
     TimetableService,
+    UserGroupService,
     UserService,
 )
 
@@ -64,6 +70,12 @@ class USOSClient:
     :var NewsService news_service: News of the university.
     :var CalendarService calendar_service: The academic calendar: breaks, holidays, examination sessions.
     :var GuideService guide_service: The guide of the university: chapters with pages and entries.
+    :var UserGroupService user_group_service: Groups of people: those that USOS makes itself and those that users make for their e-mails.
+    :var MailService mail_service: E-mails written in USOSmail by the current user. Received e-mails are not in USOS.
+    :var MeetingService meeting_service: Meetings for which students sign up, for example office hours.
+    :var CommitteeService committee_service: Committees of the university.
+    :var PreferenceService preference_service: Preferences of the current user in USOS.
+    :var NotificationService notification_service: Events that the API sends to the server of an application, and messages of the university to its users.
 
     :ivar USOSAPIConnection connection: The connection to the USOS API, used for making requests.
     """
@@ -113,6 +125,12 @@ class USOSClient:
         self.news_service = NewsService(self.connection)
         self.calendar_service = CalendarService(self.connection)
         self.guide_service = GuideService(self.connection)
+        self.user_group_service = UserGroupService(self.connection)
+        self.mail_service = MailService(self.connection)
+        self.meeting_service = MeetingService(self.connection)
+        self.committee_service = CommitteeService(self.connection)
+        self.preference_service = PreferenceService(self.connection)
+        self.notification_service = NotificationService(self.connection)
 
         self.helper = APIHelper(self)
 

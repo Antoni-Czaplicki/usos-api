@@ -149,6 +149,12 @@ answers with a short default set, and the other fields stay ``None``.
     # A photo
     photo = await client.user_service.get_photo(user.id)
 
+    # Write an e-mail in USOSmail
+    await client.mail_service.create_and_send_message("Notes", "The notes are on the page.", user_ids=[user.id])
+
+    # Let the API tell your server about each new grade; this needs no access token
+    await client.notification_service.subscribe("grades/grade", "https://app.example/usos-events", verify_token="…")
+
     # A room and its building
     room = await client.building_service.get_room("123", fields=["number", "building[id|name]"])
 
