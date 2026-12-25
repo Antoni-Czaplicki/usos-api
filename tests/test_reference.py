@@ -40,6 +40,12 @@ def test_changed_scopes_are_found():
     assert "grade_service.get_grades_by_terms: the docstring needs" in found
 
 
+def test_lists_in_arguments_are_found():
+    for text in ("List of programme IDs.", "Pipe-separated list of course IDs."):
+        argument = {"type": None, "default": None, "text": text}
+        assert reference.stated_argument_type(argument) == "list"
+
+
 def test_unknown_methods_are_found():
     methods = reference.load()
     del methods["services/terms/term"]

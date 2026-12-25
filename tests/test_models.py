@@ -3,12 +3,14 @@ import pytest
 from usos_api.models import (
     Course,
     CourseUnit,
+    EmailAccess,
     EmploymentPosition,
     ExamReport2,
     Faculty,
     GradeValue,
     Registration,
     RegistrationRound,
+    Sex,
     Term,
     User,
 )
@@ -78,10 +80,17 @@ def test_an_id_sent_as_a_number_becomes_text():
 
 
 def test_unconfirmed_types_keep_other_values():
-    user = User.model_validate({"sex": "X", "email_access": ["new"], "last_name": 5})
-    assert user.sex == "X"
-    assert user.email_access == ["new"]
+    user = User.model_validate({"email": ["new"], "last_name": 5})
+    assert user.email == ["new"]
     assert user.last_name == "5"
+
+
+def test_new_values_of_an_enum_are_kept_as_text():
+    user = User.model_validate({"sex": "F", "email_access": "no_access"})
+    assert user.sex is Sex.FEMALE
+    assert user.email_access is EmailAccess.NO_ACCESS
+    user = User.model_validate({"sex": "X", "email_access": "new"})
+    assert (user.sex, user.email_access) == ("X", "new")
 
 
 def test_a_term_without_dates_is_not_ongoing():
