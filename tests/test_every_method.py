@@ -24,7 +24,7 @@ METHODS = reference.load()
 
 # Functions whose answer has another form than their result, with that answer.
 ANSWERS: dict[str, Any] = {
-    "api_server_service.get_server_time": "2026-10-01 08:15:00.000123",
+    "api_server_service.get_server_time": '"2026-10-01 08:15:00.000123"',
     "timetable_service.get_calendar_address": {"webcal_url": "text"},
 }
 # Functions that turn a dictionary of objects into a list.
