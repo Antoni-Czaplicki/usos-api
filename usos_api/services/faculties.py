@@ -36,7 +36,7 @@ class FacultyService(Service):
 
         USOS API: `fac/faculties <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculties>`__.
 
-        :param fac_ids: Pipe-separated list of faculty IDs.
+        :param fac_ids: The faculty IDs.
         :param fields: The fields you want to get.
         :return: The faculties by ID; those that do not exist are left out.
         """

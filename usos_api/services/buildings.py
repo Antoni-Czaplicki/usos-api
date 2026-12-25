@@ -17,7 +17,7 @@ class BuildingService(Service):
 
         USOS API: `geo/building_index <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building_index>`__.
 
-        :param fac_ids: Pipe-separated list of faculty IDs.
+        :param fac_ids: The faculty IDs.
         :param fields: The fields you want to get.
         :return: The buildings.
         """
@@ -55,7 +55,7 @@ class BuildingService(Service):
 
         USOS API: `geo/buildings2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#buildings2>`__.
 
-        :param building_ids: Pipe-separated list of building IDs.
+        :param building_ids: The building IDs.
         :param fields: The fields you want to get.
         :return: The buildings by ID; those that do not exist are left out.
         """
@@ -97,7 +97,7 @@ class BuildingService(Service):
 
         USOS API: `geo/rooms <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#rooms>`__.
 
-        :param room_ids: Pipe-separated list of room IDs.
+        :param room_ids: The room IDs.
         :param fields: The fields you want to get.
         :return: The rooms by ID; those that do not exist are left out.
         """
