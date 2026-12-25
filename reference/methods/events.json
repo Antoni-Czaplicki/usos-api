@@ -1,0 +1,185 @@
+{
+ "services/events/notifier_status": {
+  "brief": "Get information on the status of the notifier.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- daemon_running - true if notification sending daemon is running correctly, false otherwise,\n- total_pending_events_count - number of all unprocessed events in the queue."
+ },
+ "services/events/register_fcm_token": {
+  "brief": "Register instance ID.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fcm_registration_token": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Firebase Cloud Messaging client token"
+   },
+   "instance_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of the FCM instance.\nIf there exists instance tied to the user with this ID, it will be replaced. You can use this field to avoid situation, when one device registers the same FCM token twice, so it receives each message twice. If you don't specify this field, a new FCM instance with no ID will be created."
+   },
+   "instance_name": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "User-readable name of the instance."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dictionary."
+ },
+ "services/events/registered_fcm_tokens": {
+  "brief": "List your (user) registered FCM instances.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "instance_id|instance_name|fcm_registration_token",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "instance_id": {
+    "text": "ID of the FCM instance"
+   },
+   "instance_name": {
+    "text": "User-readable name of the instance"
+   },
+   "fcm_registration_token": {
+    "text": "FCM client instance ID token"
+   },
+   "last_success": {
+    "text": "Last update timestamp"
+   }
+  }
+ },
+ "services/events/subscribe_event": {
+  "brief": "Subscribe for event notifications.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "event_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The type of event notification that you want to subscribe for.Possible values: crstests/user_grade, crstests/user_point, grades/grade."
+   },
+   "callback_url": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The URL of your server. The notifications will be sent to this URL as events occur."
+   },
+   "verify_token": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "The string that will be passed as an additional query parameter to your URL during the verification."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- id - string, the ID of newly created subscription."
+ },
+ "services/events/subscriptions": {
+  "brief": "Lists your (the consumer) subscriptions.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|event_type|callback_url",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "string; the ID of this subscription"
+   },
+   "event_type": {
+    "text": "the event type associated with this subscription"
+   },
+   "callback_url": {
+    "text": "the callback URL to be notified when events happen"
+   }
+  }
+ },
+ "services/events/test_my_fcm": {
+  "brief": "Send a notification to your FCM instances",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "message": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A message payload to send in the notification"
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary."
+ },
+ "services/events/unsubscribe": {
+  "brief": "Unsubscribe from event notifications.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "The ID of a subscription."
+   },
+   "event_type": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "The event type of a subscription."
+   },
+   "callback_url": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "The callback URL of a subscription."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dictionary."
+ }
+}

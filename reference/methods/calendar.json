@@ -1,0 +1,86 @@
+{
+ "services/calendar/calendar_event": {
+  "brief": "Get event details",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Event id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|start_date|end_date|type|is_day_off",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "A calendar event id"
+   },
+   "name": {
+    "text": "LangDict"
+   },
+   "start_date": {
+    "text": "A datetime string"
+   },
+   "end_date": {
+    "text": "A datetime string"
+   },
+   "faculty": {
+    "text": "An associated faculty",
+    "object": "services/fac/faculty"
+   },
+   "type": {
+    "text": "one of following values:\none of following values:\n- rector\n- dean\n- holidays\n- public_holidays\n- exam_session\n- academic_year\n- break\n- links_edit\n- public_holidays\n- undefined"
+   },
+   "is_day_off": {
+    "text": "true if day of event is off from classes"
+   }
+  }
+ },
+ "services/calendar/search": {
+  "brief": "Search for events in calendar",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "faculty_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of faculty that calendar should be returnes"
+   },
+   "start_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Events that ends after selected date will be returned"
+   },
+   "end_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Events that starts before selected date will be returned.Note that maximal allowed period is one month"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|start_date|end_date|type|is_day_off",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of calendar_event method."
+   }
+  },
+  "fields": {},
+  "returns": "List of calendar events objects"
+ }
+}

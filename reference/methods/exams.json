@@ -1,0 +1,645 @@
+{
+ "services/exams/active_examination_sessions": {
+  "brief": "Get list of active examination sessions",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|status|exams|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examination_session method."
+   }
+  },
+  "fields": {},
+  "returns": "List of active examination sessions"
+ },
+ "services/exams/administrator": {
+  "brief": "Get information on a exams administrated by user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|status|exams|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examination_session method."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary mapping faculty ids (fetched using method services/facperms/effective_fac_ids for permission named \"ROLA_ZARZADZANIE_REJESTRACJAMI\") to list of examination session objects."
+ },
+ "services/exams/batch_register_exam": {
+  "brief": "Register multiple users at one request",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam"
+   },
+   "values": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Dictionary of group's numbers to dictionaries mapping slot numbers to lists of user IDs."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary of structure similar to values parameter. But instead of user IDs dictionaries mapping user IDs to one of following statuses are returned:\n- success\n- w_already_registered\n- e_already_registered\n- e_not_permitted"
+ },
+ "services/exams/batch_registration": {
+  "brief": "Unregister and register multiple users at one request",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam"
+   },
+   "unregister": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Dictionary mapping groups numbers to dictionaries mapping slots numbers to lists of user IDs that should be unregistered."
+   },
+   "register": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Dictionary mapping groups numbers to dictionaries mapping slots numbers to lists of users IDs that should be registered."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary of following fields mapping user IDs to one of following statuses:\n- unregister_result - dictionary that returns method batch_unregister_exam\n- register_result - dictionary that returns method batch_register_exam"
+ },
+ "services/exams/batch_unregister_exam": {
+  "brief": "Unregister multiple users at one request",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam"
+   },
+   "values": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Dictionary of group's numbers to dictionaries mapping slot numbers to lists of user IDs that should be unregistered."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary mapping user IDs to one of following statuses:\n- success\n- w_already_not_registered"
+ },
+ "services/exams/condition": {
+  "brief": "Get information on a admission condition.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam."
+   },
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam report"
+   },
+   "fields": {
+    "required": false,
+    "default": "examrep|grade_value",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "examrep": {
+    "text": "Related exam report",
+    "object": "services/examrep/exam"
+   },
+   "grade_value": {
+    "text": "Null or dictionary of the following structure:\nNull or dictionary of the following structure:\n- symbol - e.g. 5, ZAL\n- passes - boolean, true if student passes course with this grade\n- decimal_value - numerical value of the grade\n- name - a LangDict object with the grade name\n- order_key - int used for ordering grades (should not be displayed for users)\nNull means that any grade that passes is required. If dictionary is returned, described grade or higher is required"
+   }
+  }
+ },
+ "services/exams/exam": {
+  "brief": "Get information on a given exam.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|examination_session_id|term|course|registration_start|registration_end|examiners_visible|groups|code|has_priorities|preferences_limit",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of an Exam"
+   },
+   "examination_session_id": {
+    "text": "ID of the Examination session object"
+   },
+   "term": {
+    "text": "Academic Term during which the Course Edition is conducted",
+    "object": "services/terms/term"
+   },
+   "course": {
+    "text": "ID of a course",
+    "object": "services/courses/course"
+   },
+   "registration_start": {
+    "text": "a DateTime string (or null), indicates when does the registration for this exam starts"
+   },
+   "registration_end": {
+    "text": "a DateTime string (or null), indicates when does the registration for this exam ends"
+   },
+   "examiners_visible": {
+    "text": "boolean, indicates if the list of examiners is visible (if false, then null will be returned instead of list)"
+   },
+   "name": {
+    "text": "a LandDict object with the name of an exam (there may be many exams for one course, each will usually have a different name)"
+   },
+   "description": {
+    "text": "a LangDict object with some additional exam's description"
+   },
+   "groups": {
+    "text": "List of exam groups",
+    "object": "services/exams/group"
+   },
+   "code": {
+    "text": "Unique code of exam"
+   },
+   "has_priorities": {
+    "text": "Boolean - true if students' preferences have priorities"
+   },
+   "preferences_limit": {
+    "text": "Maximal number of preferences that student can make in this exam"
+   },
+   "micro_round_length": {
+    "text": "Micro-round length in seconds"
+   },
+   "micro_break_length": {
+    "text": "Micro-break length in seconds"
+   },
+   "register_until": {
+    "text": "a DateTime string (or null), indicates when registrations for exam are allowed"
+   },
+   "unregister_until": {
+    "text": "a DateTime string (or null), indicates when unregistrations from exam are allowed"
+   },
+   "exchange_until": {
+    "text": "a DateTime string (or null), indicates when exchanges are allowed"
+   },
+   "examrep_session": {
+    "text": "an object representing session for examrep module",
+    "object": "services/examrep/exam_session"
+   },
+   "students_count": {
+    "text": "Number of students allowed to pass the course"
+   },
+   "admission_conditions": {
+    "secondary": true,
+    "text": "Dictionary mapping exam report IDS to objects representing conditions",
+    "object": "services/exams/condition"
+   },
+   "admitted_students": {
+    "secondary": true,
+    "text": "List of IDs of users that are admitted to registration"
+   },
+   "unadmitted_students": {
+    "secondary": true,
+    "text": "Dictionary mapping user's IDs to lists of exam report ids, that fails admission conditions"
+   }
+  }
+ },
+ "services/exams/exam_group": {
+  "brief": "Get information on a given exam group",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of an exam group"
+   },
+   "fields": {
+    "required": false,
+    "default": "exam_id|number|exam_start|exam_end",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "exam_id": {
+    "text": "ID of an Exam"
+   },
+   "number": {
+    "text": "number of this group within the Exam"
+   },
+   "exam_start": {
+    "text": "a DateTime string, indicates when the examination starts"
+   },
+   "exam_end": {
+    "text": "a DateTime string, indicates when the examination ends"
+   },
+   "attendees": {
+    "text": "List of exam group attendees",
+    "object": "services/users/user2"
+   }
+  }
+ },
+ "services/exams/examination_session": {
+  "brief": "Get information on a given examination session",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a examination session"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|status|exams|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Examination session ID"
+   },
+   "name": {
+    "text": "a LangDict object with the name of the examination session"
+   },
+   "description": {
+    "text": "a LangDict object with additional description of the examination session"
+   },
+   "status": {
+    "text": "an internal status flag of this examination session\nPossible values:\n- in_preparation\n- closed\n- archived\n- active_reg_only\n- active\nNote that examination sessions with status \"active\" will be returned by method active_examination_sessions"
+   },
+   "exams": {
+    "text": "List of exams related to examination session",
+    "object": "services/exams/exam"
+   },
+   "faculty": {
+    "text": "Dictionary that represents an assigned faculty containing fields: id, name"
+   }
+  }
+ },
+ "services/exams/examination_sessions": {
+  "brief": "Get information on a given examination sessions",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of ids of a examination sessions"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|status|exams|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examination_session method."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary mapping selected ids to objects returned by method examination_session"
+ },
+ "services/exams/exams": {
+  "brief": "Get information on a given exam.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of an exam."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|examination_session_id|term|course|registration_start|registration_end|examiners_visible|groups|code|has_priorities|preferences_limit",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary mapping selected IDs to objects returned by exam method"
+ },
+ "services/exams/faculty_examination_sessions": {
+  "brief": "Get list of active examination sessions",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "faculty_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Examinations sessions"
+   },
+   "status": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of status values. All messages with different status will be filtered out."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|status|exams|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examination_session method."
+   }
+  },
+  "fields": {},
+  "returns": "List of examinations sessions"
+ },
+ "services/exams/group": {
+  "brief": "Get information on a given exam group",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of an exam group"
+   },
+   "fields": {
+    "required": false,
+    "default": "exam_id|number|exam_start|exam_end|capacity|number_of_slots|slots|examiners",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "exam_id": {
+    "text": "ID of an Exam"
+   },
+   "number": {
+    "text": "number of this group within the Exam"
+   },
+   "exam_start": {
+    "text": "a DateTime string, indicates when the examination starts"
+   },
+   "exam_end": {
+    "text": "a DateTime string, indicates when the examination ends"
+   },
+   "capacity": {
+    "text": "positive integer, the maximum number of Exam Attendees this group is allowed to have (these places are evenly distributed between group's slots)"
+   },
+   "number_of_slots": {
+    "text": "positive integer, the number of slots the Exam Group is divided into"
+   },
+   "slots": {
+    "text": "List of dictionaries describing slots",
+    "object": "services/exams/slot"
+   },
+   "examiners": {
+    "text": "List of group's examiners"
+   },
+   "room": {
+    "text": "Room where exam takes place",
+    "object": "services/geo/room"
+   },
+   "is_examiner": {
+    "text": "Boolean value, indicates if access token issuer is examiner"
+   },
+   "register_until": {
+    "text": "a DateTime string (or null), indicates when registrations for exam are allowed"
+   },
+   "unregister_until": {
+    "text": "a DateTime string (or null), indicates when unregistrations from exam are allowed"
+   },
+   "registration_start": {
+    "text": "a DateTime string (or null), indicates when does the registration for this exam group starts"
+   }
+  }
+ },
+ "services/exams/search_exams_registrations": {
+  "brief": "Search for exam registrations",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "start_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration that ends after selected date will be returned"
+   },
+   "end_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration that starts before selected date will be returned.Note that maximal allowed period is one month"
+   },
+   "faculty_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of faculty that exam registrations should be returned"
+   },
+   "user_related": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Only registrations related to user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|examination_session_id|term|course|registration_start|registration_end|examiners_visible|groups|code|has_priorities|preferences_limit",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
+   }
+  },
+  "fields": {},
+  "returns": "List of exam objects"
+ },
+ "services/exams/slot": {
+  "brief": "Get information on a given slot",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of an exam group"
+   },
+   "slot_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of a slot"
+   },
+   "fields": {
+    "required": false,
+    "default": "number|capacity|attendees_count|attendees",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "number": {
+    "text": "number of slot"
+   },
+   "capacity": {
+    "text": "maximal number of attendees for this slot"
+   },
+   "attendees_count": {
+    "text": "Number of attendees"
+   },
+   "attendees": {
+    "text": "List of user IDs. Note that only examiners and course coordinators have access to list of attendees"
+   },
+   "start": {
+    "text": "time of start"
+   },
+   "end": {
+    "text": "time of end"
+   }
+  }
+ },
+ "services/exams/student_exams": {
+  "brief": "Get list of student exams.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|examination_session_id|term|course|registration_start|registration_end|examiners_visible|groups|code|has_priorities|preferences_limit",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of exam method."
+   }
+  },
+  "fields": {},
+  "returns": "List of exam objects from method exam"
+ },
+ "services/exams/user": {
+  "brief": "Get information on a exams assigned to user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|status|exams|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examination_session method."
+   }
+  },
+  "fields": {},
+  "returns": "List of examination sessions"
+ }
+}

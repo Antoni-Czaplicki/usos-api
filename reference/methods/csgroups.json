@@ -1,0 +1,237 @@
+{
+ "services/csgroups/create": {
+  "brief": "Create a custom group.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient",
+   "studies"
+  ],
+  "arguments": {
+   "name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Name of the group. No more than 100 characters."
+   },
+   "primary_group_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of primary group IDs that are part of this group."
+   },
+   "custom_group_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of custom group IDs that are part of this group."
+   },
+   "user_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of user IDs that are part of this group."
+   },
+   "emails": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of email addresses that are part of this group."
+   },
+   "strict": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Should a nonexistent object referenced by primary_group_ids, custom_group_ids or user_ids argument cause an error? If set to false, all invalid references will be silently discarded."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- custom_group_id - created group ID."
+ },
+ "services/csgroups/custom_group": {
+  "brief": "Get information on a given custom group.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient",
+   "studies"
+  ],
+  "arguments": {
+   "custom_group_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Custom group ID."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "group ID"
+   },
+   "name": {
+    "text": "group name"
+   },
+   "primary_groups": {
+    "secondary": true,
+    "text": "list of dictionaries describing primary groups that were added to this group",
+    "object": "services/prgroups/primary_group"
+   },
+   "custom_groups": {
+    "secondary": true,
+    "text": "list of dictionaries describing custom groups that were added to this group; each dictionary contains primary fields described in this section",
+    "object": "services/csgroups/custom_group"
+   },
+   "users": {
+    "secondary": true,
+    "text": "list of dictionaries describing users that were added to this group",
+    "object": "services/users/user"
+   },
+   "emails": {
+    "secondary": true,
+    "text": "list of individual email addresses added to this group"
+   }
+  }
+ },
+ "services/csgroups/custom_groups": {
+  "brief": "Get information on multiple custom groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient",
+   "studies"
+  ],
+  "arguments": {
+   "custom_group_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of custom group IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of custom_group method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping custom group IDs to dictionaries describing the groups (as returned by custom_group method). If specified group could not be found, null is returned instead of a dictionary."
+ },
+ "services/csgroups/delete": {
+  "brief": "Delete custom groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient",
+   "studies"
+  ],
+  "arguments": {
+   "custom_group_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of custom group IDs."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- matched - a list of custom group IDs which were actually deleted."
+ },
+ "services/csgroups/update": {
+  "brief": "Update a custom group.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient",
+   "studies"
+  ],
+  "arguments": {
+   "custom_group_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Custom group ID."
+   },
+   "name": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Name of the group. No more than 100 characters."
+   },
+   "primary_group_ids": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of primary group IDs that are part of this group."
+   },
+   "custom_group_ids": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of custom group IDs that are part of this group."
+   },
+   "user_ids": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of user IDs that are part of this group."
+   },
+   "emails": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of email addresses that are part of this group."
+   },
+   "strict": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Should a nonexistent object referenced by primary_group_ids, custom_group_ids or user_ids argument cause an error? If set to false, all invalid references will be silently discarded."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/csgroups/user": {
+  "brief": "Get user's custom groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient",
+   "studies"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of custom_group method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of dictionaries describing custom groups (as returned by custom_group method)."
+ }
+}

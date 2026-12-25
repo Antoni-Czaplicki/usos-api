@@ -1,0 +1,146 @@
+{
+ "services/oauth/access_token": {
+  "brief": "Exchange authorized Request Token for an Access Token.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "oauth_verifier": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Consult OAuth documentation for details."
+   }
+  },
+  "fields": {},
+  "returns": "Standard OAuth 1.0a Token response - a string in a form-encoded format:\noauth_token=...&oauth_token_secret=... You must be prepared that there might be more parameters returned in the future (you should ignore them gracefully)."
+ },
+ "services/oauth/authorize": {
+  "brief": "Authorize the Request Token.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "oauth_token": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Consult OAuth documentation for details."
+   },
+   "interactivity": {
+    "required": false,
+    "default": "minimal",
+    "type": null,
+    "text": "Currently, one of the following values:\n- minimal - we will use as little interactivity as we can. We will assume that currently signed-in user is the user which you want to authorize your app. If the user has already authorized your application, he will not be asked to do this again.\n- confirm_user - even if a user is already signed in, we will NOT assume that this is the \"right\" user. Use this if you suspect that your device might be used by multiple users. USOS API will offer the user to sign out and use a different account before he continues.\nPlease note, that USOS API uses external CAS servers for authentication. Each CAS server is maintained by different administrators (unrelated to the USOS API development team). Not all of them are configured to work in a user-friendly way. Hence, the authorization flow may work differently in different USOS API installations (especially when using confirm_user interactivity value)."
+   }
+  },
+  "fields": {},
+  "returns": "Technically, a HTTP 302 Redirect - it will direct user's browser to the apps authorization page.\nWhether with callback_url or with a manual user entry - you will get your oauth_verifier, which allows you to continue the 3-legged authentication dance.\nIf you used callback_url, you should wait for a HTTP GET request, with additional GET parameters appended:\n- oauth_token - the Request Token that has been just authorized,\n- oauth_verifier - the PIN code required to get an Access Token."
+ },
+ "services/oauth/proxy": {
+  "brief": "Make a request with weakened permissions",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "method": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The name of the underlying method you'd like to call. Start with \"services/\"."
+   },
+   "parameters": {
+    "required": false,
+    "default": "{}",
+    "type": null,
+    "text": "JSON-formatted dictionary of paramName-value pairs to be passed as parameters to the underlying method. All values should be unicode strings."
+   },
+   "scopes": {
+    "required": false,
+    "default": "(none)",
+    "type": null,
+    "text": "Pipe-separated list of scopes, or an extra keyword \"all\" to denote the set of all available scopes.\nIt is not an error to include scopes which you do not have access to. We will simply compute a common part (intersection) of your actual scopes and the scopes included here.\nSince scopes are permissions granted by users, you must perform your request in a user context in order for this to work. You must supply either an Access Token or the as_user_id parameter."
+   }
+  },
+  "fields": {},
+  "returns": "We will return whatever response we get from the underlying method.\nNote that currently, in case of an error, there is no simple way for you to determine which method caused the error to be thrown - the proxy method or the underlying method. However, the proxy method returns error responses only in quite obvious cases, so you should be fine."
+ },
+ "services/oauth/request_token": {
+  "brief": "Get a new unauthorized OAuth Request Token.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "oauth_callback": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "An URI which you want a User to be redirected to after a successful Request Token Authorization (see \"authorize\" method). If the client is unable to receive callbacks, the parameter must be set to \"oob\", USOS API will provide a user with a PIN code in this case.\nAlso note, that some URI schemes are not allowed here for security reasons. If you're developing a mobile application and you want to use a custom scheme, then we advise you to use a scheme unique to your application (e.g. your Android package name).\nConsult OAuth documentation for details."
+   },
+   "scopes": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "Pipe-separated list of scope keys. Indicates your application requirements for User's resources access.\nThis is an USOS API specific argument, it is not part of OAuth standard. You should be able to use it along with existing OAuth libraries - just incorporate it into the base Request Token URL.\nSee here for the list of all available scope keys.\nPlease note, that the Access Token you receive in the end of this authorization process, will also allow you access all the scopes which the user has granted your application access in all previous authorization requests."
+   }
+  },
+  "fields": {},
+  "returns": "Standard OAuth 1.0a Token response - a string in a form-encoded format:\noauth_token=...&oauth_token_secret=...&oauth_callback_confirmed=true You must be prepared that there might be more parameters returned in the future (you should ignore them gracefully)."
+ },
+ "services/oauth/revoke_consumer_key": {
+  "brief": "Revoke an existing Consumer Key.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "consumer_key": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Consumer Key. Note: there is no oauth_ prefix."
+   },
+   "consumer_secret": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Consumer Secret."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}. In case of error, expect HTTP 400 response (with the proper message field)."
+ },
+ "services/oauth/revoke_token": {
+  "brief": "Revoke an existing Access Token",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "deauthorize": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "BETA Set this to true if you want not only to revoke the given Access Token, but also revoke all Access Tokens bound to your Consumer Key and all saved authorization data for your Consumer Key.\nPlease note, that the preferred way of deauthorizing apps is refering the user to the USOSapps main page."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}, or a HTTP 400 response in case of error."
+ }
+}

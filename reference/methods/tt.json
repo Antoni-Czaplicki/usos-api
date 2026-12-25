@@ -1,0 +1,425 @@
+{
+ "services/tt/classgroup": {
+  "brief": "Get activities related to single class group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of class group's \"parent\" course unit."
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number of the class."
+   },
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects.\nEach Activity object is a dictionary of fields. There are different types of Activity objects, these are the fields they all have in common:\n- type - type of activity. Currently there are three possible values: classgroup, classgroup2, meeting or exam.\nImportant: more activity types may be introduced in the future. Your application should expect that.\n- start_time - datetime string (\"yyyy-mm-dd hh:mm:ss\" format, local time), indicates the moment in time when the activity starts,\n- end_time - datetime string (\"yyyy-mm-dd hh:mm:ss\" format, local time), indicates the moment in time when the activity ends.\n- name - a LangDict object with a generic name for this activity - use it whenever you don't want to, or don't know how to build your own (i.e. when you receive an unknown activity type).\n- url - a generic URL for this activity OR null, if there is no such URL.\nDepending on type of the activity, some \"extra\" fields become available:\n- If type equals \"classgroup\":\nSuch activity data is derived from some complex data structures describing class groups and their meeting schedules (you may see the derivation path on this diagram). Specific activity dates are determined automatically by taking into account the frequency of classes and days off. Be aware: for classes with frequency \"other\" or \"once\" there is no way do determine a specific date. For such cases all possible days in an academic term will be returned.\nFollowing \"extra\" fields are available:\n- course_id - ID o a course of this class,\n- course_name - a LangDict object with the name of a course,\n- classtype_name - a LangDict object with the name of a class type (example: {\"pl\": \"Wyklad\", \"en\": \"Lecture\"}),\n- lecturer_ids - list of user IDs, these reference the staff members which are the lecturers of this class (warning: for backward compatibility, this will be a list of integers, not strings!),\n- group_number - group number of this class,\n- classgroup_profile_url - URL of a \"profile page\" of this class group (a page users can get more info on this specific class),\n- building_name - a LangDict object with the name of a building, or empty LangDict if unknown,\n- building_id - building ID, or null if unknown,\n- room_number - number of the room (e.x. \"203B\"), or empty string if unknown,\n- room_id - room ID, or null if unknown\n- unit_id - ID of a course unit.\n- classtype_id - ID of a \"class type\" entity.\n- cgwm_id - ID of a \"class group weekly meeting\" entity.\n- frequency - string, a \"frequency code\", indicates frequency of classes. Possible values include: every_fortnight, every_fortnight_odd, every_fortnight_even, every_month, every_week, every_working_day, every_weekend, every_day, other, once (other codes may be added in future, be prepared for this!). USOS API uses this frequency to determine specific activity dates. Despite that it is a good practice to inform users of classes frequency. For some types of frequency (ex. other, once) it is not possible to determine a specific date (see method description).\n- If type equals \"classgroup2\":\nThis type looks almost like \"classgroup\", but the data is collected by other means (diagram). Activities of this type are confirmed meetings (unlike \"classgroup\" activities, they are NOT automatically generated).\nFollowing \"extra\" fields are available:\n- all extra fields mentioned in the \"classgroup\" section except the frequency field,\n- sm_id - ID of a \"single meeting\" entity.\n- If type equals \"meeting\":\nThis type of activity is not related to any specific class group, but some other methods (like the room method) may include it in the result.\nFollowing \"extra\" fields are available:\n- related_user_ids - list of IDs of users (most probably, staff members) which are the best estimation of who can be contacted in regard of this activity.\n- If type equals \"exam\":\nThis type of activity is related to course exams. Related data may be retrieved using module services/exams.\nFollowing \"extra\" fields are available:\n- course_id - ID o a course of this class,\n- course_name - a LangDict object with the name of a course,\n- group_number - group number of this exam,\n- slot_number - if student is registered to particular slot, its number is returned, or null in any other case\n- building_id - building ID, or null if unknown,\n- building_name - a LangDict object with the name of a building, or empty LangDict if unknown,\n- room_number - number of the room (e.x. \"203B\"), or empty string if unknown,\n- room_id - room ID, or null if unknown\nPlease note, that you may receive more fields than you specified. Still, you may not expect to receive fields you did not specify."
+ },
+ "services/tt/classgroup_dates": {
+  "brief": "Get dates of all activities related to a class group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of class group's \"parent\" course unit."
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number of the class."
+   }
+  },
+  "fields": {},
+  "returns": "A list of strings. Each string is a date in the \"YYYY-MM-DD\" format."
+ },
+ "services/tt/classgroup_dates2": {
+  "brief": "Get all activities related to a class group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of class group's \"parent\" course unit."
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number of the class."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/classgroups": {
+  "brief": "Get activities related to given class groups.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "classgroup_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of class group IDs. Since there's no such thing as a class group ID (each class group is identified by two columns, not one!), we have to develop one for the purpose of this argument. Class group ID is \"unit_id|group_number\", where unit_id and group_number are keys which identify the class group (you'll get something like \"unit|group|unit|group|...\" etc.)."
+   },
+   "partial": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "If set to true, response will be wrapped with PartialResponse object. This will allow invalid references to be treated as warnings, instead of errors."
+   },
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/course_edition": {
+  "brief": "Get all activities related to a specified course edition.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the course."
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the term during which the course edition is run."
+   },
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/course_editions": {
+  "brief": "Get all activities related to specified course editions.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "course_edition_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of course edition IDs. Since there's no such thing as a course edition ID (each course edition is identified by two columns, not one!), we have to develop one for this purpose. Course Edition ID is \"course_id|term_id\", where course_id and term_id are keys which identify the course_edition (you'll get something like \"course|term|course|term|...\" etc.)."
+   },
+   "partial": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "If set to true, response will be wrapped with PartialResponse object. This will allow invalid references to be treated as warnings, instead of errors."
+   },
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/room": {
+  "brief": "Get activities for a given room.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "room_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the room."
+   },
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/staff": {
+  "brief": "Get public staff member's activities.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of a staff member. Required, if you don't sign your request with a proper Access Token."
+   },
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/student": {
+  "brief": "Get activities related to user's studies.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ },
+ "services/tt/upcoming_ical": {
+  "brief": "Get iCalendar file with the user's upcoming events",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the user. (If you use an Access Token, then it has to match this user.)"
+   },
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Preferred language of the calendar and its entries. This should be either pl or en."
+   },
+   "key": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Optional secret key generated for this user. Use the upcoming_share method to retrieve it.\nIf key is provided, then no other authentication is required. If you have the key, then you may access this method anonymously."
+   }
+  },
+  "fields": {},
+  "returns": "HTTP 200 response with the iCalendar file."
+ },
+ "services/tt/upcoming_share": {
+  "brief": "Get the webcal feed of the user's upcoming events",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Preferred language of the calendar and its entries. This should be either pl or en."
+   }
+  },
+  "fields": {
+   "webcal_url": {
+    "text": "an URI with the webcal scheme"
+   }
+  }
+ },
+ "services/tt/user": {
+  "brief": "Get all activities related to the user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "start": {
+    "required": false,
+    "default": "today",
+    "type": null,
+    "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
+   },
+   "fields": {
+    "required": false,
+    "default": "start_time|end_time|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A list of Activity objects, as in the classgroup method."
+ }
+}

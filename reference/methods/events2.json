@@ -1,0 +1,781 @@
+{
+ "services/events2/add_recipient": {
+  "brief": "Add user to recipients list",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "events"
+  ],
+  "arguments": {
+   "statement_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a statement"
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a user"
+   }
+  },
+  "fields": {},
+  "returns": "List of recipients"
+ },
+ "services/events2/delete_recipient": {
+  "brief": "Delete user from recipients list",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "events"
+  ],
+  "arguments": {
+   "statement_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a statement"
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a user"
+   }
+  },
+  "fields": {},
+  "returns": "List of recipients"
+ },
+ "services/events2/delete_statement": {
+  "brief": "Delete statement",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Statement id"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/distribution_channel": {
+  "brief": "Get information about distribution channel",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of channel"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Unique ID of distribution channel"
+   },
+   "event_type": {
+    "text": "Event type that channel is assigned to",
+    "object": "services/events2/event_type"
+   },
+   "name": {
+    "text": "Name of event type"
+   }
+  }
+ },
+ "services/events2/event_channel": {
+  "brief": "get information about assignment channel to event type",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "event_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of event type"
+   },
+   "channel_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of channel"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|channel|event_type|is_enabled|is_mandatory|send_by_default|user_preferences",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of event channel"
+   },
+   "channel": {
+    "text": "Assigned channel",
+    "object": "services/events2/distribution_channel"
+   },
+   "event_type": {
+    "text": "Assigned event type",
+    "object": "services/events2/event_type"
+   },
+   "is_enabled": {
+    "text": "True if sending of this kind of events is enabled"
+   },
+   "is_mandatory": {
+    "text": "If true, student cannot disable receiving events of this type"
+   },
+   "send_by_default": {
+    "text": "If true, user that will receive this kind of events by default"
+   },
+   "user_preferences": {
+    "text": "User preferences related to event_channel",
+    "object": "services/events2/event_preference"
+   }
+  }
+ },
+ "services/events2/event_channel_preference": {
+  "brief": "Get user prefetences for given event type channel",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "events"
+  ],
+  "arguments": {
+   "event_channel_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of event channel"
+   }
+  },
+  "fields": {
+   "is_enabled": {
+    "text": "true if channell is enabled for user"
+   },
+   "schedule": {
+    "text": "Chosen schedule for event"
+   }
+  }
+ },
+ "services/events2/event_preference": {
+  "brief": "get single user preference object",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "events"
+  ],
+  "arguments": {
+   "event_channel_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Event type schedule id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|schedule|is_enabled|event_channel",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of an object"
+   },
+   "schedule": {
+    "text": "Schedule",
+    "object": "services/events2/event_type_schedule"
+   },
+   "is_enabled": {
+    "text": "boolean"
+   },
+   "event_channel": {
+    "secondary": true,
+    "text": "Event channel",
+    "object": "services/events2/event_channel"
+   }
+  }
+ },
+ "services/events2/event_type": {
+  "brief": "Get information about event type",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an event"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|description|is_enabled|is_mandatory|send_by_default",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Unique ID of event type"
+   },
+   "name": {
+    "text": "Name of event type"
+   },
+   "description": {
+    "text": "Description of event type"
+   },
+   "is_enabled": {
+    "text": "True if sending of this kind of events is enabled"
+   },
+   "is_mandatory": {
+    "text": "If true, student cannot disable receiving events of this type"
+   },
+   "send_by_default": {
+    "text": "If true, user that will receive this kind of events by default"
+   },
+   "default_message": {
+    "text": "If defined this message will be used as default"
+   },
+   "channels": {
+    "secondary": true,
+    "text": "List of related channels",
+    "object": "services/events2/event_channel"
+   },
+   "schedules": {
+    "secondary": true,
+    "text": "Schedules related to channells",
+    "object": "services/events2/event_type_schedule"
+   }
+  }
+ },
+ "services/events2/event_type_schedule": {
+  "brief": "get event type schedule details",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "event_type_schedule_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Event type schedule id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|schedule|is_enabled",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of an object"
+   },
+   "schedule": {
+    "text": "Schedule",
+    "object": "services/events2/notifications_schedule"
+   },
+   "is_enabled": {
+    "text": "boolean"
+   }
+  }
+ },
+ "services/events2/event_types_index": {
+  "brief": "Get all events types",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|description|is_enabled|is_mandatory|send_by_default",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of event_type method."
+   }
+  },
+  "fields": {},
+  "returns": "List of all available types"
+ },
+ "services/events2/generate_one_time_code": {
+  "brief": "Generate and send one time code to user",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "Unique token used to verification of generated code"
+ },
+ "services/events2/generate_one_time_code2": {
+  "brief": "Generate and send one time code to user",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "Dictionary of fields: id, message"
+ },
+ "services/events2/latest_notifications": {
+  "brief": "Get user's notifications",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "events"
+  ],
+  "arguments": {},
+  "fields": {},
+  "returns": "List of objects"
+ },
+ "services/events2/notification_channels_index": {
+  "brief": "List of all notifiaction channels",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of event channel"
+   },
+   "name": {
+    "text": "Langdict object"
+   },
+   "description": {
+    "text": "Langdict object"
+   }
+  }
+ },
+ "services/events2/notifications_schedule": {
+  "brief": "Get notifications sending schedule details",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "schedule_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of schedule"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|days",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "id of schedule"
+   },
+   "name": {
+    "text": "langdict with short description of schedule"
+   },
+   "days": {
+    "text": "notifications of given type will be send once per given number of days"
+   }
+  }
+ },
+ "services/events2/notifications_schedule_index": {
+  "brief": "Get all available schedules",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|days",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of notifications_schedule method."
+   }
+  },
+  "fields": {},
+  "returns": "List of all available schedules"
+ },
+ "services/events2/personalized_statements": {
+  "brief": "Filter statements",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|primary_group|title|content|is_calendar|location|start|end|send_after|sent_at|is_personal|statement_type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement method."
+   }
+  },
+  "fields": {},
+  "returns": "List of filtered statements"
+ },
+ "services/events2/search_statements": {
+  "brief": "Filter statements",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "start": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Return statements that ends after that date"
+   },
+   "end": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Return statements that starts before that date"
+   },
+   "for_user": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Return only statements addressed to access token issuer"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|primary_group|title|content|is_calendar|location|start|end|send_after|sent_at|is_personal|statement_type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement method."
+   }
+  },
+  "fields": {},
+  "returns": "List of filtered statements"
+ },
+ "services/events2/send_notification": {
+  "brief": "Send custom notification to selected user",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "message_pl": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message in polish language that will be displayed to a user"
+   },
+   "user_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "User who will be notified"
+   },
+   "user_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of users who will be notified. Note that parameters user_id and users_ids cannot be used thogether"
+   },
+   "message_en": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Message in english language that will be displayed to a user"
+   },
+   "event_type_id": {
+    "required": false,
+    "default": "custom",
+    "type": null,
+    "text": "Event type of notification to send"
+   },
+   "send_after": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Datetime string - if used, notification will be delayed to selected time"
+   },
+   "data": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "JSON object with data that will be send in notification"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/statement": {
+  "brief": "Get statement",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a statement"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|primary_group|title|content|is_calendar|location|start|end|send_after|sent_at|is_personal|statement_type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a statement"
+   },
+   "primary_group": {
+    "text": "Group of users that statement is addressed to",
+    "object": "services/prgroups/primary_group"
+   },
+   "title": {
+    "text": "Langdict object"
+   },
+   "content": {
+    "text": "Langdict object"
+   },
+   "is_calendar": {
+    "text": "True if statement should be displayed in calendar"
+   },
+   "location": {
+    "text": "Dict of following values: city, address, geo_lat, geo_long"
+   },
+   "start": {
+    "text": "Datetime with start"
+   },
+   "end": {
+    "text": "Datetime with end"
+   },
+   "send_after": {
+    "text": "Date of publication"
+   },
+   "sent_at": {
+    "text": "Date of publication"
+   },
+   "is_personal": {
+    "text": "true if statement is personalized statement"
+   },
+   "statement_type": {
+    "text": "one of following values: news, statement"
+   },
+   "recipients": {
+    "text": "List of recipients",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/events2/update_event_channel": {
+  "brief": "Update event channel for selected event type",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "body": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Object is accepted as POST body"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/update_event_schedule": {
+  "brief": "update event type schedule",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "body": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Object is accepted as POST body"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/update_event_type": {
+  "brief": "Get information about event type",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "body": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Object is accepted as POST body"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/update_statement": {
+  "brief": "Update or insert statement",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "body": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Object is accepted as POST body"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/update_user_preference": {
+  "brief": "Update user preference object",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "body": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Object is accepted as POST body"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/events2/user_preferences": {
+  "brief": "Get user preferences",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "events"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|schedule|is_enabled",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of event_preference method."
+   }
+  },
+  "fields": {},
+  "returns": "all user preferences"
+ },
+ "services/events2/validate_one_time_code": {
+  "brief": "Generate and send one time code to user",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a code"
+   },
+   "code": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "code to be validated"
+   }
+  },
+  "fields": {},
+  "returns": "empty dict on success"
+ }
+}

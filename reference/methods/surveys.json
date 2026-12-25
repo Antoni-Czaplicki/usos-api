@@ -1,0 +1,405 @@
+{
+ "services/surveys/fill_out": {
+  "brief": "Post a survey result in the name of a user.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/surveys/fill_out2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "surveys_filling"
+  ],
+  "arguments": {
+   "survey_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the survey."
+   },
+   "answers": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A JSON-formatted object, mapping question IDs to their answers: {\"question1_id\": \"possible_answer_id\", \"question2_id\": \"possible_answer_id\"}.\nNote, that all values of this objects are strings (because the IDs of possible answers are strings)."
+   },
+   "comment": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "An optional comment to be submitted along the answer."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/surveys/fill_out2": {
+  "brief": "Post a survey result in the name of a user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "surveys_filling"
+  ],
+  "arguments": {
+   "survey_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the survey."
+   },
+   "answers": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A JSON-formatted object, mapping question IDs to their answers:\n{\"question1_id\": {\"answers\": [\"possible_answer1_id\", \"possible_answer2_id\", ...], \"comment\": \"comment or null\"}, \"question2_id\": ...} Note, that all values of this objects are strings (because the IDs of possible answers are strings). If comment should be left empty or the question does not allow comments, null has be passed in comment field."
+   },
+   "comment": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "An optional comment to be submitted along the answer. Note that this parameter has to be null if the survey does not allow final comment."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/surveys/survey": {
+  "brief": "Get a single survey.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/views/survey2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "survey_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the survey.\nYou may notice that this ID is constructed from a set of survey attributes, but you should not construct it by yourself, as its structure is subject to change. Use dedicated methods (eg. surveys_to_fill) to obtain proper survey IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id of the survey"
+   },
+   "survey_type": {
+    "text": "string, type of the survey\nThis will be one of the two values: \"course\" or \"general\". See module's introduction for details on differences between those two!"
+   },
+   "name": {
+    "text": "LangDict object, name of the survey\nThis is supposed to be displayed as the \"header\" of this survey. The contents are plaint-text, they cannot contain HTML. Clients SHOULD escape HTML control characters before embedding this title on a web page"
+   },
+   "headline_html": {
+    "text": "string, additional HTML headline for this survey\nThis is supposed to be displayed below the survey name. It contains a short description of the survey. It MAY contain user-provided HTML, so client developers SHOULD expect anything here (including XSS vectors)"
+   },
+   "start_date": {
+    "text": "datetime string or null\nThis indicates the time when collecting the answers starts. It MAY be null, in which case this time is in the past, but its exact value is unknown"
+   },
+   "end_date": {
+    "text": "datetime string or null\nThis indicates the time when collecting the answers ends. It MAY be null, in which case this time is in the future, but its exact value is unknown"
+   },
+   "can_i_fill_out": {
+    "text": "Can I fill out this survey?\nTrue, if the requesting user is entitled to fill out this survey. Note, that once the user has filled it out, he is no longer entitled to fill it out"
+   },
+   "did_i_fill_out": {
+    "text": "Did I already fill out this survey?\nTrue, if requesting user already filled out this survey, false otherwise"
+   },
+   "group": {
+    "text": "A group the survey refers to (null for general surveys)",
+    "object": "services/groups/group"
+   },
+   "groups_conducted": {
+    "text": "List of groups\nIf the method is invoked by a lecturer being evaluated by this survey, then this field will contain a list of groups conducted by this lecturer (and which also being surveyed). If this is a general survey, then this list will always be empty",
+    "object": "services/groups/group"
+   },
+   "lecturer": {
+    "text": "Lecturer being evaluated by this survey, or null in case of general surveys",
+    "object": "services/users/user"
+   },
+   "faculty": {
+    "text": "Faculty that defined the survey\nYou can use primary subfields from the services/fac/faculty method"
+   },
+   "programme": {
+    "text": "The programme which the survey refers to, or null for course surveys or general surveys that are not carried out in context of a specific programme",
+    "object": "services/progs/programme"
+   },
+   "filled_out_count": {
+    "text": "integer or null\nIf the requesting user has access to survey results (see can_i_view_results field), then this field will contain the number of times this survey has been filled out. Otherwise, it will contain null"
+   },
+   "entitled_count": {
+    "text": "integer or null\nIf the requesting user has access to survey results (see can_i_view_results field), then this field will contain a total number of users entitled to fill out this survey. Note, that this number is NOT decremented after a user fills out the survey.\nOtherwise, it will contain null"
+   },
+   "can_i_view_results": {
+    "text": "boolean, indicates if the requesting user is entitled to view results of this survey\nCurrently, survey results consist of the number of entitled users (entitled_count), and number of students who filled out the survey (filled_out_count), but more fields may come in the future"
+   },
+   "why_cant_i_view_results": {
+    "text": "LangDict object or null\nIf can_i_view_results is false, then this will contain a LangDict object with an explanation why the requesting user can't see results of this survey"
+   },
+   "questions": {
+    "text": "List of survey questions\nThis list is ordered and it has a tree-like structure. Every question on this list is an object of the following structure:\n- id - string, an ID of the question,\n- number - string, a chapter-like label to be used for question numbering.\nThese values are not supplied by users, they are instead dynamically generated by USOS API. They will always come in form of \"N.N.N\", where each N is an integer, and the number of dots is equal to the value of level field (e.g. \"1\" or \"1.2\").\n- level - integer, a 0-based level/indent of the question (for example, in case of \"1.2\" number, this will be 1),\nClients may assume that these levels will be consistent, and that they will describe a tree (in a DFS-order). The level of first question will always be zero (note, that other entries also MAY have the zero level).\n- display_text_html - string, the content of the question. It may contain any content, including user-provided HTML, so your application should consider this data unsafe (e.g. prone to XSS attacks),\n- possible_answers - a list of objects, each describing an answer.\nEach answer will have the following structure:\n- id - string, an ID of a possible answer,\n- display_text_html - string, content of the answer. It may contain any content, including user-provided HTML, so your application should consider this data unsafe (e.g. prone to XSS attacks)"
+   }
+  }
+ },
+ "services/surveys/survey2": {
+  "brief": "Get a single survey.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "survey_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the survey.\nYou may notice that this ID is constructed from a set of survey attributes, but you should not construct it by yourself, as its structure is subject to change. Use dedicated methods (eg. surveys_to_fill) to obtain proper survey IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id of the survey"
+   },
+   "survey_type": {
+    "text": "string, type of the survey\nThis will be one of the two values: \"course\" or \"general\". See module's introduction for details on differences between those two!"
+   },
+   "name": {
+    "text": "LangDict object, name of the survey\nThis is supposed to be displayed as the \"header\" of this survey. The contents are plaint-text, they cannot contain HTML. Clients SHOULD escape HTML control characters before embedding this title on a web page"
+   },
+   "headline_html": {
+    "text": "string, additional HTML headline for this survey\nThis is supposed to be displayed below the survey name. It contains a short description of the survey. It MAY contain user-provided HTML, so client developers SHOULD expect anything here (including XSS vectors)"
+   },
+   "start_date": {
+    "text": "datetime string or null\nThis indicates the time when collecting the answers starts. It MAY be null, in which case this time is in the past, but its exact value is unknown"
+   },
+   "end_date": {
+    "text": "datetime string or null\nThis indicates the time when collecting the answers ends. It MAY be null, in which case this time is in the future, but its exact value is unknown"
+   },
+   "can_i_fill_out": {
+    "text": "Can I fill out this survey?\nTrue, if the requesting user is entitled to fill out this survey. Note, that once the user has filled it out, he is no longer entitled to fill it out"
+   },
+   "did_i_fill_out": {
+    "text": "Did I already fill out this survey?\nTrue, if requesting user already filled out this survey, false otherwise"
+   },
+   "group": {
+    "text": "A group the survey refers to (null for general surveys)",
+    "object": "services/groups/group"
+   },
+   "groups_conducted": {
+    "text": "List of groups\nIf the method is invoked by a lecturer being evaluated by this survey, then this field will contain a list of groups conducted by this lecturer (and which also being surveyed). If this is a general survey, then this list will always be empty",
+    "object": "services/groups/group"
+   },
+   "lecturer": {
+    "text": "Lecturer being evaluated by this survey, or null in case of general surveys",
+    "object": "services/users/user"
+   },
+   "faculty": {
+    "text": "Faculty that defined the survey\nYou can use primary subfields from the services/fac/faculty method"
+   },
+   "programme": {
+    "text": "The programme which the survey refers to, or null for course surveys or general surveys that are not carried out in context of a specific programme",
+    "object": "services/progs/programme"
+   },
+   "filled_out_count": {
+    "text": "integer or null\nIf the requesting user has access to survey results (see can_i_view_results field), then this field will contain the number of times this survey has been filled out. Otherwise, it will contain null"
+   },
+   "entitled_count": {
+    "text": "integer or null\nIf the requesting user has access to survey results (see can_i_view_results field), then this field will contain a total number of users entitled to fill out this survey. Note, that this number is NOT decremented after a user fills out the survey.\nOtherwise, it will contain null"
+   },
+   "can_i_view_results": {
+    "text": "boolean, indicates if the requesting user is entitled to view results of this survey\nCurrently, survey results consist of the number of entitled users (entitled_count), and number of students who filled out the survey (filled_out_count), but more fields may come in the future"
+   },
+   "why_cant_i_view_results": {
+    "text": "LangDict object or null\nIf can_i_view_results is false, then this will contain a LangDict object with an explanation why the requesting user can't see results of this survey"
+   },
+   "questions": {
+    "text": "List of survey questions\nThis list is ordered and it has a tree-like structure. Every question on this list is an object of the following structure:\n- id - string, an ID of the question,\n- number - string, a chapter-like label to be used for question numbering.\nThese values are not supplied by users, they are instead dynamically generated by USOS API. They will always come in form of \"N.N.N\", where each N is an integer, and the number of dots is equal to the value of level field (e.g. \"1\" or \"1.2\").\n- level - integer, a 0-based level/indent of the question (for example, in case of \"1.2\" number, this will be 1),\nClients may assume that these levels will be consistent, and that they will describe a tree (in a DFS-order). The level of first question will always be zero (note, that other entries also MAY have the zero level).\n- display_text_html - string, the content of the question. It may contain any content, including user-provided HTML, so your application should consider this data unsafe (e.g. prone to XSS attacks),\n- possible_answers - a list of objects, each describing an answer.\nEach answer will have the following structure:\n- id - string, an ID of a possible answer,\n- display_text_html - string, content of the answer. It may contain any content, including user-provided HTML, so your application should consider this data unsafe (e.g. prone to XSS attacks),\n- allow_comment - boolean, indicates if a text comment can be passed in answer to the question,\n- comment_length - integer or null, maximum length of a text comment in answer to the question or null if the text comment cannot be passed in answer"
+   },
+   "has_final_comment": {
+    "text": "Can I add final comment to survey?\nTrue if the survey allows to put final comment, false otherwise"
+   }
+  }
+ },
+ "services/surveys/surveys": {
+  "brief": "Get surveys.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/surveys/surveys2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "survey_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of survey IDs, as described in survey method."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your survey_ids to survey objects, as defined in the survey method."
+ },
+ "services/surveys/surveys2": {
+  "brief": "Get surveys.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "survey_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of survey IDs, as described in survey2 method."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey2 method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your survey_ids to survey objects, as defined in the survey2 method."
+ },
+ "services/surveys/surveys_about_me": {
+  "brief": "Retrieve all surveys \"about\" the caller.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/surveys/surveys_about_me2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "surveys_reports"
+  ],
+  "arguments": {
+   "term_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of academic term IDs. If given, then the results will be narrowed down to only such course surveys which refer to course units of specified term_ids."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey method."
+   }
+  },
+  "fields": {},
+  "returns": "List of survey objects, as defined in the survey method."
+ },
+ "services/surveys/surveys_about_me2": {
+  "brief": "Retrieve all surveys \"about\" the caller.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "surveys_reports"
+  ],
+  "arguments": {
+   "term_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of academic term IDs. If given, then the results will be narrowed down to only such course surveys which refer to course units of specified term_ids."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey2 method."
+   }
+  },
+  "fields": {},
+  "returns": "List of survey objects, as defined in the survey2 method."
+ },
+ "services/surveys/surveys_to_fill": {
+  "brief": "Get the list of surveys waiting to be filled out by the user.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/surveys/surveys_to_fill2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "surveys_filling"
+  ],
+  "arguments": {
+   "include_filled_out": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean. \"true\" if already filled out surveys should be included in results"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey method."
+   }
+  },
+  "fields": {},
+  "returns": "List of survey objects, as defined in the survey method."
+ },
+ "services/surveys/surveys_to_fill2": {
+  "brief": "Get the list of surveys waiting to be filled out by the user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "surveys_filling"
+  ],
+  "arguments": {
+   "include_filled_out": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean. \"true\" if already filled out surveys should be included in results"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|survey_type|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey2 method."
+   }
+  },
+  "fields": {},
+  "returns": "List of survey objects, as defined in the survey2 method."
+ }
+}

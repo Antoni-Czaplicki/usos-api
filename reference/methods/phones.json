@@ -1,0 +1,163 @@
+{
+ "services/phones/phone_number": {
+  "brief": "Get phone number details",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "phone_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of a phone in database"
+   },
+   "fields": {
+    "required": false,
+    "default": "number|comment",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "number": {
+    "text": "a string with the phone number, exactly as it is stored in the database\nPlease note, that it may contain spaces, dashes, parentheses and various other special characters, and sometimes even notes with complex utf-8 characters! This field is not guaranteed to contain a valid phone number (although it should!)"
+   },
+   "comment": {
+    "text": "a LangDict object, optional comment"
+   },
+   "phone_type": {
+    "text": "phone type of selected phone number",
+    "object": "services/phones/phone_type"
+   }
+  }
+ },
+ "services/phones/phone_type": {
+  "brief": "get phone type",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of a type"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Short code of a phone type"
+   },
+   "description": {
+    "text": "Description of phone type"
+   }
+  }
+ },
+ "services/phones/replace": {
+  "brief": "Replace all phone numbers bound to the given entity.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "data": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "JSON-encoded list with the descriptions of all the numbers to be saved.\nThe format of this list is very similar to the one described in the select method. Each entry on the list must be a dictionary, and:\n- It must contain the number and comment fields, as described in the select method. Please note, that currently only the Polish part of the comment's LangDict is stored (entries in other languages will be ignored).\n- It may contain the type_id field. If not given, then the value will be guessed (the guess is not guaranteed to be accurate). Also note, that type_id might be deprecated some time in the future - after this time its value will be silently ignored.\nNote, that there might be some additional and undocumented restrictions. For example, some special characters could not be accepted in the number field, or the length of the comment could not exceed certain length. If the provided data fails these restrictions, then the error response will contain an appropriate message for the user."
+   },
+   "fac_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The ID of the faculty the numbers of which you want to edit."
+   },
+   "user_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The ID of the user the numbers of which you want to edit.\nNote, that you can edit only personal phone numbers using this method. If you are looking for a way to edit official, work-related phone numbers of the staff members, then you should use the services/users/change method."
+   },
+   "building_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The ID of the building the numbers of which you want to edit."
+   },
+   "dorm_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The ID of the dormitory the numbers of which you want to edit."
+   }
+  },
+  "fields": {},
+  "returns": "In case of success, HTTP 200 response with the {\"success\": true} content will be returned.\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/phones/select": {
+  "brief": "Get the phone numbers bound to the given entities.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "number|comment",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "fac_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of faculty IDs."
+   },
+   "user_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of user IDs. Note, that this method will return only personal phone numbers of these users. If you are looking for offical, work-related phone numbers of staff members, then you should use the phone_numbers field of the services/users/user method."
+   },
+   "building_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of building IDs."
+   },
+   "dorm_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "List of dormitory IDs."
+   }
+  },
+  "fields": {
+   "number": {
+    "text": "a string with the phone number, exactly as it is stored in the database\nPlease note, that it may contain spaces, dashes, parentheses and various other special characters, and sometimes even notes with complex utf-8 characters! This field is not guaranteed to contain a valid phone number (although it should!)"
+   },
+   "comment": {
+    "text": "a LangDict object, optional comment"
+   },
+   "type_id": {
+    "text": "string with a \"phone type code\"\nThis used to indicate the type of the phone number (e.g. \"STA\" for landline, \"KOM\" for mobile, \"FAX\" for fax), but it is quite obsolete nowadays (and purposefully underdocumented). Our advice is not to use this field"
+   }
+  }
+ }
+}

@@ -1,0 +1,880 @@
+{
+ "services/users/change": {
+  "brief": "Change user data.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The ID of the user whose data is to be updated. Required if you don't use an Access Token."
+   },
+   "email": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "If given, then user's email address will be replaced with the given value.\nAdministrative Consumer Key required."
+   },
+   "alt_email": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "If given, then user's alternative email address will be replaced with the given value.\nScope required: edit_user_attrs."
+   },
+   "homepage_url": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "If given, then user's homepage URL will be replaced with the given value.\nAdministrative Consumer Key required."
+   },
+   "phone_numbers": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Pipe-separated list of strings. If given, then user's official phone numbers will be replaced with the given values. Note, that currently only staff members are allowed to have phone numbers, and no more than two of them. This may change in future.\nAdministrative Consumer Key required."
+   },
+   "mobile_numbers": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Pipe-separated list of strings. If given, then user's mobile phone numbers will be replaced with the given values. This may change in future.\nAdministrative Consumer Key required."
+   },
+   "room_id": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "ID of a room. If given, then the user's current office room will be replaced with the given one. Note, that only staff members are allowed to have an office room.\nAdministrative Consumer Key required."
+   },
+   "revenue_office_id": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "ID of revenue office. If given, then user's revenue office ID will be replaced with the given one.\nAdministrative Consumer Key required."
+   }
+  },
+  "fields": {},
+  "returns": "If all changes succeed, {\"success\": true} will be returned.\nIf any of the changes fail, then none of them will be saved, and you will receive HTTP 400 error with detailed error message. This error message is given in plaintext string - readable to humans, but not to machines. Contact us if you need enhanced error handling in your application (e.g. error codes, or list of invalid fields).\nThe error response may (but doesn't have to) contain the user_messages field (especially if you're changing the fields editable by non-administrative consumers)."
+ },
+ "services/users/employment_functions": {
+  "brief": "Get information on employment functions of a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "fields": {
+    "required": false,
+    "default": "function|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "include_past": {
+    "required": false,
+    "default": "auto",
+    "type": null,
+    "text": "One of the following values:\n- false - only current employments will be returned.\n- true - try to return both current, and past employments. Currently only administrative requests and the user himself can access his past employments. If you don't have proper permissions, then only the current employments will be returned.\n- auto - for backward compatibility, you should avoid using this; if auto if provided, then the value of include_past will be determined automatically with the following algorithm:\nIf an Access Token is given and the issuer of this token equals to user_id then true. If method is called with an Administrative Request then true. Else - false."
+   }
+  },
+  "fields": {
+   "function": {
+    "text": "LangDict object with the name of a employment function"
+   },
+   "faculty": {
+    "text": "faculty (id and name fields only) related to the user and this function"
+   },
+   "is_official": {
+    "text": "boolean, true if the function is \"official\"\nOfficial functions can be promoted, e.g. displayed next to the user's name. Unofficial functions usually should not be displayed, as they are often internal, and would be vague for most viewers"
+   }
+  }
+ },
+ "services/users/employment_group": {
+  "brief": "Get information on employment group",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a group"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|university_teachers",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a group"
+   },
+   "name": {
+    "text": "Langdict object - name of a group"
+   },
+   "university_teachers": {
+    "text": "Boolean - true if this is group of teachers"
+   }
+  }
+ },
+ "services/users/employment_groups_index": {
+  "brief": "Get information on employment group",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|university_teachers",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of employment_group method."
+   }
+  },
+  "fields": {},
+  "returns": "List of all existing employment groups, as defined in employment_group."
+ },
+ "services/users/employment_positions": {
+  "brief": "Get information on employment positions of a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "include_past": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "By default past employments are omnited. To disable this behaviout setset parameter to true. Note that only administrative consumersare allowed to do this."
+   },
+   "fields": {
+    "required": false,
+    "default": "position|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "position": {
+    "text": "Employee's position",
+    "object": "services/users/position"
+   },
+   "faculty": {
+    "text": "A dictionary with the id and name (LangDict) of the faculty"
+   }
+  }
+ },
+ "services/users/pesel": {
+  "brief": "Get information on a user given by PESEL number.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "pesel": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pesel number. Must be an exact match."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that contains a user description, as defined in the user method."
+ },
+ "services/users/photo": {
+  "brief": "Get user's photo.",
+  "beta": false,
+  "deprecated": {
+   "by": null
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "photo"
+  ],
+  "arguments": {},
+  "fields": {},
+  "returns": "Photo of the user who authorized the Access Token.\n- If everything is OK, you will receive binary stream in a JPEG format.\n- If something is wrong (i.e. user has no photo), you will get a HTTP 400 error message.\nNote, that you may also check if the photo exists, with has_photo field of the user method."
+ },
+ "services/users/position": {
+  "brief": "Description of employee position",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a position"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a position"
+   },
+   "name": {
+    "text": "name of a position"
+   },
+   "employment_group": {
+    "text": "Employment group that position belongs to",
+    "object": "services/users/employment_group"
+   }
+  }
+ },
+ "services/users/search": {
+  "brief": "Search among all users.",
+  "beta": false,
+  "deprecated": {
+   "by": "services/users/search2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of matching users. The length of this list is limited to num items. You can access further results by specifing the start argument\nEach item on this list is a dictionary of the following structure:\n- user_id - ID of a user,\n- match - user's name, with matching fragments highlighted with HTML <b> tag. For example, is you searched for \"kowal\", then match might be \"Jan <b>Kowal</b>ski\",\n- active_student_programmes - only active student's programmes, same format as in the services/progs/student method,\n- active_employment_functions - only active employment functions, same format as in the employment_functions method"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   }
+  }
+ },
+ "services/users/search2": {
+  "brief": "Search for users.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
+   },
+   "fields": {
+    "required": false,
+    "default": "items|next_page",
+    "type": null,
+    "text": "Or, more precisely: items[user[id]|match]|next_page\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "query": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it. For example, we may choose to find a student by his/her student number, or email address etc. Also, even more similar features may be added in time. However, these extra searching features are currently not documented and are not guaranteed to work in the future."
+   },
+   "among": {
+    "required": false,
+    "default": "all",
+    "type": null,
+    "text": "Pipe-separated list of \"primary user classes\" among which to search. If you provide more than one then the results will include users which fall into at least one of the given classes. (So, this method allows you to \"OR\" these conditions, but not \"AND\" them.)\nAllowed class codes include:\n- all - all the users;\n- students - users which are - or once have been - students. This includes ex-students and graduates;\n- current_students - users which currently are students. A \"current student\" is one that is currently studying in at at least one study programme;\n- staff - users which are - or once have been - staff members. This includes all staff members in the USOS database, employed presently or in the past,\n- current_staff - users which currently are staff members. This does not include staff members employed in the past,\n- current_teachers - staff members which are currently teaching."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that no more than 100 items can ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- user - a user object, as described in the user method.\n- match - user's name, with matching fragments highlighted with HTML <b> tag. For example, is you searched for \"kowal\", then match might be \"Jan <b>Kowal</b>ski\".\nPlease note, that the match may contain other data except the user's name! For example, if you provide a student number in your query, then the match may also include this student number, etc"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   }
+  }
+ },
+ "services/users/search_by_email": {
+  "brief": "Search for users with a given email address.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "email": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Email address. Must be an exact match (case insensitive)."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
+   }
+  },
+  "fields": {},
+  "returns": "List of dictionaries. Each dictionary contains a user description, as defined in the user method."
+ },
+ "services/users/search_current_students": {
+  "brief": "Search among current students.",
+  "beta": false,
+  "deprecated": {
+   "by": null
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {},
+  "returns": "Same format as in the search method."
+ },
+ "services/users/search_current_teachers": {
+  "brief": "Search among current teachers.",
+  "beta": false,
+  "deprecated": {
+   "by": null
+  },
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {},
+  "returns": "Same format as in the search method."
+ },
+ "services/users/search_history_affect": {
+  "brief": "Add a user to search history.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The ID of the user to be saved into the search history."
+   }
+  },
+  "fields": {},
+  "returns": "Currently, it always returns {\"success\": true}."
+ },
+ "services/users/search_staff": {
+  "brief": "Search among all staff members.",
+  "beta": false,
+  "deprecated": {
+   "by": null
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {},
+  "returns": "Same format as in the search method."
+ },
+ "services/users/search_students": {
+  "brief": "Search among all students.",
+  "beta": false,
+  "deprecated": {
+   "by": null
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {},
+  "returns": "Same format as in the search method."
+ },
+ "services/users/staff_index": {
+  "brief": "Retrieve lists of faculty staff members.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fac_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs (usually a single faculty). Staff members of these faculties will be returned."
+   },
+   "teachers_only": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "If set to true then the results will be additionally filtered and will contain active academic teachers only."
+   },
+   "fields": {
+    "required": false,
+    "default": "users|next_page|total",
+    "type": null,
+    "text": "Or, more precisely: users[id|first_name|last_name]|next_page|total\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "num": {
+    "required": false,
+    "default": "20",
+    "type": null,
+    "text": "The maximum number of items to return on one \"page\". The maximum allowed value of num is 100."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)"
+   }
+  },
+  "fields": {
+   "users": {
+    "text": "a list of users which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the structure described in the user method. You may access more fields with a subfield selector)"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   },
+   "total": {
+    "text": "integer, total number of matched items"
+   }
+  }
+ },
+ "services/users/student_index": {
+  "brief": "Retrieve lists of students.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "programme_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of programme IDs (usually a single programme). Students of these programmes will be returned."
+   },
+   "country_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "If you are an Administrative Consumer, then you can use this method to retrieve all the students which have the nationality of the given country. Supply a single ISO 3166-1 alpha-2 code in this parameter.\nIf you have an Access Token, then you can also use the special \"mine\" value, which will return the students of the same nationality as your user has. This will also work with non-administrative consumers, however the results can be very limited, depending on your scopes and the preferences of your user and other users of the same nationality (some students may agree to share more data than others).\nImportant: This parameter is designed for mobility applications and it won't work for the Polish nationality. You will receive an empty response if you supply 'PL', or when your user is Polish."
+   },
+   "fields": {
+    "required": false,
+    "default": "users|next_page|total",
+    "type": null,
+    "text": "Or, more precisely: users[id|first_name|last_name]|next_page|total\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "num": {
+    "required": false,
+    "default": "20",
+    "type": null,
+    "text": "The maximum number of items to return on one \"page\". The maximum allowed value of num is 100."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)"
+   }
+  },
+  "fields": {
+   "users": {
+    "text": "a list of users which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument. (The list is ordered by name.)\nEach item on this list is a dictionary of the structure described in the user method. You may access more fields with a subfield selector)"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   },
+   "total": {
+    "text": "integer, total number of matched items"
+   }
+  }
+ },
+ "services/users/student_programmes": {
+  "brief": "Get information on user's studies.",
+  "beta": false,
+  "deprecated": {
+   "by": "services/progs/student"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {},
+  "fields": {
+   "id": {
+    "text": "ID of a programme"
+   },
+   "name": {
+    "text": "a LangDict object with the name of a programme"
+   }
+  }
+ },
+ "services/users/user": {
+  "brief": "Get information on a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "user's ID"
+   },
+   "first_name": {
+    "text": "user's first name"
+   },
+   "middle_names": {
+    "text": "user's middle name(s), separated with spaces, or null if the user has no middle name(s)\nIn most cases, this will be a single name, but not always. See here for the details"
+   },
+   "last_name": {
+    "text": "user's last name"
+   },
+   "previous_names": {
+    "text": "a list of user's previous names\nA history of changes to the user's name. Every element is a dictionary with three fields: first_name, last_name and until - a date on which the name was changed. The names are ordered by date, starting with the most recent.\nAn empty list indicates that the user has either never changed his/her name, or that he/she had disallowed the name history to be viewed by you (that is, either the issuer of the Access Token, or the Consumer, if you're not using an Access Token).\nUse an Access Token with the personal scope. (Or, acquire Administrative access.)"
+   },
+   "sex": {
+    "text": "capital M for male, F for female"
+   },
+   "titles": {
+    "text": "user's academic titles, to be displayed along his name\nA dictionary with two fields: before and after. Both fields can be either plain-text string or null. In some contexts it is customary to display these titles before and after the user's name"
+   },
+   "student_status": {
+    "text": "integer (0, 1 or 2), or null\nThis indicates the user's status of \"being a student\". The meaning of the possible values is as follows:\n- null - This means that you are not allowed to access the student status of this user. (You may need to provide an Access Token to access such values.)\n- 0 - The user is not, and never was, a student on any of the study programmes of this university.\n- 1 - The user is an \"inactive student\". That is, currently he's not studying, but he was an active student in the past.\n- 2 - The user is an active student.\nPlease note, that usually you won't have any use for this field. If you are an Administrative Consumer, then you should make your requests via the services/oauth/proxy method - this way, USOS API will do all the heavy lifting regarding data access issues"
+   },
+   "staff_status": {
+    "text": "integer (0, 1 or 2)\nThis indicates the user's status of \"being a staff member\". The meaning of the possible values is as follows:\n- 0 - The user is currently not a staff member. He might have been a staff member once, but he is not now.\n- 1 - The user is an employed staff member, but he is not an academic teacher.\n- 2 - The user is an active academic teacher.\nPlease note, that usually you won't have any use for this field. If you are an Administrative Consumer, then you should make your requests via the services/oauth/proxy method - this way, USOS API will do all the heavy lifting regarding data access issues"
+   },
+   "email_access": {
+    "text": "BETA indicates, if (and how) your user X can access the email address of this user Y\nImportant: This is a BETA field and it is provided primarily for administrative consumers. In most cases, you will want to use the email and email_url fields. You will need the email_access field only if you want to create a custom implementation of the page provided in email_url field.\nPlease note, that the fact that user X can access user Y's email, does not mean that you (the Consumer) can. Even if this field returns plaintext, you still may get null in the email field if you don't have the proper scopes!\nIf you don't provide an Access Token, then our user X will be an anonymous, external user (such users usually don't see much).\nThis field may return any of the following values:\n- no_email - user Y has no email address, therefore nobody can access it.\n- no_access - user Y has an email address, but user X cannot access it.\n- require_captcha - user Y has an email address and user X can access it, but we will first need to make sure that he's not a robot.\nIf you're a regular Consumer, then you cannot access such email yourself, but you should point your user to the URL provided in the email_url field. We will verify that user X is not a robot and reveal the email address afterwards.\nIf you're an Administrative Consumer, then you can access the email field, but you may not display this email to user X, until you have verified that he's not a robot. You can implement your own captchas, or you can use the email_url field, as regular Consumers do.\n- plaintext - user Y has an email address, and user X is allowed to view it in plaintext. If you have asked for the right scopes, then you should be able to access it via the email field"
+   },
+   "email": {
+    "text": "user's email address, or null if it is unknown or you (or your user) don't have access to see it in plaintext\nYou will need the email scope to access the email address of your user (the issuer of your Access Token). You will need the other_emails scope to access email addresses of other users.\nImportant: Administrative calls have access to all the emails, regardless of their visibility. You must use the services/oauth/proxy method, or interpret the email_access field properly, before you show this email to your users!"
+   },
+   "email_url": {
+    "text": "URL of the page with the user's email, or null if the user does not have an email\nWhenever you cannot access the user's email via the email field, you can display this link instead. We may need to authenticate the user and verify that he's not a robot before we display the email to him"
+   },
+   "has_email": {
+    "text": "boolean; true, if we know the user's email address\nIn some cases (e.g. when using the mailing module) it may be desirable for you to know if we actually possess the email address of the user. We won't necessarily share it with you, but we can tell you whether we have it or not"
+   },
+   "homepage_url": {
+    "text": "user's homepage URL (or null if none)"
+   },
+   "profile_url": {
+    "text": "user's usosweb profile URL"
+   },
+   "phone_numbers": {
+    "text": "a list of strings (phone numbers)\nEach string is a single contact phone number. These are purely academic-related contact numbers and the list will be always empty for non-academic users"
+   },
+   "mobile_numbers": {
+    "text": "a list of strings, or an empty list if don't you have access to view this field\nEach string is a single mobile phone number. These are personal phone numbers, which can be used e.g. for SMS notifications. You may assume that these numbers are ordered user's by preference. We don't guarantee neither if the number is up-to-date, nor that it is in any commonly recognizable format.\nYou will require the mobile_numbers scope in order to access user's mobile numbers. If you don't have it, you will most probably get an empty list here"
+   },
+   "office_hours": {
+    "text": "LangDict object with plain text strings\nThis field contains information on the time spans during which a teacher is available to meet with students in his or her office. It may also contain information on holiday plans. It will always be empty for non-staff members. Usually it is short (one sentence), but in some cases it might contain multiple paragraphs of text"
+   },
+   "interests": {
+    "text": "LangDict object with plain text strings\nCurrently, this field will always be empty for all non-staff members. Contains a description of the user's fields of interest"
+   },
+   "has_photo": {
+    "text": "boolean, indicates if the user has a photo\nOr, to be more precise, the value of true indicates that the user both has the photo and he/she had allowed the photo to be viewed by you (that is, either the issuer of the Access Token, or the Consumer, if you're not using an Access Token).\nPlease note, that currently this field ignores administrative permissions. That is, even if you call this method directly with an Administrative Consumer Key, you may still be denied access to the photo, as any regular Consumer might.\nIf you want to get more information as to the reason why you can't see the photo, try using the services/photos/can_see_photo method"
+   },
+   "photo_urls": {
+    "text": "A dictionary with user's photo URLs\nDon't be misled by the plural. Currently, our users have only a single photo each, but it can be delivered in various sizes (hence urls, not url). Use the subfield selector to get the size(s) you need (by default, you will get 50x50).\nEach field contains an URL pointing to an image scaled to different dimensions:\n- 50x50 - 50px x 50px,\n- 100x100 - 100px x 100px,\n- 100x125 - 100px x 125px,\n- 200x200 - 200px x 200px,\n- 200x250 - 200px x 250px,\n- 400x400 - 400px x 400px,\n- 400x500 - 400px x 500px,\n- original - the original size.\nPlease note, that we don't require you to have any additional scopes or permissions in order to access this field. You will always find a valid image URL here, but most of those images may be blank (depending on your permissions and scopes).\nImportant: The URL is valid only at the time when you are asking for it. You should not cache it. You must ask for this URL every time you want to display it.\nOn the other hand, the image which the URL points to, can (and should) be cached according to its Cache-Control and Expires headers. If you're displaying the image in a browser then you don't have to worry about the caching yourself (the browser will cache it for you)"
+   },
+   "student_number": {
+    "text": "either string, or null\nIf you got a string, then it's the primary student number of this user.\nIf it's null, then either the user is not a student, or you don't have access to view his/her student number.\nNote, that you may increase your chances of getting a non-null value by asking your user for the studies and staff_perspective scopes"
+   },
+   "pesel": {
+    "text": "either string, or null\nThe PESEL number of the user. If the PESEL number is unknown, or you don't have the access to view it, you will get a null here.\nYou must use the Access Token with the personal scope in order to get a non-null value. (Or, acquire Administrative access.)"
+   },
+   "birth_date": {
+    "text": "either string, or null\nIf birth date is known and you have the necessary permissions to see it, then it will be returned in the \"yyyy-mm-dd\" format. Otherwise, this will be null.\nYou must use the Access Token with the personal scope in order to get a non-null value. (Or, acquire Administrative access.)"
+   },
+   "revenue_office_id": {
+    "text": "either string, or null\nIf revenue office is not known or you don't have the necessary permissions to see it, you will get null here.\nYou must use the Access Token with the personal scope in order to get a non-null value. (Or, acquire Administrative access.)"
+   },
+   "citizenship": {
+    "text": "object, or null\nIf citizenship is known and you have the necessary permissions to access it, then an object of the following format will be returned:\n- id - an ISO 3166-1 code of the country (these codes are always in upper-case!).\nYou must use the Access Token with the personal scope in order to get a non-null value. (Or, acquire Administrative access.)"
+   },
+   "room": {
+    "text": "the user's office room, or null\nNote, that only staff members have office rooms (and only some of them)",
+    "object": "services/geo/room"
+   },
+   "student_programmes": {
+    "text": "student programmes of given user\nThe field will contain student programmes viewable by the issuer of your Access Token. This may include inactive student programmes too. The results may be affected by your access to the studies and/or staff_perspective scopes",
+    "object": "services/progs/student_programme"
+   },
+   "employment_functions": {
+    "text": "current employment functions of given user\nTo access past employments, see employment_functions method. (The format is the same.)",
+    "object": "services/users/employment_functions"
+   },
+   "employment_positions": {
+    "text": "employment positions of given user",
+    "object": "services/users/employment_positions"
+   },
+   "course_editions_conducted": {
+    "text": "BETA a list of active course editions conducted by the user\nA list of objects that describe course_edition. It differs from services/courses/course_edition object.\nCurrently a fixed set of subfields will be returned: id|course[id|name]|term[id|name]. You cannot access other subfields via this method"
+   },
+   "postal_addresses": {
+    "text": "a list of personal postal addresses\nEvery item on the list will have the following fields:\n- type - this will be either primary, residence, correspondence, or other. However, clients MUST be prepared that more types of addresses may be used here in the future (e.g. treat them as other).\n- type_name - a LangDict object with a short name of the address type, e.g. \"Address of residence\".\n- address - string; short, plain-text postal address\nPlease note, that you will need as least the personal scope if you want this list to be not empty"
+   },
+   "alt_email": {
+    "text": "alternative email address, or null\nUsers are allowed to supply alternative (usually private) email addresses. These addresses are not used in general, and currently they can be accessed only by the user himself (this may change in future).\nYou will also need both the email and personal scopes to access this field. If you don't have these permissions you will always get null"
+   },
+   "can_i_debug": {
+    "text": "BETA boolean, true if the issuer of your Access Token should be allowed to debug sessions of this user\nThis field is for Administrative Consumers only. There is a number of users which are allowed to debug sessions as other users (in other words, they can sign in to various applications as selected other users). You can use this USOS API method to help you judge if your user should be allowed to do that"
+   },
+   "external_ids": {
+    "text": "Dictionary following structure:\nDictionary following structure:\n- orcid - User's ORCID idientifier. See orcid.org for more details.\n- pbn_id - User's PBN ID"
+   },
+   "phd_student_status": {
+    "text": "integer (0, 1 or 2)\nThis indicates the user's status of \"being a student of phd programme. The meaning of the possible values is same as student_status"
+   },
+   "library_card_id": {
+    "text": "either string, or null\nThe library card ID of the user. If the ID is unknown, or you don't have the access to view it, you will get a null here.\nYou must use the Access Token with the personal scope in order to get a non-null value. (Or, acquire Administrative access.)"
+   },
+   "birth_certificate_data": {
+    "text": "object, or null\nIf the user has opted to use a preferred name and/or sex, this field contains their personal data (name, second name(s), surname and sex) as it appears in their official documents.\nYou must use the Access Token with the personal scope in order to get a non-null value. (Or, acquire Administrative access.)"
+   }
+  }
+ },
+ "services/users/user2": {
+  "brief": "Get information on a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "user's ID"
+   },
+   "first_name": {
+    "text": "user's first name"
+   },
+   "student_number": {
+    "text": "either string, or null\nIf you got a string, then it's the primary student number of this user.\nIf it's null, then either the user is not a student, or you don't have access to view his/her student number.\nNote, that you may increase your chances of getting a non-null value by asking your user for the studies and staff_perspective scopes"
+   },
+   "middle_names": {
+    "text": "user's middle name(s), separated with spaces, or null if the user has no middle name(s)\nIn most cases, this will be a single name, but not always. See here for the details"
+   },
+   "last_name": {
+    "text": "user's last name"
+   },
+   "student_status": {
+    "text": "integer (0, 1 or 2), or null\nThis indicates the user's status of \"being a student\". The meaning of the possible values is as follows:\n- null - This means that you are not allowed to access the student status of this user. (You may need to provide an Access Token to access such values.)\n- 0 - The user is not, and never was, a student on any of the study programmes of this university.\n- 1 - The user is an \"inactive student\". That is, currently he's not studying, but he was an active student in the past.\n- 2 - The user is an active student.\nPlease note, that usually you won't have any use for this field. If you are an Administrative Consumer, then you should make your requests via the services/oauth/proxy method - this way, USOS API will do all the heavy lifting regarding data access issues"
+   },
+   "staff_status": {
+    "text": "integer (0, 1 or 2)\nThis indicates the user's status of \"being a staff member\". The meaning of the possible values is as follows:\n- 0 - The user is currently not a staff member. He might have been a staff member once, but he is not now.\n- 1 - The user is an employed staff member, but he is not an academic teacher.\n- 2 - The user is an active academic teacher.\nPlease note, that usually you won't have any use for this field. If you are an Administrative Consumer, then you should make your requests via the services/oauth/proxy method - this way, USOS API will do all the heavy lifting regarding data access issues"
+   }
+  }
+ },
+ "services/users/users": {
+  "brief": "Get information on multiple users.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of user IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your user_ids will be mapped to dictionary's keys, and each value will contain the description of a user, as defined in the user method.\nFor example:\nfields=first_name&user_ids=1|2 might return something like:\n{\"1\": null, \"2\": {\"first_name\": \"Wojciech\"}}"
+ }
+}

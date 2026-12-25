@@ -1,0 +1,187 @@
+{
+ "services/mailing/check_message_status": {
+  "brief": "Check detailed status of a message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the message. You will need to sign your request with the same Consumer Key as the one you signed the original sending request with.\nPlease note, that currently messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
+   }
+  },
+  "fields": {},
+  "returns": "The method returns a dictionary of the following structure:\n- finished - true, if USOS API has finished working with this message; if false, then the message is still waiting in a queue,\n- sent_successfully - boolean:\n- true, if USOS API has finished sending the message and it has been sent to all recipients,\n- false if the mail server rejected at least one of the recipients.\nPlease do not confuse \"being sent\" with \"being delivered\". Currently, you have no way of knowing, if your mail was successfully delivered to the final recipient. USOS API does not keep track of events like mail returns etc.\n- status_by_recipient - a dictionary, one entry for each recipient:\n- key - recipient email address,\n- value - one of pending, sent or error."
+ },
+ "services/mailing/check_messages_status": {
+  "brief": "Check status of a messages.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "message_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of email addresses - recipients of the message IDs. You will need to sign your request with the same Consumer Key as the one you signed the original sending request with.\nPlease note, that currently messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
+   }
+  },
+  "fields": {},
+  "returns": "Returns a dictionary where your message_ids will be mapped to a dictionary of the following structure\n- sent - the number of recipients to which the message was correctly sent\n- errors - the number of recipients to which message was not sent, because an error occured while sending\n- pending - the number of recipients to which the message was not already send"
+ },
+ "services/mailing/send_simple_by_template": {
+  "brief": "Send multiple messages using a template.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "subject_template": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Subject of the message, might include template placeholders (see below). The length of each subject (after template substitution) might not exceed 200 characters."
+   },
+   "content_template": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Content of the message, might include template placeholders. The length of each message content (after template substitution) might not exceed 15000 characters.\nTemplate placeholders are substrings in a form of {var_name}. Such strings will be replaced with the content of the var_name variable, which you will provide below (recipients argument).\nKeep in mind, that in order to use curly braces signs in your templates, you will need to escape them with one more curly brace (\"{{\" and \"}}\"). See here for more info on Python format strings."
+   },
+   "recipients": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "JSON-formatted, UTF-8 encoded list of dictionaries. Each dictionary represents one recipient and has the following structure:\n- email - email address of the recipient,\n- vars - a dictionary of template placeholder substitutions for this recipient (var_name -> replacement)."
+   },
+   "from_name": {
+    "required": false,
+    "default": "USOS",
+    "type": null,
+    "text": "Name to be inserted into the From header (no more than 100 characters)."
+   },
+   "from_email": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Email to be inserted into the From header (no more than 100 characters). Valid only is passed along the from_name argument. If not given, this will be a default no-reply address."
+   },
+   "send_summary_to": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Email address. If given, USOS API will send a summary report to this address. This report will contain any errors USOS API encountered while sending the message. Original message content and recipients might be included. These reports might be split in several parts."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Either pl or en - the language, in which USOS API will generate headers and signatures that might be added to your message prior to the sending. This will also be the language in which the optional summary report will be generated."
+   }
+  },
+  "fields": {},
+  "returns": "A list of message IDs generated for your messages (one for each of the recipients)."
+ },
+ "services/mailing/send_simple_message": {
+  "brief": "Send an email message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "subject": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Subject of the message (no more than 200 characters)."
+   },
+   "content": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Content of the message (no more than 15000 characters)."
+   },
+   "recipients": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of email addresses - recipients of the message."
+   },
+   "from_name": {
+    "required": false,
+    "default": "USOS",
+    "type": null,
+    "text": "Name to be inserted into the From header (no more than 100 characters)."
+   },
+   "content_format": {
+    "required": false,
+    "default": "plain",
+    "type": null,
+    "text": "Type of content argument. Valid ones:\n- plain - plain text (MIME text/plain)\nUSOS API will apply word-wrap.\n- html - text with HTML markup (MIME text/html)\nUSOS API will try to repair broken HTML. Some elements ( scripts, embedded objects, frames, forms) will be removed due to security reasons."
+   },
+   "from_email": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Email to be inserted into the From header (no more than 100 characters). Valid only is passed along the from_name argument. If not given, this will be a default no-reply address."
+   },
+   "send_summary_to": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Email address. If given, USOS API will send a summary report to this address. This report will contain any errors USOS API encountered while sending the message. Original message content and recipients might be included. These reports might be split in several parts."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Either pl or en - the language, in which USOS API will generate headers and signatures that might be added to your message prior to the sending. This will also be the language in which the optional summary report will be generated."
+   }
+  },
+  "fields": {},
+  "returns": "The method returns a dictionary of the following structure:\n- success - currently always true ( if something goes wrong, you will get a HTTP 400 error),\n- message_id - an unique message ID generated for your message.\nMessage IDs might be used to check the status of the message. Please note, that messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
+ },
+ "services/mailing/send_simple_messages": {
+  "brief": "Call send_simple_message multiple times in one call.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "param_sets": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "JSON-formatted, UTF-8 encoded list of dictionaries. Each dictionary is the set of parameters with which the send_simple_message method is to be invoked with."
+   }
+  },
+  "fields": {},
+  "returns": "This method never fails (always returns HTTP 200). All of your calls are executed sequentially. If one fails, others still will be executed.\nMethod will return a list of Message IDs. n-th element on this list corresponds to the n-th dictionary in the param_sets list.\nIf n-th call fails (invalid arguments will be passed), then the n-th element will contain a single boolean false. No additional explanation (as to the cause of the error) will be returned. If you need error message, use the send_simple_message method (call it multiple times)."
+ },
+ "services/mailing/system_status": {
+  "brief": "Get information on the status of the module.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- total_pending_message_count - number of all unsent messages in the queue (this includes all messages from all the consumers),\n- my_pending_message_count - number of unsent messages enqueued by the consumer who's making the request; this key will be present only if the request is signed with the consumer key.\n- daemon_running - true if email sending daemon is running correctly, false otherwise\nPlease note, that each recipient of one message is counted separately (i.e. if you send one message to 3 recipients, then the number of total unsent messages will increase by 3)."
+ }
+}

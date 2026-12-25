@@ -1,0 +1,170 @@
+{
+ "services/plctests/test": {
+  "brief": "Get information on given placement test",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of placement test"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of placement test"
+   },
+   "name": {
+    "text": "LangDict object with the test's name"
+   }
+  }
+ },
+ "services/plctests/test_result": {
+  "brief": "Get placement test's result",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "placement_tests"
+  ],
+  "arguments": {
+   "test_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of placement test"
+   },
+   "fields": {
+    "required": false,
+    "default": "user_id|test|value",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "user_id": {
+    "text": "ID of a user"
+   },
+   "test": {
+    "text": "Object returned by test method for given ID"
+   },
+   "value": {
+    "text": "Number of points, that is result of placement test"
+   }
+  }
+ },
+ "services/plctests/tests_index": {
+  "brief": "Get IDs of all placement tests",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "List with IDs"
+ },
+ "services/plctests/update_result": {
+  "brief": "Update test result",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "test_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of placement test"
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of user whose grade will be updated"
+   },
+   "new_value": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of points, that you want to set"
+   },
+   "old_value": {
+    "required": false,
+    "default": "(If parameter is unused, no check will be made)",
+    "type": null,
+    "text": "Number of points, that you expect that is current set. If you expect that result wasn't entered yet, set this parameter to null."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/plctests/update_results": {
+  "brief": "Update test result",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "test_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of placement test"
+   },
+   "new_values": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Dictionary mapping user IDs to numbers of points, that you want to set"
+   },
+   "old_values": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Dictionary mapping user IDs to numbers of points, you expect that is currently set (similarly to parameter old_value in method update_result). Note that if you use this parameter dictionary must contain the same user IDs as dictionary passed in new_values parameter."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/plctests/user": {
+  "brief": "User's results",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "placement_tests"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "user_id|test|value",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of test_result method."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary mapping placement test ID to dictionaries returned by test_result method."
+ }
+}

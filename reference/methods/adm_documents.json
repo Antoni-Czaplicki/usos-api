@@ -1,0 +1,173 @@
+{
+ "services/adm_documents/document": {
+  "brief": "Get information on administration document by id.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "adm_documents"
+  ],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of document"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|published_date|delivered_date|id_blobbox|actions|name|status|type|type_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "document ID"
+   },
+   "published_date": {
+    "text": "document publication date"
+   },
+   "delivered_date": {
+    "text": "document delivery date"
+   },
+   "id_blobbox": {
+    "text": "ID of document in blobbox"
+   },
+   "actions": {
+    "text": "allowed actions\nList of allowed actions for the document. Possible values:\n- RECEIVE_DOCUMENT - the document can be received (see receive)\n- GET_DOCUMENT - the document can be downloaded from blobbox (see services/blobbox/get)\n- GET_UPO - UPO for the document can be downloaded via get_upo\n- GET_UPD - UPD for the document can be downloaded via get_upd"
+   },
+   "name": {
+    "text": "LangDict - name of document"
+   },
+   "status": {
+    "text": "LangDict - name of document status\nNote that this field is meant only for showing its value for user. Use actions field to differentiate between document states"
+   },
+   "type": {
+    "text": "Document type\nPossible values: D, P, W, Z.\nUse type_name field for human-friendly document type names"
+   },
+   "type_name": {
+    "text": "LangDict - document type name"
+   }
+  }
+ },
+ "services/adm_documents/generate_code": {
+  "brief": "Generate receive code and send it by e-mail.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "adm_documents"
+  ],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "document ID"
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "e-mail language, one of pl, en"
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- email - e-mail address, which will receive the message with code\n- date - timestamp of code sending"
+ },
+ "services/adm_documents/get_upd": {
+  "brief": "Get selected administration document UPD of a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "adm_documents"
+  ],
+  "arguments": {
+   "adm_document_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of Administration document"
+   }
+  },
+  "fields": {},
+  "returns": "HTTP 200 response with raw contents of UPD as XML file.\nIf no such document exists, does not have UPD or you don't have access to it, this method will respond with HTTP 400 error."
+ },
+ "services/adm_documents/get_upo": {
+  "brief": "Get selected administration document UPO of a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "adm_documents"
+  ],
+  "arguments": {
+   "adm_document_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of Administration document"
+   }
+  },
+  "fields": {},
+  "returns": "HTTP 200 response with raw contents of UPO as XML file.\nIf no such document exists, does not have UPO or you don't have access to it, this method will respond with HTTP 400 error."
+ },
+ "services/adm_documents/receive": {
+  "brief": "Receive document using authorization code.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "adm_documents"
+  ],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "document ID"
+   },
+   "code": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "authorization code, see generate_code method"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success.\nOn error: dictionary of the following structure:\n- status - the value will be set to Err\n- message - LangDict, message to show to user about attempts left or if code reset is required"
+ },
+ "services/adm_documents/user_documents": {
+  "brief": "Get information on administration documents of a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "adm_documents"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|published_date|delivered_date|id_blobbox|actions|name|status|type|type_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of document method."
+   }
+  },
+  "fields": {},
+  "returns": "List of documents. Selected fields and their values defined in the document method."
+ }
+}

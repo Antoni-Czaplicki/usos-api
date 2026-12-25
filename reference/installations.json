@@ -1,0 +1,606 @@
+{
+ "source": "https://apps.usos.pwr.edu.pl/",
+ "version": "7.3.1.1-2",
+ "date": "2026-12-25",
+ "not_answering": [
+  "http://apps.pusb.pl/",
+  "http://apps.pwsz.kalisz.pl/",
+  "http://usosapi.apeiron.edu.pl/",
+  "http://usosapi.wsge.edu.pl/",
+  "http://usosapps.dsw.edu.pl/",
+  "http://usosapps.euh-e.edu.pl/",
+  "http://usosapps.prz.edu.pl/",
+  "http://usosapps.pwsz.krosno.pl/",
+  "http://usosapps.uni.wroc.pl/"
+ ],
+ "installations": [
+  {
+   "base_url": "https://api.pwsip.edu.pl/usosapps/",
+   "name": "University of Lomza",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://api.ukw.edu.pl/",
+   "name": "The Kazimierz Wielki University",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://api.usos.tu.kielce.pl/",
+   "name": "The Kielce University of Technology",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.aps.edu.pl/",
+   "name": "The University of APS",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.asp.katowice.pl/",
+   "name": "The Academy of Fine Arts and Design in Katowice",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.prawowroclaw.edu.pl/",
+   "name": "The Helena Chodkowska University of Law in Wrocław",
+   "version": "8.0.0.0-2",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.pwste.edu.pl/",
+   "name": "PANS w Jarosławiu",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.umcs.pl/",
+   "name": "The University of Maria Curie-Skłodowska",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.uph.edu.pl/",
+   "name": "The University of Siedlce",
+   "version": "7.3.1.0-1",
+   "missing": [
+    "services/attendance/attendance_list2",
+    "services/attendance/attendance_lists2",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/attendance_summaries",
+    "services/attendance/course_unit",
+    "services/attendance/create_from_tt2",
+    "services/attendance/delete_attendance",
+    "services/attendance/get_qr_code",
+    "services/attendance/group2",
+    "services/attendance/register_attendance",
+    "services/attendance/student_attendances",
+    "services/attendance/update_attendance_registration_config",
+    "services/attendance/update_attendances",
+    "services/attendance/update_student_attendances",
+    "services/attendance/user2",
+    "services/committees/committee",
+    "services/committees/committees_index",
+    "services/committees/function",
+    "services/committees/member",
+    "services/crstests/test_algorithm",
+    "services/mobility/fetch_pdf",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 3
+  },
+  {
+   "base_url": "https://apps.usos.pw.edu.pl/",
+   "name": "The Warsaw University of Technology",
+   "version": "7.3.1.1-1",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 244
+  },
+  {
+   "base_url": "https://apps.usos.pwr.edu.pl/",
+   "name": "The Wroclaw University of Science and Technology",
+   "version": "7.3.1.1-2",
+   "missing": [],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.usos.uj.edu.pl/",
+   "name": "The Jagiellonian University",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.usos.uksw.edu.pl/",
+   "name": "The Cardinal Stefan Wyszynski University",
+   "version": "7.3.1.0-1",
+   "missing": [
+    "services/attendance/attendance_list2",
+    "services/attendance/attendance_lists2",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/attendance_summaries",
+    "services/attendance/course_unit",
+    "services/attendance/create_from_tt2",
+    "services/attendance/delete_attendance",
+    "services/attendance/get_qr_code",
+    "services/attendance/group2",
+    "services/attendance/register_attendance",
+    "services/attendance/student_attendances",
+    "services/attendance/update_attendance_registration_config",
+    "services/attendance/update_attendances",
+    "services/attendance/update_student_attendances",
+    "services/attendance/user2",
+    "services/committees/committee",
+    "services/committees/committees_index",
+    "services/committees/function",
+    "services/committees/member",
+    "services/crstests/test_algorithm",
+    "services/mobility/fetch_pdf",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://apps.uwm.edu.pl/",
+   "name": "The University of Warmia and Mazury in Olsztyn",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 1
+  },
+  {
+   "base_url": "https://appsusos.uek.krakow.pl/",
+   "name": "The Cracow University of Economic",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapi.ans.pila.pl/",
+   "name": "The Stanisław Staszic State University of Applied Sciences in Piła",
+   "version": "7.3.1.1-1",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapi.awf.krakow.pl/",
+   "name": "Akademia Wychowania Fizycznego im. Bronisława Czecha w Krakowie",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapi.polsl.pl/",
+   "name": "The Silesian University of Technology",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapi.tu.koszalin.pl/",
+   "name": "The Technical University of Koszalin",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapi.upjp2.edu.pl/",
+   "name": "The Pontifical University of John Paul II",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapi.ur.krakow.pl/",
+   "name": "The University of Agriculture",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.amu.edu.pl/",
+   "name": "The Adam Mickiewicz University in Poznan",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.at.edu.pl/",
+   "name": "National Academy of Dramatic Art in Warsaw",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.awf.katowice.pl/",
+   "name": "The Jerzy Kukuczka Academy of Physical Education in Katowice",
+   "version": "7.3.1.0-2",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/attendance/attendance_list2",
+    "services/attendance/attendance_lists2",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/attendance_summaries",
+    "services/attendance/course_unit",
+    "services/attendance/create_from_tt2",
+    "services/attendance/delete_attendance",
+    "services/attendance/get_qr_code",
+    "services/attendance/group2",
+    "services/attendance/register_attendance",
+    "services/attendance/student_attendances",
+    "services/attendance/update_attendance_registration_config",
+    "services/attendance/update_attendances",
+    "services/attendance/update_student_attendances",
+    "services/attendance/user2",
+    "services/crstests/test_algorithm",
+    "services/mobility/fetch_pdf",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.chat.edu.pl/",
+   "name": "Chrześcijańska Akademia Teologiczna w Warszawie",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.chopin.edu.pl/",
+   "name": "Uniwerstytet Muzyczny Fryderyka Chopina",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.pbs.edu.pl/",
+   "name": "The Bydgoszcz University of Science and Technology",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.po.edu.pl/",
+   "name": "The Opole University of Technology",
+   "version": "8.0.0.0-6",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.put.poznan.pl/",
+   "name": "The Poznan University of Technology",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.sgh.waw.pl/",
+   "name": "SGH Warsaw School of Economics",
+   "version": "8.0.0.0-2",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 1
+  },
+  {
+   "base_url": "https://usosapps.ue.poznan.pl/",
+   "name": "The Poznań University of Economics and Business",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.ue.wroc.pl/",
+   "name": "The Wroclaw University of Economics",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.ujd.edu.pl/",
+   "name": "Jan Dlugosz University in Czestochowa",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/mobility/delete_external_unit",
+    "services/mobility/external_course_unit",
+    "services/mobility/fetch_pdf",
+    "services/mobility/language",
+    "services/mobility/languages_index",
+    "services/mobility/update_external_unit",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.umk.pl/",
+   "name": "The Nicolaus Copernicus University",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.uni.lodz.pl/",
+   "name": "The University of Lodz",
+   "version": "7.3.1.0-2",
+   "missing": [
+    "services/attendance/attendance_list2",
+    "services/attendance/attendance_lists2",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/attendance_summaries",
+    "services/attendance/course_unit",
+    "services/attendance/create_from_tt2",
+    "services/attendance/delete_attendance",
+    "services/attendance/get_qr_code",
+    "services/attendance/group2",
+    "services/attendance/register_attendance",
+    "services/attendance/student_attendances",
+    "services/attendance/update_attendance_registration_config",
+    "services/attendance/update_attendances",
+    "services/attendance/update_student_attendances",
+    "services/attendance/user2",
+    "services/crstests/test_algorithm",
+    "services/mobility/fetch_pdf",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.uni.opole.pl/",
+   "name": "The University of Opole",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.upwr.edu.pl/",
+   "name": "The Wrocław University of Environmental and Life Science",
+   "version": "8.0.0.0-2",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.us.edu.pl/",
+   "name": "The University of Silesia in Katowice",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 37
+  },
+  {
+   "base_url": "https://usosapps.uth.edu.pl/",
+   "name": "The University University of Technology and Economics",
+   "version": "8.0.0.0-2",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.uw.edu.pl/",
+   "name": "The University of Warsaw",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.uwb.edu.pl/",
+   "name": "The University of Bialystok",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.vistula.edu.pl/",
+   "name": "VISTULA UNIVERSITY",
+   "version": "7.3.1.1-0",
+   "missing": [
+    "services/apisrv/mobile_usos_config",
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.wat.edu.pl/",
+   "name": "The Military University of Technology in Warsaw",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://usosapps.wse.edu.pl/",
+   "name": "The Bialystok School of Economics",
+   "version": "7.3.1.1-2",
+   "missing": [
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  },
+  {
+   "base_url": "https://www.usosapi.amuz.bydgoszcz.pl/",
+   "name": "The Feliks Nowowiejski Academy of Music",
+   "version": "7.3.1.0-4",
+   "missing": [
+    "services/attendance/attendance_registration_config",
+    "services/attendance/get_qr_code",
+    "services/attendance/register_attendance",
+    "services/attendance/update_attendance_registration_config",
+    "services/pwr_diploma/student_data_test"
+   ],
+   "additional": 0
+  }
+ ]
+}

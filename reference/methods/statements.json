@@ -1,0 +1,237 @@
+{
+ "services/statements/awaiting_statements": {
+  "brief": "Get all awaiting statement declarations.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement_declaration method."
+   }
+  },
+  "fields": {},
+  "returns": "List of statement declarations, as defined in the statement_declaration method."
+ },
+ "services/statements/statement": {
+  "brief": "Get information of a single statement.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "statement_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of the statement"
+   },
+   "statement_code": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "code of the statement"
+   },
+   "version": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "version of the statement"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title|content",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the statement"
+   },
+   "code": {
+    "text": "code of the statement"
+   },
+   "version": {
+    "text": "version of the statement"
+   },
+   "title": {
+    "text": "LangDict, statement title"
+   },
+   "content": {
+    "text": "LangDict, statement content"
+   },
+   "statement_type": {
+    "text": "statement type\nPossible values:\n- clause\n- rules\n- pledge"
+   },
+   "effect_start_date": {
+    "text": "date in which statement start to be in effect"
+   },
+   "effect_end_date": {
+    "text": "date from which statement is no longer in effect"
+   },
+   "can_be_rejected": {
+    "text": "boolean, indicates if user is allowed to reject the statement"
+   },
+   "faculty": {
+    "text": "An associated faculty",
+    "object": "services/fac/faculty"
+   }
+  }
+ },
+ "services/statements/statement_declaration": {
+  "brief": "Get single statement declaration.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "declaration_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of declaration"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the declaration"
+   },
+   "statement": {
+    "text": "statement regarding declaration",
+    "object": "services/statements/statement"
+   },
+   "decision_date": {
+    "text": "date when decision about statement was made by user or null when user has not decided yet"
+   },
+   "decision": {
+    "text": "user decision about statement\nPossible values:\n- no_decision_yet - user has not decided yet\n- accepted - user has accepted statement\n- rejected - user has rejected statement\n- waived - user does not have to decide"
+   },
+   "students_programme": {
+    "text": "programme related to the statement or null when the statement is not related to any programme",
+    "object": "services/progs/student_programme"
+   },
+   "decision_deadline": {
+    "text": "date until when user has to make declaration or null if not specified"
+   },
+   "effect_end_date": {
+    "text": "date when declaration is no longer under effect or null if not specified"
+   }
+  }
+ },
+ "services/statements/statement_declarations": {
+  "brief": "Get information of a multiple statement declarations.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "declaration_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of declaration IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement_declaration method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your declaration_ids will be mapped to dictionary's keys, and each value will contain the description of one statement declaration, as defined in the statement_declaration method.\nFor invalid declaration_ids (declarations which do not exist) null will be returned (instead of the declaration object)."
+ },
+ "services/statements/statements": {
+  "brief": "Get information of a multiple statements.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "statement_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of statement IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title|content",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your statement_ids will be mapped to dictionary's keys, and each value will contain the description of one statement, as defined in the statement method.\nFor invalid statement_ids (statements which do not exist) null will be returned (instead of the statement object)."
+ },
+ "services/statements/user_statements": {
+  "brief": "Get all statement declarations for user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement_declaration method."
+   }
+  },
+  "fields": {},
+  "returns": "List of statement declarations, as defined in the statement_declaration method."
+ },
+ "services/statements/user_status": {
+  "brief": "Check if user has all required declarations and is allowed to use USOS.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of user"
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following format:\n- allowed - boolean, true if user has all required declarations and is allowed to use USOS.\n- reason - reason why user is not allowed to use USOS.\nPossible values:\n- awaiting_declarations - user has not made all declarations\n- no_pledge - user has not pledged on any active programmes\n- null - user is allowed to use USOS"
+ }
+}

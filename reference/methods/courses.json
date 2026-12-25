@@ -1,0 +1,713 @@
+{
+ "services/courses/classtype": {
+  "brief": "Get information on a given classtype.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a classtype."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "classtype's ID"
+   },
+   "name": {
+    "text": "a LangDict object with the name of the classtype"
+   }
+  }
+ },
+ "services/courses/classtypes_index": {
+  "brief": "Get a list of all possible class types.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A dictionary. IDs of class types will be mapped to keys of this dictionary. Each value will contain a description of one class type. Each description is a dictionary of the following structure (currently only one field):\n- name - a LangDict object with the name of the class type."
+ },
+ "services/courses/coordinator": {
+  "brief": "Get course editions that user is coordinator of",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "active_terms_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "If true, only course editions from active academic terms will be returned"
+   },
+   "fields": {
+    "required": false,
+    "default": "course|term",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of course_edition2 method."
+   }
+  },
+  "fields": {},
+  "returns": "List of course editions"
+ },
+ "services/courses/course": {
+  "brief": "Get information on a given course.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of course IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a course"
+   },
+   "name": {
+    "text": "a LangDict object with the course's name"
+   },
+   "homepage_url": {
+    "text": "course's homepage URL (or null if none)"
+   },
+   "profile_url": {
+    "text": "course's profile URL"
+   },
+   "is_currently_conducted": {
+    "text": "boolean, indicates if the course is conducted in one of active academic terms"
+   },
+   "terms": {
+    "text": "list of academic terms the course was conducted in\nList of academic terms the course was conducted in. Currently only id of the term is returned. List is sorted by terms order from newest to oldest"
+   },
+   "fac_id": {
+    "text": "ID of a faculty which runs this course"
+   },
+   "lang_id": {
+    "text": "ID of a language in which the course is conducted, or null if language is unknown"
+   },
+   "ects_credits_simplified": {
+    "text": "float; number of ECTS credits *usually* rewarded for completing this course, or null if unknown\n\"Usually\", because there are many variants and exceptions. For example, students of a specific degree programme may be rewarded a different number of credits. Or, students which plan to study a course in different academic terms, can also be awarded different number of credits. All this means that you SHOULD NOT put much trust in this value"
+   },
+   "description": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "bibliography": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "learning_outcomes": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "assessment_criteria": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "practical_placement": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "attributes": {
+    "secondary": true,
+    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of LangDict objects, which represent the content of this attribute.\nIf the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
+   },
+   "attributes2": {
+    "secondary": true,
+    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of objects, which represent the content of this attribute. Each object could be one of following\nIf the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
+   }
+  }
+ },
+ "services/courses/course2": {
+  "brief": "Get information on a given course.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of course IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a course"
+   },
+   "name": {
+    "text": "a LangDict object with the course's name"
+   },
+   "homepage_url": {
+    "text": "course's homepage URL (or null if none)"
+   },
+   "profile_url": {
+    "text": "course's profile URL"
+   },
+   "description": {
+    "text": "a LangDict object"
+   },
+   "bibliography": {
+    "text": "a LangDict object"
+   },
+   "learning_outcomes": {
+    "text": "a LangDict object"
+   },
+   "assessment_criteria": {
+    "text": "a LangDict object"
+   },
+   "practical_placement": {
+    "text": "a LangDict object"
+   }
+  }
+ },
+ "services/courses/course_edition": {
+  "brief": "Get information on a given course edition.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an academic term"
+   },
+   "fields": {
+    "required": false,
+    "default": "course_id|course_name|term_id|user_groups",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "course_id": {
+    "text": "ID of a parent course"
+   },
+   "course_name": {
+    "text": "a LangDict object with the name of a parent course"
+   },
+   "term_id": {
+    "text": "ID of a term"
+   },
+   "homepage_url": {
+    "text": "course edition's homepage URL (or null if none)"
+   },
+   "profile_url": {
+    "text": "course's profile URL (or null if none)"
+   },
+   "coordinators": {
+    "text": "an array of dictionaries describing coordinators of this course edition; each dictionary contains fields from primary section in users/user method"
+   },
+   "lecturers": {
+    "text": "an array of dictionaries describing lecturers of this course edition; each dictionary contains fields from primary section in users/user method"
+   },
+   "passing_status": {
+    "text": "one of following values: passed, failed, not_yet_passed"
+   },
+   "user_groups": {
+    "text": "Access token issuer's groups",
+    "object": "services/groups/group"
+   },
+   "description": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "bibliography": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "notes": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "course_units_ids": {
+    "secondary": true,
+    "text": "an array of course edition's units IDs"
+   },
+   "participants": {
+    "secondary": true,
+    "text": "an array of dictionaries describing listeners of this course edition; each dictionary contains fields from primary section in users/user method"
+   },
+   "grades": {
+    "secondary": true,
+    "text": "Access token issuer's grades",
+    "object": "services/grades/grade"
+   },
+   "attributes": {
+    "secondary": true,
+    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of LangDict objects, which represent the content of this attribute.\nIf the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
+   }
+  }
+ },
+ "services/courses/course_edition2": {
+  "brief": "Get information on a given course edition.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "course|term",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "course": {
+    "text": "Course",
+    "object": "services/courses/course2"
+   },
+   "term": {
+    "text": "Term",
+    "object": "services/terms/term"
+   },
+   "homepage_url": {
+    "text": "course edition homepage URL (or null if none)"
+   },
+   "description": {
+    "text": "a LangDict object"
+   },
+   "bibliography": {
+    "text": "a LangDict object"
+   },
+   "notes": {
+    "text": "a LangDict object"
+   },
+   "course_units": {
+    "secondary": true,
+    "text": "Course units of this course_edition",
+    "object": "services/courses/course_unit"
+   }
+  }
+ },
+ "services/courses/course_unit": {
+  "brief": "Get information on a given unit.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course unit"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "unit's ID"
+   },
+   "homepage_url": {
+    "text": "unit's homepage URL (or null if none)"
+   },
+   "profile_url": {
+    "text": "unit's profile URL"
+   },
+   "learning_outcomes": {
+    "text": "a LangDict object"
+   },
+   "assessment_criteria": {
+    "text": "a LangDict object"
+   },
+   "topics": {
+    "text": "a LangDict object"
+   },
+   "teaching_methods": {
+    "text": "a LangDict object"
+   },
+   "bibliography": {
+    "text": "a LangDict object"
+   },
+   "course_edition": {
+    "secondary": true,
+    "text": "Course edition",
+    "object": "services/courses/course_edition2"
+   },
+   "class_groups": {
+    "secondary": true,
+    "text": "Groups",
+    "object": "services/groups/class_group"
+   }
+  }
+ },
+ "services/courses/courses": {
+  "brief": "Get information on multiple courses.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "course_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of course IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of course method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your course_ids will be mapped to dictionary's keys, and each value will contain the description of a course, as defined in the course method."
+ },
+ "services/courses/is_coordinator": {
+  "brief": "Is staff member a course edition coordinator.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course unit (first part of primary key)."
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a term (second part of primary key)."
+   },
+   "user_id": {
+    "required": false,
+    "default": "access token issuer.",
+    "type": "int",
+    "text": "ID of a user."
+   }
+  },
+  "fields": {},
+  "returns": "Boolean value."
+ },
+ "services/courses/is_lecturer": {
+  "brief": "Is staff member a course edition lecturer.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course unit (first part of primary key)."
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a term (second part of primary key)."
+   },
+   "user_id": {
+    "required": false,
+    "default": "access token issuer.",
+    "type": "int",
+    "text": "ID of a user."
+   }
+  },
+  "fields": {},
+  "returns": "Boolean value"
+ },
+ "services/courses/is_participant": {
+  "brief": "Is student participant of course edition.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course unit."
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a term."
+   }
+  },
+  "fields": {},
+  "returns": "Boolean value - true if user is participant of that course edition."
+ },
+ "services/courses/search": {
+  "brief": "Search for courses.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It will influence the order and other display properties of the returned matches."
+   },
+   "name": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Course name (or part of it). USOS API will match this against names and IDs of courses."
+   },
+   "fields": {
+    "required": false,
+    "default": "course_id|match",
+    "type": null,
+    "text": "Pipe-separated list of fields. See the returned value section below for the list of available fields."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "Identifies the number of search results to return. The maximum value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching result that should be included in the search results. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   },
+   "fac_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "A faculty ID. If given, it restricts the search to courses run by this faculty."
+   },
+   "fac_deep": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean. Valid only when used along with the fac_id parameter. By default, fac_id restricts the search to courses run ONLY by a given faculty. Set fac_deep to \"true\" in order to also include courses run by subfaculties of this faculty."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- items - a list of matching courses. The length of this list is limited to num items. You can access further results by specifing the start parameter.\nEach item on this list is a dictionary of selected fields. Only primary fields described in the course method are allowed plus two more:\n- course_id - same as id. Left for backward compatibility.\n- match - a string with matching fragments highlighted with HTML <b> tag. Language used in construction of this string may vary - you may not assume it will always be your preferred language. It also may include the course ID (if we think it's relevant).\n- next_page - boolean, indicates if there is a next page of results for this query."
+ },
+ "services/courses/unit": {
+  "brief": "Get information on a given unit.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a unit."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "unit's ID"
+   },
+   "course_name": {
+    "text": "a LangDict object with the name of a parent course"
+   },
+   "course_id": {
+    "text": "ID of a parent course"
+   },
+   "term_id": {
+    "text": "ID of the term of a parent course edition"
+   },
+   "homepage_url": {
+    "text": "unit's homepage URL (or null if none)"
+   },
+   "profile_url": {
+    "text": "unit's profile URL"
+   },
+   "classtype_id": {
+    "text": "ID of the unit's class type"
+   },
+   "learning_outcomes": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "assessment_criteria": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "topics": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "teaching_methods": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "bibliography": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "groups": {
+    "secondary": true,
+    "text": "List of groups of this unit",
+    "object": "services/groups/group"
+   }
+  }
+ },
+ "services/courses/units": {
+  "brief": "Get information on multiple course units.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "unit_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of unit IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of unit method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your unit_ids will be mapped to dictionary's keys, and each value will contain the description of a course, as defined in the unit method (or null if the given unit_id has not been found)."
+ },
+ "services/courses/user": {
+  "brief": "Get information on user's courses.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "course_editions",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "active_terms_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Return only these course editions which are related to the currently active academic terms."
+   }
+  },
+  "fields": {
+   "course_editions": {
+    "text": "Dictionary mapping an academic terms to array of dictionaries describing course editions",
+    "object": "services/courses/course_edition"
+   },
+   "terms": {
+    "text": "List of Academic Terms\nA list of Academic Terms referenced (by ID) in course_editions section sorted anti-chronologically. Format will be the same as in the terms/terms method",
+    "object": "services/terms/term"
+   }
+  }
+ },
+ "services/courses/user_ects_points": {
+  "brief": "Get ECTS points count for user courses",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "Map from term IDs to map from course IDs to ECTS point count as string or null if ECTS for this course could not be calculated."
+ }
+}

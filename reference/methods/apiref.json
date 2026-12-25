@@ -1,0 +1,70 @@
+{
+ "services/apiref/method": {
+  "brief": "Get information on a given USOS API method.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Name of a method (begins with \"services/\")."
+   },
+   "fields": {
+    "required": false,
+    "default": "(most of them)",
+    "type": null,
+    "text": "Pipe-separated list of fields which you are interested in.\nInitially, this method did not take the fields parameter. That's why, for backwards compatibility, all the fields which were exposed by this method before the fields parameter was added, are now also included by default."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of requested fields. Allowed fields include:\n- name - name of the method,\n- short_name - name without a path,\n- description - HTML-formatted description of what the method does,\n- brief_description - brief (max 80 characters), single-line, plain-text description of what the method does,\n- ref_url - URL of a USOSap Reference webpage with method description,\n- auth_options - a dictionary which describes authentication requirements for this method, it has a following structure:\n- consumer - \"required\", \"optional\", \"ignored\",\n- token - \"required\", \"optional\", \"ignored\",\n- administrative_only - boolean, indicates if method is available for Administrative Consumers only,\n- ssl_required - boolean, indicates if secure connection required to call this method (if it is, then just switch http to https).\n- scopes - a list of strings, scope identifiers, which you need to have access to in order to run the method.\n- arguments - list of dictionaries describing method's parameters. Each dictionary has a following structure:\n- name - name of a parameter,\n- is_required - boolean, true if the parameter is required,\n- is_deprecated - boolean, true if the parameter is deprecated,\n- default_value - default value of the parameter or null if parameter doesn't have a default value,\n- description - HTML-formatted description of a parameter.\n- returns - HTML-formatted description method's return value.\n- errors - HTML-formatted description of possible method exceptions.\n- result_fields - list of method's result fields. Any field can belong to either primary or secondary section. This list serves as a concrete specification and an alternative for the \"returns\" field in the method description. Each element of that list has a following structure:\n- name\n- description\n- is_primary - True if field is in primary section.\n- is_secondary - True if field is in secondary section.\n- beta - true if this method has a BETA status. BETA methods may be altered in a backward-incompatible way.\n- deprecated - in case of non-deprecated methods this will be null. In case of deprecated methods, this will be a dictionary of the following structure:\n- deprecated_by - method that should be used instead of this one or null if the user should consult the documentation,\n- present_until - if not null, then the method is scheduled to be removed at the given time (this is a string in any format, not necessarily a date!).\n- admin_access - true if you have administrative access to this method.\nYou need to sign the request with your Consumer Key in order to access this field.\n- is_internal - true if this method is intended to be used only internally, by USOS API itself. This implies that it is in permanent BETA mode, and it can be altered or removed at any time."
+ },
+ "services/apiref/method_index": {
+  "brief": "Get a list of USOS API methods with brief descriptions.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A list of dictionaries, each of which contains one API method description in the following format:\n- name - name of a method,\n- brief_description - plain-text, brief (usually single sentenced) description of what the method does."
+ },
+ "services/apiref/module": {
+  "brief": "Get information on a given USOS API module.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Name of a module (begins with \"services/\")."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- name - name of the module,\n- title - title of the module,\n- brief_description - currently, this is an even briefer version of the title (the name of the field is misleading, as it currently does NOT contain a description, but it might in the future),\n- description - HTML-formatted description of module topics and contents,\n- submodules - list of (fully-qualified) names of modules enclosed within this module,\n- methods - list of (fully-qualified) names of methods enclosed within this module.\n- beta - True if module is beta (Some methods in module may be changed (backward incompatible)."
+ },
+ "services/apiref/scopes": {
+  "brief": "Get a list of all available scopes.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A list od dictionaries, each of the following structure:\n- key - a key (code) of a scope,\n- developers_description - HTML formatted, developer-oriented description of the scope (\"Provides access to...\")."
+ }
+}

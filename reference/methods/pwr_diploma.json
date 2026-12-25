@@ -1,0 +1,21 @@
+{
+ "services/pwr_diploma/student_data_test": {
+  "brief": "Data for the PWr diploma personal data verification.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of the person whose data should be returned."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary with first_name, second_name, birth_place, birth_country, citizenship_code, show_document and document."
+ }
+}

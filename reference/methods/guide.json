@@ -1,0 +1,253 @@
+{
+ "services/guide/chapter": {
+  "brief": "Get a single university guide chapter info.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "chapter_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of the guide chapter. You may think of chapters as of categories that group pages on similar topic."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of pages in the chapter."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id of the guide chapter"
+   },
+   "title": {
+    "text": "Title of the guide chapter as a langdict (you can use it eg. as a tab name)"
+   },
+   "pages": {
+    "text": "Pages that belong to the chapter",
+    "object": "services/guide/page"
+   }
+  }
+ },
+ "services/guide/chapters": {
+  "brief": "Get guide chapters.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "chapter_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of guide chapter ids as described in chapter method."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of pages in the chapter."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of chapter method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your chapter_ids to chapter objects, as defined in the chapter method."
+ },
+ "services/guide/entries": {
+  "brief": "Get guide entries by its ids.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "entry_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of guide page ids as described in page method."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of data returned."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of entry method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your entry_ids to entry objects, as defined in the entry method."
+ },
+ "services/guide/entry": {
+  "brief": "Get a single university guide entry.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "entry_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of the guide entry."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of data returned."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id of the guide entry"
+   },
+   "title": {
+    "text": "Title of the guide entry"
+   },
+   "content": {
+    "text": "Content of the guide page as langdict"
+   },
+   "page": {
+    "text": "Page the entry should be placed on. It is used to group entries on the same topic",
+    "object": "services/guide/page"
+   },
+   "image_urls": {
+    "text": "URLs of the main image for the guide entry\nURLs of the main image for the guide entry in various dimensions or a set of nulls if this entry does not have a main image. Use the subfield selector to choose the wanted size/dimensions of the image.\nCurrently available subfields:\n- original - original version of the image; the exact dimensions are undocumented and depend on the image. Note, that in some rare cases, this image can be actually smaller than the others.\n- 16:9 aspect ratio images\n- 270x152 - 270px x 152px,\n- 360x203 - 360px x 203px,\n- 540x304 - 540px x 304px,\n- 720x405 - 720px x 405px,\n- 1080x608 - 1080px x 608px,\n- 1440x810 - 1440px x 810px"
+   }
+  }
+ },
+ "services/guide/guide": {
+  "brief": "Get whole guide structure.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\")."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title|pages[id|title]",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of chapter method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of chapter objects ( as defined in the chapter method) in order you should place them in your menu or on a page."
+ },
+ "services/guide/page": {
+  "brief": "Get a single university guide page.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "page_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of the guide page."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of entries on the page."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id of the guide page"
+   },
+   "title": {
+    "text": "Title of the guide page (you can use it eg. as a tab name)"
+   },
+   "entries": {
+    "text": "Entries on the page",
+    "object": "services/guide/entry"
+   },
+   "chapter": {
+    "text": "Chapter of the guide page. It is used to group pages on the similar topics",
+    "object": "services/guide/chapter"
+   }
+  }
+ },
+ "services/guide/pages": {
+  "brief": "Get guide pages by its ids.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "page_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of guide page ids as described in page method."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of entries on the page."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of page method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your page_ids to page objects, as defined in the page method."
+ }
+}

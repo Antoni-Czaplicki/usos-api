@@ -1,0 +1,141 @@
+{
+ "services/uprefs/change_preference": {
+  "brief": "Change the value of a preference.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "change_all_preferences"
+  ],
+  "arguments": {
+   "upref_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Preference ID. (This has to be a non-group-type preference.)"
+   },
+   "value": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The new value of the preference.\nFor boolean (checkbox) preferences use \"true\" or \"false\"."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/uprefs/preference": {
+  "brief": "Get information on a given preference (or group).",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "upref_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the user preference (or group of preferences).\nMost of the IDs are not backward-compatible. They may either disappear or change their type or meaning at any time. You should not hardcode any of these IDs in your code, unless it is a predefined ID:\n- root - use this ID if you want to access the tree of all available preferences,\n- photo_visibility - the subtree of preferences regarding visibility of the user's photo,\n- email_privacy_root - the subtree of preferences regarding the privacy ad visibility of the user's email address,"
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "preferred_types": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of preference types which you are able to display properly. See the \"returns\" section for current list of types.\nIn time, we will be adding more preference types. Some of them might be quite complex. However, many preferences might still be expressed using the \"legacy\" types, e.g. textboxes or checkboxes. If we know that you don't support some new types of preferences, we may choose to convert them to the \"legacy\" types, supported by you.\nThis parameter is optional, but recommended. If you don't supply this value, we will currently assume that you can understand every preference we can think of.\nKeep in mind, that these are only preferred types. This means that we may still include unknown types in the response and you must ignore preferences with such unknown types."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "the ID of the preference (or group of preferences)"
+   },
+   "type": {
+    "text": "type of the preference\nOne of the following values:\n- textbox - such preferences should be rendered as textboxes. The type of their value is a string.\n- checkbox - such preferences should be rendered as checkboxes. The type of their value is boolean.\n- list - such preferences should be rendered using a radiobox or other similar component. The type of their value is a string and the possible values are presented in the list_items field.\n- group - a group of preferences. Preferences can be nested within groups (e.g. pages, tabs, sections, dialogs). The group-type preferences are inner nodes within the preferences tree. Such nodes have no value (it will be always null), instead they have a list of entries.\n- Other types will come in the future! Some of these types might be quite complex and may require you to design your own specialized components. You should ignore preferences with types unknown to you"
+   },
+   "title": {
+    "text": "A LangDict object. A short title for the preference (in plaintext)"
+   },
+   "summary": {
+    "text": "A LangDict object, or null if empty\nIf given, it will be a short description of the preference - usually one or two sentences in a single paragraph. May contain simple HTML markup and links to external resources.\nImportant: Some summaries may change based on the values of their own preference and/or other preferences. It is important that you refresh the values of these fields every time the user changes any preference via your UI. (This also means that we require the user interface to \"live\" - i.e. you should not require your users to click any \"save\" buttons)"
+   },
+   "enabled": {
+    "text": "boolean, indicates if the user can change this preference\nImportant: Similar as above, some preferences might get disabled or enabled based on other preferences. You must refresh these fields every time the user changes any preference via your UI!"
+   },
+   "value": {
+    "text": "the current value of the preference\nThe format of this field varies on the preference type. See the description of the type field for more information"
+   },
+   "list_items": {
+    "text": "items to display on a list preference\nThis field is not-null only for preferences of the list type.\nA list of dictionaries. Each dictionary has the following keys:\n- value - the value of the item. One of the values in list_items will always match the current value of the preference (the one in the value field). This is the internal value of the preference and should not be displayed to the user.\n- title - a LangDict object, the name of the item to be displayed for the user, in plaintext.\n- summary - a LangDict object, additional information on the item. One paragraph with one or two sentences. May contain simple HTML markup"
+   },
+   "entries": {
+    "text": "the list of preferences within the group, or null if it is not a group\nThis is simply the list of preference objects. Each object is of the same type as the object described in the method that you're now reading.\nIf no subfield selector is given, each entry will contain the same fields which you have asked for in your fields parameter, including the entries field. This allows you to access the entire subtree of preferences recursively",
+    "object": "services/uprefs/preference"
+   }
+  }
+ },
+ "services/uprefs/preferences": {
+  "brief": "Get information on multiple preferences.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "upref_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of preference IDs."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of preference method."
+   },
+   "preferred_types": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Same as in the preference method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your upref_ids will be mapped to dictionary's keys, and each value will contain the description of one preference, as defined in the preference method."
+ },
+ "services/uprefs/values": {
+  "brief": "Fetch the values of a single preference for multiple users.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "upref_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the preference. Only some preferences can be fetched using this method. If the given preference ID is not supported, then you will get a HTTP 400 response."
+   },
+   "user_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs. They must be valid user IDs, if they're not, then the results are undetermined - you may get an error, but you may also get fake/invalid values."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your user_ids will be mapped to dictionary's keys, and each value will contain the current value of the preference, as defined in the value field in the preference method.\nIf the given preference is unknown or not supported, then you will get a HTTP 400 response."
+ }
+}

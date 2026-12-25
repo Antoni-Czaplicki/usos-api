@@ -1,0 +1,1123 @@
+{
+ "services/slips/add_question": {
+  "brief": "Add a new question to a template",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips_admin"
+  ],
+  "arguments": {
+   "tpl_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the template to which you want to add the question."
+   },
+   "question": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The question. This should be short, but unambiguous, preferably 20-50 characters. The current limit is 100. It also must end with a question mark.\nNote, that there are no multiple fields for multiple languages here. Language is left for the user to choose. In other words, if the user ever needs to create a multilingual template, he will need to create two separate templates and describe when to use which.\nNote, that if your question is too long or otherwise \"incorrect\", you will still receive a HTTP 200 response (see \"returns\" section)."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true, \"question_id\": \"<id of the new question>\"}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/create_template": {
+  "brief": "Create a new slip template",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips_admin"
+  ],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty. Each template has to be bound to a single faculty."
+   },
+   "name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Name for your template. This should be short, but unambiguous, preferably 20-30 characters. The current limit is 75.\nThe template editors can freely choose the language in which they want to create their templates. Most clearance slips need to be defined in one language only.\nNote, that if it's too long or otherwise \"incorrect\", you will still receive a HTTP 200 response (see \"returns\" section)."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language which will be used within the template. All the questions and answers should also be given in the language given here.\nCurrently, only two values are allowed: pl or en."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true, \"tpl_id\": \"<id of the new template>\"}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/delete_question": {
+  "brief": "Delete a question from the template",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips_admin"
+  ],
+  "arguments": {
+   "question_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the question to be deleted."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/delete_slip": {
+  "brief": "Delete an issued slip",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "slip_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the slip to be deleted."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/delete_template": {
+  "brief": "Delete a template",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips_admin"
+  ],
+  "arguments": {
+   "tpl_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the template to be deleted."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/issue_slip": {
+  "brief": "Issue a new slip instance",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "tpl_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the slip template to be used for the slip."
+   },
+   "client_user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the user to whom the slip is to be issued."
+   },
+   "student_programme_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Optional ID of the student's programme which is said to be \"bound\" to the issued slip instance."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true, \"slip_id\": \"<id of the new slip>\"}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/question": {
+  "brief": "Get information on a single question",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "question_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the question."
+   },
+   "fields": {
+    "required": false,
+    "default": "question",
+    "type": null,
+    "text": "Pipe-separated list of fields described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- id - ID of the question,\n- tpl_id - ID of the template to which the question is attached,\n- question - plaintext, the content of the question.\n- desc_for_answerers - plaintext, possible multiline, additional description of the question, for the answerers.\nThe question fields must be simple and short, but many such questions require some additional explanation (especially if the question's answerer is the slip's client). This field was created for that purpose. It's content should be easily accessible for anyone allowed see the question itself (especially, the client answerers).\n- answerers - a list of user objects; these are the users which are allowed to answer this question, regardless of the slip it is on (should not be confused with extra answerers, see update_slipquestion method.\nA user object will contain three fields: id, first_name and last_name (see the services/users/user method).\n- is_included_by_default - boolean, set to true if the question should be \"initially checked\" when a new slip is being issued. (The issuer can still uncheck the question and exclude it from the slip.)\n- can_client_answer - boolean, set to true if the client (the issuee) is allowed to answer this question on his own.\n- can_issuers_answer - boolean, set to true if the issuers are allowed to answer this question on his own.\n- can_issuers_assign_answerers - boolean, set to true if the issuers are allowed to define extra answerers. These answerers are bound to the issued slip, NOT its template.\n- is_obsolete - boolean, marks if the question is obsolete. Such questions cannot be included in newly issued slips. They can only be present in the slips released in the past.\n- regexp_cleared - regular expression, if it is successfully matched against an answer to this question, then the answer gets a dynamic \"cleared\" status. See answer_status in the slipquestion method.\n- regexp_rejected - regular expression, works as the one above, but the matched answer gets the \"rejected\" status.\nIf an answer does not match any of these two expressions, or it matches both of them, if will get an \"unclear\" status.\n- quick_answers - pipe-separated list of strings, each of which is a common answer to this question. When defined, these answers should be displayed to the answerers, allowing them to answer quickly.\n- can_i_delete - boolean, indicates if the current user is allowed to delete this question. Access Token and the 'slips_admin' scope is required to access this field.\n- why_cant_i_delete - LangDict or null, if the current user cannot delete the question, it will briefly explain why. This is intended to be displayed for the users.\n- triggers - a list of trigger objects applied to this question. You can use subfield selectors to access triggers' properties."
+ },
+ "services/slips/questions": {
+  "brief": "Get information on multiple questions",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "question_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of question IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "question",
+    "type": null,
+    "text": "Pipe-separated list of fields you're interested in. This must be any subset of keys, which are described in the returns section of the question method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Question IDs will be mapped to keys of this dictionary. Each value will be a dictionary of the same structure as described in the question method.\nFor all invalid references, the value will be null (instead of a dictionary)."
+ },
+ "services/slips/search_answerer": {
+  "brief": "Search among slip answerers",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
+   },
+   "fields": {
+    "required": false,
+    "default": "items|next_page",
+    "type": null,
+    "text": "Or, more precisely: items[user[id]|match]|next_page\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "query": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it. For example, we may choose to find a student by his/her student number, or email address etc. Also, even more similar features may be added in time. However, these extra searching features are currently not documented and are not guaranteed to work in the future."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that no more than 100 items can ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- user - a user object, as described in the services/users/user method.\n- match - user's name, with matching fragments highlighted with HTML <b> tag. For example, is you searched for \"kowal\", then match might be \"Jan <b>Kowal</b>ski\".\nPlease note, that the match may contain other data except the user's name! For example, if you provide a student number in your query, then the match may also include this student number, etc"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   }
+  }
+ },
+ "services/slips/search_issuer": {
+  "brief": "Search among slip issuers",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
+   },
+   "fields": {
+    "required": false,
+    "default": "items|next_page",
+    "type": null,
+    "text": "Or, more precisely: items[user[id]|match]|next_page\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "query": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. This search is guaranteed to work only with first and last name."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that no more than 100 items can ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- user - a user object, as described in the services/users/user method.\n- match - user's name, with matching fragments highlighted with HTML <b> tag. For example, is you searched for \"kowal\", then match might be \"Jan <b>Kowal</b>ski\".\nPlease note, that the match may contain other data except the user's name"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   }
+  }
+ },
+ "services/slips/search_slips": {
+  "brief": "Search among the issued slips",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "langpref": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other display properties of the returned matches."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Pipe-separated list of slip fields you'd like to receive along the results. See the slip method for the list of valid values."
+   },
+   "tpl_fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead (e.g. fields=template[id]).\nPipe-separated list of template fields you'd like to receive in the template field. See the template method for the valid values."
+   },
+   "my_role": {
+    "required": false,
+    "default": "(all possible roles)",
+    "type": null,
+    "text": "Pipe-separated list of user roles, as defined in the slip method. If given, the results will contain only these slips in which the current user \"has\" at least one of the referenced roles.\nNote: Some roles (i.e. \"template_admin\") require access to higher scopes (\"slips_admin\") in order for the slips to become visible."
+   },
+   "issued_by": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs. If given, the results will contain only these slips which were issued by one of the referenced users (the possible issuers of the slip)."
+   },
+   "issued_for": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs. If given, the results will contain only these slips which were issued for one of the referenced users (the possible clients of the slip)."
+   },
+   "state": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of slip states. If given, the results will contain only these slips which are in any of these states."
+   },
+   "tpl_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of template IDs. If given, the results will contain only these slips which were issued using any of the given templates."
+   },
+   "fac_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs. If given, the results will contain only these slips which were issued using a template bound to any of the given faculties."
+   },
+   "programme_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of study programme IDs. If given, the results will contain only these slips which were bound to any of the given study programmes."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value is 100."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "The index of the first matching search result that is to be included in the response (zero-based)."
+   },
+   "order_by": {
+    "required": false,
+    "default": "-date_created",
+    "type": null,
+    "text": "Pipe-separated list of fields to order by. This must be a subset of what you have given in your fields parameter. Each field reference might be preceded with a dash to indicate descending order. Currently allowed fields to order by:\n- state,\n- date_created."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- items - a list of matching slips. Each item is a slip object, as returned by the slip method. It will contain all the fields requested with the fields parameter (only id by default).\n- next_page - boolean, indicates if there is a next page of results for this query.\n- total - integer, a total number of matched items; if the number of matched items is huge, then USOS API may return an approximate count (especially if start is equal to 0)."
+ },
+ "services/slips/search_templates": {
+  "brief": "Search the list of templates",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "langpref": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other display properties of the returned matches."
+   },
+   "query": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "The query to search with. Part of template's name or its ID, etc."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|match",
+    "type": null,
+    "text": "Pipe-separated list of slip fields you'd like to receive along the results. Allowed values:\n- All the fields defined in the template method, plus one more:\n- match - HTML string. It will include template's name, but it may also contain other data (such as template's code). Fragments that have matched your query will be highlighted with a <b> tag."
+   },
+   "issuable_only": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "If set to true, then the results will contain only these templates which can be issued by the user making the query. Access Token and the 'slips' scope is required in order to use this."
+   },
+   "editable_only": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "If set to true, then the results will contain only these templates which can be edited by the user making the query. Access Token and the 'slips_admin' scope is required in order to use this."
+   },
+   "fac_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs. If given, then the results will contain only such templates which are bound (directly) to any of the given faculties."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value is 100."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "The index of the first matching search result that is to be included in the response (zero-based)."
+   },
+   "order_by": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of fields to order by. This must be a subset of what you have given in your fields parameter. Each field reference might be preceded with a dash to indicate descending order. Currently allowed fields to order by:\n- state,\n- can_i_edit,\n- name,\n- fac.name (influenced by the lang parameter)."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- items - a list of matching templates. Each item is a template object, as returned by the template method. It will contain all the fields requested with the fields parameter (only id by default).\n- next_page - boolean, indicates if there is a next page of results for this query.\n- total - integer, a total number of matched items; if the number of matched items is huge, then USOS API may return an approximate count (especially if start is equal to 0)."
+ },
+ "services/slips/slip": {
+  "brief": "Get information on a single issued slip",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "slip_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the slip."
+   },
+   "fields": {
+    "required": false,
+    "default": "template",
+    "type": null,
+    "text": "Pipe-separated list of fields described in the returns section."
+   },
+   "tpl_fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead (e.g. fields=template[id|name]).\nPipe-separated list of fields to be included in the template field. See the template method for the list of allowed values."
+   },
+   "ctpl_fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead.\nPipe-separated list of fields to be included in the connected_tpls field. See the template method for the list of allowed values."
+   },
+   "ctpl_q_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead.\nPipe-separated list of fields to be included in the connected_tpls.questions. See the question method for the list of allowed values."
+   },
+   "sq_fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead.\nPipe-separated list of fields to be included in each of the slipquestion objects in the questions field. See the slipquestion method for the list of allowed values."
+   },
+   "sq_q_fields": {
+    "required": false,
+    "default": "question",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead.\nPipe-separated list of fields to be included in each of the slipquestion.question objects in the questions.question field. See the question method for the list of allowed values."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- id - ID of the slip,\n- template - the slip's template. See the template method for the list of allowed subfields.\n- connected_tpls - an ordered list of template objects.\nThe list begins with the primary slip's template. Then, all templates referenced in the primary template's connected_tpl_ids_deep field. In the end, all templates which were not listed before and which are used in the questions field.\nWhen the slip contains large number of templates, this is our estimate of the proper order of templates in which the questions should be ordered.\nImportant: Currently, this field can be accessed only when you are reading exactly one slip ID (it doesn't work in the slips method).\n- issuer - an object describing the user who issued the slip. You may use subfield selector to access more subfields (id, first_name and last_name by default).\n- client - an object describing the user who is the client of the slip. You may use subfield selector to access more subfields.\n- student_programme - this is either null or a dictionary. If the client is a student then this field may reference one of his/hers student programmes, which is said to be \"bound\" to this slip instance.\nThe format of the dictionary is the same as the one returned by the student_programme method. Use the subfield selector in the fields parameter to access individual fields.\n- state - this can be \"closed\" or \"active\".\n- user_roles - a list of roles which the current user \"has\" in regard of this slip. Possible roles are (more may be coming):\n- template_admin - the user is a template admin. He can view all the slips which were issued using any of the template he has access to. This role will be included only if your user allowed you access to the slips_admin scope.\n- issuer - the user can issue template in the faculty of the slip's template.\n- answerer - the user was appointed to answer one of the questions included in the slip.\n- client - the user is the client of the slip.\n- More roles may be introduced in the future. Your app must be ready for that!\n- date_created - datetime string, the time when the slip was first created. Please note, that slips are created in the \"closed\" state, but they are usually made \"active\" just a moment later.\n- date_last_closed - datetime string, the time when the slip was last closed, or null if the slip has never changed its state from active to closed. Slips can be made \"active\" and \"closed\" unlimited number of times.\n- issuers_comment - issuers' comment. This is visable by everyone who can view the slip (including the client), but only the current issuers can edit it.\n- can_i_edit - boolean, true if the user can edit the slip (change which questions are included, assign extra answerers, change the state, etc.).\n- why_cant_i_edit - LangDict or null, if the current user cannot edit the slip, it will briefly explain why. This is intended to be displayed for the users.\n- can_i_delete - boolean, true if the user can delete the slip.\n- why_cant_i_delete - LangDict or null, if the current user cannot delete the slip, it will briefly explain why. This is intended to be displayed for the users.\n- questions - this object describes which questions are included in this slip, grouped by their template. It has the structure of a dictionary.\n- The keys of this dictionary are template IDs.\n- The values are ordered lists of slipquestion objects, bound to the given template and included on the slip. See the slipquestion method for the list of available subfields.\nPlease note, that questions may refer to any template. I.e. the template may not be present on the connected_tpl_ids_deep list of the slip's template."
+ },
+ "services/slips/slipquestion": {
+  "brief": "Get information on a single slipquestion",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "sq_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the slipquestion."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|question_id",
+    "type": null,
+    "text": "Pipe-separated list of fields described in the returns section."
+   },
+   "slip_fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead (e.g. fields=slip[id]).\nPipe-separated list of fields to be returned in the slip field. See the slip method for the list of available fields."
+   },
+   "question_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead.\nPipe-separated list of fields to be returned in the question field. See the question method for the list of available fields."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- id - ID of the slipquestion,\n- slip_id - ID of the slip the question \"is on\",\n- slip - a slip object, as it would be returned by the slip method.\n- question_id - ID of the question the slip \"includes\",\n- question - the question object, as it would be returned by the question method.\n- extra_answerers - the list of user objects (with \"id|first_name|last_name\" fields). These users have been specified as extra answerers to this question. That is, they are appended to the list of default answerers defined for this question (see answerers field in the question method.\n- answerer - a user object or null. If the question has been answered, it will contain an object describing the user who had answered it (with \"id|first_name|last_name\" fields)\n- answerer_user_id - as above, but only user's ID will be returned (string or null).\n- answer - string or null. This is the actual answer to the question. It can be any string. If the question is not answered, it will be null.\n- answer_status - automatically computed status of the answer. One of the following values:\n- pending - the question is not answered,\n- cleared - the question is answered and the answer \"is positive\" (the exact meaning of \"being positive\" depends on the question),\n- rejected - the question is answered and the answer \"is negative\" (the exact meaning of \"being negative\" depends on the question),\n- unclear - the question is answered, but we cannot determine whether the answer is positive or negative.\nCurrently this status is computed by matching the answer agains regexp_cleared and regexp_rejected expressions defined in the question. However, you should not assume that this algorithm will not change (you should ask USOS API for the value of this status instead of computing it yourself).\n- date_answered - a datetime string or null; if the question was answered, it will contain the exact date and time when it was answered.\n- can_i_answer - boolean, indicates if the current user is allowed to post the answer to this slipquestion.\n- why_cant_i_answer - LangDict or null; if the current user cannot post the answer, it will briefly explain why. This is intended to be displayed for the users.\n- can_i_remove_answer - boolean, indicates if the current user is allowed to remove the answer to this slipquestion (so that it can be answered again, by someone else).\n- why_cant_i_remove_answer - LangDict or null; if the current user cannot remove the answer, it will briefly explain why. This is intended to be displayed for the users.\n- can_i_change_extra_answerers - boolean, indicates if the current user is allowed to edit the list of extra answerers.\n- why_cant_i_change_extra_answerers - LangDict or null; if the current user cannot change extra answerers, it will briefly explain why. This is intended to be displayed for the users."
+ },
+ "services/slips/slipquestions": {
+  "brief": "Get information on multiple slipquestions",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "sq_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of slipquestion IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|question_id",
+    "type": null,
+    "text": "As in the slipquestion method."
+   },
+   "question_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. As in the slipquestion method."
+   },
+   "slip_fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Deprecated/ As in the slipquestion method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Slipquestion IDs will be mapped to keys of this dictionary. Each value will be a dictionary of the same structure as described in the slipquestion method.\nFor all invalid references, the value will be null (instead of a dictionary)."
+ },
+ "services/slips/slips": {
+  "brief": "Get information on multiple issued slips",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "slip_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of slip IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "template",
+    "type": null,
+    "text": "As in the slip method."
+   },
+   "tpl_fields": {
+    "required": false,
+    "default": "id|name|fac",
+    "type": null,
+    "text": "Deprecated. As in the slip method."
+   },
+   "ctpl_fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Deprecated. As in the slip method."
+   },
+   "ctpl_q_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. As in the slip method."
+   },
+   "sq_fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Deprecated. As in the slip method."
+   },
+   "sq_q_fields": {
+    "required": false,
+    "default": "question",
+    "type": null,
+    "text": "Deprecated. As in the slip method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Slip IDs will be mapped to keys of this dictionary. Each value will be a dictionary of the same structure as described in the slip method.\nFor all invalid references, the value will be null (instead of a dictionary)."
+ },
+ "services/slips/template": {
+  "brief": "Get information on a given template",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "tpl_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the template."
+   },
+   "fields": {
+    "required": false,
+    "default": "name",
+    "type": null,
+    "text": "Pipe-separated list of fields described in the returns section."
+   },
+   "question_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. Use a subfield selector instead (e.g. fields=questions[id|question]).\nWhich fields should be included in the each of the question objects listed in the questions field? You have to include 'questions' in your fields in order for this parameter to work."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- id - ID of the template,\n- name - the name of the template, in plaintext (note, that this is NOT a LangDict object),\n- lang - ISO 639-1 language code, the language in which the template was defined.\nImportant: Currently there are only two values in use (pl and en), but it may change in the future. Your application must be prepared to receive other language codes.\n- desc_for_issuers - plaintext, possibly multiline description of the template, to be displayed for the slip issuers (other users may find it irrelevant or misleading),\n- fac - faculty with which the template is bound, a dictionary of the following structure:\n- id - ID of the faculty,\n- name - a LangDict object with the faculty name.\n- state - state code of this template. One of the following values:\n- draft - Only template editors can see draft templates. Once out of this state, the template cannot return to it.\n- active - Issuers can issue slips using this template. Template editors can still change a template after it is published.\n- obsolete - Issuers may still see this template (view its structure, answerers, etc.), but cannot issue new slips anymore. It can be moved back to an \"active\" state. Template editors can still change a template after it was marked obsolete.\n- can_i_issue - boolean, indicates if the current user is allowed to issue a new slip using this template. Access Token and the 'slips' scope is required to access this field.\n- why_cant_i_issue - LangDict or null; if the current user cannot issue the slip, it will briefly explain why. This is intended to be displayed for the users.\n- can_i_edit - boolean, indicates if the current user is allowed to edit this template. Access Token and the 'slips_admin' scope is required to access this field.\n- why_cant_i_edit - LangDict or null, if the current user cannot edit the slip, it will briefly explain why. This is intended to be displayed for the users.\n- can_i_delete - boolean, indicates if the current user is allowed to delete this template. Access Token and the 'slips_admin' scope is required to access this field.\n- why_cant_i_delete - LangDict or null, if the current user cannot delete the slip, it will briefly explain why. This is intended to be displayed for the users.\n- questions - a list of questions. Each question is an object of the structure described in the question method.\n- slips_stats - a dictionary of the following structure:\n- active - number of active slips of this template,\n- closed - number of closed slips of this template.\n- connected_tpl_ids - IDs of the templates which have been connected to this template (are issued together with its slips).\n- connected_tpl_ids_deep - this is similar to connected_tpl_ids, but the list is aggregated recursively - i.e. all indirect connections will also be included (This graph is not a DAG, it may contain cycles!).\nNote: Whenever a clearance slip is issued using a template, all questions from its connected templates are also included in this slip. The graph can be altered later in time, but the questions bound to the issued slip will remain unchanged.\n- coordinators - a list of people designated to coordinate this template. It should be displayed to the template issuers, so that they may contact each other easily.\nEach item on the list is a user object (with id, first_name and last_name fields).\nCurrently, all the people allowed to edit the template are considered its coordinators. This may change in future though!"
+ },
+ "services/slips/templates": {
+  "brief": "Get information on multiple templates",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "tpl_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of template IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section of the template method."
+   },
+   "question_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. Same as in the question method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Template IDs will be mapped to keys of this dictionary. Each value will be a dictionary of the same structure as described in the template method.\nFor all invalid references, the value will be null (instead of a dictionary)."
+ },
+ "services/slips/to_be_answered": {
+  "brief": "Browse slipquestions to be answered",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "langpref": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other display properties of the returned objects."
+   },
+   "unanswered_before": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Datetime string. By default, the list will contain only unanswered questions. With this parameter you may include some recently answered questions (answered after the specified date). This might be helpful for review."
+   },
+   "answer_filter": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "If unanswered_before is given you can restrict answered questions to answers starting with the given filter."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|slip|question",
+    "type": null,
+    "text": "As in the slipquestion method."
+   },
+   "question_fields": {
+    "required": false,
+    "default": "id|question",
+    "type": null,
+    "text": "Deprecated. As in the slipquestion method."
+   },
+   "slip_fields": {
+    "required": false,
+    "default": "id|client",
+    "type": null,
+    "text": "Deprecated. As in the slipquestion method."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return on a single page. The maximum allowed value is 100."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "The index of the first matching search result that is to be included in the response (zero-based)."
+   },
+   "order_by": {
+    "required": false,
+    "default": "slip.date_created|question.question",
+    "type": null,
+    "text": "Pipe-separated list of fields to order by. Each field reference might be preceded with a dash to indicate descending order. Currently allowed fields to order by:\n- slip.date_created,\n- slip.client,\n- question.question."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- items - a list of matching clips. Each item is a clip object, as returned by the slip method. It will contain all the fields requested with the fields parameter (only id by default).\n- next_page - boolean, indicates if there is a next page of results for this query.\n- total - integer, a total number of matched items; if the number of matched items is huge, then USOS API may return an approximate count (especially if start is equal to 0)."
+ },
+ "services/slips/trigger": {
+  "brief": "Get information on a single \"question trigger\".",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "trigger_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the trigger.\nMany of the IDs are not backward-compatible. They may either disappear or change their meaning at any time. You should avoid hardcoding IDs in your code. Use the trigger_index method instead."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "the ID of the trigger"
+   },
+   "name": {
+    "text": "A LangDict object with the name of the trigger"
+   },
+   "description_html": {
+    "text": "A LangDict object with detailed description of the properties of this trigger\nThis description will be formatted in HTML, but only the basic HTML tags will be used (e.g. <p>, <ul>).\nImportant: This description is visible only to the slip admins. You will also need the slips_admin scope to access it"
+   }
+  }
+ },
+ "services/slips/trigger_index": {
+  "brief": "Get the full list of triggers.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of trigger method."
+   }
+  },
+  "fields": {},
+  "returns": "Ordered list of trigger objects (currently there are no categories to group them by, just this list)."
+ },
+ "services/slips/triggers": {
+  "brief": "Get information on multiple triggers.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "trigger_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of trigger IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of trigger method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your trigger_ids will be mapped to dictionary's keys, and each value will contain the description of one permission class, as defined in the trigger method."
+ },
+ "services/slips/update_question": {
+  "brief": "Edit an existing question",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips_admin"
+  ],
+  "arguments": {
+   "question_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the question."
+   },
+   "question": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New question content. For more information see add_question method. If not given, question content will not change.\nImportant: If the template is no longer in a draft state, then it is crucial that you ask your user if the new content of the question changed the meaning of the question. See is_meaning_changed."
+   },
+   "desc_for_answerers": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New content of the additional description for the answerers. For more information see question method. If not given, the description will not change."
+   },
+   "is_meaning_changed": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Boolean. This should be supplied by user, whenever he edits the question content of a non-draft template. One of the two values:\n- false - The meaning was not changed. That is, all the answers to this question remain correct. Every answerer would answer exactly the same to the new question as he did answer to the old one.\n- true - The meaning might have been changed. Some answerers might have answered differently to the new question than they did answer to the old one.\nImportant: If the meaning is changed, we may decide that the question should be forked into two questions, instead of being changed. In such case:\n- A new question will be created. An exact copy of the old one.\n- The old question will be marked as obsolete.\n- All changes submitted in your query will be applied to both questions (except the question value which will be applied only to the new one).\n- You will receive an additional question_id in your result. This is the ID of the new question (the one with the actually changed question field).\n- You should inform your user of what happened."
+   },
+   "answerers": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs. This is the default set of people allowed to answer this question.\nOnly template editors are allowed to change this set. However, slip issuers may be allowed to define extra answerers for some questions. See can_issuers_assign_answerers parameter for more information."
+   },
+   "is_included_by_default": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Boolean. If given, changes the value of the is_included_by_default field described in the question method."
+   },
+   "can_client_answer": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Boolean. As above. See the question method for more information on these fields."
+   },
+   "can_issuers_answer": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Boolean. As above."
+   },
+   "can_issuers_assign_answerers": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Boolean. As above."
+   },
+   "is_obsolete": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Boolean. As above."
+   },
+   "regexp_cleared": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "String. As above."
+   },
+   "regexp_rejected": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "String. As above."
+   },
+   "quick_answers": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "String. As above."
+   },
+   "trigger_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of trigger IDs. If given, it will cause the of triggers field (described in the question method) to change appropriately."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIf your request was successful AND the edit caused a new question to be \"forked\", then the question_id of this new (forked) question will be included in the returned dictionary.\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/update_slip": {
+  "brief": "Edit an existing issued slip",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "slip_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the template been edited."
+   },
+   "state": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New slip state. For more information see slip method."
+   },
+   "student_programme_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of the student's programme which is said to be \"bound\" to the issued slip instance or an empty string to remove the existing reference."
+   },
+   "issuers_comment": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New value of the issuers' comment."
+   },
+   "question_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of question IDs which are to be included in this slip. If you want to edit other properties of the questions, use the update_slipquestion method.\nImportant: There are strict rules regarding as to which questions are allowed on which slip. Short extract:\n- Issuers are allowed to remove any existing question from the template, but it is possible that they won't be able to re-add it.\n- Issuer is allowed to add a question if the question is not obsolete and it is present on any of the active templates currently connected to the primary template of this slip."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/update_slipquestion": {
+  "brief": "Edit an existing slipquestion object",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips"
+  ],
+  "arguments": {
+   "sq_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the slipquestion been edited."
+   },
+   "answer": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New answer to the question. Setting this to empty string will remove the previous answer.\nPlease note, that when you're allowing your user to answer, you should present him with quick_answers too (see the question method."
+   },
+   "extra_answerers": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New value of extra_answerers field. Pipe-separated list of user IDs."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/update_template": {
+  "brief": "Edit an existing slip template",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "slips_admin"
+  ],
+  "arguments": {
+   "tpl_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the template been edited."
+   },
+   "fac_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New faculty ID. For more information see create_template method. If not given, faculty ID will not change."
+   },
+   "name": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New template name. For more information see create_template method."
+   },
+   "lang": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "New template language. For more information see create_template method."
+   },
+   "state": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Code of the new state for this template. One of the values described state field in the template method."
+   },
+   "desc_for_issuers": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Additional description for the issuers. This should be filled in case of templates which require some extra action while being issued. E.g. if the issuer needs to include some questions which are not included by default, or to define extra answerers, etc."
+   },
+   "questions_order": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "If given, it must be a pipe-separated list of question IDs. All of these questions must belong to this template. Questions will be reordered according to the order in which they appeared in your list. If the template contains more questions than you supplied, they will be moved to the end of the list."
+   },
+   "connected_tpl_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "If given, it must be a pipe-separated list of template IDs. If given, it will replace the current values of connected_tpl_ids field. If you provide an empty string, all the connections will be removed!"
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true}\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/slips/user_roles": {
+  "brief": "Return the description of user's roles",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- template_admin - dictionary of the following strucutre:\n- has_role - boolean, true if the user is a template admin. He can view all the slips which were issued using any of the templates he has access to.\n- faculties - a dictionary of faculty objects, as returned by the services/fac/faculties method (with id|name fields). These are the faculties within which the user has the template admin role.\nImportant: This entry will be included only if your user allowed you access to the slips_admin scope!\n- issuer - a dictionary of the following structure:\n- has_role - boolean, true if the user is a slips issuer. He can view all the slips which were issued using any of the templates he is allowed to issue.\n- faculties - a dictionary of faculty objects, as returned by the services/fac/faculties method (with id|name fields). These are the faculties within which the user has the slips issuer role.\nImportant: This entry will be included only if your user allowed you access to the slips scope!\n- answerer - a dictionary of the following structure:\n- has_role - boolean, true if the user is, or recently was, designated to answer at least one question.\n- is_default_answerer - boolean, true if the user is currently assigned as the default answerer of at least one question.\nImportant: This entry will be included only if your user allowed you access to the slips scope!\n- client - a dictionary of the following structure:\n- has_role - boolean, true if the user is a client of at least one clearance slip.\nImportant: This entry will be included only if your user allowed you access to the slips scope!"
+ }
+}

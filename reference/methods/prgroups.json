@@ -1,0 +1,378 @@
+{
+ "services/prgroups/admin": {
+  "brief": "Get user's primary groups",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(unused)",
+    "type": null,
+    "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of primary_group method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of dictionaries describing primary groups. Each dictionary contains keys listed in fields argument."
+ },
+ "services/prgroups/auto_assign_users": {
+  "brief": "Auto assign users for this descriptor.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "descriptor_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Descriptor ID."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/prgroups/create_descriptor": {
+  "brief": "Create a descriptor of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "source": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "An XML representation of the descriptor."
+   },
+   "dry_run": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Validate submitted arguments, but do not perform any persistent changes."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- descriptor_id - created descriptor ID.\nThis key will be available even if you set dry_run argument to true - in this case the value is just extracted from the source of the descriptor."
+ },
+ "services/prgroups/delete_descriptors": {
+  "brief": "Delete descriptors of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "descriptor_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of descriptor IDs."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- matched - a list of descriptor IDs which were actually deleted."
+ },
+ "services/prgroups/descriptor": {
+  "brief": "Get information on a given descriptor of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "descriptor_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Descriptor ID."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "descriptor ID"
+   },
+   "name": {
+    "text": "a LangDict object with the name of the descriptor"
+   },
+   "source": {
+    "secondary": true,
+    "text": "XML representation of the descriptor"
+   },
+   "assigned_users": {
+    "secondary": true,
+    "text": "list of users that have some groups assigned from this descriptor",
+    "object": "services/users/user"
+   },
+   "auto_assigned_users": {
+    "secondary": true,
+    "text": "list of users that have some groups assigned by sql in descriptor",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/prgroups/descriptors": {
+  "brief": "Get information on multiple descriptors of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "descriptor_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of descriptor IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of descriptor method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping descriptor IDs to dictionaries describing the descriptors (as returned by descriptor method). If specified descriptor could not be found, null is returned instead of a dictionary."
+ },
+ "services/prgroups/descriptors_all": {
+  "brief": "Get a list of all descriptors of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of descriptor method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of dictionaries describing descriptors (as returned by descriptor method)."
+ },
+ "services/prgroups/primary_group": {
+  "brief": "Get information on a given primary group.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "primary_group_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Primary group ID. Note that an empty string is a valid ID value."
+   },
+   "user_id": {
+    "required": false,
+    "default": "(unused)",
+    "type": null,
+    "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "primary group ID"
+   },
+   "access": {
+    "text": "user access level - can be either full or partial\nIf user_id argument is provided, an additional none value may be returned in case the referenced user does not have currently access to the group"
+   },
+   "auto_assigned": {
+    "text": "if access is \"full\" and access is assigned automatically\nIf user_id argument is provided, an additional none value may be returned in case the referenced user does not have currently access to the group"
+   },
+   "admin_access": {
+    "text": "administrator access level - can be either full or partial"
+   },
+   "name": {
+    "text": "a LangDict object with the group name"
+   },
+   "subgroups": {
+    "secondary": true,
+    "text": "list of dictionaries describing subgroups",
+    "object": "services/prgroups/primary_group"
+   },
+   "subgroups_deep": {
+    "secondary": true,
+    "text": "List of subgroups. Note that subgroups will also have their subgroups_deep field filled using the same subselector",
+    "object": "services/prgroups/primary_group"
+   },
+   "users": {
+    "secondary": true,
+    "text": "list of dictionaries describing users that belong to this group or null if you do not have full access to the group",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/prgroups/primary_groups": {
+  "brief": "Get information on multiple primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "primary_group_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of primary group IDs."
+   },
+   "user_id": {
+    "required": false,
+    "default": "(unused)",
+    "type": null,
+    "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of primary_group method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping primary group IDs to dictionaries describing the groups (as returned by primary_group method). If specified group could not be found, null is returned instead of a dictionary."
+ },
+ "services/prgroups/schema": {
+  "brief": "Get a schema of descriptors of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "An XML Schema file."
+ },
+ "services/prgroups/update_descriptor": {
+  "brief": "Update a descriptor of primary groups.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "descriptor_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Descriptor ID."
+   },
+   "source": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "An XML representation of the descriptor."
+   },
+   "dry_run": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Validate submitted arguments, but do not perform any persistent changes."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/prgroups/update_user": {
+  "brief": "Change primary groups assigned to the user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID."
+   },
+   "primary_group_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of primary group IDs."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/prgroups/user": {
+  "brief": "Get user's primary groups",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(unused)",
+    "type": null,
+    "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of primary_group method."
+   },
+   "access": {
+    "required": false,
+    "default": "full",
+    "type": null,
+    "text": "Filter groups with selected user access"
+   }
+  },
+  "fields": {},
+  "returns": "A list of dictionaries describing primary groups. Each dictionary contains keys listed in fields argument."
+ }
+}

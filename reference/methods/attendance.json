@@ -1,0 +1,920 @@
+{
+ "services/attendance/attendance": {
+  "brief": "Get information of attendance.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "student_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of student IDs"
+   },
+   "include_non_members": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Flag that allows to retrieve existing records for students who were previously entered but are no longer included in the list"
+   },
+   "fields": {
+    "required": false,
+    "default": "student|warden|attendance_mode",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "student": {
+    "text": "student who the entry concerns",
+    "object": "services/users/user"
+   },
+   "warden": {
+    "text": "person responsible for the entry modification",
+    "object": "services/users/user"
+   },
+   "attendance_mode": {
+    "text": "mode of attendance in the meeting\nPossible values:\n- intramural - the person was in faculty building\n- remote - the person paticipated in meeting remotely\n- justified_absence - the person was not present at the meeting, but justified their absence\n- absence - the person was not present at the meeting\n- null - the attendance was not set for this person"
+   },
+   "comment": {
+    "text": "comment or null if no comment was provided"
+   }
+  }
+ },
+ "services/attendance/attendance_list": {
+  "brief": "Get information of a single attendance list.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/attendance/attendance_list2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the attendance list"
+   },
+   "course_unit": {
+    "text": "Course unit",
+    "object": "services/courses/course_unit"
+   },
+   "group_number": {
+    "text": "Group number"
+   },
+   "owner": {
+    "text": "Owner of the attendance list. Since the model does not provide for the field anymore, returned value can be fake",
+    "object": "services/users/user"
+   },
+   "date": {
+    "text": "Datetime of meeting, in datetime format"
+   },
+   "mode": {
+    "text": "mode of meetings of the class group\nPossible values:\n- intramural - the meetings are conducted in faculty building\n- remote - the meetings are conducted remotely\n- hybrid - mix of the first two options, some students can be in faculty building, while others can attend remotely"
+   }
+  }
+ },
+ "services/attendance/attendance_list2": {
+  "brief": "Get information of a single attendance list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the attendance list"
+   },
+   "course_unit": {
+    "text": "Course unit",
+    "object": "services/courses/course_unit"
+   },
+   "group_number": {
+    "text": "Group number"
+   },
+   "date": {
+    "text": "Datetime of meeting, in datetime format"
+   },
+   "has_any_entries": {
+    "text": "Information whether the attendance list has any entries or not"
+   },
+   "mode": {
+    "text": "mode of meetings of the class group\nPossible values:\n- intramural - the meetings are conducted in faculty building\n- remote - the meetings are conducted remotely\n- hybrid - mix of the first two options, some students can be in faculty building, while others can attend remotely"
+   },
+   "attendance_registration": {
+    "text": "Information about attendance registration methods for students",
+    "object": "services/attendance/attendance_registration_config"
+   }
+  }
+ },
+ "services/attendance/attendance_lists": {
+  "brief": "Get information of multiple attendance lists.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/attendance/attendance_lists2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of attendance list IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your list_ids will be mapped to dictionary's keys, and each value will contain the description of one attendance list, as defined in the attendance_list method.\nFor invalid list_ids (attendance lists which do not exist) null will be returned (instead of the attendance list object)."
+ },
+ "services/attendance/attendance_lists2": {
+  "brief": "Get information of multiple attendance lists.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "list_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of attendance list IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list2 method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your list_ids will be mapped to dictionary's keys, and each value will contain the description of one attendance list, as defined in the attendance_list2 method.\nFor invalid list_ids (attendance lists which do not exist) null will be returned (instead of the attendance list object).\nIf requested attendance_registration but it does not exist or user has no access to selected fields, null will be returned as a value for the field."
+ },
+ "services/attendance/attendance_registration_config": {
+  "brief": "Get information of an attendance registration methods configuration for a list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "warden": {
+    "text": "Person responsible for the configuration"
+   },
+   "is_qr_allowed": {
+    "text": "Information on whether students are allowed to register their attendance by scanning QR code"
+   },
+   "is_code_allowed": {
+    "text": "Information on whether students are allowed to register their attendance by entering code"
+   },
+   "qr_lifespan": {
+    "text": "Lifespan of single QR code (in seconds)"
+   },
+   "start_date": {
+    "text": "Date when registration opens for students"
+   },
+   "end_date": {
+    "text": "Date when registration for students closes"
+   },
+   "code": {
+    "text": "Code that students need to enter when registering their attendance"
+   }
+  }
+ },
+ "services/attendance/attendance_summaries": {
+  "brief": "Get attendance summaries.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "student_ids": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of student IDs"
+   },
+   "fields": {
+    "required": false,
+    "default": "student",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "student": {
+    "text": "student who the entry concerns",
+    "object": "services/users/user"
+   },
+   "attendances": {
+    "text": "number of attendances"
+   },
+   "absences": {
+    "text": "number of absences"
+   },
+   "justified_absences": {
+    "text": "number of justified absences"
+   },
+   "unknown": {
+    "text": "number of unknown statuses"
+   },
+   "total_attendance": {
+    "text": "Total attendance percentage"
+   },
+   "lists_number": {
+    "text": "Total number of lists for a student"
+   },
+   "has_unresolved_entries": {
+    "text": "Information whether the student has any entries on lits of other groups"
+   }
+  }
+ },
+ "services/attendance/change_list_mode": {
+  "brief": "Change mode of attendance list. This requires no set attendance for that list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of meeting, as described in attendance_list Possible values: intramural, remote, hybrid."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/attendance/course_unit": {
+  "brief": "Get information of attendance lists for selected course unit.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "general_only": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Return only general lists"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list2 method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of attendance list objects, as defined in the attendance_list2 method."
+ },
+ "services/attendance/create_attendance_list": {
+  "brief": "Create a new attendance list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Date and time of the meeting"
+   },
+   "mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of meeting, as described in attendance_list Possible values: intramural, remote, hybrid."
+   },
+   "group_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Group number"
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- list_id - ID of created attendance list."
+ },
+ "services/attendance/create_from_tt": {
+  "brief": "Create new attendance lists from group meetings.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/attendance/create_from_tt2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number"
+   },
+   "default_mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of meetings in the classgroup, as described in attendance_list Possible values: intramural, remote, hybrid."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary if the entries were successfully created."
+ },
+ "services/attendance/create_from_tt2": {
+  "brief": "Create new attendance lists from multiple groups meetings.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "group_numbers": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group numbers"
+   },
+   "default_mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of meetings in the classgroup, as described in attendance_list Possible values: intramural, remote, hybrid."
+   },
+   "dry_run": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Disable saving created lists. Useful to calculate the number of new attendance lists that would be created by this method."
+   }
+  },
+  "fields": {},
+  "returns": "If the dry_run param is set to True, a dictionary of the following structure:\n- lists_number - int, number of list objects that would be created.\nOtherwise, an empty dictionary on success"
+ },
+ "services/attendance/delete_attendance": {
+  "brief": "Delete attendance entry.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "student_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of student"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dictionary on success."
+ },
+ "services/attendance/delete_list": {
+  "brief": "Delete attendance list. This requires no set attendance for that list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/attendance/get_qr_code": {
+  "brief": "Get the code used to generate a QR that allows students to register their attendnace. If code does not exist or is expired, this method first generates new one.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Code for registration"
+   },
+   "fields": {
+    "required": false,
+    "default": "code",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "code": {
+    "text": "Code for generating"
+   },
+   "expire_date": {
+    "text": "Code expiration date"
+   }
+  }
+ },
+ "services/attendance/group": {
+  "brief": "Get information of attendance lists for selected group.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/attendance/group2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of attendance list objects, as defined in the attendance_list method."
+ },
+ "services/attendance/group2": {
+  "brief": "Get information of attendance lists for selected group.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list2 method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of attendance list objects, as defined in the attendance_list method."
+ },
+ "services/attendance/register_attendance": {
+  "brief": "Register your attendance on list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "code": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Code for registration"
+   },
+   "method": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Method of registrationPossible values: code, qr_code."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list2 method."
+   },
+   "list_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list, this field is required with 'SelfRegistrationMethods.CODE' method, otherwise this param is ignored."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of selected fields and their values describing attendance list where the attendance was recorded, as defined in the attendance_list2 method."
+ },
+ "services/attendance/student_attendances": {
+  "brief": "Get summary of student's attendance on a course unit.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "fields": {
+    "required": false,
+    "default": "attendance",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "student_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of student. Leave blank to retrieve information about authenticated user."
+   }
+  },
+  "fields": {
+   "list": {
+    "text": "Attendance list of entry",
+    "object": "services/attendance/attendance_list2"
+   },
+   "attendance": {
+    "text": "Attendance",
+    "object": "services/attendance/attendance"
+   }
+  }
+ },
+ "services/attendance/update_attendance": {
+  "brief": "Update attendance entry.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "student_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of student"
+   },
+   "attendance_mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of attendance in the meeting. Possible values: intramural, remote, justified_absence, absence."
+   },
+   "comment": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Comment"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dictionary on success."
+ },
+ "services/attendance/update_attendance_registration_config": {
+  "brief": "Update configuration of attendance registration methods for a list.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "is_qr_allowed": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Allow students to register their attendance with QR codes."
+   },
+   "is_code_allowed": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Allow students to register their attendance by entering code."
+   },
+   "qr_lifespan": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Lifespan of a single QR code (in seconds)."
+   },
+   "start_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Date when registration opens."
+   },
+   "end_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Date whem registration closes."
+   },
+   "code": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Code that students need to enter when registering their attendance. If 'is_code_allowed' is set to True, this param is required, otherwise it's ignored."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary on success"
+ },
+ "services/attendance/update_attendances": {
+  "brief": "Update mode of all attendance entries on a list for specified group of students. This method does not support comments changing.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "list_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of attendance list"
+   },
+   "attendance_mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of attendance in the meeting. Possible values: intramural, remote, justified_absence, absence."
+   },
+   "target_group": {
+    "required": false,
+    "default": "unknown_status",
+    "type": null,
+    "text": "Group of students to updatePossible values: all, unknown_status."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dictionary on success."
+ },
+ "services/attendance/update_student_attendances": {
+  "brief": "Update student's attendances for all general and current group's lists.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "attendance_mode": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mode of attendance in the meeting. Possible values: presence, absence, justified_absence."
+   },
+   "student_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of student"
+   },
+   "target_lists": {
+    "required": false,
+    "default": "unknown_status",
+    "type": null,
+    "text": "Group of lists to update entries forPossible values: all, unknown_status."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary on success."
+ },
+ "services/attendance/user": {
+  "brief": "Get all attendance lists for user.",
+  "beta": true,
+  "deprecated": {
+   "by": "services/attendance/user2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of attendance list objects, as defined in the attendance_list method."
+ },
+ "services/attendance/user2": {
+  "brief": "Get all attendance lists for user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attendance_list2 method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of attendance list objects, as defined in the attendance_list method."
+ }
+}

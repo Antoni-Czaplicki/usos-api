@@ -1,0 +1,2122 @@
+{
+ "services/mobility/approval": {
+  "brief": "Approval for LA version",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an approval"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|la_version_id|side|full_name|position|email|timestamp",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of approval"
+   },
+   "la_version_id": {
+    "text": "ID of a version where component was provided"
+   },
+   "side": {
+    "text": "One of following values: sending, receiving"
+   },
+   "full_name": {
+    "text": "Full name of approving person"
+   },
+   "position": {
+    "text": "position of approving person"
+   },
+   "email": {
+    "text": "email address of approving person"
+   },
+   "timestamp": {
+    "text": "Datetime string"
+   }
+  }
+ },
+ "services/mobility/approve": {
+  "brief": "Update component of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "version_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA version"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/cancel_approvals": {
+  "brief": "Update component of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "version_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA version"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/cancel_version": {
+  "brief": "Cancel empty version of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "version_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   }
+  },
+  "fields": {},
+  "returns": "ID of LA"
+ },
+ "services/mobility/change_reason": {
+  "brief": "Reason of a change of component",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a change reason"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|type|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a change reason"
+   },
+   "type": {
+    "text": "type of a change\nPossible values:\n- updated\n- deleted"
+   },
+   "description": {
+    "text": "description of a change"
+   }
+  }
+ },
+ "services/mobility/change_reasons": {
+  "brief": "Reasons of changes of selected type",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Type of changesPossible values: updated, deleted."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|type|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of change_reason method."
+   }
+  },
+  "fields": {},
+  "returns": "List of change reason objects"
+ },
+ "services/mobility/component": {
+  "brief": "Return specified component data",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a component"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|la_version_id|number|type|course|points_count|points_type|la_table|los_id|los_code|course_name|loi_id|courses_time|ects_credits|recognition_conditions|short_description|added_reason|removed_reason|changes_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a component"
+   },
+   "la_version_id": {
+    "text": "ID of a version where component was provided"
+   },
+   "number": {
+    "text": "Number of a component. Note that next version of same component keeps its number"
+   },
+   "type": {
+    "text": "Type of component\nPossible values:\n- points\n- internal_course\n- external_course\n- mobility_window"
+   },
+   "course": {
+    "text": "Course selected",
+    "object": "services/courses/course"
+   },
+   "points_count": {
+    "text": "Points of component"
+   },
+   "points_type": {
+    "text": "Points type of component",
+    "object": "services/mobility/points_type"
+   },
+   "la_table": {
+    "text": "LA table type\nPossible values:\n- A\n- B\n- C"
+   },
+   "los_id": {
+    "text": "Learning opportunity specification ID"
+   },
+   "los_code": {
+    "text": "Learning opportunity specification code (component's code)"
+   },
+   "course_name": {
+    "text": "Name of course from receiving faculty"
+   },
+   "loi_id": {
+    "text": "Id of learning opportunity instance"
+   },
+   "courses_time": {
+    "text": "String describing period of course e.g. 1/2"
+   },
+   "ects_credits": {
+    "text": "Number of ECTS credits for a course"
+   },
+   "recognition_conditions": {
+    "text": "String with description of recognition conditions"
+   },
+   "short_description": {
+    "text": "String with short description of component"
+   },
+   "added_reason": {
+    "text": "reason object or null",
+    "object": "services/mobility/change_reason"
+   },
+   "removed_reason": {
+    "text": "reason object or null",
+    "object": "services/mobility/change_reason"
+   },
+   "changes_description": {
+    "text": "short description of changes"
+   }
+  }
+ },
+ "services/mobility/coordinator": {
+  "brief": "Mobilities that access token issuer may access as coordinator",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of mobility method."
+   },
+   "la_status": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "One of following values ..."
+   },
+   "latest_version_status": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "One of following values ..."
+   },
+   "faculty_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a faculty"
+   },
+   "country_name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Country of mobility"
+   },
+   "receiving_institution_name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Name of receiving institution"
+   },
+   "term_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Term of mobility"
+   },
+   "isced": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Erasmus code"
+   },
+   "user_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "User ID of a student"
+   },
+   "supervisor_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "User ID of supervisor"
+   },
+   "organizational_supervisor_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "One of following values"
+   },
+   "order_by": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "One of following values"
+   },
+   "page": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "page number - use only together with per_page parameter."
+   },
+   "per_page": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "If this parameted is used. Instead of usual result,paged version will be returned. Result will be dictionary of following fields:count - number of elemensts in regular result, num_pages - number of pages, object_list - list of items from original result from selected page"
+   }
+  },
+  "fields": {},
+  "returns": "List of mobilities"
+ },
+ "services/mobility/create_cnr": {
+  "brief": "Send CNR again",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/create_component": {
+  "brief": "Create new new component for given version of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "version_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA version"
+   },
+   "copy_from": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "create component using existing one"
+   },
+   "type": {
+    "required": false,
+    "default": "(Parameter is used only if copy_from is not used)",
+    "type": null,
+    "text": "Type of componentPossible values: points, internal_course, external_course, mobility_window."
+   },
+   "la_table": {
+    "required": false,
+    "default": "(Required for \"Semester\" LA type)",
+    "type": null,
+    "text": "LA table typePossible values: A, B, C."
+   },
+   "course_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a course"
+   },
+   "points_type_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Type of points of component"
+   },
+   "points_count": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "count of points of component"
+   },
+   "los_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Learning opportunity specification id"
+   },
+   "los_code": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Learning opportunity specification code."
+   },
+   "course_name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Learning opportunity specification name."
+   },
+   "loi_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Id of learning opportunity instance"
+   },
+   "courses_time": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "String describing period of course e.g. 1/2"
+   },
+   "ects_credits": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Number of ECTS credits for a course"
+   },
+   "recognition_conditions": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "String with description of recognition conditions"
+   },
+   "short_description": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "String with short description of component"
+   },
+   "changes_description": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "short description of changes"
+   },
+   "added_reason_id": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "id of a reason object"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|la_version_id|number|type|course|points_count|points_type|la_table|los_id|los_code|course_name|loi_id|courses_time|ects_credits|recognition_conditions|short_description|added_reason|removed_reason|changes_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of component method."
+   }
+  },
+  "fields": {},
+  "returns": "Created component"
+ },
+ "services/mobility/create_draft": {
+  "brief": "Create new version of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   },
+   "copy_from_final_version": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "set to true if components for new version should be copied from final one"
+   },
+   "copy_from": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Version that components will be copied from"
+   }
+  },
+  "fields": {},
+  "returns": "ID of created version of LA"
+ },
+ "services/mobility/create_external_user": {
+  "brief": "Create external user",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "first_name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "First name of a user"
+   },
+   "last_name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Last name of a user"
+   },
+   "email": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "email address"
+   },
+   "mobility_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a mobility that user will be assigned as contact person"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name|email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of external_user method."
+   }
+  },
+  "fields": {},
+  "returns": "Created object on success"
+ },
+ "services/mobility/create_la": {
+  "brief": "Create LA for mobility",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "mobility_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a mobility"
+   },
+   "mobility_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "mobility type for LAPossible values: semester, blended, doctoral."
+   },
+   "eqf_level": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Level of studies of mobility"
+   }
+  },
+  "fields": {},
+  "returns": "ID of created LA"
+ },
+ "services/mobility/decision": {
+  "brief": "Ged decision",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|students_programme|stage|term|state|decision_type|decision_date|deadline_date|substate|why_cannot_import|comment|is_empty|external_courses|decision_points|decisions_courses",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a decision"
+   },
+   "students_programme": {
+    "text": "Students programme",
+    "object": "services/progs/student_programme"
+   },
+   "stage": {
+    "text": "Stage",
+    "object": "services/progs/stage"
+   },
+   "term": {
+    "text": "Term",
+    "object": "services/terms/term"
+   },
+   "state": {
+    "text": "State of decision"
+   },
+   "decision_type": {
+    "text": "Kind"
+   },
+   "decision_date": {
+    "text": "Date of decision"
+   },
+   "deadline_date": {
+    "text": "Date of decision"
+   },
+   "substate": {
+    "text": "sub state"
+   },
+   "mobility": {
+    "text": "mobility",
+    "object": "services/mobility/mobility"
+   },
+   "why_cannot_import": {
+    "text": "null if can import, langdict with reason otherwise"
+   },
+   "comment": {
+    "text": "Comment of decision"
+   },
+   "is_empty": {
+    "text": "true if decision is empty"
+   },
+   "external_courses": {
+    "secondary": true,
+    "text": "External courses of decision",
+    "object": "services/mobility/external_course"
+   },
+   "decision_points": {
+    "secondary": true,
+    "text": "Points of decision",
+    "object": "services/mobility/decision_points"
+   },
+   "decisions_courses": {
+    "secondary": true,
+    "text": "Courses of decision",
+    "object": "services/mobility/decisions_course"
+   }
+  }
+ },
+ "services/mobility/decision_points": {
+  "brief": "Decision points",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of points"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|points_type_id|count|decision_type|comment",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of points"
+   },
+   "points_type_id": {
+    "text": "Points type id"
+   },
+   "count": {
+    "text": "count of the points"
+   },
+   "decision_type": {
+    "text": "decisions type"
+   },
+   "comment": {
+    "text": "comment"
+   }
+  }
+ },
+ "services/mobility/decisions_course": {
+  "brief": "Decision course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Decisions course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|course|decision_type|credits|achievements|comment",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a course"
+   },
+   "course": {
+    "text": "course",
+    "object": "services/courses/course"
+   },
+   "decision_type": {
+    "text": "course type"
+   },
+   "credits": {
+    "text": "number of ECTS credits"
+   },
+   "achievements": {
+    "text": "achievements"
+   },
+   "comment": {
+    "text": "comment"
+   }
+  }
+ },
+ "services/mobility/delete_component": {
+  "brief": "Delete component of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "component_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   },
+   "removed_reason_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a reason"
+   },
+   "changes_description": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "short description of changes"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/delete_decisions_course": {
+  "brief": "Delete decisions course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/delete_decisions_points": {
+  "brief": "Delete decisions points",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/delete_external_course": {
+  "brief": "Delete external course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/delete_external_unit": {
+  "brief": "Delete external course unit",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "external_course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a external_course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "classtype_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a class type"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/delete_la": {
+  "brief": "Update LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/delete_version": {
+  "brief": "Delete empty version of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "version_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   }
+  },
+  "fields": {},
+  "returns": "ID of LA"
+ },
+ "services/mobility/external_course": {
+  "brief": "External course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|name_en|language|comment|term|is_passed|code|ects_credits|status|grade|grades_count|grades_sum|units",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a course"
+   },
+   "name": {
+    "text": "name of a course"
+   },
+   "name_en": {
+    "text": "english name of a course"
+   },
+   "language": {
+    "text": "language of a course",
+    "object": "services/mobility/language"
+   },
+   "comment": {
+    "text": "text comment"
+   },
+   "term": {
+    "text": "term of a course",
+    "object": "services/terms/term"
+   },
+   "is_passed": {
+    "text": "True if course is passed"
+   },
+   "code": {
+    "text": "Code of the course"
+   },
+   "ects_credits": {
+    "text": "Number of ects credits"
+   },
+   "status": {
+    "text": "Status of a course"
+   },
+   "grade": {
+    "text": "Grade"
+   },
+   "grades_count": {
+    "text": "Grades count"
+   },
+   "grades_sum": {
+    "text": "Grades sum"
+   },
+   "units": {
+    "text": "Course units",
+    "object": "services/mobility/external_course_unit"
+   }
+  }
+ },
+ "services/mobility/external_course_unit": {
+  "brief": "External course unit",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "external_course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a external_course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "classtype_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a class type"
+   },
+   "fields": {
+    "required": false,
+    "default": "grade|hours_count|classtype",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "grade": {
+    "text": "Grade"
+   },
+   "hours_count": {
+    "text": "Hours count"
+   },
+   "classtype": {
+    "text": "Classtype of course unit",
+    "object": "services/courses/classtype"
+   }
+  }
+ },
+ "services/mobility/external_user": {
+  "brief": "External user description",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name|email|institution",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a user"
+   },
+   "first_name": {
+    "text": "First name"
+   },
+   "last_name": {
+    "text": "Last name"
+   },
+   "email": {
+    "text": "email of a user"
+   },
+   "institution": {
+    "secondary": true,
+    "text": "Institution that user is assigned to",
+    "object": "services/mobility/institution"
+   }
+  }
+ },
+ "services/mobility/fetch_pdf": {
+  "brief": "Download EWP LA report",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "mobility_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mobility ID"
+   }
+  },
+  "fields": {},
+  "returns": "File in PDF format containing EWP LA report for selected mobility."
+ },
+ "services/mobility/institution": {
+  "brief": "Details of a institution",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a institution"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|type|erasmus_code|country_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a institution"
+   },
+   "name": {
+    "text": "a langdict object"
+   },
+   "type": {
+    "text": "Type of a institution\nPossible values:\n- state_institution\n- private_institution\n- high_school\n- foreign_institution\n- external_institution\n- examination_board"
+   },
+   "erasmus_code": {
+    "text": "Erasums code of a institution"
+   },
+   "country_name": {
+    "text": "Name of insitution's country"
+   },
+   "assigned_users": {
+    "secondary": true,
+    "text": "List of assigned users",
+    "object": "services/mobility/external_user"
+   }
+  }
+ },
+ "services/mobility/la": {
+  "brief": "Learning agreement",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a Learning Agreement"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|mobility_id|mobility_type|academic_year|eqf_level|learning_outcomes_url|provisions_url|versions|final_version|allowed_actions|latest_significant_version_id|date_created|technical_info|status|decision|decision_to_link",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a LA"
+   },
+   "mobility_id": {
+    "text": "ID of a mobility"
+   },
+   "mobility_type": {
+    "text": "Type of a mobility that LA is created for\nPossible values:\n- semester\n- blended\n- doctoral"
+   },
+   "academic_year": {
+    "text": "Academic year of a mobility"
+   },
+   "eqf_level": {
+    "text": "level of studies"
+   },
+   "learning_outcomes_url": {
+    "text": "URL providing learning outcomes"
+   },
+   "provisions_url": {
+    "text": "URL providing regulations according to not passed courses"
+   },
+   "versions": {
+    "text": "List of versions",
+    "object": "services/mobility/la_version"
+   },
+   "final_version": {
+    "text": "Visualisation of a final version",
+    "object": "services/mobility/la_version"
+   },
+   "allowed_actions": {
+    "text": "List of allowed actions - one of following values: create_draft, delete_draft\nPossible values:\n- create_draft\n- copy_draft\n- delete_la\n- create_cnr\n- create_decision\n- fetch_pdf"
+   },
+   "latest_significant_version_id": {
+    "text": "ID o latest significant version"
+   },
+   "date_created": {
+    "text": "Datetime string with creation time"
+   },
+   "technical_info": {
+    "text": "Technical informations about Learning Agreement, usefull in contact with helpdesks"
+   },
+   "status": {
+    "text": "statis of LA"
+   },
+   "decision": {
+    "secondary": true,
+    "text": "Decision related to LA",
+    "object": "services/mobility/decision"
+   },
+   "decision_to_link": {
+    "secondary": true,
+    "text": "Decision that can be linked with LA instead of creating new one",
+    "object": "services/mobility/decision"
+   }
+  }
+ },
+ "services/mobility/la_to_decision": {
+  "brief": "Ged decision",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LearningAgreement"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a Decision"
+   }
+  },
+  "fields": {},
+  "returns": "empty dict on success"
+ },
+ "services/mobility/la_version": {
+  "brief": "Version of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a version"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|la_id|date_created|status|status_description|approvals|components|comment|allowed_actions|diff_from|is_significant",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a version"
+   },
+   "la_id": {
+    "text": "ID of Learning Agreement"
+   },
+   "date_created": {
+    "text": "Datetime string"
+   },
+   "status": {
+    "text": "TODO!!!\nPossible values:\n- new\n- coordinator_edits\n- student_approved\n- coordinator_approved\n- approved_locally\n- approved\n- cancelled\n- rejected\n- virtual"
+   },
+   "status_description": {
+    "text": "Description of current status"
+   },
+   "approvals": {
+    "text": "list of approvals for this version",
+    "object": "services/mobility/approval"
+   },
+   "components": {
+    "text": "list of components for this version",
+    "object": "services/mobility/component"
+   },
+   "comment": {
+    "text": "Comment for version"
+   },
+   "allowed_actions": {
+    "text": "List of actions that access token issuer can perform\nPossible values:\n- edit\n- approve\n- cancel_approvals\n- cancel\n- delete\n- edit_with_reason"
+   },
+   "diff_from": {
+    "text": "If version is treated as diff from first approved version, then id of that version is returned, null otherwise"
+   },
+   "is_significant": {
+    "text": "True if version should be displayed to user as significant"
+   }
+  }
+ },
+ "services/mobility/language": {
+  "brief": "Language",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a language"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|iso_code",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a language"
+   },
+   "name": {
+    "text": "Langdict object with name of a language"
+   },
+   "iso_code": {
+    "text": "ISO code of language"
+   }
+  }
+ },
+ "services/mobility/languages_index": {
+  "brief": "Languages index",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|iso_code",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of language method."
+   }
+  },
+  "fields": {},
+  "returns": "List of language objects"
+ },
+ "services/mobility/mobility": {
+  "brief": "Object describing student's mobility",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a mobility"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window|learning_agreements|application_programme|application_year_of_study|student_programme|year_of_study|supervisor|organizational_supervisor",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a mobility"
+   },
+   "user": {
+    "text": "Student whose that mobility is",
+    "object": "services/users/user"
+   },
+   "faculty": {
+    "text": "Sending faculty related to mobility",
+    "object": "services/fac/faculty"
+   },
+   "term": {
+    "text": "Academic term of mobility",
+    "object": "services/terms/term"
+   },
+   "state": {
+    "text": "Current state of a mobility\nPossible values:\n- in_preparation\n- active\n- reserve\n- resignation"
+   },
+   "role": {
+    "text": "one of following values: student, coordinator"
+   },
+   "receiving_institution": {
+    "text": "Details of receiving institution",
+    "object": "services/mobility/institution"
+   },
+   "why_cannot_create_la": {
+    "text": "langidct with information of user"
+   },
+   "esi": {
+    "text": "European Student Identifier of a student"
+   },
+   "start_date": {
+    "text": "Mobility start date"
+   },
+   "end_date": {
+    "text": "Mobility end date"
+   },
+   "extended_date": {
+    "text": "Date that mobility is extended or shortened"
+   },
+   "isced_code": {
+    "text": "ISCED code"
+   },
+   "declared_language": {
+    "text": "Language",
+    "object": "services/mobility/language"
+   },
+   "declared_language_level": {
+    "text": "Language level"
+   },
+   "contact_person": {
+    "text": "Contact person",
+    "object": "services/mobility/external_user"
+   },
+   "mobility_window": {
+    "text": "Mobility window"
+   },
+   "learning_agreements": {
+    "secondary": true,
+    "text": "list of LA object related to mobility",
+    "object": "services/mobility/la"
+   },
+   "application_programme": {
+    "secondary": true,
+    "text": "Student's programme declared at application stage",
+    "object": "services/progs/student_programme"
+   },
+   "application_year_of_study": {
+    "secondary": true,
+    "text": "Year of study declared at application stage"
+   },
+   "student_programme": {
+    "secondary": true,
+    "text": "Student's programme related to mobility",
+    "object": "services/progs/student_programme"
+   },
+   "year_of_study": {
+    "secondary": true,
+    "text": "Year of study on mobility"
+   },
+   "supervisor": {
+    "secondary": true,
+    "text": "Supervisor of a mobility",
+    "object": "services/users/user"
+   },
+   "organizational_supervisor": {
+    "secondary": true,
+    "text": "Supervisor of a mobility",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/mobility/points_type": {
+  "brief": "Type of points description",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a points type"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a points type"
+   },
+   "description": {
+    "text": "langdict object"
+   }
+  }
+ },
+ "services/mobility/points_type_index": {
+  "brief": "Index of points types",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of points_type method."
+   }
+  },
+  "fields": {},
+  "returns": "List of points type objects"
+ },
+ "services/mobility/search_course": {
+  "brief": "Search for internal course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "query": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Query that course matching that will be returned"
+   },
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Language that name will be matched"
+   },
+   "num": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of items that will be returned"
+   },
+   "mobility_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Mobility for what ECTS will be calculated"
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- items - a list of matching courses. The length of this list is limited to num items. You can access further results by specifing the start parameter.\nEach item on this list is a dictionary of following fields\n- id - ID of the courseid\n- name - langdict with name of the course\n- ects_credits - Number of ects credits that student passing course receive.\n- match - a string with matching fragments highlighted with HTML <b> tag. Language used in construction of this string may vary - you may not assume it will always be your preferred language. It also may include the course ID (if we think it's relevant).\n- next_page - boolean, indicates if there is a next page of results for this query."
+ },
+ "services/mobility/student": {
+  "brief": "Mobilities of access token issuer",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of mobility method."
+   }
+  },
+  "fields": {},
+  "returns": "List of mobilities related to access token issuer"
+ },
+ "services/mobility/update_component": {
+  "brief": "Update component of LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "component_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   },
+   "course_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a course"
+   },
+   "points_type_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Type of points of component"
+   },
+   "points_count": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "count of points of component"
+   },
+   "los_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Learning opportunity specification id"
+   },
+   "los_code": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Learning opportunity specification code."
+   },
+   "course_name": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Learning opportunity specification name."
+   },
+   "loi_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Id of learning opportunity instance"
+   },
+   "courses_time": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "String describing period of course e.g. 1/2"
+   },
+   "ects_credits": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Number of ECTS credits for a course"
+   },
+   "recognition_conditions": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "String with description of recognition conditions"
+   },
+   "short_description": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "String with short description of component"
+   },
+   "changes_description": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "short description of changes"
+   },
+   "added_reason_id": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "id of a reason object"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|la_version_id|number|type|course|points_count|points_type|la_table|los_id|los_code|course_name|loi_id|courses_time|ects_credits|recognition_conditions|short_description|added_reason|removed_reason|changes_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of component method."
+   }
+  },
+  "fields": {},
+  "returns": "Created component"
+ },
+ "services/mobility/update_decision": {
+  "brief": "Ged decision",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of academic term"
+   },
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of learningAgreement that has to be related with decision"
+   },
+   "decision_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Kind of decisionPossible values: substitution, modification."
+   },
+   "decision_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Date of decision"
+   },
+   "deadline_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Deadline of modification in USOSweb"
+   },
+   "stage_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Stage id related to decision"
+   },
+   "comment": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Comment of a decision"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|students_programme|stage|term|state|decision_type|decision_date|deadline_date|substate|why_cannot_import|comment|is_empty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of decision method."
+   }
+  },
+  "fields": {},
+  "returns": "Updated decision object"
+ },
+ "services/mobility/update_decision_course": {
+  "brief": "External course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "decision_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Course type"
+   },
+   "comment": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "comment"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/update_decision_points": {
+  "brief": "Update decisions points",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a points"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "decision_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Course type"
+   },
+   "comment": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "comment"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/update_external_course": {
+  "brief": "External course",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "grade": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Grade"
+   },
+   "name_en": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "English name"
+   },
+   "language_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a language"
+   },
+   "comment": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Comment"
+   },
+   "ects_credits": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ECTS credits"
+   },
+   "grades_count": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of grades"
+   },
+   "grades_sum": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Sum of grades"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/update_external_unit": {
+  "brief": "External course unit",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "external_course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a external_course"
+   },
+   "decision_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a decision"
+   },
+   "classtype_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a class type"
+   },
+   "grade": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Grade"
+   },
+   "hours_count": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Hours count"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/update_external_user": {
+  "brief": "Create external user",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of external user"
+   },
+   "first_name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "First name of a user"
+   },
+   "last_name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Last name of a user"
+   },
+   "email": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "email address"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name|email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of external_user method."
+   }
+  },
+  "fields": {},
+  "returns": "Created object on success"
+ },
+ "services/mobility/update_la": {
+  "brief": "Update LA",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA"
+   },
+   "eqf_level": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "level of studies"
+   },
+   "learning_outcomes_url": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "URL providing learning outcomes"
+   },
+   "provisions_url": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "URL providing regulations according to not passed courses"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/mobility/update_la_status": {
+  "brief": "Update LA status",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "la_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LearningAgreement"
+   },
+   "status": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "status of a LAPossible values: editable, decision_editable, coordinator_approved, approved."
+   }
+  },
+  "fields": {},
+  "returns": "empty dict on success"
+ },
+ "services/mobility/update_mobility": {
+  "brief": "Update mobility",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a mobility"
+   },
+   "start_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Mobility start date"
+   },
+   "end_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Mobility end date"
+   },
+   "contact_person_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Contact person id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window|learning_agreements|application_programme|application_year_of_study|student_programme|year_of_study|supervisor|organizational_supervisor",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of mobility method."
+   }
+  },
+  "fields": {},
+  "returns": "Updated mobility on success"
+ },
+ "services/mobility/update_status": {
+  "brief": "Update status",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "version_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a LA version"
+   },
+   "status": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "status that should be setPossible values: new, coordinator_edits, student_approved, coordinator_approved, approved_locally, approved, cancelled, rejected, virtual."
+   }
+  },
+  "fields": {},
+  "returns": "null"
+ }
+}

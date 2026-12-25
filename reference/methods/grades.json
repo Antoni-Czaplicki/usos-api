@@ -1,0 +1,459 @@
+{
+ "services/grades/course_edition": {
+  "brief": "Get grade of user on given course_edition",
+  "beta": false,
+  "deprecated": {
+   "by": "services/grades/course_edition2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of academic term"
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
+   }
+  },
+  "fields": {
+   "course_grades": {
+    "text": "Array of dictionaries describing grades related to course edition's main exam. Dictionaries will have structure as defined in exam method, or null if course edition is not related with any exam report"
+   },
+   "course_units_grades": {
+    "text": "Dictionary mapping course unit ID that are related to exam report to dictionaries describing exam grades as defined in exam method"
+   }
+  }
+ },
+ "services/grades/course_edition2": {
+  "brief": "Get grade of user on given course_edition",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of academic term"
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
+   }
+  },
+  "fields": {
+   "course_grades": {
+    "text": "Array of dictionaries describing grades related to course edition's main exam reports. Dictionaries will have structure as defined in exam method"
+   },
+   "course_units_grades": {
+    "text": "Dictionary mapping course unit ID that are related to exam report to array of dictionaries describing exam grades as defined in exam method"
+   }
+  }
+ },
+ "services/grades/exam": {
+  "brief": "Get user's grades of given exam.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "User whose grades will be returned."
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary mapping exam session number to object returned by grade method for each session related to given exam or null if referenced grade does not exist."
+ },
+ "services/grades/grade": {
+  "brief": "Get grade of given user and exam session.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "exam_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "number of exam session"
+   },
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "User whose grades will be returned."
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "value_symbol": {
+    "text": "symbolic representation of the grade"
+   },
+   "passes": {
+    "text": "True if grade passes exam report"
+   },
+   "value_description": {
+    "text": "text representation of the grade (LangDict object)"
+   },
+   "exam_id": {
+    "text": "ID of an exam report"
+   },
+   "exam_session_number": {
+    "text": "given session number"
+   },
+   "counts_into_average": {
+    "text": "boolean, true if this grade counts into average"
+   },
+   "comment": {
+    "text": "comment visible for student and examinees"
+   },
+   "private_comment": {
+    "text": "comment visible only for examinees. Access to private comment is allowed only with administrative consumer key"
+   },
+   "grade_type_id": {
+    "text": "ID of grade type (e.g. \"ECTS\" for ECTS grading system)"
+   },
+   "date_modified": {
+    "text": "time of last grade change as datetime string"
+   },
+   "date_acquisition": {
+    "text": "time of grade acquisition as datetime string or null if not set"
+   },
+   "modification_author": {
+    "text": "ID of user who edited grade as the last"
+   },
+   "course_edition": {
+    "secondary": true,
+    "text": "Course edition related to grade",
+    "object": "services/courses/course_edition"
+   },
+   "unit": {
+    "secondary": true,
+    "text": "If grade is related to course unit this field contains proper object",
+    "object": "services/courses/unit"
+   },
+   "exam_report": {
+    "secondary": true,
+    "text": "Object describing exam report",
+    "object": "services/examrep/exam"
+   },
+   "user": {
+    "secondary": true,
+    "text": "User whose grade is returned",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/grades/grade_type": {
+  "brief": "Get info about grade type.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "grade_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of the type."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|is_current",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Identifier of the grade type"
+   },
+   "name": {
+    "text": "a LangDict object with the grade type name"
+   },
+   "is_current": {
+    "text": "True if grade type is current"
+   },
+   "values": {
+    "text": "Array of dictionaries that describe grades\nDictionaries have following structure:\n- symbol - e.g. 5, ZAL\n- passes - boolean, true if student passes course with this grade.\n- decimal_value - numerical value of the grade.\n- name - a LangDict object with the grade name\n- order_key - int used for ordering grades (should not be displayed for users)"
+   }
+  }
+ },
+ "services/grades/grade_type_index": {
+  "brief": "Get info about all grade types.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|is_current",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of grade_type method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of grade types, as defined in the grade_type method."
+ },
+ "services/grades/grade_types": {
+  "brief": "Get info about multiple grade types.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "grade_type_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of grade type IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|is_current",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of grade_type method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your grade_type_ids will be mapped to dictionary's keys, and each value will contain the description of a grade type, as defined in the grade_type method or null if grade type is not found."
+ },
+ "services/grades/latest": {
+  "brief": "Get user's latest grades",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Grades modified selected number of days ago will be returned"
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of grade method."
+   }
+  },
+  "fields": {},
+  "returns": "List of objects returned by grade method. Grades will be sorted descending by date of modification"
+ },
+ "services/grades/terms": {
+  "brief": "Get grades of a user on given terms",
+  "beta": false,
+  "deprecated": {
+   "by": "services/grades/terms2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "term_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "pipe-separated list of academic term ids"
+   },
+   "course_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "pipe-separated list of course ids to limit results further"
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
+   }
+  },
+  "fields": {
+   "course_grades": {
+    "text": "Dictionary describing grades related to course edition's main exam. Returned dictionary will have structure as defined in exam method, or null if course edition is not related with any exam report"
+   },
+   "course_units_grades": {
+    "text": "Dictionary mapping course unit ID that are related to exam report to dictionaries describing exam grades as defined in exam method"
+   }
+  }
+ },
+ "services/grades/terms2": {
+  "brief": "Get grades of a user on given terms",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "term_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "pipe-separated list of academic term ids"
+   },
+   "course_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "pipe-separated list of course ids to limit results further"
+   },
+   "fields": {
+    "required": false,
+    "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
+   }
+  },
+  "fields": {
+   "course_grades": {
+    "text": "Dictionary describing grades related to course edition's main exam. Returned dictionary will have structure as defined in exam method, or null if course edition is not related with any exam report"
+   },
+   "course_units_grades": {
+    "text": "Dictionary mapping course unit ID that are related to exam report to dictionaries describing exam grades as defined in exam method"
+   }
+  }
+ },
+ "services/grades/update_grade": {
+  "brief": "Update user's grade.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "student_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of user whoose grade will be updated"
+   },
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "exam_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "number of exam session"
+   },
+   "value_symbol": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Symbolic value of a grade"
+   },
+   "comment": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Public comment"
+   },
+   "private_comment": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Private comment"
+   },
+   "date_modified": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Date used to avoid concurrency problems. If you expect that grade doesn't exist in database you should pass empty string."
+   },
+   "date_acquisition": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Date of grade acquisition."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ }
+}
