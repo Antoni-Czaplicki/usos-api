@@ -23,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from usos_api.transport import new_ssl_context
+
 REFERENCE = Path(__file__).resolve().parents[1] / "reference"
 DEFAULT_SERVER = "https://apps.usos.pwr.edu.pl/"
 PAUSE = 0.3  # seconds between two requests to the same server
@@ -32,6 +34,7 @@ METHOD_FIELDS = (
 )
 # Every method takes these two, and this library always uses JSON.
 COMMON_ARGUMENTS = {"format", "callback"}
+SSL_CONTEXT = new_ssl_context()
 
 
 def get(server: str, service: str, cache: Path, **params: str) -> Any:
@@ -45,7 +48,7 @@ def get(server: str, service: str, cache: Path, **params: str) -> Any:
     request = urllib.request.Request(
         url, headers={"User-Agent": "usos-api-reference-copy"}
     )
-    with urllib.request.urlopen(request, timeout=15) as response:
+    with urllib.request.urlopen(request, timeout=15, context=SSL_CONTEXT) as response:
         text = response.read().decode()
     answer = json.loads(text)
     file.parent.mkdir(parents=True, exist_ok=True)
