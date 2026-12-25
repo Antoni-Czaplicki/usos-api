@@ -18,5 +18,5 @@ class Document(USOSModel):
     actions: list[str] | None = None
     name: LangDict | None = None
     status: LangDict | None = None
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     type_name: LangDict | None = None

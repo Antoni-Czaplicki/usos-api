@@ -1,0 +1,53 @@
+{
+ "server": "usosapps.uw.edu.pl",
+ "method": "services/fac/faculty",
+ "answer": {
+  "id": "10400000",
+  "name": {
+   "pl": "Laboratorium Komputerowe Wydziału Matematyki, Informatyki i Mechaniki",
+   "en": "Computer Laboratory"
+  },
+  "homepage_url": null,
+  "is_public": true,
+  "email": null,
+  "profile_url": "https://usosweb.uw.edu.pl/kontroler.php?_action=katalog2/jednostki/pokazJednostke&kod=10400000",
+  "stats": {
+   "programme_count": 0,
+   "course_count": 0,
+   "subfaculty_count": 0,
+   "public_subfaculty_count": 0,
+   "staff_count": 12
+  },
+  "path": [
+   {
+    "id": "00000000",
+    "name": {
+     "pl": "Uniwersytet Warszawski",
+     "en": "University of Warsaw"
+    },
+    "profile_url": "https://usosweb.uw.edu.pl/kontroler.php?_action=katalog2/jednostki/pokazJednostke&kod=00000000"
+   },
+   {
+    "id": "10000000",
+    "name": {
+     "pl": "Wydział Matematyki, Informatyki i Mechaniki",
+     "en": "Faculty of Mathematics, Informatics, and Mechanics"
+    },
+    "profile_url": "https://usosweb.uw.edu.pl/kontroler.php?_action=katalog2/jednostki/pokazJednostke&kod=10000000"
+   }
+  ],
+  "static_map_urls": {
+   "100x100": "https://usosapps.uw.edu.pl/res/fm/100x100/d1ca3aaf52b41acd68ebb3bf69079bd1-6009868f.jpg"
+  },
+  "logo_urls": {
+   "100x100": "https://usosapps.uw.edu.pl/res/fl/100x100/d1ca3aaf52b41acd68ebb3bf69079bd1-bbcb9dc84275fd82ea5c6874c3bb122f5c8b2ca13470a4d2dd07923da2fdf29b.jpg"
+  },
+  "cover_urls": {
+   "screen": null
+  },
+  "phone_numbers": [],
+  "phone_numbers2": [],
+  "postal_address": null,
+  "pdf_factsheet_url": null
+ }
+}

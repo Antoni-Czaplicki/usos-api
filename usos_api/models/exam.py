@@ -40,8 +40,8 @@ class ExamGroup(USOSModel):
     number: Unconfirmed[int] | None = None
     exam_start: datetime | None = None
     exam_end: datetime | None = None
-    capacity: Unconfirmed[int] | None = None
-    number_of_slots: Unconfirmed[int] | None = None
+    capacity: int | None = None
+    number_of_slots: int | None = None
     slots: list[ExamSlot] | None = None
     examiners: list[dict[str, Any]] | None = None
     room: Room | None = None
@@ -60,7 +60,7 @@ class AdmissionCondition(USOSModel):
     described_by = ("exams/condition",)
 
     examrep: ExamReport | None = None
-    grade_value: Unconfirmed[GradeValue] | None = None
+    grade_value: GradeValue | None = None
 
 
 class Exam(USOSModel):
@@ -92,9 +92,9 @@ class Exam(USOSModel):
     exchange_until: datetime | None = None
     examrep_session: ExamReportSession | None = None
     students_count: Unconfirmed[int] | None = None
-    admission_conditions: dict[str, AdmissionCondition] | None = None
+    admission_conditions: dict[str, AdmissionCondition | None] | None = None
     admitted_students: list[str] | None = None
-    unadmitted_students: dict[str, list[str]] | None = None
+    unadmitted_students: dict[str, list[str] | None] | None = None
 
 
 class ExaminationSession(USOSModel):
@@ -107,6 +107,6 @@ class ExaminationSession(USOSModel):
     id: str | None = None
     name: LangDict | None = None
     description: LangDict | None = None
-    status: Unconfirmed[str] | None = None
+    status: str | None = None
     exams: list[Exam] | None = None
     faculty: Faculty | None = None

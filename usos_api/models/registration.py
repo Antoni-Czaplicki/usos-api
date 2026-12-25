@@ -54,8 +54,8 @@ class RegistrationRound(USOSModel):
 
     id: str | None = None
     name: LangDict | None = None
-    status: Unconfirmed[str] | None = None
-    registration_mode: Unconfirmed[str] | None = None
+    status: str | None = None
+    registration_mode: str | None = None
     start_date: datetime | None = None
     end_date: datetime | None = None
     selection_limit: int | None = None
@@ -80,7 +80,7 @@ class RegistrationCourse(USOSModel):
     course_id: str | None = None
     term_id: str | None = None
     status: str | None = None
-    limits: Unconfirmed[dict[str, Any]] | None = None
+    limits: Unconfirmed[int] | None = None
     www_instance: Unconfirmed[str] | None = None
 
 
@@ -102,8 +102,8 @@ class Link(USOSModel):
 
     described_by = ("registrations/courses_cart.links",)
 
-    programme: Unconfirmed[Programme] | None = None
-    stage: Unconfirmed[Stage] | None = None
+    programme: Programme | None = None
+    stage: Stage | None = None
 
 
 class CoursesCart(USOSModel):
@@ -116,13 +116,13 @@ class CoursesCart(USOSModel):
     links: list[Link] | None = None
     course: Course | None = None
     term: Term | None = None
-    user_registration_status: Unconfirmed[str] | None = None
+    user_registration_status: str | None = None
     is_registration_valid: bool | None = None
     choice_number: Unconfirmed[int] | None = None
     limits: int | None = None
     is_linkage_required: bool | None = None
     registrations_count: Unconfirmed[int] | None = None
-    registration_status: Unconfirmed[str] | None = None
+    registration_status: str | None = None
     active_registration_round_id: str | None = None
 
 
@@ -135,11 +135,11 @@ class RegistrationRoundCourse(USOSModel):
 
     course: Course | None = None
     term_id: str | None = None
-    status: Unconfirmed[str] | None = None
+    status: str | None = None
     limits: int | None = None
     is_linkage_required: bool | None = None
     registrations_count: Unconfirmed[int] | None = None
-    user_registration_status: Unconfirmed[str] | None = None
+    user_registration_status: str | None = None
     user_choice_number: Unconfirmed[int] | None = None
     is_registration_valid: bool | None = None
 
@@ -195,7 +195,7 @@ class TokenRegistrationCourse(USOSModel):
     course_id: str | None = None
     term_id: str | None = None
     status: str | None = None
-    limits: Unconfirmed[dict[str, Any]] | None = None
+    limits: Unconfirmed[int] | None = None
     tst_code: str | None = None
     lower_limit: str | None = None
     start_date: str | None = None
