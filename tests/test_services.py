@@ -1,3 +1,5 @@
+from datetime import date, datetime
+
 import pytest
 
 from usos_api import USOSAPIException
@@ -46,8 +48,12 @@ async def test_groups_by_ids(client, usos):
     assert fields == ["course_name"]  # the caller's list stays as it was
 
 
-@pytest.mark.parametrize("who", ["participant", "lecturer", "user"])
-async def test_groups_of_a_person(client, usos, who):
+@pytest.mark.parametrize(
+    "function",
+    ["get_groups_for_participant", "get_groups_for_lecturer", "get_groups_for_user"],
+)
+async def test_groups_of_a_person(client, usos, function):
+    who = function.removeprefix("get_groups_for_")
     usos.answer(
         f"services/groups/{who}",
         {
@@ -55,7 +61,7 @@ async def test_groups_of_a_person(client, usos, who):
             "terms": [TERM],
         },
     )
-    get_groups = getattr(client.group_service, f"get_groups_for_{who}")
+    get_groups = getattr(client.group_service, function)
     fields = ["course_name"]
     groups = await get_groups(active_terms_only=True, fields=fields)
     assert usos.last.params["active_terms"] == "true"
@@ -181,3 +187,42 @@ async def test_groups_of_another_person(client, usos, who):
     with pytest.warns(UserWarning, match="user_id has no effect"):
         await getattr(client.group_service, f"get_groups_for_{who}")(user_id=1)
     assert "user_id" not in usos.last.params
+
+
+async def test_timetable_of_several_groups(anonymous, usos):
+    """The API wants the unit and the number of every group in one flat list."""
+    usos.answer(
+        "services/tt/classgroups",
+        [
+            {
+                "type": "classgroup2",
+                "start_time": "2026-10-01 08:15:00",
+                "name": {"pl": "Wykład", "en": "Lecture"},
+                "lecturer_ids": [123],
+                "room_number": "203B",
+            }
+        ],
+    )
+    [activity] = await anonymous.timetable_service.get_groups_timetable(
+        [("100", 1), ("200", 2)], start=date(2026, 10, 1)
+    )
+    assert usos.last.params == {"classgroup_ids": "100|1|200|2", "start": "2026-10-01"}
+    assert activity.start_time == datetime(2026, 10, 1, 8, 15)
+    assert activity.lecturer_ids == ["123"]
+
+
+async def test_search_page_by_page(anonymous, usos):
+    usos.answer(
+        "services/fac/search",
+        {"items": [{"id": "W04", "match": "<b>W</b>04"}], "next_page": True},
+    )
+    page = await anonymous.faculty_service.search_faculties("pl", "W", start=6)
+    assert usos.last.params["start"] == "6"
+    assert page.next_page is True
+    assert page.items[0].match == "<b>W</b>04"
+
+
+async def test_objects_that_do_not_exist_are_left_out(anonymous, usos):
+    usos.answer("services/geo/buildings2", {"D-1": {"id": "D-1"}, "NOPE": None})
+    buildings = await anonymous.building_service.get_buildings(["D-1", "NOPE"])
+    assert list(buildings) == ["D-1"]

@@ -9,13 +9,16 @@ from .logger import get_logger
 from .services import (
     APIDocumentationService,
     APIServerService,
+    BuildingService,
     CourseService,
     ExamReportService,
+    FacultyService,
     GradeService,
     GroupService,
     ProgrammeService,
     RegistrationService,
     TermService,
+    TimetableService,
     UserService,
 )
 
@@ -36,6 +39,9 @@ class USOSClient:
     :var ExamReportService exam_report_service: The exam report service.
     :var RegistrationService registration_service: The registration service.
     :var ProgrammeService programme_service: The programme service.
+    :var TimetableService timetable_service: Timetables of people, rooms, groups and courses.
+    :var FacultyService faculty_service: Faculties and other units of the university.
+    :var BuildingService building_service: Buildings, rooms and phone numbers of the university.
 
     :ivar USOSAPIConnection connection: The connection to the USOS API, used for making requests.
     """
@@ -71,6 +77,9 @@ class USOSClient:
         self.api_documentation_service = APIDocumentationService(self.connection)
         self.registration_service = RegistrationService(self.connection)
         self.programme_service = ProgrammeService(self.connection)
+        self.timetable_service = TimetableService(self.connection)
+        self.faculty_service = FacultyService(self.connection)
+        self.building_service = BuildingService(self.connection)
 
         self.helper = APIHelper(self)
 

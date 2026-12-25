@@ -1,4 +1,10 @@
+from typing import TypeAlias
+
 from ..connection import USOSAPIConnection
+
+#: The fields to ask for: a list, or text as in the reference. ``["id", "faculty[id|name]"]`` is the same as
+#: ``"id|faculty[id|name]"``. Without it the API chooses a few fields.
+Fields: TypeAlias = list[str] | str | None
 
 
 class Service:

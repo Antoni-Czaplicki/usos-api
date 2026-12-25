@@ -1,4 +1,4 @@
-from typing import Annotated, Any, ClassVar, TypeVar
+from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 from pydantic import (
     BaseModel,
@@ -50,3 +50,15 @@ def _keep_other_values(value: Any, handler: ValidatorFunctionWrapHandler) -> Any
 #: The type of a field for which the reference gives no exact type. ``Unconfirmed[int]`` is most likely an ``int``;
 #: a value that is something else is kept as it came, so that the rest of the answer can still be used.
 Unconfirmed = Annotated[T, WrapValidator(_keep_other_values)]
+
+
+class Page(USOSModel, Generic[T]):
+    """
+    A part of a longer list. Ask for the next part with a higher ``start``, as long as ``next_page`` is true.
+    """
+
+    described_by = ("progs/search", "news/search")
+
+    items: list[T] = []
+    next_page: bool | None = None
+    total: int | None = None

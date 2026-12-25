@@ -3,9 +3,10 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 73 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 77 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
+- ``Activity``: type, group_number, room_number, slot_number
 - ``ClassGroup``: number
 - ``Consumer``: name, email, is_verified
 - ``Country``: id
@@ -47,6 +48,7 @@ Other types than in the reference
 
 - ``CourseAttribute2.value_type``: in the public answers, see scripts/observe_types.py
 - ``CourseAttributeValue.label``: in the public answers, see scripts/observe_types.py
+- ``FacultyMatch.match``: in the default value of the argument fields
 - ``ProgrammeStage.code``: was in 0.5.0
 - ``ProgrammeStage.description``: was in 0.5.0
 - ``User.id``: text according to the reference, but it was a number in 0.5.0

@@ -5,7 +5,7 @@ Coverage
 
 The reference of https://apps.usos.pwr.edu.pl/ (version 7.3.1.1-2, 2026-12-25) has 598 methods.
 470 of them can be used by an ordinary application and are not deprecated.
-47 of these have their own function. Every other method can be called with
+72 of these have their own function. Every other method can be called with
 :meth:`client.call() <usos_api.client.USOSClient.call>`.
 
 Notes: *beta* methods may change; *administrator* methods need a consumer key with administrative rights;
@@ -399,12 +399,12 @@ fac
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`factsheet_get <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#factsheet_get>`__","",""
-   "`faculties <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculties>`__","",""
-   "`faculty <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculty>`__","",""
-   "`resolve_facpattern <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#resolve_facpattern>`__","",""
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#search>`__","",""
-   "`subfaculties_deep <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#subfaculties_deep>`__","",""
+   "`factsheet_get <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#factsheet_get>`__","``faculty_service.get_factsheet``",""
+   "`faculties <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculties>`__","``faculty_service.get_faculties``",""
+   "`faculty <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculty>`__","``faculty_service.get_faculty``",""
+   "`resolve_facpattern <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#resolve_facpattern>`__","``faculty_service.resolve_faculty_pattern``",""
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#search>`__","``faculty_service.search_faculties``",""
+   "`subfaculties_deep <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#subfaculties_deep>`__","``faculty_service.get_subfaculty_ids``",""
 
 facperms
 --------
@@ -441,12 +441,12 @@ geo
    :widths: 35 45 20
 
    "`building <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building>`__","","deprecated"
-   "`building2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building2>`__","",""
-   "`building_index <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building_index>`__","",""
+   "`building2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building2>`__","``building_service.get_building``",""
+   "`building_index <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building_index>`__","``building_service.get_buildings_index``",""
    "`buildings <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#buildings>`__","","deprecated"
-   "`buildings2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#buildings2>`__","",""
-   "`room <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#room>`__","",""
-   "`rooms <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#rooms>`__","",""
+   "`buildings2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#buildings2>`__","``building_service.get_buildings``",""
+   "`room <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#room>`__","``building_service.get_room``",""
+   "`rooms <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#rooms>`__","``building_service.get_rooms``",""
    "`staticmap <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#staticmap>`__","","administrator, beta"
 
 grades
@@ -756,8 +756,8 @@ phones
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`phone_number <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#phone_number>`__","","beta"
-   "`phone_type <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#phone_type>`__","","beta"
+   "`phone_number <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#phone_number>`__","``building_service.get_phone_number``","beta"
+   "`phone_type <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#phone_type>`__","``building_service.get_phone_type``","beta"
    "`replace <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#replace>`__","","administrator, beta"
    "`select <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#select>`__","","administrator, beta"
 
@@ -978,18 +978,18 @@ tt
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`classgroup <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup>`__","",""
-   "`classgroup_dates <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup_dates>`__","",""
-   "`classgroup_dates2 <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup_dates2>`__","",""
-   "`classgroups <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroups>`__","",""
-   "`course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#course_edition>`__","",""
-   "`course_editions <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#course_editions>`__","",""
-   "`room <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#room>`__","",""
-   "`staff <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#staff>`__","",""
-   "`student <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#student>`__","",""
-   "`upcoming_ical <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#upcoming_ical>`__","",""
-   "`upcoming_share <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#upcoming_share>`__","",""
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#user>`__","",""
+   "`classgroup <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup>`__","``timetable_service.get_group_timetable``",""
+   "`classgroup_dates <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup_dates>`__","``timetable_service.get_group_dates``",""
+   "`classgroup_dates2 <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup_dates2>`__","``timetable_service.get_all_group_activities``",""
+   "`classgroups <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroups>`__","``timetable_service.get_groups_timetable``",""
+   "`course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#course_edition>`__","``timetable_service.get_course_edition_timetable``",""
+   "`course_editions <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#course_editions>`__","``timetable_service.get_course_editions_timetable``",""
+   "`room <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#room>`__","``timetable_service.get_room_timetable``",""
+   "`staff <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#staff>`__","``timetable_service.get_staff_timetable``",""
+   "`student <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#student>`__","``timetable_service.get_student_timetable``",""
+   "`upcoming_ical <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#upcoming_ical>`__","``timetable_service.get_calendar_file``",""
+   "`upcoming_share <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#upcoming_share>`__","``timetable_service.get_calendar_address``",""
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#user>`__","``timetable_service.get_user_timetable``",""
 
 uprefs
 ------

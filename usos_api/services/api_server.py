@@ -1,4 +1,5 @@
 from usos_api.models.consumer import Consumer
+
 from .base import Service
 
 
