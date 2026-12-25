@@ -420,7 +420,7 @@
   ],
   "arguments": {},
   "fields": {},
-  "returns": "Array of dictionaries describing cards of access token issuer. Note that will be returned only:\n- student and phd cards that are not cancelled\n- staff cards that are not cancelled and not expired\neach dictionary contains fields from card method"
+  "returns": "Array of dictionaries describing cards of access token issuer. Note that will be returned only:\n- student and phd cards that are not cancelled\n- staff cards that are not cancelled and not expired\n  each dictionary contains fields from card method"
  },
  "services/cards/user_cards": {
   "brief": "Get all student's cards data",

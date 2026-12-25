@@ -16,7 +16,7 @@
    }
   },
   "fields": {},
-  "returns": "Standard OAuth 1.0a Token response - a string in a form-encoded format:\noauth_token=...&oauth_token_secret=... You must be prepared that there might be more parameters returned in the future (you should ignore them gracefully)."
+  "returns": "Standard OAuth 1.0a Token response - a string in a form-encoded format:\noauth_token=...&oauth_token_secret=...\nYou must be prepared that there might be more parameters returned in the future (you should ignore them gracefully)."
  },
  "services/oauth/authorize": {
   "brief": "Authorize the Request Token.",
@@ -37,7 +37,7 @@
     "required": false,
     "default": "minimal",
     "type": null,
-    "text": "Currently, one of the following values:\n- minimal - we will use as little interactivity as we can. We will assume that currently signed-in user is the user which you want to authorize your app. If the user has already authorized your application, he will not be asked to do this again.\n- confirm_user - even if a user is already signed in, we will NOT assume that this is the \"right\" user. Use this if you suspect that your device might be used by multiple users. USOS API will offer the user to sign out and use a different account before he continues.\nPlease note, that USOS API uses external CAS servers for authentication. Each CAS server is maintained by different administrators (unrelated to the USOS API development team). Not all of them are configured to work in a user-friendly way. Hence, the authorization flow may work differently in different USOS API installations (especially when using confirm_user interactivity value)."
+    "text": "Currently, one of the following values:\n- minimal - we will use as little interactivity as we can. We will assume that currently signed-in user is the user which you want to authorize your app. If the user has already authorized your application, he will not be asked to do this again.\n- confirm_user - even if a user is already signed in, we will NOT assume that this is the \"right\" user. Use this if you suspect that your device might be used by multiple users. USOS API will offer the user to sign out and use a different account before he continues.\n  Please note, that USOS API uses external CAS servers for authentication. Each CAS server is maintained by different administrators (unrelated to the USOS API development team). Not all of them are configured to work in a user-friendly way. Hence, the authorization flow may work differently in different USOS API installations (especially when using confirm_user interactivity value)."
    }
   },
   "fields": {},
@@ -97,7 +97,7 @@
    }
   },
   "fields": {},
-  "returns": "Standard OAuth 1.0a Token response - a string in a form-encoded format:\noauth_token=...&oauth_token_secret=...&oauth_callback_confirmed=true You must be prepared that there might be more parameters returned in the future (you should ignore them gracefully)."
+  "returns": "Standard OAuth 1.0a Token response - a string in a form-encoded format:\noauth_token=...&oauth_token_secret=...&oauth_callback_confirmed=true\nYou must be prepared that there might be more parameters returned in the future (you should ignore them gracefully)."
  },
  "services/oauth/revoke_consumer_key": {
   "brief": "Revoke an existing Consumer Key.",

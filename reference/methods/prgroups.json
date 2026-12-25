@@ -68,7 +68,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- descriptor_id - created descriptor ID.\nThis key will be available even if you set dry_run argument to true - in this case the value is just extracted from the source of the descriptor."
+  "returns": "A dictionary of the following structure:\n- descriptor_id - created descriptor ID.\n  This key will be available even if you set dry_run argument to true - in this case the value is just extracted from the source of the descriptor."
  },
  "services/prgroups/delete_descriptors": {
   "brief": "Delete descriptors of primary groups.",

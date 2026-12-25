@@ -18,7 +18,7 @@
     "required": false,
     "default": "pl",
     "type": null,
-    "text": "Language code for message about changing the order in the listPossible values: pl, en."
+    "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
    }
   },
   "fields": {},
@@ -125,7 +125,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Note typePossible values: private, public."
+    "text": "Note type\nPossible values: private, public."
    }
   },
   "fields": {},
@@ -162,7 +162,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Type of frequencyPossible values: daily, weekly, week_days, weekends, biweekly_odd, biweekly_even, monthly."
+    "text": "Type of frequency\nPossible values: daily, weekly, week_days, weekends, biweekly_odd, biweekly_even, monthly."
    },
    "use_calendar": {
     "required": false,
@@ -254,7 +254,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "type of notePossible values: private, public."
+    "text": "type of note\nPossible values: private, public."
    },
    "fields": {
     "required": false,
@@ -817,7 +817,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "type of notePossible values: private, public."
+    "text": "type of note\nPossible values: private, public."
    },
    "content": {
     "required": true,
@@ -860,7 +860,7 @@
     "required": false,
     "default": "pl",
     "type": null,
-    "text": "Language code for message about changing the order in the listPossible values: pl, en."
+    "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
    }
   },
   "fields": {},
@@ -910,7 +910,7 @@
     "required": false,
     "default": "pl",
     "type": null,
-    "text": "Language code for message about changing the order in the listPossible values: pl, en."
+    "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
    }
   },
   "fields": {},
@@ -978,7 +978,7 @@
     "required": false,
     "default": "accepted",
     "type": null,
-    "text": "user registration statusPossible values: accepted, waiting."
+    "text": "user registration status\nPossible values: accepted, waiting."
    },
    "email": {
     "required": false,
@@ -1033,7 +1033,7 @@
     "required": false,
     "default": "accepted",
     "type": null,
-    "text": "user registration statusPossible values: accepted, waiting."
+    "text": "user registration status\nPossible values: accepted, waiting."
    },
    "substantiation_id": {
     "required": false,

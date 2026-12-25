@@ -16,7 +16,7 @@
    }
   },
   "fields": {},
-  "returns": "The method returns a dictionary of the following structure:\n- finished - true, if USOS API has finished working with this message; if false, then the message is still waiting in a queue,\n- sent_successfully - boolean:\n- true, if USOS API has finished sending the message and it has been sent to all recipients,\n- false if the mail server rejected at least one of the recipients.\nPlease do not confuse \"being sent\" with \"being delivered\". Currently, you have no way of knowing, if your mail was successfully delivered to the final recipient. USOS API does not keep track of events like mail returns etc.\n- status_by_recipient - a dictionary, one entry for each recipient:\n- key - recipient email address,\n- value - one of pending, sent or error."
+  "returns": "The method returns a dictionary of the following structure:\n- finished - true, if USOS API has finished working with this message; if false, then the message is still waiting in a queue,\n- sent_successfully - boolean:\n  - true, if USOS API has finished sending the message and it has been sent to all recipients,\n  - false if the mail server rejected at least one of the recipients.\n    Please do not confuse \"being sent\" with \"being delivered\". Currently, you have no way of knowing, if your mail was successfully delivered to the final recipient. USOS API does not keep track of events like mail returns etc.\n- status_by_recipient - a dictionary, one entry for each recipient:\n  - key - recipient email address,\n  - value - one of pending, sent or error."
  },
  "services/mailing/check_messages_status": {
   "brief": "Check status of a messages.",
@@ -129,7 +129,7 @@
     "required": false,
     "default": "plain",
     "type": null,
-    "text": "Type of content argument. Valid ones:\n- plain - plain text (MIME text/plain)\nUSOS API will apply word-wrap.\n- html - text with HTML markup (MIME text/html)\nUSOS API will try to repair broken HTML. Some elements ( scripts, embedded objects, frames, forms) will be removed due to security reasons."
+    "text": "Type of content argument. Valid ones:\n- plain - plain text (MIME text/plain)\n  USOS API will apply word-wrap.\n- html - text with HTML markup (MIME text/html)\n  USOS API will try to repair broken HTML. Some elements ( scripts, embedded objects, frames, forms) will be removed due to security reasons."
    },
    "from_email": {
     "required": false,
@@ -151,7 +151,7 @@
    }
   },
   "fields": {},
-  "returns": "The method returns a dictionary of the following structure:\n- success - currently always true ( if something goes wrong, you will get a HTTP 400 error),\n- message_id - an unique message ID generated for your message.\nMessage IDs might be used to check the status of the message. Please note, that messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
+  "returns": "The method returns a dictionary of the following structure:\n- success - currently always true ( if something goes wrong, you will get a HTTP 400 error),\n- message_id - an unique message ID generated for your message.\n  Message IDs might be used to check the status of the message. Please note, that messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
  },
  "services/mailing/send_simple_messages": {
   "brief": "Call send_simple_message multiple times in one call.",
@@ -182,6 +182,6 @@
   "scopes": [],
   "arguments": {},
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- total_pending_message_count - number of all unsent messages in the queue (this includes all messages from all the consumers),\n- my_pending_message_count - number of unsent messages enqueued by the consumer who's making the request; this key will be present only if the request is signed with the consumer key.\n- daemon_running - true if email sending daemon is running correctly, false otherwise\nPlease note, that each recipient of one message is counted separately (i.e. if you send one message to 3 recipients, then the number of total unsent messages will increase by 3)."
+  "returns": "A dictionary of the following structure:\n- total_pending_message_count - number of all unsent messages in the queue (this includes all messages from all the consumers),\n- my_pending_message_count - number of unsent messages enqueued by the consumer who's making the request; this key will be present only if the request is signed with the consumer key.\n- daemon_running - true if email sending daemon is running correctly, false otherwise\n  Please note, that each recipient of one message is counted separately (i.e. if you send one message to 3 recipients, then the number of total unsent messages will increase by 3)."
  }
 }

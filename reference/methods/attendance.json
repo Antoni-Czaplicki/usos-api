@@ -328,7 +328,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of meeting, as described in attendance_list Possible values: intramural, remote, hybrid."
+    "text": "Mode of meeting, as described in attendance_list\nPossible values: intramural, remote, hybrid."
    }
   },
   "fields": {},
@@ -394,7 +394,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of meeting, as described in attendance_list Possible values: intramural, remote, hybrid."
+    "text": "Mode of meeting, as described in attendance_list\nPossible values: intramural, remote, hybrid."
    },
    "group_number": {
     "required": false,
@@ -435,7 +435,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of meetings in the classgroup, as described in attendance_list Possible values: intramural, remote, hybrid."
+    "text": "Mode of meetings in the classgroup, as described in attendance_list\nPossible values: intramural, remote, hybrid."
    }
   },
   "fields": {},
@@ -468,7 +468,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of meetings in the classgroup, as described in attendance_list Possible values: intramural, remote, hybrid."
+    "text": "Mode of meetings in the classgroup, as described in attendance_list\nPossible values: intramural, remote, hybrid."
    },
    "dry_run": {
     "required": false,
@@ -478,7 +478,7 @@
    }
   },
   "fields": {},
-  "returns": "If the dry_run param is set to True, a dictionary of the following structure:\n- lists_number - int, number of list objects that would be created.\nOtherwise, an empty dictionary on success"
+  "returns": "If the dry_run param is set to True, a dictionary of the following structure:\n- lists_number - int, number of list objects that would be created.\n  Otherwise, an empty dictionary on success"
  },
  "services/attendance/delete_attendance": {
   "brief": "Delete attendance entry.",
@@ -648,7 +648,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Method of registrationPossible values: code, qr_code."
+    "text": "Method of registration\nPossible values: code, qr_code."
    },
    "fields": {
     "required": false,
@@ -732,7 +732,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of attendance in the meeting. Possible values: intramural, remote, justified_absence, absence."
+    "text": "Mode of attendance in the meeting.\nPossible values: intramural, remote, justified_absence, absence."
    },
    "comment": {
     "required": false,
@@ -822,13 +822,13 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of attendance in the meeting. Possible values: intramural, remote, justified_absence, absence."
+    "text": "Mode of attendance in the meeting.\nPossible values: intramural, remote, justified_absence, absence."
    },
    "target_group": {
     "required": false,
     "default": "unknown_status",
     "type": null,
-    "text": "Group of students to updatePossible values: all, unknown_status."
+    "text": "Group of students to update\nPossible values: all, unknown_status."
    }
   },
   "fields": {},
@@ -855,7 +855,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Mode of attendance in the meeting. Possible values: presence, absence, justified_absence."
+    "text": "Mode of attendance in the meeting.\nPossible values: presence, absence, justified_absence."
    },
    "student_id": {
     "required": false,
@@ -867,7 +867,7 @@
     "required": false,
     "default": "unknown_status",
     "type": null,
-    "text": "Group of lists to update entries forPossible values: all, unknown_status."
+    "text": "Group of lists to update entries for\nPossible values: all, unknown_status."
    }
   },
   "fields": {},

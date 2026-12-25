@@ -149,7 +149,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Type of changesPossible values: updated, deleted."
+    "text": "Type of changes\nPossible values: updated, deleted."
    },
    "fields": {
     "required": false,
@@ -388,13 +388,13 @@
     "required": false,
     "default": "(Parameter is used only if copy_from is not used)",
     "type": null,
-    "text": "Type of componentPossible values: points, internal_course, external_course, mobility_window."
+    "text": "Type of component\nPossible values: points, internal_course, external_course, mobility_window."
    },
    "la_table": {
     "required": false,
     "default": "(Required for \"Semester\" LA type)",
     "type": null,
-    "text": "LA table typePossible values: A, B, C."
+    "text": "LA table type\nPossible values: A, B, C."
    },
    "course_id": {
     "required": false,
@@ -577,7 +577,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "mobility type for LAPossible values: semester, blended, doctoral."
+    "text": "mobility type for LA\nPossible values: semester, blended, doctoral."
    },
    "eqf_level": {
     "required": true,
@@ -1571,7 +1571,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- items - a list of matching courses. The length of this list is limited to num items. You can access further results by specifing the start parameter.\nEach item on this list is a dictionary of following fields\n- id - ID of the courseid\n- name - langdict with name of the course\n- ects_credits - Number of ects credits that student passing course receive.\n- match - a string with matching fragments highlighted with HTML <b> tag. Language used in construction of this string may vary - you may not assume it will always be your preferred language. It also may include the course ID (if we think it's relevant).\n- next_page - boolean, indicates if there is a next page of results for this query."
+  "returns": "A dictionary of the following structure:\n- items - a list of matching courses. The length of this list is limited to num items. You can access further results by specifing the start parameter.\n  Each item on this list is a dictionary of following fields\n  - id - ID of the courseid\n  - name - langdict with name of the course\n  - ects_credits - Number of ects credits that student passing course receive.\n  - match - a string with matching fragments highlighted with HTML <b> tag. Language used in construction of this string may vary - you may not assume it will always be your preferred language. It also may include the course ID (if we think it's relevant).\n- next_page - boolean, indicates if there is a next page of results for this query."
  },
  "services/mobility/student": {
   "brief": "Mobilities of access token issuer",
@@ -1726,7 +1726,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Kind of decisionPossible values: substitution, modification."
+    "text": "Kind of decision\nPossible values: substitution, modification."
    },
    "decision_date": {
     "required": true,
@@ -2045,7 +2045,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "status of a LAPossible values: editable, decision_editable, coordinator_approved, approved."
+    "text": "status of a LA\nPossible values: editable, decision_editable, coordinator_approved, approved."
    }
   },
   "fields": {},
@@ -2113,7 +2113,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "status that should be setPossible values: new, coordinator_edits, student_approved, coordinator_approved, approved_locally, approved, cancelled, rejected, virtual."
+    "text": "status that should be set\nPossible values: new, coordinator_edits, student_approved, coordinator_approved, approved_locally, approved, cancelled, rejected, virtual."
    }
   },
   "fields": {},

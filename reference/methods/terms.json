@@ -47,7 +47,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- id - an ID of the term,\n- order_key - long int, used for ordering Academic Term objects (should not be displayed for users),\n- name - a LangDict object with the name of a term,\n- start_date - a Date string, the first day of this Academic Term,\n- end_date - a Date string, the last day of classes in this Academic Term,\n- finish_date - a Date string, the last day of this Academic Term (this day is part of this Academic Term.\n- is_active - true if Academic Term is marked as active\nMethod will end with a 400 error, if referenced term cannot be found."
+  "returns": "A dictionary of the following structure:\n- id - an ID of the term,\n- order_key - long int, used for ordering Academic Term objects (should not be displayed for users),\n- name - a LangDict object with the name of a term,\n- start_date - a Date string, the first day of this Academic Term,\n- end_date - a Date string, the last day of classes in this Academic Term,\n- finish_date - a Date string, the last day of this Academic Term (this day is part of this Academic Term.\n- is_active - true if Academic Term is marked as active\n  Method will end with a 400 error, if referenced term cannot be found."
  },
  "services/terms/terms": {
   "brief": "Get information on multiple terms.",

@@ -123,7 +123,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Payment typePossible values: dormitory, tuition_fee, deposit, interest, retake_of_study_period, conditional_promotion, course_registration, course_retake, credit_point, token, others."
+    "text": "Payment type\nPossible values: dormitory, tuition_fee, deposit, interest, retake_of_study_period, conditional_promotion, course_registration, course_retake, credit_point, token, others."
    },
    "fields": {
     "required": false,

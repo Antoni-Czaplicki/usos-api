@@ -139,7 +139,7 @@
   },
   "fields": {
    "items": {
-    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- thesis - the thesis object, as described in the thesis method.\n- match - thesis title with matching fragments highlighted with HTML <b> tag.\nThe match may also contain other text, it is not limited to the the thesis title. For example, if you provide a part of the thesis author's name in your query, then the match may also include the name of the author, etc"
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- thesis - the thesis object, as described in the thesis method.\n- match - thesis title with matching fragments highlighted with HTML <b> tag.\n  The match may also contain other text, it is not limited to the the thesis title. For example, if you provide a part of the thesis author's name in your query, then the match may also include the name of the author, etc"
    },
    "next_page": {
     "text": "boolean, indicates if there is a next page of results for this query"

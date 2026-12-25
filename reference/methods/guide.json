@@ -145,7 +145,7 @@
     "object": "services/guide/page"
    },
    "image_urls": {
-    "text": "URLs of the main image for the guide entry\nURLs of the main image for the guide entry in various dimensions or a set of nulls if this entry does not have a main image. Use the subfield selector to choose the wanted size/dimensions of the image.\nCurrently available subfields:\n- original - original version of the image; the exact dimensions are undocumented and depend on the image. Note, that in some rare cases, this image can be actually smaller than the others.\n- 16:9 aspect ratio images\n- 270x152 - 270px x 152px,\n- 360x203 - 360px x 203px,\n- 540x304 - 540px x 304px,\n- 720x405 - 720px x 405px,\n- 1080x608 - 1080px x 608px,\n- 1440x810 - 1440px x 810px"
+    "text": "URLs of the main image for the guide entry\nURLs of the main image for the guide entry in various dimensions or a set of nulls if this entry does not have a main image. Use the subfield selector to choose the wanted size/dimensions of the image.\nCurrently available subfields:\n- original - original version of the image; the exact dimensions are undocumented and depend on the image. Note, that in some rare cases, this image can be actually smaller than the others.\n- 16:9 aspect ratio images\n  - 270x152 - 270px x 152px,\n  - 360x203 - 360px x 203px,\n  - 540x304 - 540px x 304px,\n  - 720x405 - 720px x 405px,\n  - 1080x608 - 1080px x 608px,\n  - 1440x810 - 1440px x 810px"
    }
   }
  },

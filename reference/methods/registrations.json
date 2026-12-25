@@ -42,7 +42,7 @@
   },
   "fields": {
    "links": {
-    "text": "list of programmes and stages to which the course was linked to\nEach list element is a dictionary of following structure:\n- programme - programme (as in services/progs/programme);\n- stage - stage or null if the course was not pinned to specific stage, may contain following fields:\n- id - ID of stage;\n- name - LangDict, name of stage"
+    "text": "list of programmes and stages to which the course was linked to\nEach list element is a dictionary of following structure:\n- programme - programme (as in services/progs/programme);\n- stage - stage or null if the course was not pinned to specific stage, may contain following fields:\n  - id - ID of stage;\n  - name - LangDict, name of stage"
    },
    "course": {
     "text": "course related to cart entry",

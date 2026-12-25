@@ -22,7 +22,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- size - size of the blob, in bytes,\n- user_id - user ID whose Access Token was used when uploading the blob, or null when the blob has not been bound to any user,\n- read_access - as described in the put_text method,\n- date_created - datetime string, the time when the blob was first created,\n- date_last_read - datetime string, the time when the blob was last read (a get method was used on it), or null when it hasn't been read yet,\n- times_read - total number of times the blob was read (a get method was used on it),\n- expires_after - datetime string, the time after which the blob might get automatically deleted (it is not safe to access it afterwards), or null when blob in not meant to be automatically deleted (it can still be deleted manually).\n- expires_before - datetime string, the time after which the blob will be deleted, no matter what (unless the expiry dates get changed), or null when the expiry date was not set.\nIf the blob does not exist (or you don't own it), you will get a HTTP 400 error."
+  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- size - size of the blob, in bytes,\n- user_id - user ID whose Access Token was used when uploading the blob, or null when the blob has not been bound to any user,\n- read_access - as described in the put_text method,\n- date_created - datetime string, the time when the blob was first created,\n- date_last_read - datetime string, the time when the blob was last read (a get method was used on it), or null when it hasn't been read yet,\n- times_read - total number of times the blob was read (a get method was used on it),\n- expires_after - datetime string, the time after which the blob might get automatically deleted (it is not safe to access it afterwards), or null when blob in not meant to be automatically deleted (it can still be deleted manually).\n- expires_before - datetime string, the time after which the blob will be deleted, no matter what (unless the expiry dates get changed), or null when the expiry date was not set.\n  If the blob does not exist (or you don't own it), you will get a HTTP 400 error."
  },
  "services/blobbox/blobs": {
   "brief": "Get information on given blobs.",
@@ -103,7 +103,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- all_count - total number of blobs currently held under your ownership,\n- hard_count - number of your blobs which, based on your expiry preferences, cannot be deleted right now,\n- soft_count - number of your blobs which have passed the limit set upon them with the min_age parameter, but have not yet been deleted (these blobs may be deleted at any moment),\n- all_vsize - total size of all your blobs (in bytes),\n- hard_vsize - total size of all your hard blobs,\n- soft_vsize - total size of all your soft blobs.\n- all_blob_ids - the list of all your blobs (their IDs).\nNote: You should store all needed blob IDs locally (in your own database). These fields (*_blob_ids) are intended to be used for integrity checks only. The output can be huge at times!\n- hard_blob_ids - the list of all your hard blobs.\n- soft_blob_ids - the list of all your soft blobs,\nvsize stands for virtual size - the sum of lengths of your blobs. The amount of physical storage which is actually used for your data may vary, depending on the underlying implementation and system settings.\nI.e. if you upload the same blob 100 times, each weighting 1 MB, you will get 100 blob_ids and your all_vsize will increase by 100 MB. However, internally the file will be stored only once. Similarly, we may also compress your blobs before storing, etc."
+  "returns": "A dictionary of selected fields and their values.\nAvailable fields:\n- all_count - total number of blobs currently held under your ownership,\n- hard_count - number of your blobs which, based on your expiry preferences, cannot be deleted right now,\n- soft_count - number of your blobs which have passed the limit set upon them with the min_age parameter, but have not yet been deleted (these blobs may be deleted at any moment),\n- all_vsize - total size of all your blobs (in bytes),\n- hard_vsize - total size of all your hard blobs,\n- soft_vsize - total size of all your soft blobs.\n- all_blob_ids - the list of all your blobs (their IDs).\n  Note: You should store all needed blob IDs locally (in your own database). These fields (*_blob_ids) are intended to be used for integrity checks only. The output can be huge at times!\n- hard_blob_ids - the list of all your hard blobs.\n- soft_blob_ids - the list of all your soft blobs,\n  vsize stands for virtual size - the sum of lengths of your blobs. The amount of physical storage which is actually used for your data may vary, depending on the underlying implementation and system settings.\nI.e. if you upload the same blob 100 times, each weighting 1 MB, you will get 100 blob_ids and your all_vsize will increase by 100 MB. However, internally the file will be stored only once. Similarly, we may also compress your blobs before storing, etc."
  },
  "services/blobbox/delete": {
   "brief": "Delete a blob (or multiple blobs).",
@@ -122,7 +122,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- matched - list of blob IDs which were actually deleted (they still existed and were owned by you).\nNote, that if you set expiry times for your blobs, then they might have been deleted automatically before you called this method."
+  "returns": "A dictionary of the following structure:\n- matched - list of blob IDs which were actually deleted (they still existed and were owned by you).\n  Note, that if you set expiry times for your blobs, then they might have been deleted automatically before you called this method."
  },
  "services/blobbox/get": {
   "brief": "Get the contents of a blob.",
@@ -301,7 +301,7 @@
     "required": false,
     "default": "consumer",
     "type": null,
-    "text": "Sharing options. One of the following values:\n- public - any Consumer (even non-administrative one) in possession of the blob_id will be allowed to read the data. You will also be able to use the fileshare module to share the blob publicly with end users (they won't need to use any Consumer Key).\n- consumer - only you (the Consumer) will be allowed to read the data.\n- More sharing options may come on demand. E.g. users option, which would allow to share a blob only with the chosen USOS users, or consumers options which would do the same for chosen Consumer Keys. Contact us if you need one.\nRegardless of what you choose, only you (the Consumer) will be allowed to update or delete the data. You can use the sharing options to allow others to read your data, but you cannot allow others to change it in any way."
+    "text": "Sharing options. One of the following values:\n- public - any Consumer (even non-administrative one) in possession of the blob_id will be allowed to read the data. You will also be able to use the fileshare module to share the blob publicly with end users (they won't need to use any Consumer Key).\n- consumer - only you (the Consumer) will be allowed to read the data.\n- More sharing options may come on demand. E.g. users option, which would allow to share a blob only with the chosen USOS users, or consumers options which would do the same for chosen Consumer Keys. Contact us if you need one.\n  Regardless of what you choose, only you (the Consumer) will be allowed to update or delete the data. You can use the sharing options to allow others to read your data, but you cannot allow others to change it in any way."
    },
    "min_age": {
     "required": false,
@@ -317,7 +317,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- blob_id - newly created blob ID, which you can use to reference this blob.\nIn case of storage error (i.e. out of space), we will respond with HTTP 500 status and USOS API administrators will be notified."
+  "returns": "A dictionary of the following structure:\n- blob_id - newly created blob ID, which you can use to reference this blob.\n  In case of storage error (i.e. out of space), we will respond with HTTP 500 status and USOS API administrators will be notified."
  },
  "services/blobbox/put_unsigned": {
   "brief": "Upload data using form-data encoding.",

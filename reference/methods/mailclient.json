@@ -488,7 +488,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "The file to be attached. Important: Currently there are no size limits for the attachments, but they might be in the future! However, you may assume that the maximum allowed size for a single attachment will never drop below 100 MB."
+    "text": "The file to be attached.\nImportant: Currently there are no size limits for the attachments, but they might be in the future! However, you may assume that the maximum allowed size for a single attachment will never drop below 100 MB."
    },
    "filename": {
     "required": false,

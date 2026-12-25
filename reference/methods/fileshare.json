@@ -18,7 +18,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "Blobs don't have names. How do you want to name your file?\nYou don't need to get rid of spaces and/or special national characters. Most browsers can handle them properly (they get them replaced with characters compatible with their OS). However, you should make sure that your filename:\n- does not begin with a dot,\n- does not exceed 255 characters in length.\nUSOS API will take care of the rest of difficult cases (if it doesn't, contact the developers). Note, that during the process, your filename may get changed (invalid characters replaced, etc.)."
+    "text": "Blobs don't have names. How do you want to name your file?\nYou don't need to get rid of spaces and/or special national characters. Most browsers can handle them properly (they get them replaced with characters compatible with their OS). However, you should make sure that your filename:\n- does not begin with a dot,\n- does not exceed 255 characters in length.\n  USOS API will take care of the rest of difficult cases (if it doesn't, contact the developers). Note, that during the process, your filename may get changed (invalid characters replaced, etc.)."
    },
    "content_type": {
     "required": false,
@@ -34,7 +34,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- link - an URL which you should pass on to your users in order for them to download the file.\nAs said before, you should not assume that the link will be a direct link to the file. Also note, that the link will expire along with its blob."
+  "returns": "A dictionary of the following structure:\n- link - an URL which you should pass on to your users in order for them to download the file.\n  As said before, you should not assume that the link will be a direct link to the file. Also note, that the link will expire along with its blob."
  },
  "services/fileshare/parse_link": {
   "brief": "Parse a link into blob_id and params.",
@@ -53,7 +53,7 @@
    }
   },
   "fields": {},
-  "returns": "If the link is valid, you will receive a dictionary of the following structure:\n- consumer_key - ID of the consumer which have uploaded the blob and produced the link,\n- user_id - user ID, in whose name the blob was uploaded (may be null),\n- blob_id - blob ID (the blob itself doesn't have to exist anymore),\n- filename - value given in the create_link's filename parameter (possible with some minor compatibility changes),\n- prefer_save - boolean, value given in the create_link's prefer_save parameter,\n- content_type - value given in the create_link's content_type parameter (may be null),\n- date_blob_created - datetime string, represents the date when the underlying blob was created.\nIf the link is invalid, you will get a HTTP 400 error. This means that the link was not created by this USOS API installation."
+  "returns": "If the link is valid, you will receive a dictionary of the following structure:\n- consumer_key - ID of the consumer which have uploaded the blob and produced the link,\n- user_id - user ID, in whose name the blob was uploaded (may be null),\n- blob_id - blob ID (the blob itself doesn't have to exist anymore),\n- filename - value given in the create_link's filename parameter (possible with some minor compatibility changes),\n- prefer_save - boolean, value given in the create_link's prefer_save parameter,\n- content_type - value given in the create_link's content_type parameter (may be null),\n- date_blob_created - datetime string, represents the date when the underlying blob was created.\n  If the link is invalid, you will get a HTTP 400 error. This means that the link was not created by this USOS API installation."
  },
  "services/fileshare/set_404": {
   "brief": "Register/Unregister a custom 404 error handler.",
@@ -68,7 +68,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "URL of your custom HTTP 404 page, or \"none\" if you don't want to use one. In case of error, users will be redirected there. We MAY append some extra parameters to your URL, to make it easier for you to recover from the error:\n- usosapi_consumer_key - your Consumer Key (useful if you want to register one 404 page for multiple Consumer Keys),\n- usosapi_blob_id - ID of the blob which the user was trying to access (and which got deleted),\n- usosapi_user_id - ID of the user who uploaded the blob (present only for blobs which were uploaded by a user),\n- usosapi_filename - filename which was used for serving the file (may differ from the one you've originally provided),\n- usosapi_date_blob_created - datetime string, represents the date when the blob was initially uploaded. Users may attempt to use old links years after blobs are deleted!\nImportant: All of these extra parameters are optional. We will try to pass all of them, but we may even end up appending none of them. You should be prepared for any configuration."
+    "text": "URL of your custom HTTP 404 page, or \"none\" if you don't want to use one. In case of error, users will be redirected there. We MAY append some extra parameters to your URL, to make it easier for you to recover from the error:\n- usosapi_consumer_key - your Consumer Key (useful if you want to register one 404 page for multiple Consumer Keys),\n- usosapi_blob_id - ID of the blob which the user was trying to access (and which got deleted),\n- usosapi_user_id - ID of the user who uploaded the blob (present only for blobs which were uploaded by a user),\n- usosapi_filename - filename which was used for serving the file (may differ from the one you've originally provided),\n- usosapi_date_blob_created - datetime string, represents the date when the blob was initially uploaded. Users may attempt to use old links years after blobs are deleted!\n  Important: All of these extra parameters are optional. We will try to pass all of them, but we may even end up appending none of them. You should be prepared for any configuration."
    }
   },
   "fields": {},

@@ -55,13 +55,26 @@ def get(server: str, service: str, cache: Path, **params: str) -> Any:
 
 
 def plain(text: str | None) -> str:
-    """Turn the HTML of a description into plain text, one line per list item."""
-    text = re.sub(r"\s+", " ", text or "")
-    text = re.sub(r"<li[^>]*>", "\n- ", text)
-    text = re.sub(r"</(p|ul|ol|div)>|<br ?/?>", "\n", text)
-    text = html.unescape(re.sub(r"<[^>]+>", "", text))
-    lines = [re.sub(r"\s+", " ", line).strip() for line in text.split("\n")]
-    return re.sub(r"\n- ?\n", "\n- ", "\n".join(line for line in lines if line))
+    """Turn the HTML of a description into plain text with one indented line per list item."""
+    lines = [""]
+    indents = [0]
+    depth = 0
+    for part in re.split(r"(<[^>]+>)", re.sub(r"\s+", " ", text or "")):
+        tag = re.match(r"<(/?)(ul|ol|li|p|div|br|tr|pre)\b", part)
+        if not part.startswith("<"):
+            lines[-1] += html.unescape(part)
+        elif tag:
+            if tag[2] in ("ul", "ol"):
+                depth += -1 if tag[1] else 1
+            item = tag[2] == "li" and not tag[1]
+            if item or lines[-1].strip() not in ("", "-"):
+                lines.append("- " if item else "")
+                indents.append(max(depth - 1, 0) if item else depth)
+    return "\n".join(
+        "  " * indent + re.sub(r"\s+", " ", line).strip()
+        for indent, line in zip(indents, lines, strict=True)
+        if line.strip() not in ("", "-")
+    )
 
 
 def result_fields(method: dict[str, Any]) -> dict[str, Any]:

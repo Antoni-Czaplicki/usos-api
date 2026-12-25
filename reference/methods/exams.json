@@ -154,7 +154,7 @@
     "object": "services/examrep/exam"
    },
    "grade_value": {
-    "text": "Null or dictionary of the following structure:\nNull or dictionary of the following structure:\n- symbol - e.g. 5, ZAL\n- passes - boolean, true if student passes course with this grade\n- decimal_value - numerical value of the grade\n- name - a LangDict object with the grade name\n- order_key - int used for ordering grades (should not be displayed for users)\nNull means that any grade that passes is required. If dictionary is returned, described grade or higher is required"
+    "text": "Null or dictionary of the following structure:\nNull or dictionary of the following structure:\n- symbol - e.g. 5, ZAL\n- passes - boolean, true if student passes course with this grade\n- decimal_value - numerical value of the grade\n- name - a LangDict object with the grade name\n- order_key - int used for ordering grades (should not be displayed for users)\n  Null means that any grade that passes is required. If dictionary is returned, described grade or higher is required"
    }
   }
  },
@@ -340,7 +340,7 @@
     "text": "a LangDict object with additional description of the examination session"
    },
    "status": {
-    "text": "an internal status flag of this examination session\nPossible values:\n- in_preparation\n- closed\n- archived\n- active_reg_only\n- active\nNote that examination sessions with status \"active\" will be returned by method active_examination_sessions"
+    "text": "an internal status flag of this examination session\nPossible values:\n- in_preparation\n- closed\n- archived\n- active_reg_only\n- active\n  Note that examination sessions with status \"active\" will be returned by method active_examination_sessions"
    },
    "exams": {
     "text": "List of exams related to examination session",

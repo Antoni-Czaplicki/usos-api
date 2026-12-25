@@ -163,9 +163,8 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
         "",
     ]
     for module, names in sorted(modules.items()):
-        lines += [module, "-" * len(module), "", ".. list-table::"]
-        lines += ["   :widths: 35 45 20", "   :header-rows: 1", ""]
-        lines += ["   * - Method", "     - Function", "     - Notes"]
+        lines += [module, "-" * len(module), "", ".. csv-table::"]
+        lines += ["   :header: Method, Function, Notes", "   :widths: 35 45 20", ""]
         for name in names:
             method = methods[name]
             notes = []
@@ -180,11 +179,8 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
                 notes.append(f"{have} / {len(installations)}")
             short = name.split("/", 2)[2]
             where = ", ".join(f"``{f}``" for f in sorted(functions[name]))
-            lines += [
-                f"   * - `{short} <{PAGES}/services/{module}/#{short}>`__",
-                f"     - {where}".rstrip(),
-                f"     - {', '.join(notes)}".rstrip(),
-            ]
+            link = f"`{short} <{PAGES}/services/{module}/#{short}>`__"
+            lines.append(f'   "{link}","{where}","{", ".join(notes)}"')
         lines.append("")
     return "\n".join(lines)
 

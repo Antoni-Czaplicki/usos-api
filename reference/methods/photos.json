@@ -20,7 +20,7 @@
     "text": "a boolean, true if and only if photo of user with given ID exists and requester has access to display this photo"
    },
    "errors": {
-    "text": "a list of dictionaries. Empty list will be returned if can_see_photo equals to true\nEach dictionary has following structure:\n- error - a name of error. At this moment two kinds of errors may appear. Possible values: object_forbidden, photo_not_found.\nIt is guaranteed that an error object_forbidden will be placed at the beginning of errors list only if this error is raised.\n- message - a description of error"
+    "text": "a list of dictionaries. Empty list will be returned if can_see_photo equals to true\nEach dictionary has following structure:\n- error - a name of error. At this moment two kinds of errors may appear.\n  Possible values: object_forbidden, photo_not_found.\n  It is guaranteed that an error object_forbidden will be placed at the beginning of errors list only if this error is raised.\n- message - a description of error"
    }
   }
  },
@@ -85,7 +85,7 @@
     "required": false,
     "default": "false",
     "type": null,
-    "text": "Important: Photo transformations are allowed only for Administrative Consumers. However, you can still use some basic photo transformations with the photo_urls field of the services/users/user method.\nBoolean. If set to false (default):\n- USOS API will respond with the original photo, exactly as it is stored in our database, without any kind of processing. Such images can be quite big (and this applies to the blank photo placeholder too).\n- We do NOT guarantee that the original raw file will be valid, nor that it will be in a JPEG format.\nIf set to true:\n- USOS API will process, resize and validate the photo before it is returned to you.\n- The output will always be in the JPEG format.\n- If USOS API encounters any problems while loading the original image file, then it will respond with an empty placeholder image.\n- Please note that the image processing library that we use often fails to load images which seem to be perfectly valid when opened in different viewers. This causes USOS API to return blank placeholder in place of a valid image. We are investigating this problem. (If this is important in your case, then don't use transform.)"
+    "text": "Important: Photo transformations are allowed only for Administrative Consumers. However, you can still use some basic photo transformations with the photo_urls field of the services/users/user method.\nBoolean. If set to false (default):\n- USOS API will respond with the original photo, exactly as it is stored in our database, without any kind of processing. Such images can be quite big (and this applies to the blank photo placeholder too).\n- We do NOT guarantee that the original raw file will be valid, nor that it will be in a JPEG format.\n  If set to true:\n- USOS API will process, resize and validate the photo before it is returned to you.\n- The output will always be in the JPEG format.\n- If USOS API encounters any problems while loading the original image file, then it will respond with an empty placeholder image.\n- Please note that the image processing library that we use often fails to load images which seem to be perfectly valid when opened in different viewers. This causes USOS API to return blank placeholder in place of a valid image. We are investigating this problem. (If this is important in your case, then don't use transform.)"
    },
    "max_width": {
     "required": false,

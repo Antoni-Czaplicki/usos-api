@@ -139,11 +139,11 @@
    },
    "attributes": {
     "secondary": true,
-    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of LangDict objects, which represent the content of this attribute.\nIf the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
+    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of LangDict objects, which represent the content of this attribute.\n  If the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
    },
    "attributes2": {
     "secondary": true,
-    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of objects, which represent the content of this attribute. Each object could be one of following\nIf the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
+    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of objects, which represent the content of this attribute. Each object could be one of following\n  If the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
    }
   }
  },
@@ -283,7 +283,7 @@
    },
    "attributes": {
     "secondary": true,
-    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of LangDict objects, which represent the content of this attribute.\nIf the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
+    "text": "additional attributes assigned to this course edition\nA list of dictionaries sorted in the order they should be presented to the user. Each dictionary will contain the following fields:\n- name - a LangDict object, a name of this attribute,\n- values - a list of LangDict objects, which represent the content of this attribute.\n  If the list contains only a single element, the you may assume that it's safe to display it as a paragraph. If it contains many elements, then you should display them a separate list entries (e.g. using bullets)"
    }
   }
  },
@@ -567,7 +567,7 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following structure:\n- items - a list of matching courses. The length of this list is limited to num items. You can access further results by specifing the start parameter.\nEach item on this list is a dictionary of selected fields. Only primary fields described in the course method are allowed plus two more:\n- course_id - same as id. Left for backward compatibility.\n- match - a string with matching fragments highlighted with HTML <b> tag. Language used in construction of this string may vary - you may not assume it will always be your preferred language. It also may include the course ID (if we think it's relevant).\n- next_page - boolean, indicates if there is a next page of results for this query."
+  "returns": "A dictionary of the following structure:\n- items - a list of matching courses. The length of this list is limited to num items. You can access further results by specifing the start parameter.\n  Each item on this list is a dictionary of selected fields. Only primary fields described in the course method are allowed plus two more:\n  - course_id - same as id. Left for backward compatibility.\n  - match - a string with matching fragments highlighted with HTML <b> tag. Language used in construction of this string may vary - you may not assume it will always be your preferred language. It also may include the course ID (if we think it's relevant).\n- next_page - boolean, indicates if there is a next page of results for this query."
  },
  "services/courses/unit": {
   "brief": "Get information on a given unit.",

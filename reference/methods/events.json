@@ -86,7 +86,7 @@
     "required": true,
     "default": null,
     "type": null,
-    "text": "The type of event notification that you want to subscribe for.Possible values: crstests/user_grade, crstests/user_point, grades/grade."
+    "text": "The type of event notification that you want to subscribe for.\nPossible values: crstests/user_grade, crstests/user_point, grades/grade."
    },
    "callback_url": {
     "required": true,

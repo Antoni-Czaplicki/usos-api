@@ -232,6 +232,6 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary of the following format:\n- allowed - boolean, true if user has all required declarations and is allowed to use USOS.\n- reason - reason why user is not allowed to use USOS.\nPossible values:\n- awaiting_declarations - user has not made all declarations\n- no_pledge - user has not pledged on any active programmes\n- null - user is allowed to use USOS"
+  "returns": "A dictionary of the following format:\n- allowed - boolean, true if user has all required declarations and is allowed to use USOS.\n- reason - reason why user is not allowed to use USOS.\n  Possible values:\n  - awaiting_declarations - user has not made all declarations\n  - no_pledge - user has not pledged on any active programmes\n  - null - user is allowed to use USOS"
  }
 }

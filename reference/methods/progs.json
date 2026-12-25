@@ -122,7 +122,7 @@
   },
   "fields": {
    "items": {
-    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- programme - the programme object, as described in the programme method.\n- match - programme name with matching fragments highlighted with HTML <b> tag.\nThe match may also contain other content, depending on your query, e.g. programme ID"
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- programme - the programme object, as described in the programme method.\n- match - programme name with matching fragments highlighted with HTML <b> tag.\n  The match may also contain other content, depending on your query, e.g. programme ID"
    },
    "next_page": {
     "text": "boolean, indicates if there is a next page of results for this query"
@@ -286,6 +286,6 @@
    }
   },
   "fields": {},
-  "returns": "A dictionary.\n- Your student_programme_ids will be mapped to the keys of the dictionary.\n- The values will be either:\n- null - if the student programme does not exist or you don't have access to it,\n- a dictionary in the same format as the one returned in the student_programme method."
+  "returns": "A dictionary.\n- Your student_programme_ids will be mapped to the keys of the dictionary.\n- The values will be either:\n  - null - if the student programme does not exist or you don't have access to it,\n  - a dictionary in the same format as the one returned in the student_programme method."
  }
 }
