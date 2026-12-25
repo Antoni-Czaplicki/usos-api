@@ -17,6 +17,7 @@ from .services import (
     TermService,
     UserService,
 )
+from .transport import DEFAULT_TIMEOUT
 
 _LOGGER = get_logger("USOSClient")
 
@@ -49,17 +50,24 @@ class USOSClient:
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
+        *,
+        timeout: float | None = DEFAULT_TIMEOUT,
     ) -> None:
         """
         Initialize the USOS API client.
 
-        :param api_base_address: The base address of the USOS API.
+        :param api_base_address: The base address of the USOS API, for example ``https://apps.usos.edu.pl/``.
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
+        :param timeout: The time in seconds after which a request is given up, None for no limit.
         """
         self.connection = USOSAPIConnection(
-            api_base_address, consumer_key, consumer_secret, trust_env
+            api_base_address,
+            consumer_key,
+            consumer_secret,
+            trust_env,
+            timeout=timeout,
         )
         self.user_service = UserService(self.connection)
         self.group_service = GroupService(self.connection)

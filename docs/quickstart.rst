@@ -110,3 +110,53 @@ method by its name, with the parameters from the `reference <https://apps.usos.p
 
     # Some methods answer with a file instead of JSON
     calendar = await client.download("tt/upcoming_ical", user_id="1234", lang="en")
+
+Errors
+------
+
+All errors that come from the server or from the connection are kinds of ``USOSAPIException``:
+
+.. code-block:: python
+
+   from usos_api import ConnectionFailedException, USOSAPIException
+
+   try:
+       user = await client.user_service.get_user()
+   except ConnectionFailedException:
+       ...  # no answer: the server is down, the time limit is over, the certificate was not accepted
+   except USOSAPIException as error:
+       print(error.status, error.error, error.reason)  # for example 400 method_forbidden scope_missing
+
+The library sends every request once and does not try again. If you repeat a request after a
+``ConnectionFailedException``, do it only for functions that read: the server may have carried out a change although its
+answer got lost.
+
+A request is given up after 5 minutes. Some answers of USOS take long, but a web application will want a lower limit, in
+seconds:
+
+.. code-block:: python
+
+   client = USOSClient(api_base_address, consumer_key, consumer_secret, timeout=30)
+
+The address of the server has to start with ``https://``, because every request carries the access token. Addresses with
+``http://`` are accepted only for ``localhost``.
+
+Certificates
+------------
+
+``CERTIFICATE_VERIFY_FAILED`` means that your Python does not know the authority that signed the certificate of the
+server. Do not switch the verification off: the access token would go to whoever answers. Give Python a current list of
+authorities instead.
+
+It happens on macOS, where some builds of Python (for example those installed by ``uv``) read ``/etc/ssl/cert.pem``.
+That list lacks authorities which sign the certificates of many Polish universities, among them ``HARICA TLS RSA Root CA
+2021``. In December 2026 this concerned 13 of 45 servers, including ``apps.usos.pwr.edu.pl``. The servers are set up
+correctly. Install the list that Firefox uses, and set the variable before Python starts:
+
+.. code-block:: bash
+
+   pip install certifi
+   export SSL_CERT_FILE="$(python -m certifi)"
+
+Python from python.org has no list until you run ``Install Certificates.command`` from its folder in Applications. In
+a Linux container, install or update the package ``ca-certificates``.
