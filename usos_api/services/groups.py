@@ -212,7 +212,7 @@ class GroupService(Service):
     async def get_common_groups(
         self,
         user_id: str | int,
-        fields: Fields,
+        fields: Fields = None,
     ) -> list[CommonGroup]:
         """
         Get the groups that the current user shares with another user.
@@ -224,7 +224,10 @@ class GroupService(Service):
         :return: The common groups.
         """
         response = await self.connection.post(
-            "services/groups/common_groups", user_id=user_id, fields=fields
+            "services/groups/common_groups",
+            user_id=user_id,
+            fields=fields
+            or "group[course_unit_id|group_number|course_name|term_id]|my_role|his_role",
         )
         return [CommonGroup.model_validate(item) for item in response]
 
