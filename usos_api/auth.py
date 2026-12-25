@@ -1,3 +1,4 @@
+import ssl
 from typing import Any, Literal
 from urllib.parse import parse_qsl
 
@@ -6,7 +7,13 @@ from oauthlib.oauth1 import Client
 
 from .exceptions import USOSAPIException, error_from_response
 from .logger import get_logger
-from .transport import DEFAULT_TIMEOUT, check_base_address, new_session, send
+from .transport import (
+    DEFAULT_TIMEOUT,
+    check_base_address,
+    check_ssl_context,
+    new_session,
+    send,
+)
 
 _LOGGER = get_logger("AuthManager")
 
@@ -31,6 +38,7 @@ class AuthManager:
         trust_env: bool = False,
         *,
         timeout: float | None = DEFAULT_TIMEOUT,
+        ssl_context: ssl.SSLContext | None = None,
     ):
         """
         Initialize the authentication manager.
@@ -40,6 +48,7 @@ class AuthManager:
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
         :param timeout: The time in seconds after which a request is given up, None for no limit.
+        :param ssl_context: Your own settings for checking the certificate of the server. Without them the authorities of the computer and of certifi are accepted.
         """
         self.base_address = check_base_address(api_base_address)
         self.consumer_key = consumer_key
@@ -51,6 +60,7 @@ class AuthManager:
         self._session: aiohttp.ClientSession | None = None
         self.trust_env = trust_env
         self.timeout = timeout
+        self.ssl_context = check_ssl_context(ssl_context)
         self._oauth_client = Client(consumer_key, consumer_secret)
 
     async def __aenter__(self) -> "AuthManager":
@@ -76,7 +86,7 @@ class AuthManager:
         """
         Open the manager.
         """
-        self._session = new_session(self.trust_env, self.timeout)
+        self._session = new_session(self.trust_env, self.timeout, self.ssl_context)
 
     async def close(self) -> None:
         """

@@ -1,5 +1,6 @@
 import json
 import os
+import ssl
 from typing import Any
 
 from .connection import USOSAPIConnection
@@ -89,6 +90,7 @@ class USOSClient:
         trust_env: bool = False,
         *,
         timeout: float | None = DEFAULT_TIMEOUT,
+        ssl_context: ssl.SSLContext | None = None,
     ) -> None:
         """
         Initialize the USOS API client.
@@ -98,6 +100,7 @@ class USOSClient:
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
         :param timeout: The time in seconds after which a request is given up, None for no limit.
+        :param ssl_context: Your own settings for checking the certificate of the server. Without them the authorities of the computer and of certifi are accepted.
         """
         self.connection = USOSAPIConnection(
             api_base_address,
@@ -105,6 +108,7 @@ class USOSClient:
             consumer_secret,
             trust_env,
             timeout=timeout,
+            ssl_context=ssl_context,
         )
         self.user_service = UserService(self.connection)
         self.group_service = GroupService(self.connection)
@@ -350,7 +354,7 @@ class USOSClient:
 
     async def test_connection(self) -> bool:
         """
-        Test the connection to the USOS API.
+        Test the connection to the USOS API. The reason of a failure is logged as a warning.
 
         :return: True if the connection is successful, False otherwise.
         """
