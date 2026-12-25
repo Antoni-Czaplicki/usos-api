@@ -87,9 +87,7 @@ class ExamReport2Session(BaseModel):
 
     @field_validator("all_grades", mode="before")
     @classmethod
-    def _parse_all_grades(
-        cls, value: Any
-    ) -> dict[str, ExamReport2StudentGrade] | None:
+    def _parse_all_grades(cls, value: Any) -> dict[str, ExamReport2StudentGrade] | None:
         return grades_by_user(value)
 
 
@@ -223,9 +221,7 @@ def parse_user_exam_reports(
 
 
 def parse_legacy_user_exam_reports(
-    reports_by_term: Mapping[
-        str, Mapping[str, Mapping[str, list[Mapping[str, Any]]]]
-    ],
+    reports_by_term: Mapping[str, Mapping[str, Mapping[str, list[Mapping[str, Any]]]]],
 ) -> LegacyUserExamReportsByTerm:
     return {
         term_id: {
