@@ -564,7 +564,9 @@ def installations_page() -> str:
         "Installations",
         "=============",
         "",
-        f"Asked on {saved['date']}. {len(installations)} servers answered, "
+        f"The servers from the list of {saved['source']}, asked on {saved['date']}. "
+        "Other servers list more, see ``api_server_service.get_installations()``. "
+        f"{len(installations)} servers answered, "
         f"{len(saved['not_answering'])} did not. See :doc:`quickstart` for how to work with "
         "different servers.",
         "",
