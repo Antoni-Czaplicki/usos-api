@@ -17,5 +17,5 @@ class CalendarEvent(USOSModel):
     start_date: datetime | None = None
     end_date: datetime | None = None
     faculty: Faculty | None = None
-    type: Unconfirmed[str] | None = None
+    type: str | None = None
     is_day_off: bool | None = None

@@ -45,12 +45,12 @@ class Message(USOSModel):
     id: str | None = None
     from_inst_address: InstitutionalAddress | None = None
     subject: Unconfirmed[str] | None = None
-    status: Unconfirmed[str] | None = None
+    status: str | None = None
     date: Unconfirmed[datetime] | None = None
     send_summary: bool | None = None
     send_to_myself: bool | None = None
     content: Unconfirmed[str] | None = None
-    content_format: Unconfirmed[str] | None = None
+    content_format: str | None = None
     attachments_lifetime: Unconfirmed[int] | None = None
     recipients_valid: Unconfirmed[bool] | None = None
     recipients_count: Unconfirmed[int] | None = None
@@ -67,7 +67,7 @@ class MessageRecipient(USOSModel):
 
     email: Unconfirmed[str] | None = None
     user: User | None = None
-    status: Unconfirmed[str] | None = None
+    status: str | None = None
 
 
 class RecipientsGroup(USOSModel):

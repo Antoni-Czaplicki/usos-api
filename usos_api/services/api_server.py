@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 
 from usos_api.installation import Installation
@@ -49,6 +50,9 @@ class APIServerService(Service):
         """
         Get the public USOS API servers of all universities. Every server knows the whole list.
 
+        The servers write their addresses with ``http://``. You get them with ``https://``, ready for a client:
+        ``USOSClient(installation, consumer_key, consumer_secret)``.
+
         USOS API: `apisrv/installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__.
 
         :return: The servers with their names and versions, without the lists of their methods.
@@ -56,7 +60,7 @@ class APIServerService(Service):
         response = await self.connection.post("services/apisrv/installations")
         return [
             Installation(
-                base_url=server["base_url"],
+                base_url=re.sub("^http:", "https:", server["base_url"]),
                 name=server["institution_name"]["en"]
                 or server["institution_name"]["pl"],
                 version=server["version"],

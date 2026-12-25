@@ -49,5 +49,5 @@ class Statement(USOSModel):
     send_after: Unconfirmed[datetime] | None = None
     sent_at: Unconfirmed[datetime] | None = None
     is_personal: bool | None = None
-    statement_type: Unconfirmed[str] | None = None
+    statement_type: str | None = None
     recipients: list[User] | None = None

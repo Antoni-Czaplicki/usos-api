@@ -463,11 +463,17 @@
   ]
  },
  "services/examrep2/grade_value": {
+  "decimal_value": [
+   "float"
+  ],
   "name": [
    "LangDict"
   ],
   "order_key": [
    "float"
+  ],
+  "passes": [
+   "bool"
   ],
   "symbol": [
    "str"
@@ -476,6 +482,9 @@
  "services/fac/faculty": {
   "cover_urls": [
    "object"
+  ],
+  "homepage_url": [
+   "str"
   ],
   "id": [
    "str"
@@ -492,11 +501,17 @@
   "path": [
    "list"
   ],
+  "pdf_factsheet_url": [
+   "str"
+  ],
   "phone_numbers": [
    "list"
   ],
   "phone_numbers2": [
    "list"
+  ],
+  "postal_address": [
+   "str"
   ],
   "profile_url": [
    "str"
@@ -508,6 +523,11 @@
    "object"
   ]
  },
+ "services/fac/faculty.cover_urls": {
+  "screen": [
+   "str"
+  ]
+ },
  "services/fac/faculty.path": {
   "id": [
    "str"
@@ -516,6 +536,17 @@
    "LangDict"
   ],
   "profile_url": [
+   "str"
+  ]
+ },
+ "services/fac/faculty.phone_numbers2": {
+  "comment": [
+   "str"
+  ],
+  "number": [
+   "str"
+  ],
+  "type": [
    "str"
   ]
  },

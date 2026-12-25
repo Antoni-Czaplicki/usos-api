@@ -15,7 +15,7 @@ class GuideEntry(USOSModel):
     title: Unconfirmed[LangDict] | None = None
     content: LangDict | None = None
     page: Optional["GuidePage"] = None
-    image_urls: Unconfirmed[dict[str, str | None]] | None = None
+    image_urls: dict[str, str | None] | None = None
 
 
 class GuidePage(USOSModel):
