@@ -67,9 +67,11 @@ Refreshing the reference
 
 .. code-block:: bash
 
-   uv run scripts/update_reference.py --cache /tmp/usos-reference
+   uv run scripts/update_reference.py
    git diff reference/
    uv run scripts/reference.py check
 
-The first command downloads the reference and the list of servers. It needs no key and takes a few minutes. The diff
-shows what changed in the API, and the check shows what that means for the code.
+The first command reads the documentation on the `mother server <https://apps.usos.edu.pl/developers/api/>`_, where the
+authors of the USOS API publish it. It needs no key and takes less than a minute. The authors ask not to call API methods
+on that server, so the script reads the pages. Five methods that the library uses are not described there and come from
+the server of Wrocław Tech. The diff shows what changed in the API, and the check shows what that means for the code.

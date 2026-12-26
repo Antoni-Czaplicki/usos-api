@@ -15,7 +15,7 @@ class UserGroupService(Service):
         """
         Get the groups of people that the current user has access to.
 
-        USOS API: `prgroups/user <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#user>`__, scopes: ``studies``.
+        USOS API: `prgroups/user <https://apps.usos.edu.pl/developers/api/services/prgroups/#user>`__, scopes: ``studies``.
 
         :param access: Only groups with this access: ``full`` or ``partial``; full if left out.
         :param fields: The fields you want to get.
@@ -33,7 +33,7 @@ class UserGroupService(Service):
         """
         Get the groups of people that the current user administers.
 
-        USOS API: `prgroups/admin <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#admin>`__, scopes: ``studies``.
+        USOS API: `prgroups/admin <https://apps.usos.edu.pl/developers/api/services/prgroups/#admin>`__, scopes: ``studies``.
 
         :param fields: The fields you want to get.
         :return: The primary groups.
@@ -49,7 +49,7 @@ class UserGroupService(Service):
         """
         Get a group of people made by USOS.
 
-        USOS API: `prgroups/primary_group <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#primary_group>`__, scopes: ``studies``.
+        USOS API: `prgroups/primary_group <https://apps.usos.edu.pl/developers/api/services/prgroups/#primary_group>`__, scopes: ``studies``.
 
         :param primary_group_id: ID of the group.
         :param fields: The fields you want to get.
@@ -70,7 +70,7 @@ class UserGroupService(Service):
         """
         Get several groups of people made by USOS.
 
-        USOS API: `prgroups/primary_groups <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#primary_groups>`__, scopes: ``studies``.
+        USOS API: `prgroups/primary_groups <https://apps.usos.edu.pl/developers/api/services/prgroups/#primary_groups>`__, scopes: ``studies``.
 
         :param primary_group_ids: IDs of the groups.
         :param fields: The fields you want to get.
@@ -94,7 +94,7 @@ class UserGroupService(Service):
         """
         Get the groups that the current user has made.
 
-        USOS API: `csgroups/user <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#user>`__, scopes: ``mailclient``, ``studies``.
+        USOS API: `csgroups/user <https://apps.usos.edu.pl/developers/api/services/csgroups/#user>`__, scopes: ``mailclient``, ``studies``.
 
         :param fields: The fields you want to get.
         :return: The custom groups.
@@ -110,7 +110,7 @@ class UserGroupService(Service):
         """
         Get a group that the current user has made.
 
-        USOS API: `csgroups/custom_group <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#custom_group>`__, scopes: ``mailclient``, ``studies``.
+        USOS API: `csgroups/custom_group <https://apps.usos.edu.pl/developers/api/services/csgroups/#custom_group>`__, scopes: ``mailclient``, ``studies``.
 
         :param custom_group_id: ID of the custom group.
         :param fields: The fields you want to get.
@@ -131,7 +131,7 @@ class UserGroupService(Service):
         """
         Get several groups that the current user has made.
 
-        USOS API: `csgroups/custom_groups <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#custom_groups>`__, scopes: ``mailclient``, ``studies``.
+        USOS API: `csgroups/custom_groups <https://apps.usos.edu.pl/developers/api/services/csgroups/#custom_groups>`__, scopes: ``mailclient``, ``studies``.
 
         :param custom_group_ids: IDs of the custom groups.
         :param fields: The fields you want to get.
@@ -160,7 +160,7 @@ class UserGroupService(Service):
         """
         Make a group of people.
 
-        USOS API: `csgroups/create <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#create>`__, scopes: ``mailclient``, ``studies``.
+        USOS API: `csgroups/create <https://apps.usos.edu.pl/developers/api/services/csgroups/#create>`__, scopes: ``mailclient``, ``studies``.
 
         :param name: The name of the group, at most 100 characters.
         :param primary_group_ids: IDs of primary groups that belong to it.
@@ -194,7 +194,7 @@ class UserGroupService(Service):
         """
         Change a group of people. What is left out stays as it is; a new list replaces the old one.
 
-        USOS API: `csgroups/update <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#update>`__, scopes: ``mailclient``, ``studies``.
+        USOS API: `csgroups/update <https://apps.usos.edu.pl/developers/api/services/csgroups/#update>`__, scopes: ``mailclient``, ``studies``.
 
         :param custom_group_id: ID of the group to change.
         :param name: The name of the group, at most 100 characters.
@@ -222,7 +222,7 @@ class UserGroupService(Service):
         """
         Delete groups of people.
 
-        USOS API: `csgroups/delete <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#delete>`__, scopes: ``mailclient``, ``studies``.
+        USOS API: `csgroups/delete <https://apps.usos.edu.pl/developers/api/services/csgroups/#delete>`__, scopes: ``mailclient``, ``studies``.
 
         :param custom_group_ids: IDs of the custom groups.
         :return: IDs of the groups that were deleted.

@@ -39,6 +39,7 @@ OTHER_WORDS = {
 MANY = {
     "services/attendance/student_attendances.list": False,
     "services/mobility/decision.decision_points": True,
+    "services/slips/slip.questions": False,
 }
 VALUES = {
     "LangDict": {"pl": "tekst", "en": None},

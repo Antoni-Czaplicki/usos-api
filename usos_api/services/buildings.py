@@ -15,7 +15,7 @@ class BuildingService(Service):
         """
         Get all buildings.
 
-        USOS API: `geo/building_index <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building_index>`__.
+        USOS API: `geo/building_index <https://apps.usos.edu.pl/developers/api/services/geo/#building_index>`__.
 
         :param fac_ids: The faculty IDs.
         :param fields: The fields you want to get.
@@ -34,7 +34,7 @@ class BuildingService(Service):
         """
         Get a building.
 
-        USOS API: `geo/building2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#building2>`__.
+        USOS API: `geo/building2 <https://apps.usos.edu.pl/developers/api/services/geo/#building2>`__.
 
         :param building_id: ID of the building.
         :param fields: The fields you want to get.
@@ -53,7 +53,7 @@ class BuildingService(Service):
         """
         Get several buildings.
 
-        USOS API: `geo/buildings2 <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#buildings2>`__.
+        USOS API: `geo/buildings2 <https://apps.usos.edu.pl/developers/api/services/geo/#buildings2>`__.
 
         :param building_ids: The building IDs.
         :param fields: The fields you want to get.
@@ -76,7 +76,7 @@ class BuildingService(Service):
         """
         Get a room.
 
-        USOS API: `geo/room <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#room>`__.
+        USOS API: `geo/room <https://apps.usos.edu.pl/developers/api/services/geo/#room>`__.
 
         :param room_id: ID of the room.
         :param fields: The fields you want to get.
@@ -95,7 +95,7 @@ class BuildingService(Service):
         """
         Get several rooms.
 
-        USOS API: `geo/rooms <https://apps.usos.pwr.edu.pl/developers/api/services/geo/#rooms>`__.
+        USOS API: `geo/rooms <https://apps.usos.edu.pl/developers/api/services/geo/#rooms>`__.
 
         :param room_ids: The room IDs.
         :param fields: The fields you want to get.
@@ -118,7 +118,7 @@ class BuildingService(Service):
         """
         Get a phone number.
 
-        USOS API: `phones/phone_number <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#phone_number>`__.
+        USOS API: `phones/phone_number <https://apps.usos.edu.pl/developers/api/services/phones/#phone_number>`__.
 
         :param phone_id: Identifier of a phone in database.
         :param fields: The fields you want to get.
@@ -137,7 +137,7 @@ class BuildingService(Service):
         """
         Get a type of phone.
 
-        USOS API: `phones/phone_type <https://apps.usos.pwr.edu.pl/developers/api/services/phones/#phone_type>`__.
+        USOS API: `phones/phone_type <https://apps.usos.edu.pl/developers/api/services/phones/#phone_type>`__.
 
         :param id: Id of a type.
         :param fields: The fields you want to get.

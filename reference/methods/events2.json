@@ -13,13 +13,11 @@
    "statement_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a statement"
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a user"
    }
   },
@@ -40,13 +38,11 @@
    "statement_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a statement"
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a user"
    }
   },
@@ -65,7 +61,6 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Statement id"
    }
   },
@@ -84,13 +79,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of channel"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -119,19 +112,16 @@
    "event_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of event type"
    },
    "channel_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of channel"
    },
    "fields": {
     "required": false,
     "default": "id|channel|event_type|is_enabled|is_mandatory|send_by_default|user_preferences",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -176,7 +166,6 @@
    "event_channel_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of event channel"
    }
   },
@@ -203,13 +192,11 @@
    "event_channel_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Event type schedule id"
    },
    "fields": {
     "required": false,
     "default": "id|schedule|is_enabled|event_channel",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -243,13 +230,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an event"
    },
    "fields": {
     "required": false,
     "default": "id|name|description|is_enabled|is_mandatory|send_by_default",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -299,13 +284,11 @@
    "event_type_schedule_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Event type schedule id"
    },
    "fields": {
     "required": false,
     "default": "id|schedule|is_enabled",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -334,7 +317,6 @@
    "fields": {
     "required": false,
     "default": "id|name|description|is_enabled|is_mandatory|send_by_default",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of event_type method."
    }
   },
@@ -391,7 +373,6 @@
    "fields": {
     "required": false,
     "default": "id|name|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -419,13 +400,11 @@
    "schedule_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of schedule"
    },
    "fields": {
     "required": false,
     "default": "id|name|days",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -453,7 +432,6 @@
    "fields": {
     "required": false,
     "default": "id|name|days",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of notifications_schedule method."
    }
   },
@@ -472,7 +450,6 @@
    "fields": {
     "required": false,
     "default": "id|primary_group|title|content|is_calendar|location|start|end|send_after|sent_at|is_personal|statement_type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement method."
    }
   },
@@ -491,25 +468,21 @@
    "start": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Return statements that ends after that date"
    },
    "end": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Return statements that starts before that date"
    },
    "for_user": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Return only statements addressed to access token issuer"
    },
    "fields": {
     "required": false,
     "default": "id|primary_group|title|content|is_calendar|location|start|end|send_after|sent_at|is_personal|statement_type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement method."
    }
   },
@@ -528,43 +501,36 @@
    "message_pl": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message in polish language that will be displayed to a user"
    },
    "user_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "User who will be notified"
    },
    "user_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "List of users who will be notified. Note that parameters user_id and users_ids cannot be used thogether"
    },
    "message_en": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Message in english language that will be displayed to a user"
    },
    "event_type_id": {
     "required": false,
     "default": "custom",
-    "type": null,
     "text": "Event type of notification to send"
    },
    "send_after": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Datetime string - if used, notification will be delayed to selected time"
    },
    "data": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "JSON object with data that will be send in notification"
    }
   },
@@ -583,13 +549,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a statement"
    },
    "fields": {
     "required": false,
     "default": "id|primary_group|title|content|is_calendar|location|start|end|send_after|sent_at|is_personal|statement_type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -649,7 +613,6 @@
    "body": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Object is accepted as POST body"
    }
   },
@@ -668,7 +631,6 @@
    "body": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Object is accepted as POST body"
    }
   },
@@ -687,7 +649,6 @@
    "body": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Object is accepted as POST body"
    }
   },
@@ -706,7 +667,6 @@
    "body": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Object is accepted as POST body"
    }
   },
@@ -725,7 +685,6 @@
    "body": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Object is accepted as POST body"
    }
   },
@@ -746,7 +705,6 @@
    "fields": {
     "required": false,
     "default": "id|schedule|is_enabled",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of event_preference method."
    }
   },
@@ -765,13 +723,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a code"
    },
    "code": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "code to be validated"
    }
   },

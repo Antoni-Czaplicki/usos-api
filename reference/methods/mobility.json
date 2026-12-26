@@ -11,13 +11,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an approval"
    },
    "fields": {
     "required": false,
     "default": "id|la_version_id|side|full_name|position|email|timestamp",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -57,7 +55,6 @@
    "version_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA version"
    }
   },
@@ -76,7 +73,6 @@
    "version_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA version"
    }
   },
@@ -95,7 +91,6 @@
    "version_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    }
   },
@@ -114,13 +109,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a change reason"
    },
    "fields": {
     "required": false,
     "default": "id|type|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -148,13 +141,11 @@
    "type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Type of changes\nPossible values: updated, deleted."
    },
    "fields": {
     "required": false,
     "default": "id|type|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of change_reason method."
    }
   },
@@ -173,13 +164,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a component"
    },
    "fields": {
     "required": false,
     "default": "id|la_version_id|number|type|course|points_count|points_type|la_table|los_id|los_code|course_name|loi_id|courses_time|ects_credits|recognition_conditions|short_description|added_reason|removed_reason|changes_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -259,85 +248,71 @@
    "fields": {
     "required": false,
     "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of mobility method."
    },
    "la_status": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "One of following values ..."
    },
    "latest_version_status": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "One of following values ..."
    },
    "faculty_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a faculty"
    },
    "country_name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Country of mobility"
    },
    "receiving_institution_name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Name of receiving institution"
    },
    "term_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Term of mobility"
    },
    "isced": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Erasmus code"
    },
    "user_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "User ID of a student"
    },
    "supervisor_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "User ID of supervisor"
    },
    "organizational_supervisor_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "One of following values"
    },
    "order_by": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "One of following values"
    },
    "page": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "page number - use only together with per_page parameter."
    },
    "per_page": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "If this parameted is used. Instead of usual result,paged version will be returned. Result will be dictionary of following fields:count - number of elemensts in regular result, num_pages - number of pages, object_list - list of items from original result from selected page"
    }
   },
@@ -356,7 +331,6 @@
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    }
   },
@@ -375,109 +349,91 @@
    "version_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA version"
    },
    "copy_from": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "create component using existing one"
    },
    "type": {
     "required": false,
     "default": "(Parameter is used only if copy_from is not used)",
-    "type": null,
     "text": "Type of component\nPossible values: points, internal_course, external_course, mobility_window."
    },
    "la_table": {
     "required": false,
     "default": "(Required for \"Semester\" LA type)",
-    "type": null,
     "text": "LA table type\nPossible values: A, B, C."
    },
    "course_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a course"
    },
    "points_type_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Type of points of component"
    },
    "points_count": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "count of points of component"
    },
    "los_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Learning opportunity specification id"
    },
    "los_code": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Learning opportunity specification code."
    },
    "course_name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Learning opportunity specification name."
    },
    "loi_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Id of learning opportunity instance"
    },
    "courses_time": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "String describing period of course e.g. 1/2"
    },
    "ects_credits": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Number of ECTS credits for a course"
    },
    "recognition_conditions": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "String with description of recognition conditions"
    },
    "short_description": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "String with short description of component"
    },
    "changes_description": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "short description of changes"
    },
    "added_reason_id": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "id of a reason object"
    },
    "fields": {
     "required": false,
     "default": "id|la_version_id|number|type|course|points_count|points_type|la_table|los_id|los_code|course_name|loi_id|courses_time|ects_credits|recognition_conditions|short_description|added_reason|removed_reason|changes_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of component method."
    }
   },
@@ -496,19 +452,16 @@
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    },
    "copy_from_final_version": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "set to true if components for new version should be copied from final one"
    },
    "copy_from": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Version that components will be copied from"
    }
   },
@@ -527,31 +480,26 @@
    "first_name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "First name of a user"
    },
    "last_name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Last name of a user"
    },
    "email": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "email address"
    },
    "mobility_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a mobility that user will be assigned as contact person"
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name|email",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of external_user method."
    }
   },
@@ -570,19 +518,16 @@
    "mobility_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a mobility"
    },
    "mobility_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "mobility type for LA\nPossible values: semester, blended, doctoral."
    },
    "eqf_level": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Level of studies of mobility"
    }
   },
@@ -601,13 +546,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "fields": {
     "required": false,
     "default": "id|students_programme|stage|term|state|decision_type|decision_date|deadline_date|substate|why_cannot_import|comment|is_empty|external_courses|decision_points|decisions_courses",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -684,19 +627,16 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of points"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "fields": {
     "required": false,
     "default": "id|points_type_id|count|decision_type|comment",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -730,19 +670,16 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Decisions course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "fields": {
     "required": false,
     "default": "id|course|decision_type|credits|achievements|comment",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -780,19 +717,16 @@
    "component_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    },
    "removed_reason_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a reason"
    },
    "changes_description": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "short description of changes"
    }
   },
@@ -811,7 +745,6 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    }
   },
@@ -830,7 +763,6 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    }
   },
@@ -849,7 +781,6 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    }
   },
@@ -868,19 +799,16 @@
    "external_course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a external_course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "classtype_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a class type"
    }
   },
@@ -899,7 +827,6 @@
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    }
   },
@@ -918,7 +845,6 @@
    "version_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    }
   },
@@ -937,19 +863,16 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "fields": {
     "required": false,
     "default": "id|name|name_en|language|comment|term|is_passed|code|ects_credits|status|grade|grades_count|grades_sum|units",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1013,25 +936,21 @@
    "external_course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a external_course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "classtype_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a class type"
    },
    "fields": {
     "required": false,
     "default": "grade|hours_count|classtype",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1060,13 +979,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a user"
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name|email|institution",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1102,7 +1019,6 @@
    "mobility_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Mobility ID"
    }
   },
@@ -1121,13 +1037,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a institution"
    },
    "fields": {
     "required": false,
     "default": "id|name|type|erasmus_code|country_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1166,13 +1080,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a Learning Agreement"
    },
    "fields": {
     "required": false,
-    "default": "id|mobility_id|mobility_type|academic_year|eqf_level|learning_outcomes_url|provisions_url|versions|final_version|allowed_actions|latest_significant_version_id|date_created|technical_info|status|decision|decision_to_link",
-    "type": null,
+    "default": "id|mobility_id|mobility_type|academic_year|eqf_level|learning_outcomes_url|provisions_url|versions|final_version|allowed_actions|latest_significant_version_id|date_created|technical_info|status|decision_to_link|decision",
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1221,14 +1133,14 @@
    "status": {
     "text": "statis of LA"
    },
-   "decision": {
-    "secondary": true,
-    "text": "Decision related to LA",
-    "object": "services/mobility/decision"
-   },
    "decision_to_link": {
     "secondary": true,
     "text": "Decision that can be linked with LA instead of creating new one",
+    "object": "services/mobility/decision"
+   },
+   "decision": {
+    "secondary": true,
+    "text": "Decision related to LA",
     "object": "services/mobility/decision"
    }
   }
@@ -1245,13 +1157,11 @@
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LearningAgreement"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a Decision"
    }
   },
@@ -1270,13 +1180,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a version"
    },
    "fields": {
     "required": false,
     "default": "id|la_id|date_created|status|status_description|approvals|components|comment|allowed_actions|diff_from|is_significant",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1330,13 +1238,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a language"
    },
    "fields": {
     "required": false,
     "default": "id|name|iso_code",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1364,7 +1270,6 @@
    "fields": {
     "required": false,
     "default": "id|name|iso_code",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of language method."
    }
   },
@@ -1383,13 +1288,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a mobility"
    },
    "fields": {
     "required": false,
     "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window|learning_agreements|application_programme|application_year_of_study|student_programme|year_of_study|supervisor|organizational_supervisor",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1498,13 +1401,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a points type"
    },
    "fields": {
     "required": false,
     "default": "id|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1529,7 +1430,6 @@
    "fields": {
     "required": false,
     "default": "id|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of points_type method."
    }
   },
@@ -1548,25 +1448,21 @@
    "query": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Query that course matching that will be returned"
    },
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Language that name will be matched"
    },
    "num": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of items that will be returned"
    },
    "mobility_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Mobility for what ECTS will be calculated"
    }
   },
@@ -1585,7 +1481,6 @@
    "fields": {
     "required": false,
     "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of mobility method."
    }
   },
@@ -1604,91 +1499,76 @@
    "component_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    },
    "course_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a course"
    },
    "points_type_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Type of points of component"
    },
    "points_count": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "count of points of component"
    },
    "los_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Learning opportunity specification id"
    },
    "los_code": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Learning opportunity specification code."
    },
    "course_name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Learning opportunity specification name."
    },
    "loi_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Id of learning opportunity instance"
    },
    "courses_time": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "String describing period of course e.g. 1/2"
    },
    "ects_credits": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Number of ECTS credits for a course"
    },
    "recognition_conditions": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "String with description of recognition conditions"
    },
    "short_description": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "String with short description of component"
    },
    "changes_description": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "short description of changes"
    },
    "added_reason_id": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "id of a reason object"
    },
    "fields": {
     "required": false,
     "default": "id|la_version_id|number|type|course|points_count|points_type|la_table|los_id|los_code|course_name|loi_id|courses_time|ects_credits|recognition_conditions|short_description|added_reason|removed_reason|changes_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of component method."
    }
   },
@@ -1707,55 +1587,46 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of academic term"
    },
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of learningAgreement that has to be related with decision"
    },
    "decision_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Kind of decision\nPossible values: substitution, modification."
    },
    "decision_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Date of decision"
    },
    "deadline_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Deadline of modification in USOSweb"
    },
    "stage_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Stage id related to decision"
    },
    "comment": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Comment of a decision"
    },
    "fields": {
     "required": false,
     "default": "id|students_programme|stage|term|state|decision_type|decision_date|deadline_date|substate|why_cannot_import|comment|is_empty",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of decision method."
    }
   },
@@ -1774,25 +1645,21 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "decision_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course type"
    },
    "comment": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "comment"
    }
   },
@@ -1811,25 +1678,21 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a points"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "decision_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course type"
    },
    "comment": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "comment"
    }
   },
@@ -1848,55 +1711,46 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "grade": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Grade"
    },
    "name_en": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "English name"
    },
    "language_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a language"
    },
    "comment": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Comment"
    },
    "ects_credits": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ECTS credits"
    },
    "grades_count": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of grades"
    },
    "grades_sum": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Sum of grades"
    }
   },
@@ -1915,31 +1769,26 @@
    "external_course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a external_course"
    },
    "decision_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a decision"
    },
    "classtype_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a class type"
    },
    "grade": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Grade"
    },
    "hours_count": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Hours count"
    }
   },
@@ -1958,31 +1807,26 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of external user"
    },
    "first_name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "First name of a user"
    },
    "last_name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Last name of a user"
    },
    "email": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "email address"
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name|email",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of external_user method."
    }
   },
@@ -2001,25 +1845,21 @@
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA"
    },
    "eqf_level": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "level of studies"
    },
    "learning_outcomes_url": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "URL providing learning outcomes"
    },
    "provisions_url": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "URL providing regulations according to not passed courses"
    }
   },
@@ -2038,13 +1878,11 @@
    "la_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LearningAgreement"
    },
    "status": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "status of a LA\nPossible values: editable, decision_editable, coordinator_approved, approved."
    }
   },
@@ -2063,31 +1901,26 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a mobility"
    },
    "start_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Mobility start date"
    },
    "end_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Mobility end date"
    },
    "contact_person_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Contact person id"
    },
    "fields": {
     "required": false,
     "default": "id|user|faculty|term|state|role|receiving_institution|why_cannot_create_la|esi|start_date|end_date|extended_date|isced_code|declared_language|declared_language_level|contact_person|mobility_window|learning_agreements|application_programme|application_year_of_study|student_programme|year_of_study|supervisor|organizational_supervisor",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of mobility method."
    }
   },
@@ -2106,13 +1939,11 @@
    "version_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a LA version"
    },
    "status": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "status that should be set\nPossible values: new, coordinator_edits, student_approved, coordinator_approved, approved_locally, approved, cancelled, rejected, virtual."
    }
   },

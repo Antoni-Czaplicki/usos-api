@@ -37,7 +37,7 @@ from usos_api.models.base import Unconfirmed, USOSModel  # noqa: E402
 
 COVERAGE = ROOT / "docs" / "coverage.rst"
 UNCONFIRMED = ROOT / "docs" / "unconfirmed-types.rst"
-PAGES = "https://apps.usos.pwr.edu.pl/developers/api"
+MOTHER_SERVER = "https://apps.usos.edu.pl/"
 
 # Fields that the library adds itself.
 LOCAL_FIELDS = {
@@ -50,27 +50,36 @@ LOCAL_FIELDS = {
 _ANSWERS = "in the public answers, see scripts/observe_types.py"
 _OLD = "was in 0.5.0"
 _SEEN = "in the answers of the Wrocław Tech server"
-NOT_IN_REFERENCE = {
-    "Group.relationship_type": "in the text about the answer of groups/user",
-    "CourseAttribute2.value_type": _ANSWERS,
-    "CourseAttributeValue.label": _ANSWERS,
-    "FacultyMatch.match": "in the default value of the argument fields",
-    "SlipTemplateMatch.match": "in the text about the argument fields",
-    "Currency.id": _SEEN,
-    "Currency.name": _SEEN,
-    "PaymentType.id": _SEEN,
-    "PaymentType.description": _SEEN,
-    "ProgrammeStage.code": _OLD,
-    "ProgrammeStage.description": _OLD,
-} | {
-    f"{name}.{field}": "in the text about the module crstests"
-    for name, fields in {
-        "NodePoints": "node_id student_id grader_id points last_changed comment",
-        "NodeGrade": "node_id student_id grader_id grade last_changed private_comment"
-        " public_comment",
-    }.items()
-    for field in fields.split()
-}
+_ONLY_THERE = "in apiref/method of the Wrocław Tech server"
+NOT_IN_REFERENCE = (
+    {
+        "Group.relationship_type": "in the text about the answer of groups/user",
+        "CourseAttribute2.value_type": _ANSWERS,
+        "CourseAttributeValue.label": _ANSWERS,
+        "FacultyMatch.match": "in the default value of the argument fields",
+        "SlipTemplateMatch.match": "in the text about the argument fields",
+        "Currency.id": _SEEN,
+        "Currency.name": _SEEN,
+        "PaymentType.id": _SEEN,
+        "PaymentType.description": _SEEN,
+        "AttendanceList.attendance_registration": _ONLY_THERE,
+        "ProgrammeStage.code": _OLD,
+        "ProgrammeStage.description": _OLD,
+    }
+    | {
+        f"{name}.{field}": "in the text about the module crstests"
+        for name, fields in {
+            "NodePoints": "node_id student_id grader_id points last_changed comment",
+            "NodeGrade": "node_id student_id grader_id grade last_changed private_comment"
+            " public_comment",
+        }.items()
+        for field in fields.split()
+    }
+    | {
+        f"AttendanceRegistrationConfig.{field}": _ONLY_THERE
+        for field in "warden is_qr_allowed is_code_allowed qr_lifespan start_date end_date code".split()
+    }
+)
 
 # Fields whose type is not the one of the reference, and why.
 _0_5_0 = "text according to the reference, but it was a number in 0.5.0"
@@ -144,7 +153,7 @@ IN_OTHER_WORDS = {
     "UserMatch.match": _HIGHLIGHTED,
     "User.sex": ("str", "capital M for male, F for female"),
 }
-_UNKNOWN = {"type": None, "default": None, "text": ""}
+_UNKNOWN = {"default": None, "text": ""}
 
 # Methods that are used by something else than a service.
 OTHER = {
@@ -192,9 +201,6 @@ def parameter_in(value: ast.expr) -> str | None:
 
 def stated_argument_type(argument: dict[str, Any]) -> str | None:
     """Find out the type of an argument, None if the reference does not state one."""
-    if argument["type"]:
-        name = argument["type"].removesuffix("_id")
-        return {"boolean": "bool", "[str]": "list"}.get(name, name)
     if argument["default"] in ("true", "false"):
         return "bool"
     if "pipe-separated" in argument["text"].lower():
@@ -235,10 +241,17 @@ def find_calls() -> Iterator[Call]:
                     )
 
 
+def page_address(name: str, method: dict[str, Any]) -> str:
+    """The page of a method on the mother server, or on another one that has the method."""
+    module, short = name.split("/")[1:]
+    server = method.get("server", MOTHER_SERVER)
+    return f"{server}developers/api/services/{module}/#{short}"
+
+
 def reference_line(name: str, method: dict[str, Any]) -> str:
     """The line that the docstring of a function has to contain."""
-    module, short = name.split("/", 1)[1].rsplit("/", 1)
-    line = f"USOS API: `{module}/{short} <{PAGES}/services/{module}/#{short}>`__"
+    short = name.removeprefix("services/")
+    line = f"USOS API: `{short} <{page_address(name, method)}>`__"
     if method["scopes"]:
         scopes = ", ".join(f"``{scope}``" for scope in method["scopes"])
         line += f", scopes: {scopes}"
@@ -509,6 +522,7 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
         functions[name].add(where)
 
     source = load_source()
+    only_on_others = sum("server" in method for method in methods.values())
     modules: dict[str, list[str]] = defaultdict(list)
     for name in methods:
         modules[name.split("/")[1]].append(name)
@@ -528,15 +542,19 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
         "can be called with",
         ":py:meth:`client.call() <usos_api.client.USOSClient.call>`.",
         "",
-        f"The USOS API has {len(methods)} methods (version {source['version']}, "
-        f"{source['server']}, {source['date']}).",
-        f"{len(usable)} of them are open to ordinary applications and not deprecated, "
+        f"The `mother server <{source['server']}developers/api/>`__, where the reference of the",
+        f"USOS API is published, lists {len(methods) - only_on_others} methods "
+        f"(version {source['version']}, {source['date']}). "
+        f"Another {only_on_others} are only on some servers.",
+        f"{len(usable)} of all these are open to ordinary applications and not deprecated, "
         f"and {len(usable & set(functions))} of those have a function.",
         "",
         "Notes in the tables:",
         "",
         "- *beta*: may change without notice",
         "- *administrator*: needs a consumer key with administrative rights",
+        "- *some servers*: not in the reference of the mother server, the link leads to "
+        "another one",
         "",
     ]
     for module, names in sorted(modules.items()):
@@ -551,9 +569,11 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
                 notes.append("deprecated")
             elif method["beta"]:
                 notes.append("beta")
+            if "server" in method:
+                notes.append("some servers")
             short = name.split("/", 2)[2]
             where = ", ".join(function_link(f) for f in sorted(functions[name]))
-            link = f"`{short} <{PAGES}/services/{module}/#{short}>`__"
+            link = f"`{short} <{page_address(name, method)}>`__"
             lines.append(f'   "{link}","{where}","{", ".join(notes)}"')
         lines.append("")
     return "\n".join(lines)

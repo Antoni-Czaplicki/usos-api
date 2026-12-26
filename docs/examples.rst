@@ -148,4 +148,4 @@ with its value and nothing else. After that you get events about the users for w
 scope, here ``grades``. That is why such an application needs ``offline_access``.
 
 The format of the events is described in the
-`reference of the events module <https://apps.usos.pwr.edu.pl/developers/api/services/events/>`_.
+`reference of the events module <https://apps.usos.edu.pl/developers/api/services/events/>`_.

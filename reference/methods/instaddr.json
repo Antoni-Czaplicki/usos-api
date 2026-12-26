@@ -11,7 +11,6 @@
    "fields": {
     "required": false,
     "default": "id|name|email",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of inst_address method."
    }
   },
@@ -30,19 +29,16 @@
    "name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "LangDict with the name of the institutional address. No more than 100 characters.\nCurrently English name of the institutional address is ignored."
    },
    "email": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Email of the institutional address. No more than 100 characters."
    },
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty ID. Only administrators from this faculty will be able to modify it and change assigned users."
    }
   },
@@ -61,7 +57,6 @@
    "inst_address_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of institutional address IDs."
    }
   },
@@ -82,13 +77,11 @@
    "inst_address_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Institutional address ID."
    },
    "fields": {
     "required": false,
     "default": "id|name|email",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -125,13 +118,11 @@
    "inst_address_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of institutional address IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name|email",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of inst_address method."
    }
   },
@@ -150,13 +141,11 @@
    "inst_address_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Institutional address ID."
    },
    "name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "LangDict with the name of the institutional address. No more than 100 characters.\nCurrently English name of the institutional address is ignored."
    }
   },
@@ -175,13 +164,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID."
    },
    "inst_address_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of institutional address IDs."
    }
   },
@@ -200,13 +187,11 @@
    "fields": {
     "required": false,
     "default": "id|name|email",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of inst_address method."
    },
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    }
   },

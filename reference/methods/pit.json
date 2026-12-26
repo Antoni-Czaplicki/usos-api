@@ -11,7 +11,6 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Document's ID"
    }
   },
@@ -30,13 +29,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "PIT's ID"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -77,7 +74,6 @@
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },

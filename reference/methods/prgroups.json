@@ -13,13 +13,11 @@
    "user_id": {
     "required": false,
     "default": "(unused)",
-    "type": null,
     "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of primary_group method."
    }
   },
@@ -38,7 +36,6 @@
    "descriptor_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Descriptor ID."
    }
   },
@@ -57,13 +54,11 @@
    "source": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "An XML representation of the descriptor."
    },
    "dry_run": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Validate submitted arguments, but do not perform any persistent changes."
    }
   },
@@ -82,7 +77,6 @@
    "descriptor_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of descriptor IDs."
    }
   },
@@ -101,13 +95,11 @@
    "descriptor_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Descriptor ID."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -146,13 +138,11 @@
    "descriptor_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of descriptor IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of descriptor method."
    }
   },
@@ -171,7 +161,6 @@
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of descriptor method."
    }
   },
@@ -192,19 +181,16 @@
    "primary_group_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Primary group ID. Note that an empty string is a valid ID value."
    },
    "user_id": {
     "required": false,
     "default": "(unused)",
-    "type": null,
     "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -255,19 +241,16 @@
    "primary_group_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of primary group IDs."
    },
    "user_id": {
     "required": false,
     "default": "(unused)",
-    "type": null,
     "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of primary_group method."
    }
   },
@@ -298,19 +281,16 @@
    "descriptor_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Descriptor ID."
    },
    "source": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "An XML representation of the descriptor."
    },
    "dry_run": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Validate submitted arguments, but do not perform any persistent changes."
    }
   },
@@ -329,13 +309,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID."
    },
    "primary_group_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of primary group IDs."
    }
   },
@@ -356,19 +334,16 @@
    "user_id": {
     "required": false,
     "default": "(unused)",
-    "type": null,
     "text": "ID of a user whose group contents should be returned. This argument may be used only by users with proper administrative privileges."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of primary_group method."
    },
    "access": {
     "required": false,
     "default": "full",
-    "type": null,
     "text": "Filter groups with selected user access"
    }
   },

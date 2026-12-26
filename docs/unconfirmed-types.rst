@@ -3,7 +3,7 @@
 Unconfirmed types
 =================
 
-The reference of the USOS API does not say what type these 336 fields have. The type in the code is the most likely one.
+The reference of the USOS API does not say what type these 329 fields have. The type in the code is the most likely one.
 If a server sends something else, you get that value as it came and no error.
 
 - :py:class:`~usos_api.models.Activity`: group_number, slot_number
@@ -11,7 +11,6 @@ If a server sends something else, you get that value as it came and no error.
 - :py:class:`~usos_api.models.Attendance`: comment
 - :py:class:`~usos_api.models.AttendanceList`: group_number, has_any_entries
 - :py:class:`~usos_api.models.AttendanceQRCode`: code, expire_date
-- :py:class:`~usos_api.models.AttendanceRegistrationConfig`: warden, is_qr_allowed, is_code_allowed, qr_lifespan, start_date, end_date, code
 - :py:class:`~usos_api.models.AttendanceSummary`: attendances, absences, justified_absences, unknown, total_attendance, lists_number, has_unresolved_entries
 - :py:class:`~usos_api.models.BankAccount`: account_number, account_owner, name, title_prefix, faculty, currency, swift
 - :py:class:`~usos_api.models.CalendarEvent`: id
@@ -126,6 +125,7 @@ Other types than in the reference
 - ``Currency.name``: in the answers of the Wrocław Tech server
 - ``PaymentType.id``: in the answers of the Wrocław Tech server
 - ``PaymentType.description``: in the answers of the Wrocław Tech server
+- ``AttendanceList.attendance_registration``: in apiref/method of the Wrocław Tech server
 - ``ProgrammeStage.code``: was in 0.5.0
 - ``ProgrammeStage.description``: was in 0.5.0
 - ``NodePoints.node_id``: in the text about the module crstests
@@ -141,6 +141,13 @@ Other types than in the reference
 - ``NodeGrade.last_changed``: in the text about the module crstests
 - ``NodeGrade.private_comment``: in the text about the module crstests
 - ``NodeGrade.public_comment``: in the text about the module crstests
+- ``AttendanceRegistrationConfig.warden``: in apiref/method of the Wrocław Tech server
+- ``AttendanceRegistrationConfig.is_qr_allowed``: in apiref/method of the Wrocław Tech server
+- ``AttendanceRegistrationConfig.is_code_allowed``: in apiref/method of the Wrocław Tech server
+- ``AttendanceRegistrationConfig.qr_lifespan``: in apiref/method of the Wrocław Tech server
+- ``AttendanceRegistrationConfig.start_date``: in apiref/method of the Wrocław Tech server
+- ``AttendanceRegistrationConfig.end_date``: in apiref/method of the Wrocław Tech server
+- ``AttendanceRegistrationConfig.code``: in apiref/method of the Wrocław Tech server
 - ``GradeValue.decimal_value``: a text in grades/grade_type, with the word None for no number; read as a number
 - ``User.id``: text according to the reference, but it was a number in 0.5.0
 - ``Grade.exam_id``: text according to the reference, but it was a number in 0.5.0

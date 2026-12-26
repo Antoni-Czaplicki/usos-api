@@ -15,7 +15,7 @@ class ThesisService(Service):
         """
         Get a thesis.
 
-        USOS API: `theses/thesis <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#thesis>`__.
+        USOS API: `theses/thesis <https://apps.usos.edu.pl/developers/api/services/theses/#thesis>`__.
 
         :param thesis_id: ID of the thesis.
         :param fields: The fields you want to get.
@@ -34,7 +34,7 @@ class ThesisService(Service):
         """
         Get several theses.
 
-        USOS API: `theses/theses <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#theses>`__.
+        USOS API: `theses/theses <https://apps.usos.edu.pl/developers/api/services/theses/#theses>`__.
 
         :param thesis_ids: IDs of the theses.
         :param fields: The fields you want to get.
@@ -64,7 +64,7 @@ class ThesisService(Service):
         """
         Search the theses by title, keyword or person.
 
-        USOS API: `theses/search <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#search>`__.
+        USOS API: `theses/search <https://apps.usos.edu.pl/developers/api/services/theses/#search>`__.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param query: The text to search for: the title, a keyword or a person.
@@ -95,7 +95,7 @@ class ThesisService(Service):
         """
         Get the theses that a user wrote.
 
-        USOS API: `theses/user <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#user>`__.
+        USOS API: `theses/user <https://apps.usos.edu.pl/developers/api/services/theses/#user>`__.
 
         :param user_id: ID of the user.
         :param fields: The fields you want to get.
@@ -121,7 +121,7 @@ class ThesisService(Service):
         """
         Get the theses that several users wrote.
 
-        USOS API: `theses/users <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#users>`__.
+        USOS API: `theses/users <https://apps.usos.edu.pl/developers/api/services/theses/#users>`__.
 
         :param user_ids: IDs of the users.
         :param fields: The fields of the theses you want to get.
@@ -150,7 +150,7 @@ class ThesisService(Service):
         """
         Remember a thesis, so that searches of the current user show it first.
 
-        USOS API: `theses/search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#search_history_affect>`__.
+        USOS API: `theses/search_history_affect <https://apps.usos.edu.pl/developers/api/services/theses/#search_history_affect>`__.
 
         :param thesis_id: ID of the thesis.
         """
@@ -165,7 +165,7 @@ class ThesisService(Service):
         """
         Get the reports of diploma exams that the current user can sign.
 
-        USOS API: `theses/signable_reports <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#signable_reports>`__, scopes: ``staff_perspective``.
+        USOS API: `theses/signable_reports <https://apps.usos.edu.pl/developers/api/services/theses/#signable_reports>`__, scopes: ``staff_perspective``.
 
         :param fields: The fields you want to get.
         :return: The diploma exam reports.
@@ -183,7 +183,7 @@ class ThesisService(Service):
         """
         Get the report of a diploma exam.
 
-        USOS API: `theses/exam_report <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#exam_report>`__, scopes: ``staff_perspective``.
+        USOS API: `theses/exam_report <https://apps.usos.edu.pl/developers/api/services/theses/#exam_report>`__, scopes: ``staff_perspective``.
 
         :param report_id: ID of the report.
         :param fields: The fields you want to get.
@@ -202,7 +202,7 @@ class ThesisService(Service):
         """
         Get the reports of several diploma exams.
 
-        USOS API: `theses/exam_reports <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#exam_reports>`__, scopes: ``staff_perspective``.
+        USOS API: `theses/exam_reports <https://apps.usos.edu.pl/developers/api/services/theses/#exam_reports>`__, scopes: ``staff_perspective``.
 
         :param report_ids: IDs of the reports.
         :param fields: The fields you want to get.
@@ -224,7 +224,7 @@ class ThesisService(Service):
         """
         Sign the report of a diploma exam in the name of the current user.
 
-        USOS API: `theses/sign_report <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#sign_report>`__, scopes: ``staff_perspective``, ``theses_protocols_write``.
+        USOS API: `theses/sign_report <https://apps.usos.edu.pl/developers/api/services/theses/#sign_report>`__, scopes: ``staff_perspective``, ``theses_protocols_write``.
 
         :param report_id: ID of the report.
         """

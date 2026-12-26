@@ -16,7 +16,7 @@ class CommitteeService(Service):
         """
         Get all committees, or those of a faculty.
 
-        USOS API: `committees/committees_index <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committees_index>`__.
+        USOS API: `committees/committees_index <https://apps.usos.edu.pl/developers/api/services/committees/#committees_index>`__.
 
         :param faculty_id: Only committees of this faculty.
         :param with_subfaculties: Also committees of the units below this faculty.
@@ -39,7 +39,7 @@ class CommitteeService(Service):
         """
         Get a committee.
 
-        USOS API: `committees/committee <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committee>`__.
+        USOS API: `committees/committee <https://apps.usos.edu.pl/developers/api/services/committees/#committee>`__.
 
         :param committee_id: ID of the committee.
         :param fields: The fields you want to get.
@@ -58,7 +58,7 @@ class CommitteeService(Service):
         """
         Get a function in committees.
 
-        USOS API: `committees/function <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#function>`__.
+        USOS API: `committees/function <https://apps.usos.edu.pl/developers/api/services/committees/#function>`__.
 
         :param function_id: ID of the function.
         :param fields: The fields you want to get.

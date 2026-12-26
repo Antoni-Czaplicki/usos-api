@@ -72,7 +72,7 @@ class USOSClient:
         """
         Initialize the USOS API client.
 
-        :param api_base_address: The base address of the USOS API, for example ``https://apps.usos.edu.pl/``, or the description of the server, see :meth:`detect_installation`.
+        :param api_base_address: The base address of the USOS API, for example ``https://apps.usos.pwr.edu.pl/``, or the description of the server, see :meth:`detect_installation`.
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
@@ -170,8 +170,8 @@ class USOSClient:
         :meth:`Installation.save() <usos_api.installation.Installation.save>` and make the next client with
         it, ``USOSClient(Installation.load(file), consumer_key, consumer_secret)``, so that the server is asked only once.
 
-        USOS API: `apisrv/installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__.
-        USOS API: `apiref/method_index <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#method_index>`__.
+        USOS API: `apisrv/installation <https://apps.usos.edu.pl/developers/api/services/apisrv/#installation>`__.
+        USOS API: `apiref/method_index <https://apps.usos.edu.pl/developers/api/services/apiref/#method_index>`__.
 
         :return: The description of the server.
         """
@@ -193,7 +193,7 @@ class USOSClient:
         """
         Call any method of the USOS API, also one that has no function in this library.
 
-        The `reference <https://apps.usos.pwr.edu.pl/developers/api/>`_ lists the methods with their parameters. Booleans,
+        The `reference <https://apps.usos.edu.pl/developers/api/>`_ lists the methods with their parameters. Booleans,
         dates, lists and dictionaries are written the way the API expects them, parameters that are None are left out::
 
             await client.call("tt/student", start=date.today(), days=3, fields=["start_time", "name"])

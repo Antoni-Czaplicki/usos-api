@@ -26,7 +26,7 @@ class RegistrationService(Service):
         """
         Get user registrations.
 
-        USOS API: `registrations/user_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#user_registrations>`__, scopes: ``studies``.
+        USOS API: `registrations/user_registrations <https://apps.usos.edu.pl/developers/api/services/registrations/#user_registrations>`__, scopes: ``studies``.
 
         :param active_only: Whether to return only active registrations.
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
@@ -45,7 +45,7 @@ class RegistrationService(Service):
         """
         Get a registration.
 
-        USOS API: `registrations/registration <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration>`__.
+        USOS API: `registrations/registration <https://apps.usos.edu.pl/developers/api/services/registrations/#registration>`__.
 
         :param registration_id: The ID of the registration.
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
@@ -70,7 +70,7 @@ class RegistrationService(Service):
         """
         Register to a course.
 
-        USOS API: `registrations/register <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#register>`__, scopes: ``studies``.
+        USOS API: `registrations/register <https://apps.usos.edu.pl/developers/api/services/registrations/#register>`__, scopes: ``studies``.
 
         :param round_id: Registration round ID.
         :param course_id: Course code.
@@ -95,7 +95,7 @@ class RegistrationService(Service):
         """
         Get user courses cart with registrations information.
 
-        USOS API: `registrations/courses_cart <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#courses_cart>`__.
+        USOS API: `registrations/courses_cart <https://apps.usos.edu.pl/developers/api/services/registrations/#courses_cart>`__.
 
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
         :return: A CoursesCartResponse object.
@@ -128,7 +128,7 @@ class RegistrationService(Service):
         """
         Unregister from a course.
 
-        USOS API: `registrations/unregister <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#unregister>`__, scopes: ``studies``.
+        USOS API: `registrations/unregister <https://apps.usos.edu.pl/developers/api/services/registrations/#unregister>`__, scopes: ``studies``.
 
         :param round_id: ID of the round.
         :param course_id: ID of the course.
@@ -151,7 +151,7 @@ class RegistrationService(Service):
         """
         Get the registrations of a faculty.
 
-        USOS API: `registrations/faculty_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#faculty_registrations>`__.
+        USOS API: `registrations/faculty_registrations <https://apps.usos.edu.pl/developers/api/services/registrations/#faculty_registrations>`__.
 
         :param faculty_id: ID of the faculty.
         :param active_only: Only active registrations; true if left out.
@@ -176,7 +176,7 @@ class RegistrationService(Service):
         """
         Get the rounds of a registration.
 
-        USOS API: `registrations/course_registration_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#course_registration_rounds>`__.
+        USOS API: `registrations/course_registration_rounds <https://apps.usos.edu.pl/developers/api/services/registrations/#course_registration_rounds>`__.
 
         :param registration_id: ID of the registration.
         :param fields: The fields you want to get.
@@ -197,7 +197,7 @@ class RegistrationService(Service):
         """
         Get a round of a registration.
 
-        USOS API: `registrations/registration_round <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_round>`__.
+        USOS API: `registrations/registration_round <https://apps.usos.edu.pl/developers/api/services/registrations/#registration_round>`__.
 
         :param round_id: ID of the round.
         :param fields: The fields you want to get.
@@ -219,7 +219,7 @@ class RegistrationService(Service):
         """
         Find the rounds of registrations in a period.
 
-        USOS API: `registrations/search_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#search_rounds>`__.
+        USOS API: `registrations/search_rounds <https://apps.usos.edu.pl/developers/api/services/registrations/#search_rounds>`__.
 
         :param start_date: Only rounds that end after this day.
         :param end_date: Only rounds that start before this day, at most one month later.
@@ -246,7 +246,7 @@ class RegistrationService(Service):
         """
         Get the courses of a round with the numbers of places and registered people.
 
-        USOS API: `registrations/registration_round_courses <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_round_courses>`__.
+        USOS API: `registrations/registration_round_courses <https://apps.usos.edu.pl/developers/api/services/registrations/#registration_round_courses>`__.
 
         :param round_id: ID of the round.
         :param fields: The fields you want to get.
@@ -269,7 +269,7 @@ class RegistrationService(Service):
         """
         Get a course of a registration.
 
-        USOS API: `registrations/registration_course <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration_course>`__.
+        USOS API: `registrations/registration_course <https://apps.usos.edu.pl/developers/api/services/registrations/#registration_course>`__.
 
         :param registration_id: ID of the registration.
         :param course_id: ID of the course.
@@ -294,7 +294,7 @@ class RegistrationService(Service):
         """
         Get a ranking that decides who gets a place.
 
-        USOS API: `registrations/ranking <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#ranking>`__.
+        USOS API: `registrations/ranking <https://apps.usos.edu.pl/developers/api/services/registrations/#ranking>`__.
 
         :param ranking_code: The code of the ranking.
         :param fields: The fields you want to get.
@@ -313,7 +313,7 @@ class RegistrationService(Service):
         """
         Get the token registrations of the current user.
 
-        USOS API: `registrations/user_token_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#user_token_registrations>`__, scopes: ``studies``.
+        USOS API: `registrations/user_token_registrations <https://apps.usos.edu.pl/developers/api/services/registrations/#user_token_registrations>`__, scopes: ``studies``.
 
         :param active_only: Only active registrations; true if left out.
         :param fields: The fields you want to get.
@@ -336,7 +336,7 @@ class RegistrationService(Service):
         """
         Get the token registrations of a faculty.
 
-        USOS API: `registrations/faculty_token_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#faculty_token_registrations>`__.
+        USOS API: `registrations/faculty_token_registrations <https://apps.usos.edu.pl/developers/api/services/registrations/#faculty_token_registrations>`__.
 
         :param faculty_id: ID of the faculty.
         :param active_only: Only active registrations; true if left out.
@@ -361,7 +361,7 @@ class RegistrationService(Service):
         """
         Get a token registration.
 
-        USOS API: `registrations/token_registration <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration>`__.
+        USOS API: `registrations/token_registration <https://apps.usos.edu.pl/developers/api/services/registrations/#token_registration>`__.
 
         :param registration_id: ID of the token registration.
         :param fields: The fields you want to get.
@@ -382,7 +382,7 @@ class RegistrationService(Service):
         """
         Get a round of a token registration.
 
-        USOS API: `registrations/token_registration_round <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration_round>`__.
+        USOS API: `registrations/token_registration_round <https://apps.usos.edu.pl/developers/api/services/registrations/#token_registration_round>`__.
 
         :param round_id: ID of the round.
         :param fields: The fields you want to get.
@@ -405,7 +405,7 @@ class RegistrationService(Service):
         """
         Get a course of a token registration.
 
-        USOS API: `registrations/token_registration_course <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#token_registration_course>`__.
+        USOS API: `registrations/token_registration_course <https://apps.usos.edu.pl/developers/api/services/registrations/#token_registration_course>`__.
 
         :param registration_id: ID of the token registration.
         :param course_id: ID of the course.
@@ -433,7 +433,7 @@ class RegistrationService(Service):
         """
         Find the rounds of token registrations in a period.
 
-        USOS API: `registrations/search_token_rounds <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#search_token_rounds>`__.
+        USOS API: `registrations/search_token_rounds <https://apps.usos.edu.pl/developers/api/services/registrations/#search_token_rounds>`__.
 
         :param start_date: Only rounds that end after this day.
         :param end_date: Only rounds that start before this day, at most one month later.

@@ -11,7 +11,6 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    }
   },
@@ -50,7 +49,6 @@
    "fields": {
     "required": false,
     "default": "desc_for_user",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -72,43 +70,36 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "blank_photo": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean. By default, if you are not allowed to see the photo, then this method will return a HTTP 400 error response. Set this parameter to true if you want to receive a blank placeholder image instead."
    },
    "transform": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Important: Photo transformations are allowed only for Administrative Consumers. However, you can still use some basic photo transformations with the photo_urls field of the services/users/user method.\nBoolean. If set to false (default):\n- USOS API will respond with the original photo, exactly as it is stored in our database, without any kind of processing. Such images can be quite big (and this applies to the blank photo placeholder too).\n- We do NOT guarantee that the original raw file will be valid, nor that it will be in a JPEG format.\n  If set to true:\n- USOS API will process, resize and validate the photo before it is returned to you.\n- The output will always be in the JPEG format.\n- If USOS API encounters any problems while loading the original image file, then it will respond with an empty placeholder image.\n- Please note that the image processing library that we use often fails to load images which seem to be perfectly valid when opened in different viewers. This causes USOS API to return blank placeholder in place of a valid image. We are investigating this problem. (If this is important in your case, then don't use transform.)"
    },
    "max_width": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "This parameter is required if you're using transform.\nInteger in the 1..1000 range. The maximum width of the image you want to get, in pixels. The aspect ratio will be kept while resizing."
    },
    "max_height": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "This parameter is required if you're using transform.\nInteger in the 1..1000 range. The maximum height of the image you want to get, in pixels. The aspect ratio will be kept while resizing."
    },
    "enlarge": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean. By default, the photos are resized only if they are too large (if they don't fit in the dimensions you have provided). If you set this to true, then we will also enlarge smaller photos."
    },
    "cover": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean.\nBy default, the photos are resized so that the entire photo fits inside the dimensions you have provided. This means that one of the dimensions (width or height) can be smaller than the max_width or max_height.\nSetting this to true forces the width and height to match your dimensions exactly, while the aspect ratio will still be kept. That means that the result may be cropped (we will decide which part of the image is best to be returned).\nIf you set this to true, then you must also set the enlarge parameter to true."
    }
   },
@@ -148,7 +139,6 @@
    "photo": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A file with photo."
    }
   },

@@ -11,13 +11,11 @@
    "participant_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Participant ID"
    },
    "message_lang_code": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
    }
   },
@@ -36,7 +34,6 @@
    "fields": {
     "required": false,
     "default": "id|name|comment|open",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
    }
   },
@@ -55,7 +52,6 @@
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of participant method."
    }
   },
@@ -74,13 +70,11 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course ID"
    },
    "fields": {
     "required": false,
     "default": "id|name|comment|open",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
    }
   },
@@ -99,7 +93,6 @@
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of services/courses/unit method."
    }
   },
@@ -118,13 +111,11 @@
    "note_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Note ID"
    },
    "note_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Note type\nPossible values: private, public."
    }
   },
@@ -143,49 +134,41 @@
    "start_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Start date"
    },
    "end_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "End date"
    },
    "number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of meeting dates"
    },
    "frequency": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Type of frequency\nPossible values: daily, weekly, week_days, weekends, biweekly_odd, biweekly_even, monthly."
    },
    "use_calendar": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean, should calendar be used"
    },
    "week_day": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Number of week day (if needed by frequency)"
    },
    "fac_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Faculty ID"
    },
    "start_even": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Start from even week"
    }
   },
@@ -204,19 +187,16 @@
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "faculty ID"
    },
    "with_parents": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "boolean, should parent faculties be also selected?"
    },
    "fields": {
     "required": false,
     "default": "id|name|message|type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of substantiation method."
    }
   },
@@ -235,31 +215,26 @@
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty ID"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Term ID"
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID"
    },
    "note_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "type of note\nPossible values: private, public."
    },
    "fields": {
     "required": false,
     "default": "id|creation_date|content",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -287,19 +262,16 @@
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "faculty ID"
    },
    "with_parents": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "boolean, should parent faculties be also selected?"
    },
    "fields": {
     "required": false,
     "default": "id|name|message|type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of substantiation method."
    }
   },
@@ -318,13 +290,11 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "fields": {
     "required": false,
     "default": "id|name|comment|open",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
    }
   },
@@ -343,13 +313,11 @@
    "meeting_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting ID"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
    }
   },
@@ -368,13 +336,11 @@
    "meeting_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting ID"
    },
    "fields": {
     "required": false,
     "default": "id|name|comment|open",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -436,13 +402,11 @@
    "meeting_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting ID"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
    }
   },
@@ -461,13 +425,11 @@
    "meeting_date_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of meeting date"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -536,13 +498,11 @@
    "meeting_date_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting date ID"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of participant method."
    }
   },
@@ -561,13 +521,11 @@
    "meeting_date_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of meeting date"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
    }
   },
@@ -586,13 +544,11 @@
    "meeting_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting IDs"
    },
    "fields": {
     "required": false,
     "default": "id|name|comment|open",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
    }
   },
@@ -611,13 +567,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting note ID"
    },
    "fields": {
     "required": false,
     "default": "id|creation_date|private_note|public_note",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -660,13 +614,11 @@
    "lecturer_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Lecturer ID"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
    }
   },
@@ -685,13 +637,11 @@
    "participant_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Participant ID"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -773,13 +723,11 @@
    "participant_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of participant IDs."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of participant method."
    }
   },
@@ -798,31 +746,26 @@
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty ID"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Term ID"
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID"
    },
    "note_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "type of note\nPossible values: private, public."
    },
    "content": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Note content"
    }
   },
@@ -841,25 +784,21 @@
    "participant_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Participant ID"
    },
    "substantiation_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Rejection substantiation ID"
    },
    "substantiation_message": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Rejection substantiation message"
    },
    "message_lang_code": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
    }
   },
@@ -878,13 +817,11 @@
    "meeting_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting ID"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
    }
   },
@@ -903,13 +840,11 @@
    "meeting_date_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting date ID"
    },
    "message_lang_code": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
    }
   },
@@ -928,19 +863,16 @@
    "meeting_date_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting date ID"
    },
    "substantiation_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Substantiation ID"
    },
    "substantiation_message": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Substantiation message"
    }
   },
@@ -959,49 +891,41 @@
    "meeting_date_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting date ID"
    },
    "first_name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "First name"
    },
    "last_name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Last name"
    },
    "status": {
     "required": false,
     "default": "accepted",
-    "type": null,
     "text": "user registration status\nPossible values: accepted, waiting."
    },
    "email": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "E-mail address"
    },
    "contact_data": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Contact data"
    },
    "substantiation_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Substantiation ID"
    },
    "substantiation_message": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Substantiation message"
    }
   },
@@ -1020,31 +944,26 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID"
    },
    "meeting_date_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Meeting date ID"
    },
    "status": {
     "required": false,
     "default": "accepted",
-    "type": null,
     "text": "user registration status\nPossible values: accepted, waiting."
    },
    "substantiation_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Substantiation ID"
    },
    "substantiation_message": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Substantiation message"
    }
   },
@@ -1063,13 +982,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of substantiation"
    },
    "fields": {
     "required": false,
     "default": "id|name|message|type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1104,25 +1021,21 @@
    "lecturer_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Lecturer ID"
    },
    "start": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Start date, today if empty"
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Days count"
    },
    "fields": {
     "required": false,
     "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
    }
   },

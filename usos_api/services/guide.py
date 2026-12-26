@@ -15,7 +15,7 @@ class GuideService(Service):
         """
         Get the whole guide: its chapters with their pages.
 
-        USOS API: `guide/guide <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#guide>`__.
+        USOS API: `guide/guide <https://apps.usos.edu.pl/developers/api/services/guide/#guide>`__.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param fields: The fields you want to get.
@@ -35,7 +35,7 @@ class GuideService(Service):
         """
         Get a chapter.
 
-        USOS API: `guide/chapter <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#chapter>`__.
+        USOS API: `guide/chapter <https://apps.usos.edu.pl/developers/api/services/guide/#chapter>`__.
 
         :param chapter_id: ID of the chapter.
         :param lang: The language that decides about the order, ``pl`` or ``en``; Polish if left out.
@@ -56,7 +56,7 @@ class GuideService(Service):
         """
         Get several chapters.
 
-        USOS API: `guide/chapters <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#chapters>`__.
+        USOS API: `guide/chapters <https://apps.usos.edu.pl/developers/api/services/guide/#chapters>`__.
 
         :param chapter_ids: IDs of the chapters.
         :param lang: The language that decides about the order, ``pl`` or ``en``; Polish if left out.
@@ -81,7 +81,7 @@ class GuideService(Service):
         """
         Get a page.
 
-        USOS API: `guide/page <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#page>`__.
+        USOS API: `guide/page <https://apps.usos.edu.pl/developers/api/services/guide/#page>`__.
 
         :param page_id: ID of the page.
         :param lang: The language that decides about the order, ``pl`` or ``en``; Polish if left out.
@@ -102,7 +102,7 @@ class GuideService(Service):
         """
         Get several pages.
 
-        USOS API: `guide/pages <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#pages>`__.
+        USOS API: `guide/pages <https://apps.usos.edu.pl/developers/api/services/guide/#pages>`__.
 
         :param page_ids: IDs of the pages.
         :param lang: The language that decides about the order, ``pl`` or ``en``; Polish if left out.
@@ -127,7 +127,7 @@ class GuideService(Service):
         """
         Get an entry.
 
-        USOS API: `guide/entry <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#entry>`__.
+        USOS API: `guide/entry <https://apps.usos.edu.pl/developers/api/services/guide/#entry>`__.
 
         :param entry_id: ID of the entry.
         :param lang: The language that decides about the order, ``pl`` or ``en``; Polish if left out.
@@ -148,7 +148,7 @@ class GuideService(Service):
         """
         Get several entries.
 
-        USOS API: `guide/entries <https://apps.usos.pwr.edu.pl/developers/api/services/guide/#entries>`__.
+        USOS API: `guide/entries <https://apps.usos.edu.pl/developers/api/services/guide/#entries>`__.
 
         :param entry_ids: IDs of the entries.
         :param lang: The language that decides about the order, ``pl`` or ``en``; Polish if left out.

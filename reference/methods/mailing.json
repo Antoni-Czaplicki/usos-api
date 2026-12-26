@@ -11,7 +11,6 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the message. You will need to sign your request with the same Consumer Key as the one you signed the original sending request with.\nPlease note, that currently messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
    }
   },
@@ -30,7 +29,6 @@
    "message_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of email addresses - recipients of the message IDs. You will need to sign your request with the same Consumer Key as the one you signed the original sending request with.\nPlease note, that currently messages are kept for a period of 7 days. After this time, you won't be able to reference your message."
    }
   },
@@ -49,43 +47,36 @@
    "subject_template": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Subject of the message, might include template placeholders (see below). The length of each subject (after template substitution) might not exceed 200 characters."
    },
    "content_template": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Content of the message, might include template placeholders. The length of each message content (after template substitution) might not exceed 15000 characters.\nTemplate placeholders are substrings in a form of {var_name}. Such strings will be replaced with the content of the var_name variable, which you will provide below (recipients argument).\nKeep in mind, that in order to use curly braces signs in your templates, you will need to escape them with one more curly brace (\"{{\" and \"}}\"). See here for more info on Python format strings."
    },
    "recipients": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "JSON-formatted, UTF-8 encoded list of dictionaries. Each dictionary represents one recipient and has the following structure:\n- email - email address of the recipient,\n- vars - a dictionary of template placeholder substitutions for this recipient (var_name -> replacement)."
    },
    "from_name": {
     "required": false,
     "default": "USOS",
-    "type": null,
     "text": "Name to be inserted into the From header (no more than 100 characters)."
    },
    "from_email": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Email to be inserted into the From header (no more than 100 characters). Valid only is passed along the from_name argument. If not given, this will be a default no-reply address."
    },
    "send_summary_to": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Email address. If given, USOS API will send a summary report to this address. This report will contain any errors USOS API encountered while sending the message. Original message content and recipients might be included. These reports might be split in several parts."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Either pl or en - the language, in which USOS API will generate headers and signatures that might be added to your message prior to the sending. This will also be the language in which the optional summary report will be generated."
    }
   },
@@ -104,49 +95,41 @@
    "subject": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Subject of the message (no more than 200 characters)."
    },
    "content": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Content of the message (no more than 15000 characters)."
    },
    "recipients": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of email addresses - recipients of the message."
    },
    "from_name": {
     "required": false,
     "default": "USOS",
-    "type": null,
     "text": "Name to be inserted into the From header (no more than 100 characters)."
    },
    "content_format": {
     "required": false,
     "default": "plain",
-    "type": null,
     "text": "Type of content argument. Valid ones:\n- plain - plain text (MIME text/plain)\n  USOS API will apply word-wrap.\n- html - text with HTML markup (MIME text/html)\n  USOS API will try to repair broken HTML. Some elements ( scripts, embedded objects, frames, forms) will be removed due to security reasons."
    },
    "from_email": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Email to be inserted into the From header (no more than 100 characters). Valid only is passed along the from_name argument. If not given, this will be a default no-reply address."
    },
    "send_summary_to": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Email address. If given, USOS API will send a summary report to this address. This report will contain any errors USOS API encountered while sending the message. Original message content and recipients might be included. These reports might be split in several parts."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Either pl or en - the language, in which USOS API will generate headers and signatures that might be added to your message prior to the sending. This will also be the language in which the optional summary report will be generated."
    }
   },
@@ -165,7 +148,6 @@
    "param_sets": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "JSON-formatted, UTF-8 encoded list of dictionaries. Each dictionary is the set of parameters with which the send_simple_message method is to be invoked with."
    }
   },

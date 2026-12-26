@@ -13,7 +13,7 @@ class TermService(Service):
         """
         Get a term by its ID.
 
-        USOS API: `terms/term <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#term>`__.
+        USOS API: `terms/term <https://apps.usos.edu.pl/developers/api/services/terms/#term>`__.
 
         :param term_id: The ID of the term to get.
         :return: The term.
@@ -25,7 +25,7 @@ class TermService(Service):
         """
         Get terms by their IDs.
 
-        USOS API: `terms/terms <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#terms>`__.
+        USOS API: `terms/terms <https://apps.usos.edu.pl/developers/api/services/terms/#terms>`__.
 
         :param term_ids: The IDs of the terms to get.
         :return: The terms; those that do not exist are left out.
@@ -44,7 +44,7 @@ class TermService(Service):
         """
         Get all terms, the oldest first.
 
-        USOS API: `terms/terms_index <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#terms_index>`__.
+        USOS API: `terms/terms_index <https://apps.usos.edu.pl/developers/api/services/terms/#terms_index>`__.
 
         :param term_type: One of: ``year``, ``semester``, ``trimester``; all if left out.
         :param active_only: Only active terms.
@@ -64,7 +64,7 @@ class TermService(Service):
         """
         Search the terms by name, ID and dates.
 
-        USOS API: `terms/search <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#search>`__.
+        USOS API: `terms/search <https://apps.usos.edu.pl/developers/api/services/terms/#search>`__.
 
         :param query: A part of the name or ID of the term.
         :param min_finish_date: Only terms that finish on this day or later.

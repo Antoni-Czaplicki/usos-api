@@ -11,19 +11,16 @@
    "chapter_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Id of the guide chapter. You may think of chapters as of categories that group pages on similar topic."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of pages in the chapter."
    },
    "fields": {
     "required": false,
     "default": "id|title",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -52,19 +49,16 @@
    "chapter_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of guide chapter ids as described in chapter method."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of pages in the chapter."
    },
    "fields": {
     "required": false,
     "default": "id|title",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of chapter method."
    }
   },
@@ -83,19 +77,16 @@
    "entry_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of guide page ids as described in page method."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of data returned."
    },
    "fields": {
     "required": false,
     "default": "id|title",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of entry method."
    }
   },
@@ -114,19 +105,16 @@
    "entry_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Id of the guide entry."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of data returned."
    },
    "fields": {
     "required": false,
     "default": "id|title",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -161,13 +149,11 @@
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\")."
    },
    "fields": {
     "required": false,
     "default": "id|title|pages[id|title]",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of chapter method."
    }
   },
@@ -186,19 +172,16 @@
    "page_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Id of the guide page."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of entries on the page."
    },
    "fields": {
     "required": false,
     "default": "id|title",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -231,19 +214,16 @@
    "page_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of guide page ids as described in page method."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of entries on the page."
    },
    "fields": {
     "required": false,
     "default": "id|title",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of page method."
    }
   },

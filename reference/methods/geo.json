@@ -13,13 +13,11 @@
    "building_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the building."
    },
    "fields": {
     "required": false,
     "default": "id|name|location",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -47,19 +45,16 @@
    "building_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the building."
    },
    "langpref": {
     "required": false,
     "default": "en",
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of data and other display properties of the returned fields."
    },
    "fields": {
     "required": false,
     "default": "id|name|location",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -128,13 +123,11 @@
    "fields": {
     "required": false,
     "default": "id|name|location",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of building2 method."
    },
    "fac_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of faculty IDs. If given, then the result will contain only such buildings which are related to one of more of the given faculties."
    }
   },
@@ -155,13 +148,11 @@
    "building_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of building IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name|location",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of building method."
    }
   },
@@ -180,19 +171,16 @@
    "building_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of building IDs."
    },
    "langpref": {
     "required": false,
     "default": "en",
-    "type": null,
     "text": "As described in the building2 method."
    },
    "fields": {
     "required": false,
     "default": "id|name|location",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of building2 method."
    }
   },
@@ -211,13 +199,11 @@
    "room_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the room."
    },
    "fields": {
     "required": false,
     "default": "id|number|building_id|building_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -249,7 +235,7 @@
    },
    "staff": {
     "secondary": true,
-    "text": "List of people assigned to this room",
+    "text": "List of people assigned to this room\nAdditional permissions note: Consumer key is required",
     "object": "services/users/user"
    }
   }
@@ -266,13 +252,11 @@
    "room_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of room IDs."
    },
    "fields": {
     "required": false,
     "default": "id|number|building_id|building_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of room method."
    }
   },
@@ -291,31 +275,26 @@
    "lat": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Latitude of the image center."
    },
    "long": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Longitude of the image center."
    },
    "zoom": {
     "required": false,
     "default": "15",
-    "type": null,
     "text": "Zoom level to use (0..18)."
    },
    "width": {
     "required": false,
     "default": "200",
-    "type": null,
     "text": "The width of the result image, in pixels (1..800)."
    },
    "height": {
     "required": false,
     "default": "200",
-    "type": null,
     "text": "The height of the result image, in pixels (1..800)."
    }
   },

@@ -11,43 +11,36 @@
    "period_length": {
     "required": false,
     "default": "14 days",
-    "type": null,
     "text": "As in the raw method."
    },
    "period_start": {
     "required": false,
     "default": "1 period ago",
-    "type": null,
     "text": "As in the raw method."
    },
    "method_filter": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "As in the raw method."
    },
    "fields": {
     "required": false,
     "default": "period|method_name|all_calls|all_runtime|all_avg_runtime",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of raw method."
    },
    "subperiod": {
     "required": false,
     "default": "auto",
-    "type": null,
     "text": "As in the raw method."
    },
    "order_by": {
     "required": false,
     "default": "method_name|period",
-    "type": null,
     "text": "As in the raw method."
    },
    "limit": {
     "required": false,
     "default": "1000",
-    "type": null,
     "text": "As in the raw method."
    }
   },
@@ -66,43 +59,36 @@
    "period_length": {
     "required": false,
     "default": "14 days",
-    "type": null,
     "text": "Length of the period of time for which the stats are to be collected. The length is given in a human readable format, e.g. \"N units\", where units can be: weeks, days, hours, or minutes."
    },
    "period_start": {
     "required": false,
     "default": "1 period ago",
-    "type": null,
     "text": "Point in time indicating when the period (described in the period_length parameter) starts. Allowed values include:\n- N units ago - where units can be the same as in the period_length parameter, plus one additional unit named period (which means the value given in the period_length parameter.\n- Any valid datetime prefix, e.g. \"2014\" or \"2014-01-01 00\"."
    },
    "method_filter": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "If given, the result will include only those methods which match the given regexp."
    },
    "fields": {
     "required": false,
     "default": "period|method_name|all_calls|all_runtime|all_avg_runtime",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "subperiod": {
     "required": false,
     "default": "auto",
-    "type": null,
     "text": "One of the following: auto, total, year, month, day, hour, minute. Auto means that the value will be automatically guessed based on the content of your period_length."
    },
    "order_by": {
     "required": false,
     "default": "method_name|period",
-    "type": null,
     "text": "Pipe-separated list of fields in which to order by. See the list of fields for allowed values. Each field can be optionally prefixed with the \"-\" sign to indicate descending order."
    },
    "limit": {
     "required": false,
     "default": "1000",
-    "type": null,
     "text": "Maximum number of returned rows (only the first N will be returned)."
    }
   },

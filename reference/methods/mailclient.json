@@ -13,13 +13,11 @@
    "attachment_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Attachment ID."
    },
    "fields": {
     "required": false,
     "default": "id|filename",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -55,13 +53,11 @@
    "attachment_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of attachment IDs."
    },
    "fields": {
     "required": false,
     "default": "id|filename",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attachment method."
    }
   },
@@ -82,13 +78,11 @@
    "case_category_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of case category"
    },
    "fields": {
     "required": false,
     "default": "id|name|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -118,13 +112,11 @@
    "active_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Filter only to active emails"
    },
    "fields": {
     "required": false,
     "default": "id|email|email_description|is_active|faculty",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -165,7 +157,6 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    }
   },
@@ -186,61 +177,51 @@
    "subject": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Subject of the message. No more than 200 characters."
    },
    "content": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Content of the message. No more than 15000 characters."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Language of headers and signatures added by USOS API to the message before sending. Accepted values are pl and en."
    },
    "primary_group_ids": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "List of primary group IDs that should be included in recipients list."
    },
    "custom_group_ids": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "List of custom group IDs should be included in recipients list."
    },
    "user_ids": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "List of user IDs that should be included in recipients list."
    },
    "emails": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "List of email addresses that are part of this group."
    },
    "send_summary": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Should the summary report (as described in services/mailing/send_simple_message method) be sent to the user?"
    },
    "send_to_myself": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Should the copy of the message be sent to the user?"
    },
    "content_format": {
     "required": false,
     "default": "plain",
-    "type": null,
     "text": "Format of the message content.\nPossible values: plain, html."
    }
   },
@@ -261,43 +242,36 @@
    "subject": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Subject of the message. No more than 200 characters."
    },
    "from_inst_address_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Institutional address ID from which the message should be sent, or null if user's email address should be used instead.\nMost users do not have any institutional address assigned so in most cases this value will be null."
    },
    "content": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Content of the message. No more than 15000 characters."
    },
    "content_format": {
     "required": false,
     "default": "plain",
-    "type": null,
     "text": "Format of the message content.\nPossible values: plain, html."
    },
    "send_summary": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Should the summary report (as described in services/mailing/send_simple_message method) be sent to the user?"
    },
    "send_to_myself": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Should the copy of the message be sent to the user?"
    },
    "attachments_lifetime": {
     "required": false,
     "default": "14",
-    "type": null,
     "text": "The number of days the attachments should be available for.\nThe time starts counting from the moment the message is sent. After this time attachments will be automatically deleted."
    }
   },
@@ -318,7 +292,6 @@
    "attachment_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of attachment IDs."
    }
   },
@@ -339,7 +312,6 @@
    "message_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of message IDs which should be deleted."
    }
   },
@@ -360,13 +332,11 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "fields": {
     "required": false,
     "default": "id|subject",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -454,13 +424,11 @@
    "message_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of message IDs."
    },
    "fields": {
     "required": false,
     "default": "id|subject",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of message method."
    }
   },
@@ -481,31 +449,26 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "data": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The file to be attached.\nImportant: Currently there are no size limits for the attachments, but they might be in the future! However, you may assume that the maximum allowed size for a single attachment will never drop below 100 MB."
    },
    "filename": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "The name of a file. No more than 100 characters. If omitted, the value will be taken from data field, but still character limit is implied."
    },
    "content_type": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "Uploaded file content type. If you omit this argument, USOS API will try to guess it."
    },
    "description": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Attachment description. No more than 200 characters."
    }
   },
@@ -526,13 +489,11 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -563,13 +524,11 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -605,13 +564,11 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "email_source": {
     "required": false,
     "default": "primary_only",
-    "type": null,
     "text": "Choose which email addresses will be used to send a message. Possible choices:\n- primary_only (default) - user's primary email;\n- alt_only - user's alternative email (see method services/users/user for details);\n- primary_preferred - if user doesn't have a primary email, alternative will be used;\n- alt_preferred - if user doesn't have an alternative email, primary will be used"
    }
   },
@@ -632,13 +589,11 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Language of headers and signatures added by USOS API to the message before sending. Accepted values are pl and en."
    }
   },
@@ -659,13 +614,11 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Language of headers and signatures added by USOS API to the message before sending. Accepted values are pl and en."
    }
   },
@@ -686,13 +639,11 @@
    "attachment_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Attachment ID."
    },
    "description": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Attachment description. No more than 200 characters."
    }
   },
@@ -713,49 +664,41 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "subject": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Subject of the message. No more than 200 characters."
    },
    "from_inst_address_id": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Institutional address ID from which the message should be sent, or null if user's email address should be used instead.\nMost users do not have any institutional address assigned so in most cases this value will be null."
    },
    "content": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Content of the message. No more than 15000 characters."
    },
    "content_format": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Format of the message content.\nPossible values: plain, html."
    },
    "send_summary": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Should the summary report (as described in services/mailing/send_simple_message method) be sent to the user?"
    },
    "send_to_myself": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Should the copy of the message be sent to the user?"
    },
    "attachments_lifetime": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "The number of days the attachments should be available for.\nThe time starts counting from the moment the message is sent. After this time attachments will be automatically deleted."
    }
   },
@@ -776,37 +719,31 @@
    "message_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Message ID."
    },
    "primary_group_ids": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of primary group IDs that are part of this group."
    },
    "custom_group_ids": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of custom group IDs that are part of this group."
    },
    "user_ids": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of user IDs that are part of this group."
    },
    "emails": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of email addresses that are part of this group."
    },
    "strict": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Should a nonexistent object referenced by primary_group_ids, custom_group_ids or user_ids argument cause an error? If set to false, all invalid references will be silently discarded."
    }
   },
@@ -827,13 +764,11 @@
    "fields": {
     "required": false,
     "default": "id|subject",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of message method."
    },
    "status": {
     "required": false,
-    "default": "",
-    "type": null,
+    "default": null,
     "text": "List of status values (draft, pending, sent, error). All messages with different status will be filtered out."
    }
   },

@@ -24,7 +24,7 @@ class AttendanceService(Service):
         """
         Get an attendance list.
 
-        USOS API: `attendance/attendance_list2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_list2>`__.
+        USOS API: `attendance/attendance_list2 <https://apps.usos.edu.pl/developers/api/services/attendance/#attendance_list2>`__.
 
         :param list_id: ID of the list.
         :param fields: The fields you want to get.
@@ -43,7 +43,7 @@ class AttendanceService(Service):
         """
         Get several attendance lists.
 
-        USOS API: `attendance/attendance_lists2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_lists2>`__.
+        USOS API: `attendance/attendance_lists2 <https://apps.usos.edu.pl/developers/api/services/attendance/#attendance_lists2>`__.
 
         :param list_ids: IDs of the lists.
         :param fields: The fields you want to get.
@@ -67,7 +67,7 @@ class AttendanceService(Service):
         """
         Get the attendance lists of a course unit as a lecturer.
 
-        USOS API: `attendance/course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#course_unit>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/course_unit <https://apps.usos.edu.pl/developers/api/services/attendance/#course_unit>`__, scopes: ``staff_perspective``.
 
         :param course_unit_id: ID of the course unit.
         :param general_only: Only the lists that do not belong to a group.
@@ -91,7 +91,7 @@ class AttendanceService(Service):
         """
         Get the attendance lists of a class group as a lecturer.
 
-        USOS API: `attendance/group2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#group2>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/group2 <https://apps.usos.edu.pl/developers/api/services/attendance/#group2>`__, scopes: ``staff_perspective``.
 
         :param course_unit_id: ID of the course unit.
         :param group_number: The number of the group within the course unit.
@@ -113,7 +113,7 @@ class AttendanceService(Service):
         """
         Get all attendance lists of the current user as a lecturer.
 
-        USOS API: `attendance/user2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#user2>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/user2 <https://apps.usos.edu.pl/developers/api/services/attendance/#user2>`__, scopes: ``staff_perspective``.
 
         :param fields: The fields you want to get.
         :return: The attendance lists.
@@ -133,7 +133,7 @@ class AttendanceService(Service):
         """
         Get the entries of an attendance list.
 
-        USOS API: `attendance/attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance>`__.
+        USOS API: `attendance/attendance <https://apps.usos.edu.pl/developers/api/services/attendance/#attendance>`__.
 
         :param list_id: ID of the list.
         :param student_ids: Only these students.
@@ -159,7 +159,7 @@ class AttendanceService(Service):
         """
         Get the attendance of a student at the meetings of a course unit.
 
-        USOS API: `attendance/student_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#student_attendances>`__.
+        USOS API: `attendance/student_attendances <https://apps.usos.edu.pl/developers/api/services/attendance/#student_attendances>`__.
 
         :param course_unit_id: ID of the course unit.
         :param student_id: ID of the student; the current user if left out.
@@ -183,7 +183,7 @@ class AttendanceService(Service):
         """
         Get how often students were present at the meetings of a course unit.
 
-        USOS API: `attendance/attendance_summaries <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_summaries>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/attendance_summaries <https://apps.usos.edu.pl/developers/api/services/attendance/#attendance_summaries>`__, scopes: ``staff_perspective``.
 
         :param course_unit_id: ID of the course unit.
         :param student_ids: Only these students.
@@ -283,7 +283,7 @@ class AttendanceService(Service):
         """
         Make an attendance list.
 
-        USOS API: `attendance/create_attendance_list <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#create_attendance_list>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/create_attendance_list <https://apps.usos.edu.pl/developers/api/services/attendance/#create_attendance_list>`__, scopes: ``staff_perspective``.
 
         :param course_unit_id: ID of the course unit.
         :param date: The date and time of the meeting.
@@ -310,7 +310,7 @@ class AttendanceService(Service):
         """
         Make attendance lists for all meetings of class groups from the timetable.
 
-        USOS API: `attendance/create_from_tt2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#create_from_tt2>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/create_from_tt2 <https://apps.usos.edu.pl/developers/api/services/attendance/#create_from_tt2>`__, scopes: ``staff_perspective``.
 
         :param course_unit_id: ID of the course unit.
         :param group_numbers: The numbers of the groups within the course unit.
@@ -336,7 +336,7 @@ class AttendanceService(Service):
         """
         Change how the meeting of an attendance list is held. The list has to be empty.
 
-        USOS API: `attendance/change_list_mode <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#change_list_mode>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/change_list_mode <https://apps.usos.edu.pl/developers/api/services/attendance/#change_list_mode>`__, scopes: ``staff_perspective``.
 
         :param list_id: ID of the list.
         :param mode: How the meeting is held: ``intramural``, ``remote`` or ``hybrid``.
@@ -352,7 +352,7 @@ class AttendanceService(Service):
         """
         Delete an attendance list. The list has to be empty.
 
-        USOS API: `attendance/delete_list <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#delete_list>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/delete_list <https://apps.usos.edu.pl/developers/api/services/attendance/#delete_list>`__, scopes: ``staff_perspective``.
 
         :param list_id: ID of the list.
         """
@@ -368,7 +368,7 @@ class AttendanceService(Service):
         """
         Change the entry of a student on an attendance list.
 
-        USOS API: `attendance/update_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendance>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/update_attendance <https://apps.usos.edu.pl/developers/api/services/attendance/#update_attendance>`__, scopes: ``staff_perspective``.
 
         :param list_id: ID of the list.
         :param student_id: ID of the student.
@@ -392,7 +392,7 @@ class AttendanceService(Service):
         """
         Change the entries of many students on an attendance list at once. Comments stay as they are.
 
-        USOS API: `attendance/update_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendances>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/update_attendances <https://apps.usos.edu.pl/developers/api/services/attendance/#update_attendances>`__, scopes: ``staff_perspective``.
 
         :param list_id: ID of the list.
         :param attendance_mode: ``intramural``, ``remote``, ``justified_absence`` or ``absence``.
@@ -415,7 +415,7 @@ class AttendanceService(Service):
         """
         Change the entries of a student on all lists of a course unit at once.
 
-        USOS API: `attendance/update_student_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_student_attendances>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/update_student_attendances <https://apps.usos.edu.pl/developers/api/services/attendance/#update_student_attendances>`__, scopes: ``staff_perspective``.
 
         :param course_unit_id: ID of the course unit.
         :param attendance_mode: ``presence``, ``absence`` or ``justified_absence``.
@@ -438,7 +438,7 @@ class AttendanceService(Service):
         """
         Delete the entry of a student from an attendance list.
 
-        USOS API: `attendance/delete_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#delete_attendance>`__, scopes: ``staff_perspective``.
+        USOS API: `attendance/delete_attendance <https://apps.usos.edu.pl/developers/api/services/attendance/#delete_attendance>`__, scopes: ``staff_perspective``.
 
         :param list_id: ID of the list.
         :param student_id: ID of the student.

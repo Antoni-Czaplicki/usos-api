@@ -1,64 +1,6 @@
 {
- "services/credits/student_programme": {
-  "brief": "Get sums of credits used on the given student programme.",
-  "beta": false,
-  "deprecated": null,
-  "administrative_only": true,
-  "consumer": "required",
-  "token": "ignored",
-  "scopes": [],
-  "arguments": {
-   "students_programme_id": {
-    "required": true,
-    "default": null,
-    "type": "int",
-    "text": "ID of students programme."
-   }
-  },
-  "fields": {
-   "students_programme_id": {
-    "secondary": true,
-    "text": "ID of students_programme"
-   },
-   "used_external_credits": {
-    "secondary": true,
-    "text": "ECTS used on previous programs in the framework of this eligibility"
-   },
-   "course_credits": {
-    "secondary": true,
-    "text": "ECTS used on the selected program - courses"
-   },
-   "external_course_credits": {
-    "secondary": true,
-    "text": "ECTS used on the selected program - external courses"
-   },
-   "decisions_credits": {
-    "secondary": true,
-    "text": "ECTS used on the selected program - decisions"
-   },
-   "paid_by_ministry": {
-    "secondary": true,
-    "text": "Dictionary describing in details ECTS points paid by ministry"
-   },
-   "paid_by_university": {
-    "secondary": true,
-    "text": "Dictionary describing in details ECTS points paid by university"
-   },
-   "paid_by_student": {
-    "secondary": true,
-    "text": "Dictionary describing in details ECTS points paid by student"
-   },
-   "paid_by_no_one": {
-    "secondary": true,
-    "text": "Dictionary describing in details ECTS points paid by no one"
-   },
-   "diploma_credits": {
-    "secondary": true,
-    "text": "ECTS used on diploma and final exam"
-   }
-  }
- },
  "services/credits/used_sum": {
+  "server": "https://apps.usos.pwr.edu.pl/",
   "brief": "Get the sum of credits used",
   "beta": false,
   "deprecated": null,
@@ -72,13 +14,11 @@
    "students_programme_id": {
     "required": false,
     "default": null,
-    "type": "int",
     "text": "If this parameter is used credits sum will be based only on the courses linked to this student's programme."
    },
    "programme_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "This parameter is deprecated. Use students_programme_id instead.\nNote that you cannot use both programme_id and students_programme_id!\nID of a student programme.\nIf this parameter is used than:\n- credits sum will be based only on the courses linked to this programme,\n- user token has to be passed."
    }
   },

@@ -11,13 +11,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of placement test"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -44,13 +42,11 @@
    "test_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of placement test"
    },
    "fields": {
     "required": false,
     "default": "user_id|test|value",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -90,25 +86,21 @@
    "test_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of placement test"
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of user whose grade will be updated"
    },
    "new_value": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of points, that you want to set"
    },
    "old_value": {
     "required": false,
     "default": "(If parameter is unused, no check will be made)",
-    "type": null,
     "text": "Number of points, that you expect that is current set. If you expect that result wasn't entered yet, set this parameter to null."
    }
   },
@@ -127,19 +119,16 @@
    "test_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of placement test"
    },
    "new_values": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping user IDs to numbers of points, that you want to set"
    },
    "old_values": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping user IDs to numbers of points, you expect that is currently set (similarly to parameter old_value in method update_result). Note that if you use this parameter dictionary must contain the same user IDs as dictionary passed in new_values parameter."
    }
   },
@@ -160,7 +149,6 @@
    "fields": {
     "required": false,
     "default": "user_id|test|value",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of test_result method."
    }
   },

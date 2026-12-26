@@ -16,10 +16,10 @@ class ProgrammeService(Service):
         """
         Get the programmes of a student.
 
-        USOS API: `progs/student <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student>`__.
+        USOS API: `progs/student <https://apps.usos.edu.pl/developers/api/services/progs/#student>`__.
 
         :param user_id: The ID of the student. If None, the currently authorized user is used.
-        :param fields: The fields to include in the response. Whole list of fields can be found `here <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programme>`_.
+        :param fields: The fields to include in the response. Whole list of fields can be found `here <https://apps.usos.edu.pl/developers/api/services/progs/#student_programme>`_.
         :param active_only: Whether to get only programmes with the status `active` or `graduated_before_diploma`.
         :return: The student programmes.
         """
@@ -48,7 +48,7 @@ class ProgrammeService(Service):
         """
         Get a study programme.
 
-        USOS API: `progs/programme <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#programme>`__.
+        USOS API: `progs/programme <https://apps.usos.edu.pl/developers/api/services/progs/#programme>`__.
 
         :param programme_id: ID of a programme.
         :param fields: The fields you want to get.
@@ -67,7 +67,7 @@ class ProgrammeService(Service):
         """
         Get several study programmes.
 
-        USOS API: `progs/programmes <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#programmes>`__.
+        USOS API: `progs/programmes <https://apps.usos.edu.pl/developers/api/services/progs/#programmes>`__.
 
         :param programme_ids: The programme IDs.
         :param fields: The fields you want to get.
@@ -93,7 +93,7 @@ class ProgrammeService(Service):
         """
         Search the study programmes by name.
 
-        USOS API: `progs/search <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#search>`__.
+        USOS API: `progs/search <https://apps.usos.edu.pl/developers/api/services/progs/#search>`__.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param query: The text to search for.
@@ -119,7 +119,7 @@ class ProgrammeService(Service):
         """
         Remember a study programme, so that searches of the current user show it first.
 
-        USOS API: `progs/search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#search_history_affect>`__.
+        USOS API: `progs/search_history_affect <https://apps.usos.edu.pl/developers/api/services/progs/#search_history_affect>`__.
 
         :param programme_id: ID of the programme.
         """
@@ -135,7 +135,7 @@ class ProgrammeService(Service):
         """
         Get a student programme: the studies of one person on a study programme.
 
-        USOS API: `progs/student_programme <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programme>`__.
+        USOS API: `progs/student_programme <https://apps.usos.edu.pl/developers/api/services/progs/#student_programme>`__.
 
         :param student_programme_id: ID of a student programme.
         :param fields: The fields you want to get.
@@ -156,7 +156,7 @@ class ProgrammeService(Service):
         """
         Get several student programmes.
 
-        USOS API: `progs/student_programmes <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programmes>`__.
+        USOS API: `progs/student_programmes <https://apps.usos.edu.pl/developers/api/services/progs/#student_programmes>`__.
 
         :param student_programme_ids: The student programme IDs.
         :param fields: The fields you want to get.
@@ -181,7 +181,7 @@ class ProgrammeService(Service):
         """
         Get a stage of a study programme.
 
-        USOS API: `progs/stage <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#stage>`__.
+        USOS API: `progs/stage <https://apps.usos.edu.pl/developers/api/services/progs/#stage>`__.
 
         :param stage_id: ID of a stage.
         :param fields: The fields you want to get.

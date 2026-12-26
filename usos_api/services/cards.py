@@ -13,7 +13,7 @@ class CardService(Service):
         """
         Get the valid ID cards of the current user.
 
-        USOS API: `cards/user <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user>`__, scopes: ``cards``.
+        USOS API: `cards/user <https://apps.usos.edu.pl/developers/api/services/cards/#user>`__, scopes: ``cards``.
 
         :return: The cards.
         """
@@ -27,7 +27,7 @@ class CardService(Service):
         """
         Get the student card in the mObywatel application and what the user can do with it.
 
-        USOS API: `cards/mcard2 <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard2>`__, scopes: ``cards``.
+        USOS API: `cards/mcard2 <https://apps.usos.edu.pl/developers/api/services/cards/#mcard2>`__, scopes: ``cards``.
 
         :param fields: The fields you want to get.
         :return: The mobile card.
@@ -43,7 +43,7 @@ class CardService(Service):
         """
         Get an order of a student card for the mObywatel application.
 
-        USOS API: `cards/mcard_order2 <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#mcard_order2>`__, scopes: ``cards``.
+        USOS API: `cards/mcard_order2 <https://apps.usos.edu.pl/developers/api/services/cards/#mcard_order2>`__, scopes: ``cards``.
 
         :param order_id: ID of the order.
         :param fields: The fields you want to get.
@@ -60,7 +60,7 @@ class CardService(Service):
         """
         Order a student card for the mObywatel application.
 
-        USOS API: `cards/make_mcard_order <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#make_mcard_order>`__, scopes: ``cards``.
+        USOS API: `cards/make_mcard_order <https://apps.usos.edu.pl/developers/api/services/cards/#make_mcard_order>`__, scopes: ``cards``.
 
         :return: True if the order was accepted.
         """
@@ -74,7 +74,7 @@ class CardService(Service):
         """
         Revoke a student card in the mObywatel application or its order.
 
-        USOS API: `cards/revoke_mcard <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#revoke_mcard>`__, scopes: ``cards``.
+        USOS API: `cards/revoke_mcard <https://apps.usos.edu.pl/developers/api/services/cards/#revoke_mcard>`__, scopes: ``cards``.
 
         :param order_id: ID of the order.
         :return: True if it was revoked.
@@ -93,7 +93,7 @@ class CardService(Service):
 
         The Wrocław Tech server allows every field only to applications with administrative rights.
 
-        USOS API: `cards/user_cards <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user_cards>`__, scopes: ``cards``.
+        USOS API: `cards/user_cards <https://apps.usos.edu.pl/developers/api/services/cards/#user_cards>`__, scopes: ``cards``.
 
         :param fields: The fields you want to get.
         :return: The data of the cards.

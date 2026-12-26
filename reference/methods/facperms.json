@@ -11,19 +11,16 @@
    "fpclass_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty permission class ID."
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID."
    },
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty ID."
    }
   },
@@ -42,13 +39,11 @@
    "fpclass_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the faculty permission class."
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the user."
    }
   },
@@ -67,13 +62,11 @@
    "fpclass_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the faculty permission class.\nMany of the IDs are not backward-compatible. They may either disappear or change their meaning at any time. You should avoid hardcoding IDs in your code. Use the fpclass_index method instead."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -101,7 +94,6 @@
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of fpclass method."
    }
   },
@@ -120,13 +112,11 @@
    "fpclass_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of faculty permission class IDs."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of fpclass method."
    }
   },
@@ -145,13 +135,11 @@
    "fpclass_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the faculty permission class."
    },
    "faculty_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a faculty. If not selected, true will be returned if userhas persmission in some faculty"
    }
   },
@@ -170,31 +158,26 @@
    "fpclass_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty permission class ID."
    },
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "User ID."
    },
    "fac_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Faculty ID."
    },
    "with_subfaculties": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "By default, the permissions are propagated down the tree of facultues. Set this to false if you want the permission to effect only this single faculty (without its subfaculties)."
    },
    "auto_remove_redundant": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "By default, if the change would have rendered some of the existing permissions redundant, then the change will be aborted (with a proper user message).\nSet this to true if you'd like all the redundant entries removed instead."
    }
   },
@@ -213,25 +196,21 @@
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "fpclass_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of faculty permission class IDs. If given, then only such rows will be returned which contain any of the given IDs.\nThe validity of these references is validated lazily. This means that you won't get a HTTP 400 error if you provide an invalid reference here."
    },
    "user_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of user IDs. If given, then only such rows will be returned which contain any of the given IDs.\nThe validity of these references is validated lazily. This means that you won't get a HTTP 400 error if you provide an invalid reference here."
    },
    "fac_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of faculty IDs. If given, then only such rows will be returned which contain any of the given IDs.\nThe validity of these references is validated lazily. This means that you won't get a HTTP 400 error if you provide an invalid reference here."
    }
   },

@@ -56,7 +56,7 @@ class GroupService(Service):
         """
         Get groups by their IDs.
 
-        USOS API: `groups/groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#groups>`__.
+        USOS API: `groups/groups <https://apps.usos.edu.pl/developers/api/services/groups/#groups>`__.
 
         :param group_ids: The IDs of the groups to get. Each ID should be a tuple of course unit ID and group number.
         :param fields: The fields to include in the response.
@@ -80,7 +80,7 @@ class GroupService(Service):
         """
         Get a group by its number and course unit.
 
-        USOS API: `groups/group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#group>`__.
+        USOS API: `groups/group <https://apps.usos.edu.pl/developers/api/services/groups/#group>`__.
 
         :param group_id: The number of the group, unique within the course unit.
         :param course_unit_id: The ID of the course unit.
@@ -109,7 +109,7 @@ class GroupService(Service):
         """
         Get groups for a lecturer.
 
-        USOS API: `groups/lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#lecturer>`__.
+        USOS API: `groups/lecturer <https://apps.usos.edu.pl/developers/api/services/groups/#lecturer>`__.
 
         :param user_id: The ID of the lecturer to get groups for, or None to get groups for the current user.
         :param active_terms_only: Whether to only get groups from active terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
@@ -138,7 +138,7 @@ class GroupService(Service):
         """
         Get groups for a participant.
 
-        USOS API: `groups/participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#participant>`__, scopes: ``studies``.
+        USOS API: `groups/participant <https://apps.usos.edu.pl/developers/api/services/groups/#participant>`__, scopes: ``studies``.
 
         :param user_id: Has no effect, the API always returns the groups of the current user. Leave it out.
         :param active_terms_only: Whether to only get groups from active terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
@@ -167,7 +167,7 @@ class GroupService(Service):
         """
         Get groups for a user.
 
-        USOS API: `groups/user <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#user>`__.
+        USOS API: `groups/user <https://apps.usos.edu.pl/developers/api/services/groups/#user>`__.
 
         :param user_id: Has no effect, the API always returns the groups of the current user. Leave it out.
         :param active_terms_only: Whether to only get groups from active terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
@@ -194,7 +194,7 @@ class GroupService(Service):
         """
         Get a group with its course unit, lecturers and participants as objects.
 
-        USOS API: `groups/class_group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#class_group>`__.
+        USOS API: `groups/class_group <https://apps.usos.edu.pl/developers/api/services/groups/#class_group>`__.
 
         :param course_unit_id: ID of the course unit.
         :param group_number: The number of the group, unique within the course unit.
@@ -217,7 +217,7 @@ class GroupService(Service):
         """
         Get the groups that the current user shares with another user.
 
-        USOS API: `groups/common_groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#common_groups>`__, scopes: ``studies``.
+        USOS API: `groups/common_groups <https://apps.usos.edu.pl/developers/api/services/groups/#common_groups>`__, scopes: ``studies``.
 
         :param user_id: ID of the user.
         :param fields: The fields you want to get.
@@ -239,7 +239,7 @@ class GroupService(Service):
         """
         Check if the current user takes part in a group.
 
-        USOS API: `groups/is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_participant>`__.
+        USOS API: `groups/is_participant <https://apps.usos.edu.pl/developers/api/services/groups/#is_participant>`__.
 
         :param course_unit_id: ID of the course unit.
         :param group_number: The number of the group, unique within the course unit.
@@ -261,7 +261,7 @@ class GroupService(Service):
         """
         Check if a user is a lecturer of a group.
 
-        USOS API: `groups/is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_lecturer>`__.
+        USOS API: `groups/is_lecturer <https://apps.usos.edu.pl/developers/api/services/groups/#is_lecturer>`__.
 
         :param course_unit_id: ID of the course unit.
         :param group_number: The number of the group, unique within the course unit.

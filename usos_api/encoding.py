@@ -9,7 +9,7 @@ def encode_value(value: Any) -> str:
     """
     Write a value the way the USOS API expects it in a request.
 
-    See the `datatypes <https://apps.usos.pwr.edu.pl/developers/api/definitions/datatypes/>`_ in the reference.
+    See the `datatypes <https://apps.usos.edu.pl/developers/api/definitions/datatypes/>`_ in the reference.
 
     :param value: The value of a parameter.
     :return: ``true`` or ``false`` for a boolean, ``a|b`` for a list, ``yyyy-mm-dd hh:mm:ss`` for a datetime, JSON for

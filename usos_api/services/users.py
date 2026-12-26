@@ -23,10 +23,10 @@ class UserService(Service):
         """
         Get a user by their ID or the currently authorized user.
 
-        USOS API: `users/user <https://apps.usos.pwr.edu.pl/developers/api/services/users/#user>`__.
+        USOS API: `users/user <https://apps.usos.edu.pl/developers/api/services/users/#user>`__.
 
         :param user_id: The ID of the user to get. If None, the currently authorized user will be returned.
-        :param fields: The fields to include in the response. Whole list of fields can be found `here <https://apps.usos.pwr.edu.pl/developers/api/services/users/#user>`_.
+        :param fields: The fields to include in the response. Whole list of fields can be found `here <https://apps.usos.edu.pl/developers/api/services/users/#user>`_.
         :return: The user.
         """
 
@@ -59,7 +59,7 @@ class UserService(Service):
         """
         Get several users.
 
-        USOS API: `users/users <https://apps.usos.pwr.edu.pl/developers/api/services/users/#users>`__.
+        USOS API: `users/users <https://apps.usos.edu.pl/developers/api/services/users/#users>`__.
 
         :param user_ids: IDs of the users.
         :param fields: The fields you want to get.
@@ -86,7 +86,7 @@ class UserService(Service):
         """
         Search the users by name.
 
-        USOS API: `users/search2 <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search2>`__.
+        USOS API: `users/search2 <https://apps.usos.edu.pl/developers/api/services/users/#search2>`__.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param query: The text to search for.
@@ -114,7 +114,7 @@ class UserService(Service):
         """
         Remember a user, so that searches of the current user show this user first.
 
-        USOS API: `users/search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_history_affect>`__.
+        USOS API: `users/search_history_affect <https://apps.usos.edu.pl/developers/api/services/users/#search_history_affect>`__.
 
         :param user_id: ID of the user.
         """
@@ -133,7 +133,7 @@ class UserService(Service):
         """
         Get the staff of faculties.
 
-        USOS API: `users/staff_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#staff_index>`__.
+        USOS API: `users/staff_index <https://apps.usos.edu.pl/developers/api/services/users/#staff_index>`__.
 
         :param fac_ids: The faculty IDs (usually a single faculty).
         :param teachers_only: Leave out staff who are not active teachers.
@@ -163,7 +163,7 @@ class UserService(Service):
         """
         Get the students of study programmes.
 
-        USOS API: `users/student_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#student_index>`__.
+        USOS API: `users/student_index <https://apps.usos.edu.pl/developers/api/services/users/#student_index>`__.
 
         :param programme_ids: The programme IDs (usually a single programme).
         :param country_id: ``mine`` for students from the country of the current user; other countries need an administrative key.
@@ -191,7 +191,7 @@ class UserService(Service):
         """
         Get the functions of a staff member, for example dean.
 
-        USOS API: `users/employment_functions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_functions>`__.
+        USOS API: `users/employment_functions <https://apps.usos.edu.pl/developers/api/services/users/#employment_functions>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :param include_past: ``true``, ``false`` or ``auto``, which adds past functions if you may see them; auto if left out.
@@ -215,7 +215,7 @@ class UserService(Service):
         """
         Get the positions of a staff member, for example assistant professor.
 
-        USOS API: `users/employment_positions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_positions>`__.
+        USOS API: `users/employment_positions <https://apps.usos.edu.pl/developers/api/services/users/#employment_positions>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :param include_past: Also past positions; needs an administrative key.
@@ -238,7 +238,7 @@ class UserService(Service):
         """
         Get a position of staff members.
 
-        USOS API: `users/position <https://apps.usos.pwr.edu.pl/developers/api/services/users/#position>`__.
+        USOS API: `users/position <https://apps.usos.edu.pl/developers/api/services/users/#position>`__.
 
         :param position_id: ID of a position.
         :param fields: The fields you want to get.
@@ -256,7 +256,7 @@ class UserService(Service):
         """
         Get all employment groups.
 
-        USOS API: `users/employment_groups_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_groups_index>`__.
+        USOS API: `users/employment_groups_index <https://apps.usos.edu.pl/developers/api/services/users/#employment_groups_index>`__.
 
         :param fields: The fields you want to get.
         :return: The employment groups.
@@ -274,7 +274,7 @@ class UserService(Service):
         """
         Get an employment group.
 
-        USOS API: `users/employment_group <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_group>`__.
+        USOS API: `users/employment_group <https://apps.usos.edu.pl/developers/api/services/users/#employment_group>`__.
 
         :param group_id: ID of a group.
         :param fields: The fields you want to get.
@@ -293,7 +293,7 @@ class UserService(Service):
         """
         Get the photo of a user.
 
-        USOS API: `photos/photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#photo>`__.
+        USOS API: `photos/photo <https://apps.usos.edu.pl/developers/api/services/photos/#photo>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :param blank_photo: Get an empty picture instead of an error if the current user may not see the photo.
@@ -310,7 +310,7 @@ class UserService(Service):
         """
         Check if a user has a photo that the current user can see.
 
-        USOS API: `photos/can_see_photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#can_see_photo>`__.
+        USOS API: `photos/can_see_photo <https://apps.usos.edu.pl/developers/api/services/photos/#can_see_photo>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :return: True or False.
@@ -326,7 +326,7 @@ class UserService(Service):
         """
         Get a description of who can see the photo of the current user.
 
-        USOS API: `photos/my_photo_visibility <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#my_photo_visibility>`__, scopes: ``photo``.
+        USOS API: `photos/my_photo_visibility <https://apps.usos.edu.pl/developers/api/services/photos/#my_photo_visibility>`__, scopes: ``photo``.
 
         :return: One or two sentences for this user.
         """
@@ -347,7 +347,7 @@ class UserService(Service):
         """
         Change the data of a user. An ordinary application can change only ``alternative_email``, with the scope ``edit_user_attrs``; the rest needs an administrative key. What is left out stays as it is.
 
-        USOS API: `users/change <https://apps.usos.pwr.edu.pl/developers/api/services/users/#change>`__.
+        USOS API: `users/change <https://apps.usos.edu.pl/developers/api/services/users/#change>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :param email: The e-mail address.

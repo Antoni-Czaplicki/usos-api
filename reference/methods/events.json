@@ -23,19 +23,16 @@
    "fcm_registration_token": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Firebase Cloud Messaging client token"
    },
    "instance_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "ID of the FCM instance.\nIf there exists instance tied to the user with this ID, it will be replaced. You can use this field to avoid situation, when one device registers the same FCM token twice, so it receives each message twice. If you don't specify this field, a new FCM instance with no ID will be created."
    },
    "instance_name": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "User-readable name of the instance."
    }
   },
@@ -54,7 +51,6 @@
    "fields": {
     "required": false,
     "default": "instance_id|instance_name|fcm_registration_token",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -85,19 +81,16 @@
    "event_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The type of event notification that you want to subscribe for.\nPossible values: crstests/user_grade, crstests/user_point, grades/grade."
    },
    "callback_url": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The URL of your server. The notifications will be sent to this URL as events occur."
    },
    "verify_token": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "The string that will be passed as an additional query parameter to your URL during the verification."
    }
   },
@@ -116,7 +109,6 @@
    "fields": {
     "required": false,
     "default": "id|event_type|callback_url",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -144,7 +136,6 @@
    "message": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A message payload to send in the notification"
    }
   },
@@ -163,19 +154,16 @@
    "id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "The ID of a subscription."
    },
    "event_type": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "The event type of a subscription."
    },
    "callback_url": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "The callback URL of a subscription."
    }
   },

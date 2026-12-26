@@ -21,7 +21,7 @@ class NewsService(Service):
         """
         Get the latest articles that fit simple filters.
 
-        USOS API: `news/search <https://apps.usos.pwr.edu.pl/developers/api/services/news/#search>`__.
+        USOS API: `news/search <https://apps.usos.edu.pl/developers/api/services/news/#search>`__.
 
         :param from_date: Only articles published at this time or later.
         :param facpattern: Only articles of the faculties that match this pattern, in the format that the USOS API calls ``facpattern``.
@@ -50,7 +50,7 @@ class NewsService(Service):
         """
         Get an article.
 
-        USOS API: `news/article <https://apps.usos.pwr.edu.pl/developers/api/services/news/#article>`__.
+        USOS API: `news/article <https://apps.usos.edu.pl/developers/api/services/news/#article>`__.
 
         :param article_id: ID of the article.
         :param fields: The fields you want to get.
@@ -69,7 +69,7 @@ class NewsService(Service):
         """
         Get several articles.
 
-        USOS API: `news/articles <https://apps.usos.pwr.edu.pl/developers/api/services/news/#articles>`__.
+        USOS API: `news/articles <https://apps.usos.edu.pl/developers/api/services/news/#articles>`__.
 
         :param article_ids: IDs of the articles.
         :param fields: The fields you want to get.
@@ -91,7 +91,7 @@ class NewsService(Service):
         """
         Get all categories of articles.
 
-        USOS API: `news/category_index <https://apps.usos.pwr.edu.pl/developers/api/services/news/#category_index>`__.
+        USOS API: `news/category_index <https://apps.usos.edu.pl/developers/api/services/news/#category_index>`__.
 
         :param fields: The fields you want to get.
         :return: The article categories.

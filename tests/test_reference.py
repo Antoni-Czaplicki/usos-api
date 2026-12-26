@@ -42,7 +42,7 @@ def test_changed_scopes_are_found():
 
 def test_lists_in_arguments_are_found():
     for text in ("List of programme IDs.", "Pipe-separated list of course IDs."):
-        argument = {"type": None, "default": None, "text": text}
+        argument = {"default": None, "text": text}
         assert reference.stated_argument_type(argument) == "list"
 
 

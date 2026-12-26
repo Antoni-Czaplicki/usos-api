@@ -22,7 +22,7 @@ class GradeService(Service):
         """
         Get grades by terms.
 
-        USOS API: `grades/terms2 <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#terms2>`__, scopes: ``grades``.
+        USOS API: `grades/terms2 <https://apps.usos.edu.pl/developers/api/services/grades/#terms2>`__, scopes: ``grades``.
 
         :param term_ids: The IDs of the terms to get grades for, or a single term ID.
         :param fields: The fields to include in the response.
@@ -114,7 +114,7 @@ class GradeService(Service):
         """
         Get the grade from one session of an exam report.
 
-        USOS API: `grades/grade <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade>`__, scopes: ``grades``.
+        USOS API: `grades/grade <https://apps.usos.edu.pl/developers/api/services/grades/#grade>`__, scopes: ``grades``.
 
         :param exam_id: ID of the exam report.
         :param session_number: The number of the session.
@@ -140,7 +140,7 @@ class GradeService(Service):
         """
         Get the grades from all sessions of an exam report.
 
-        USOS API: `grades/exam <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#exam>`__, scopes: ``grades``.
+        USOS API: `grades/exam <https://apps.usos.edu.pl/developers/api/services/grades/#exam>`__, scopes: ``grades``.
 
         :param exam_id: ID of the exam report.
         :param user_id: ID of the user; the current user if left out.
@@ -165,7 +165,7 @@ class GradeService(Service):
         """
         Get the grades of the current user from a course edition.
 
-        USOS API: `grades/course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#course_edition2>`__, scopes: ``grades``.
+        USOS API: `grades/course_edition2 <https://apps.usos.edu.pl/developers/api/services/grades/#course_edition2>`__, scopes: ``grades``.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term.
@@ -188,7 +188,7 @@ class GradeService(Service):
         """
         Get the grades of the current user that were added or changed lately, the newest first.
 
-        USOS API: `grades/latest <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#latest>`__, scopes: ``grades``.
+        USOS API: `grades/latest <https://apps.usos.edu.pl/developers/api/services/grades/#latest>`__, scopes: ``grades``.
 
         :param days: How many days back to look; 7 if left out.
         :param fields: The fields you want to get.
@@ -206,7 +206,7 @@ class GradeService(Service):
         """
         Get all grade types.
 
-        USOS API: `grades/grade_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_type_index>`__.
+        USOS API: `grades/grade_type_index <https://apps.usos.edu.pl/developers/api/services/grades/#grade_type_index>`__.
 
         :param fields: The fields you want to get.
         :return: The grade types.
@@ -224,7 +224,7 @@ class GradeService(Service):
         """
         Get a grade type.
 
-        USOS API: `grades/grade_type <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_type>`__.
+        USOS API: `grades/grade_type <https://apps.usos.edu.pl/developers/api/services/grades/#grade_type>`__.
 
         :param grade_type_id: Identifier of the type.
         :param fields: The fields you want to get.
@@ -243,7 +243,7 @@ class GradeService(Service):
         """
         Get several grade types.
 
-        USOS API: `grades/grade_types <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_types>`__.
+        USOS API: `grades/grade_types <https://apps.usos.edu.pl/developers/api/services/grades/#grade_types>`__.
 
         :param grade_type_ids: The grade type IDs.
         :param fields: The fields you want to get.

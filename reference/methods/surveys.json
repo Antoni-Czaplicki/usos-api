@@ -15,19 +15,16 @@
    "survey_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the survey."
    },
    "answers": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A JSON-formatted object, mapping question IDs to their answers: {\"question1_id\": \"possible_answer_id\", \"question2_id\": \"possible_answer_id\"}.\nNote, that all values of this objects are strings (because the IDs of possible answers are strings)."
    },
    "comment": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "An optional comment to be submitted along the answer."
    }
   },
@@ -48,19 +45,16 @@
    "survey_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the survey."
    },
    "answers": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A JSON-formatted object, mapping question IDs to their answers:\n{\"question1_id\": {\"answers\": [\"possible_answer1_id\", \"possible_answer2_id\", ...], \"comment\": \"comment or null\"}, \"question2_id\": ...}\nNote, that all values of this objects are strings (because the IDs of possible answers are strings). If comment should be left empty or the question does not allow comments, null has be passed in comment field."
    },
    "comment": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "An optional comment to be submitted along the answer. Note that this parameter has to be null if the survey does not allow final comment."
    }
   },
@@ -81,13 +75,11 @@
    "survey_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the survey.\nYou may notice that this ID is constructed from a set of survey attributes, but you should not construct it by yourself, as its structure is subject to change. Use dedicated methods (eg. surveys_to_fill) to obtain proper survey IDs."
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -164,13 +156,11 @@
    "survey_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the survey.\nYou may notice that this ID is constructed from a set of survey attributes, but you should not construct it by yourself, as its structure is subject to change. Use dedicated methods (eg. surveys_to_fill) to obtain proper survey IDs."
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -252,13 +242,11 @@
    "survey_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of survey IDs, as described in survey method."
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey method."
    }
   },
@@ -277,13 +265,11 @@
    "survey_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of survey IDs, as described in survey2 method."
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey2 method."
    }
   },
@@ -306,13 +292,11 @@
    "term_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of academic term IDs. If given, then the results will be narrowed down to only such course surveys which refer to course units of specified term_ids."
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey method."
    }
   },
@@ -333,13 +317,11 @@
    "term_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of academic term IDs. If given, then the results will be narrowed down to only such course surveys which refer to course units of specified term_ids."
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey2 method."
    }
   },
@@ -362,13 +344,11 @@
    "include_filled_out": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean. \"true\" if already filled out surveys should be included in results"
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey method."
    }
   },
@@ -389,13 +369,11 @@
    "include_filled_out": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean. \"true\" if already filled out surveys should be included in results"
    },
    "fields": {
     "required": false,
     "default": "id|survey_type|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of survey2 method."
    }
   },

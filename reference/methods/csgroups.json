@@ -14,37 +14,31 @@
    "name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Name of the group. No more than 100 characters."
    },
    "primary_group_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "List of primary group IDs that are part of this group."
    },
    "custom_group_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "List of custom group IDs that are part of this group."
    },
    "user_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "List of user IDs that are part of this group."
    },
    "emails": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "List of email addresses that are part of this group."
    },
    "strict": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Should a nonexistent object referenced by primary_group_ids, custom_group_ids or user_ids argument cause an error? If set to false, all invalid references will be silently discarded."
    }
   },
@@ -66,13 +60,11 @@
    "custom_group_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Custom group ID."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -119,13 +111,11 @@
    "custom_group_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of custom group IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of custom_group method."
    }
   },
@@ -147,7 +137,6 @@
    "custom_group_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of custom group IDs."
    }
   },
@@ -169,43 +158,36 @@
    "custom_group_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Custom group ID."
    },
    "name": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Name of the group. No more than 100 characters."
    },
    "primary_group_ids": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of primary group IDs that are part of this group."
    },
    "custom_group_ids": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of custom group IDs that are part of this group."
    },
    "user_ids": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of user IDs that are part of this group."
    },
    "emails": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "List of email addresses that are part of this group."
    },
    "strict": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Should a nonexistent object referenced by primary_group_ids, custom_group_ids or user_ids argument cause an error? If set to false, all invalid references will be silently discarded."
    }
   },
@@ -227,7 +209,6 @@
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of custom_group method."
    }
   },

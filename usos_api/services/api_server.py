@@ -16,7 +16,7 @@ class APIServerService(Service):
         """
         Get information on the Consumer.
 
-        USOS API: `apisrv/consumer <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#consumer>`__.
+        USOS API: `apisrv/consumer <https://apps.usos.edu.pl/developers/api/services/apisrv/#consumer>`__.
 
         :param fields: The fields to include in the response.
         :return: A dictionary of fields you have asked for.
@@ -39,7 +39,7 @@ class APIServerService(Service):
         """
         Get the local time of the server.
 
-        USOS API: `apisrv/now <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#now>`__.
+        USOS API: `apisrv/now <https://apps.usos.edu.pl/developers/api/services/apisrv/#now>`__.
 
         :return: The time, without a time zone.
         """
@@ -55,7 +55,7 @@ class APIServerService(Service):
         The servers write their addresses with ``http://``. You get them with ``https://``, ready for a client:
         ``USOSClient(installation, consumer_key, consumer_secret)``.
 
-        USOS API: `apisrv/installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__.
+        USOS API: `apisrv/installations <https://apps.usos.edu.pl/developers/api/services/apisrv/#installations>`__.
 
         :return: The servers with their names and versions, without the lists of their methods.
         """
@@ -77,7 +77,7 @@ class APIServerService(Service):
         """
         Get the settings of Mobile USOS: which modules the university has turned on.
 
-        USOS API: `apisrv/mobile_usos_config <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__.
+        USOS API: `apisrv/mobile_usos_config <https://apps.usos.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__.
 
         :param fields: The fields you want to get.
         :return: The settings.
