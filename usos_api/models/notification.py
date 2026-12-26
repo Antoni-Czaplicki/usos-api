@@ -90,7 +90,7 @@ class EventType(USOSModel):
     is_enabled: bool | None = None
     is_mandatory: bool | None = None
     send_by_default: bool | None = None
-    default_message: Unconfirmed[str] | None = None
+    default_message: Unconfirmed[LangDict] | None = None
     channels: Optional[list["EventChannel"]] = None
     schedules: list[EventTypeSchedule] | None = None
 
@@ -142,8 +142,8 @@ class EventChannel(USOSModel):
     channel: DistributionChannel | None = None
     event_type: EventType | None = None
     is_enabled: bool | None = None
-    is_mandatory: Unconfirmed[str] | None = None
-    send_by_default: Unconfirmed[str] | None = None
+    is_mandatory: Unconfirmed[bool] | None = None
+    send_by_default: Unconfirmed[bool] | None = None
     # The reference does not say if this is one object or a list.
     user_preferences: EventPreference | list[EventPreference] | None = None
 

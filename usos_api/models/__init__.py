@@ -110,7 +110,15 @@ from .registration import (
 from .thesis import Thesis, ThesisMatch, DiplomaExamReport
 from .survey import SurveyAnswer, SurveyQuestion, Survey
 from .placement_test import PlacementTest, PlacementTestResult
-from .payment import Installment, InstallmentPlan, Payment, Remittance, BankAccount
+from .payment import (
+    BankAccount,
+    Currency,
+    Installment,
+    InstallmentPlan,
+    Payment,
+    PaymentType,
+    Remittance,
+)
 from .card import Card, MobileCardOrder, MobileCard
 from .document import Document
 from .news import ArticleCategory, ArticleEvent, Article, ArticleMatch
@@ -318,8 +326,10 @@ __all__ = [
     "Installment",
     "InstallmentPlan",
     "Payment",
+    "PaymentType",
     "Remittance",
     "BankAccount",
+    "Currency",
     "PlacementTest",
     "PlacementTestResult",
     "SurveyAnswer",

@@ -91,6 +91,8 @@ class CardService(Service):
         """
         Get what is written on the chips of all student cards of the current user, also of those that are not valid any more.
 
+        The Wrocław Tech server allows every field only to applications with administrative rights.
+
         USOS API: `cards/user_cards <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user_cards>`__, scopes: ``cards``.
 
         :param fields: The fields you want to get.

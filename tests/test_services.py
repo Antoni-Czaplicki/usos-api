@@ -178,6 +178,16 @@ async def test_course_edition_with_grades(client, usos):
     assert units["11"] == []
 
 
+async def test_payment_with_a_type_that_is_an_object(client, usos):
+    name = {"pl": "nazwa", "en": ""}
+    payment = {"id": "7", "type": {"id": "", "description": name}}
+    usos.answer("services/payments/user_payments", [payment])
+
+    [payment] = await client.payment_service.get_user_payments()
+
+    assert payment.type.description.pl == "nazwa"
+
+
 async def test_grade_that_does_not_exist(client, usos):
     usos.answer("services/grades/grade", None)
 
@@ -360,8 +370,7 @@ async def test_payment_with_amounts_as_text(client, usos):
     [payment] = await client.payment_service.get_user_payments()
 
     assert payment.saldo_amount == -120.5
-    # The reference does not say what a currency looks like, so the value is kept as it is
-    assert payment.currency == {"id": "PLN"}
+    assert payment.currency.id == "PLN"
 
 
 async def test_custom_group_is_emptied_and_the_rest_stays(client, usos):

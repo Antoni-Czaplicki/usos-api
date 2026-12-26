@@ -36,7 +36,9 @@ class PaymentService(Service):
         USOS API: `payments/payment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#payment>`__, scopes: ``payments``.
 
         :param payment_id: ID of the payment.
-        :param payment_type: The type of the payment, as in ``Payment.type``.
+        :param payment_type: The type of the payment: ``dormitory``, ``tuition_fee``, ``deposit``, ``interest``,
+            ``retake_of_study_period``, ``conditional_promotion``, ``course_registration``, ``course_retake``,
+            ``credit_point``, ``token`` or ``others``. Some servers leave ``Payment.type.id`` empty.
         :param fields: The fields you want to get.
         :return: The payment.
         """

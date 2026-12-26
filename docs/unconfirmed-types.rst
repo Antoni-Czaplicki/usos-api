@@ -122,6 +122,10 @@ Other types than in the reference
 - ``CourseAttributeValue.label``: in the public answers, see scripts/observe_types.py
 - ``FacultyMatch.match``: in the default value of the argument fields
 - ``SlipTemplateMatch.match``: in the text about the argument fields
+- ``Currency.id``: in the answers of the Wrocław Tech server
+- ``Currency.name``: in the answers of the Wrocław Tech server
+- ``PaymentType.id``: in the answers of the Wrocław Tech server
+- ``PaymentType.description``: in the answers of the Wrocław Tech server
 - ``ProgrammeStage.code``: was in 0.5.0
 - ``ProgrammeStage.description``: was in 0.5.0
 - ``NodePoints.node_id``: in the text about the module crstests

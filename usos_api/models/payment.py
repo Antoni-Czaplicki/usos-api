@@ -6,6 +6,28 @@ from .base import Unconfirmed, USOSModel
 from .lang_dict import LangDict
 
 
+class Currency(USOSModel):
+    """
+    Class representing a currency.
+    """
+
+    described_by = ("payments/payment.currency", "payments/remittance.currency")
+
+    id: str | None = None  # For example PLN
+    name: LangDict | None = None
+
+
+class PaymentType(USOSModel):
+    """
+    Class representing the reason for a payment, for example a fee for studies.
+    """
+
+    described_by = ("payments/payment.type",)
+
+    id: str | None = None  # Some servers leave it empty
+    description: LangDict | None = None
+
+
 class Installment(USOSModel):
     """
     Class representing an installment of a payment.
@@ -29,7 +51,7 @@ class InstallmentPlan(USOSModel):
 
     id: str | None = None
     is_default: bool | None = None
-    currency: Unconfirmed[str] | None = None
+    currency: Unconfirmed[Currency] | None = None
     installments: list[Installment] | None = None
 
 
@@ -47,7 +69,7 @@ class Payment(USOSModel):
     who_chose_plan: User | None = None
     date_of_plan_choice: Unconfirmed[datetime] | None = None
     available_installment_plans: list[InstallmentPlan] | None = None
-    type: str | None = None
+    type: PaymentType | str | None = None
     description: LangDict | None = None
     state: str | None = None
     account_number: Unconfirmed[str] | None = None
@@ -57,7 +79,7 @@ class Payment(USOSModel):
     has_bonus: Unconfirmed[bool] | None = None
     interest: Unconfirmed[float] | None = None
     total_amount: Unconfirmed[float] | None = None
-    currency: Unconfirmed[str] | None = None
+    currency: Unconfirmed[Currency] | None = None
     faculty: Unconfirmed[Faculty] | None = None
     default_choice_date: Unconfirmed[datetime] | None = None
     debt_type: str | None = None
@@ -73,12 +95,12 @@ class Remittance(USOSModel):
     id: str | None = None
     user: User | None = None
     remaining: Unconfirmed[float] | None = None
-    description: Unconfirmed[str] | None = None
+    description: Unconfirmed[LangDict] | None = None
     amount: Unconfirmed[float] | None = None
     status: Unconfirmed[str] | None = None
     is_settled: Unconfirmed[bool] | None = None
     date: Unconfirmed[datetime] | None = None
-    currency: Unconfirmed[str] | None = None
+    currency: Unconfirmed[Currency] | None = None
     faculty: Unconfirmed[Faculty] | None = None
 
 
@@ -94,5 +116,5 @@ class BankAccount(USOSModel):
     name: Unconfirmed[str] | None = None
     title_prefix: Unconfirmed[str] | None = None
     faculty: Unconfirmed[Faculty] | None = None
-    currency: Unconfirmed[str] | None = None
+    currency: Unconfirmed[Currency] | None = None
     swift: Unconfirmed[str] | None = None

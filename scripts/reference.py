@@ -49,12 +49,17 @@ LOCAL_FIELDS = {
 # Fields that the reference does not name, and how we know them.
 _ANSWERS = "in the public answers, see scripts/observe_types.py"
 _OLD = "was in 0.5.0"
+_SEEN = "in the answers of the Wrocław Tech server"
 NOT_IN_REFERENCE = {
     "Group.relationship_type": "in the text about the answer of groups/user",
     "CourseAttribute2.value_type": _ANSWERS,
     "CourseAttributeValue.label": _ANSWERS,
     "FacultyMatch.match": "in the default value of the argument fields",
     "SlipTemplateMatch.match": "in the text about the argument fields",
+    "Currency.id": _SEEN,
+    "Currency.name": _SEEN,
+    "PaymentType.id": _SEEN,
+    "PaymentType.description": _SEEN,
     "ProgrammeStage.code": _OLD,
     "ProgrammeStage.description": _OLD,
 } | {
