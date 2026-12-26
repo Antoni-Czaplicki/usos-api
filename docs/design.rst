@@ -23,9 +23,15 @@ Rules
 - *Parameters* are written by ``usos_api/encoding.py`` only.
 - *IDs* are text in new models, as the reference asks for.
 - *Types* of the fields are compared with the reference. ``Unconfirmed[int]`` marks a field for which it gives no exact
-  type; a value of another type is kept as it came. A field that differs on purpose stands in ``DIFFERENT`` in the
-  script, with the reason.
+  type; a value of another type is kept as it came. If the reference gives the type in unusual words, those words stand
+  in ``IN_OTHER_WORDS`` in the script. A field that differs on purpose stands in ``DIFFERENT``, with the reason.
+- *Answers in tests* come from outside the models too: ``tests/test_answers.py`` builds one for every object from the
+  saved reference, with ``null`` in place of each field and without each field, and reads real public answers from
+  ``tests/answers``. These may be about courses, rooms and grades, never about people.
 - *Null*: every field can be ``None``, lists that were never ``None`` in older versions are empty instead.
+- *The address* of the server is only in the ``Installation`` of the connection.
+- *Requests* go through ``usos_api/transport.py``, which checks the address and the certificate, limits the
+  time and turns every problem with the connection into a ``ConnectionFailedException``. Nothing is sent twice.
 - *Unknown fields* in an answer are ignored. The API adds fields without notice.
 
 Methods without a function

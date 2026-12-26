@@ -45,7 +45,7 @@ A sample coroutine block looks as follows:
     import asyncio
 
     async def main():
-        # asynchronous code goes here
+        ...  # asynchronous code goes here
 
     if __name__ == "__main__":
         asyncio.run(main())

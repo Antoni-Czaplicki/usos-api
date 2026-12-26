@@ -52,6 +52,14 @@ Services
    :members:
 
 
+Models
+^^^^^^
+
+.. automodule:: usos_api.models
+   :members:
+   :exclude-members: described_by, model_config
+
+
 Helper
 ^^^^^^
 

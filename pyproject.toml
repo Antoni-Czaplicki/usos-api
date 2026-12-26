@@ -1,6 +1,6 @@
 [project]
 name = "usos-api"
-version = "0.5.0"
+version = "0.6.0"
 description = "Asynchronous USOS API for Python"
 authors = [
   { name = "Antoni-Czaplicki", email = "56671347+Antoni-Czaplicki@users.noreply.github.com" }
@@ -19,6 +19,7 @@ dependencies = [
 Homepage = "https://github.com/Antoni-Czaplicki/usos-api"
 Repository = "https://github.com/Antoni-Czaplicki/usos-api"
 Documentation = "https://usos-api.readthedocs.io"
+Changelog = "https://github.com/Antoni-Czaplicki/usos-api/blob/master/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -43,8 +44,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.sdist]
-# The copy of the reference is only needed for development.
-exclude = ["/reference", "/docs", "/.github"]
+# The tests need the copy of the reference, so they are only in the repository.
+only-include = ["usos_api", "CHANGELOG.md"]
 
 [tool.ruff.lint]
 # Newer Ruff versions enable more rules by default; keep the ones used so far.
