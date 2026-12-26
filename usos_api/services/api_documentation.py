@@ -10,7 +10,7 @@ from .base import Service
 
 class APIDocumentationService(Service):
     """
-    A service for API documentation fetching.
+    The reference of the USOS API: its modules, methods and scopes.
     """
 
     async def get_method_info(

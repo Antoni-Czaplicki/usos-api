@@ -53,41 +53,8 @@ class USOSClient:
     """
     A client for the USOS API.
 
-    :var UserService user_service: The user service.
-    :var GroupService group_service: The group service.
-    :var APIServerService api_server_service: The API server service.
-    :var APIDocumentationService api_documentation_service: The API documentation service.
-    :var CourseService course_service: The course service.
-    :var TermService term_service: The term service.
-    :var GradeService grade_service: The grade service.
-    :var ExamReportService exam_report_service: The exam report service.
-    :var RegistrationService registration_service: The registration service.
-    :var ProgrammeService programme_service: The programme service.
-    :var TimetableService timetable_service: Timetables of people, rooms, groups and courses.
-    :var FacultyService faculty_service: Faculties and other units of the university.
-    :var BuildingService building_service: Buildings, rooms and phone numbers of the university.
-    :var ExamService exam_service: Exams for which students register, with their groups and time slots.
-    :var CourseTestService course_test_service: Course tests: the points and grades that students get during a course.
-    :var ThesisService thesis_service: Theses and the reports of diploma exams.
-    :var SurveyService survey_service: Surveys about courses and lecturers.
-    :var PlacementTestService placement_test_service: Placement tests, for example in foreign languages.
-    :var PaymentService payment_service: Payments of the current user.
-    :var CardService card_service: ID cards of the current user, also those in the mObywatel application.
-    :var DocumentService document_service: Official documents sent to the current user, for example decisions.
-    :var NewsService news_service: News of the university.
-    :var CalendarService calendar_service: The academic calendar: breaks, holidays, examination sessions.
-    :var GuideService guide_service: The guide of the university: chapters with pages and entries.
-    :var UserGroupService user_group_service: Groups of people: those that USOS makes itself and those that users make for their e-mails.
-    :var MailService mail_service: E-mails written in USOSmail by the current user. Received e-mails are not in USOS.
-    :var MeetingService meeting_service: Meetings for which students sign up, for example office hours.
-    :var CommitteeService committee_service: Committees of the university.
-    :var PreferenceService preference_service: Preferences of the current user in USOS.
-    :var NotificationService notification_service: Events that the API sends to the server of an application, and messages of the university to its users.
-    :var AttendanceService attendance_service: Attendance lists. The whole module is in beta, and some universities have an older version of it.
-    :var HousingService housing_service: Dormitories. Everything about rooms and residents needs a user who administers a dormitory.
-    :var SlipService slip_service: Electronic slips, for example the clearance slip at the end of studies. The whole module is in beta.
-    :var MobilityService mobility_service: Studies at other universities: exchanges, learning agreements and the decisions about what is recognised afterwards.
-    :var FileService file_service: Files that are kept in USOS API, for example the documents of the user.
+    The functions are grouped in services: ``client.grade_service``, ``client.timetable_service`` and so on.
+    `All services <https://usos-api.readthedocs.io/en/latest/api/services/index.html>`_.
 
     :ivar USOSAPIConnection connection: The connection to the USOS API, used for making requests.
     """

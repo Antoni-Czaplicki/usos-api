@@ -1,7 +1,14 @@
 # usos-api
 
-An asynchronous Python library for the [USOS API](https://apps.usos.edu.pl/developers/api/), which Polish universities
-use to give applications access to courses, grades, timetables and more.
+[![PyPI](https://img.shields.io/pypi/v/usos-api)](https://pypi.org/project/usos-api/)
+[![Tests](https://github.com/Antoni-Czaplicki/usos-api/actions/workflows/test.yml/badge.svg)](https://github.com/Antoni-Czaplicki/usos-api/actions/workflows/test.yml)
+
+An asynchronous Python client for the [USOS API](https://apps.usos.edu.pl/developers/api/), through which Polish
+universities share courses, grades, timetables, exams and other data from USOS.
+
+[Documentation](https://usos-api.readthedocs.io) ·
+[Examples](https://usos-api.readthedocs.io/en/latest/examples.html) ·
+[Changelog](https://github.com/Antoni-Czaplicki/usos-api/blob/master/CHANGELOG.md)
 
 ```bash
 pip install usos-api
@@ -14,50 +21,52 @@ from usos_api import USOSClient
 
 
 async def main():
-    async with USOSClient("https://apps.usos.pwr.edu.pl/", "consumer key", "consumer secret") as client:
-        print(await client.get_authorization_url())  # the user signs in here and gets a PIN
+    async with USOSClient(
+        "https://apps.usos.pwr.edu.pl/", "consumer key", "consumer secret"
+    ) as client:
+        client.set_scopes(["offline_access", "studies", "grades"])
+        print("Open this address:", await client.get_authorization_url())
         await client.authorize(input("PIN: "))
 
-        user = await client.user_service.get_user()
-        print(user.first_name)
-
         for activity in await client.timetable_service.get_user_timetable(days=3):
-            print(activity.start_time, activity.name)
+            print(activity.start_time, activity.name.pl)
+
+        for grade in await client.grade_service.get_latest_grades(
+            days=30, fields=["value_symbol", "course_edition[course_name]"]
+        ):
+            print(grade.course_edition.course_name.pl, grade.value_symbol)
 
 
 asyncio.run(main())
 ```
 
-Get the keys from your university, for example at <https://apps.usos.pwr.edu.pl/developers/>.
+You need Python 3.10 or newer and a consumer key from your university.
+[Getting started](https://usos-api.readthedocs.io/en/latest/quickstart.html) shows where to get one.
 
-- Typed functions for 450 methods, and `client.call("module/method", …)` for all others.
-- Checked against the reference of the API: [which methods there are](https://usos-api.readthedocs.io/en/latest/coverage.html)
-  and [how the servers of the universities differ](https://usos-api.readthedocs.io/en/latest/installations.html).
-- Python 3.10 or newer.
+## What you can use
 
-[Documentation](https://usos-api.readthedocs.io) · [Changelog](https://github.com/Antoni-Czaplicki/usos-api/blob/master/CHANGELOG.md)
+There are functions for 450 methods of the USOS API, with typed results:
 
-The version is below 1.0: a new second number (0.5 → 0.6) can change existing functions, and the changelog says how.
+| | |
+| --- | --- |
+| Studies | courses, terms, timetables, grades, exams, course tests, attendance, registrations, theses, exchanges |
+| University | people, faculties, buildings and rooms, academic calendar, news, dormitories |
+| Messages | USOSmail, meetings, notifications about new grades |
+| Personal matters | payments, student cards, documents |
 
-## Development
+Other methods can be called by name: `await client.call("module/method", ...)`. The documentation has
+[the full list](https://usos-api.readthedocs.io/en/latest/coverage.html).
 
-```bash
-uv sync
-uv run pytest
-uv run scripts/reference.py check   # compare the code with the saved reference
-```
+The library works with the servers of all universities that use USOS. They run
+[different versions](https://usos-api.readthedocs.io/en/latest/universities.html), so some lack a few methods.
 
-[How the library is built](https://usos-api.readthedocs.io/en/latest/design.html) describes how to add a method.
+Before version 1.0 a new second number (0.5 → 0.6) can change existing functions. The changelog says what to update.
 
-### Release
+## Contributing
 
-1. Set `version` in `pyproject.toml`, run `uv lock`, and write the date next to the version in `CHANGELOG.md`.
-2. Merge this to `master`.
-3. `git tag 0.6.0 && git push origin 0.6.0`: the tag is the version without a "v".
-
-The tag starts the [Publish](.github/workflows/publish.yml) workflow. It stops if the tag, the version and the changelog
-do not agree, runs the tests, publishes to PyPI and makes the release on GitHub.
+[CONTRIBUTING.md](https://github.com/Antoni-Czaplicki/usos-api/blob/master/CONTRIBUTING.md) explains how to run the
+tests, add a method and make a release.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/Antoni-Czaplicki/usos-api/blob/master/LICENSE)
