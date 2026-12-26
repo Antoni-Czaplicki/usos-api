@@ -88,9 +88,14 @@ _USER_TITLES = ("str", "either plain-text string or null")
 _NAME = ("str", "fields: first_name, last_name and until")
 _CONDUCTED = ("object", "id|course[id|name]|term[id|name]")
 _GROUP_NUMBER = ("int", "number of the group unique with regard to the course unit")
+_FACULTY = ("object", "services/fac/faculty method")
 _HIGHLIGHTED = ("str", "matching fragments highlighted with HTML")
 IN_OTHER_WORDS = {
     "Activity.room_number": ("str", "or empty string if unknown"),
+    "AdmissionCondition.grade_value": (
+        "object",
+        "Null or dictionary of the following structure",
+    ),
     "ClassGroup.number": _GROUP_NUMBER,
     "Country.id": ("str", "an ISO 3166-1 code of the country"),
     "CourseMatch.course_id": ("str", "same as id"),
@@ -104,6 +109,9 @@ IN_OTHER_WORDS = {
     "PreviousName.last_name": _NAME,
     "PreviousName.until": ("date", "until - a date on which the name was changed"),
     "ProgrammeMatch.match": _HIGHLIGHTED,
+    "Survey.faculty": _FACULTY,
+    "Thesis.faculty": _FACULTY,
+    "ThesisMatch.match": _HIGHLIGHTED,
     "Title.after": _USER_TITLES,
     "Title.before": _USER_TITLES,
     "UserMatch.match": _HIGHLIGHTED,
@@ -235,7 +243,7 @@ def check_calls(methods: dict[str, dict[str, Any]]) -> Iterator[str]:
 # How the reference words the types that it does give, the first match counts.
 WORDINGS = {
     "list": r"(an? |the )?(ordered |sorted )?(list|array)\b",
-    "LangDict": r".*\blan[dgi]+(uage)? ?dict",
+    "LangDict": r"(?!string).*\blan[dgi]+(uage)? ?dict",
     "bool": r"(true|false) (if|when)\b|.*\bboolean\b",
     "datetime": r"(an? )?date ?time\b|.*yyyy-mm-dd hh|.*\bdate ?time string",
     "date": r".*yyyy-mm-dd|.*\bdate string|.*a date on which",

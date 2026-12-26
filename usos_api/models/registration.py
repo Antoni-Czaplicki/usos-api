@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Optional
 
 from .base import Unconfirmed, USOSModel
 from .course import Course
@@ -124,3 +124,78 @@ class CoursesCart(USOSModel):
     registrations_count: Unconfirmed[int] | None = None
     registration_status: str | None = None
     active_registration_round_id: str | None = None
+
+
+class RegistrationRoundCourse(USOSModel):
+    """
+    Class representing a course in a round of a registration.
+    """
+
+    described_by = ("registrations/registration_round_courses",)
+
+    course: Course | None = None
+    term_id: str | None = None
+    status: str | None = None
+    limits: int | None = None
+    is_linkage_required: bool | None = None
+    registrations_count: Unconfirmed[int] | None = None
+    user_registration_status: str | None = None
+    user_choice_number: Unconfirmed[int] | None = None
+    is_registration_valid: bool | None = None
+
+
+class TokenRegistration(USOSModel):
+    """
+    Class representing a token registration: students pay for the courses with tokens.
+    """
+
+    described_by = ("registrations/token_registration",)
+
+    id: str | None = None
+    description: LangDict | None = None
+    message: LangDict | None = None
+    status: str | None = None
+    faculty: Faculty | None = None
+    is_linkage_required: bool | None = None
+    short_description: str | None = None
+    rounds: Optional[list["TokenRegistrationRound"]] = None
+    related_courses: Optional[list["TokenRegistrationCourse"]] = None
+
+
+class TokenRegistrationRound(USOSModel):
+    """
+    Class representing a round of a token registration.
+    """
+
+    described_by = ("registrations/token_registration_round",)
+
+    id: str | None = None
+    name: LangDict | None = None
+    start_date: datetime | None = None
+    end_date: datetime | None = None
+    selection_limit: Unconfirmed[int] | None = None
+    is_dedicated: Unconfirmed[bool] | None = None
+    is_exchange: Unconfirmed[bool] | None = None
+    is_only_entitled: Unconfirmed[bool] | None = None
+    micro_round_length: Unconfirmed[int] | None = None
+    micro_break_length: Unconfirmed[int] | None = None
+    is_prioritized: Unconfirmed[bool] | None = None
+    first_round_scale: Unconfirmed[float] | None = None
+    registration: TokenRegistration | None = None
+
+
+class TokenRegistrationCourse(USOSModel):
+    """
+    Class representing a course in a token registration.
+    """
+
+    described_by = ("registrations/token_registration_course",)
+
+    registration_id: str | None = None
+    course_id: str | None = None
+    term_id: str | None = None
+    status: str | None = None
+    limits: Unconfirmed[int] | None = None
+    tst_code: str | None = None
+    lower_limit: str | None = None
+    start_date: str | None = None

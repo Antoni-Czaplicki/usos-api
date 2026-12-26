@@ -42,6 +42,7 @@ ELSEWHERE = {
     "group_service.get_groups_for_participant",
     "group_service.get_groups_for_user",
     "term_service.get_terms",
+    "thesis_service.get_user_theses",
 }
 CALLS = [call for call in reference.find_calls() if call.where not in ELSEWHERE]
 

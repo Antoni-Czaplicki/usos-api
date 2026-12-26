@@ -125,6 +125,17 @@ answers with a short default set, and the other fields stay ``None``.
     # A course with its description
     course = await client.course_service.get_course("W04-ALG", fields=["name", "description", "ects_credits_simplified"])
 
+    # The exams of the current user, with the places that are left in each group
+    for exam in await client.exam_service.get_student_exams():
+        for group in exam.groups or []:
+            details = await client.exam_service.get_exam_group(exam.id, group.number)
+            for slot in details.slots or []:
+                print(slot.number, slot.capacity, slot.attendees_count)
+
+    # The points from the tests of this term
+    for test in await client.course_test_service.get_student_tests():
+        root = await client.course_test_service.get_node(test.root.id, fields=["name", "subnodes_deep"])
+
     # A room and its building
     room = await client.building_service.get_room("123", fields=["number", "building[id|name]"])
 

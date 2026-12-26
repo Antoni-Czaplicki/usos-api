@@ -91,6 +91,25 @@ from .group import CommonGroup
 from .programme import ProgrammeMatch
 from .grade import CourseEditionGrades
 from .user import EmploymentGroup, UserMatch
+from .exam import ExamSlot, ExamGroup, AdmissionCondition, Exam, ExaminationSession
+from .course_test import (
+    StudentPoints,
+    StudentTestGrade,
+    TaskNodeDetails,
+    FolderNodeDetails,
+    GradeNodeDetails,
+    CourseTestNode,
+    CourseTest,
+)
+from .registration import (
+    RegistrationRoundCourse,
+    TokenRegistration,
+    TokenRegistrationRound,
+    TokenRegistrationCourse,
+)
+from .thesis import Thesis, ThesisMatch, DiplomaExamReport
+from .survey import SurveyAnswer, SurveyQuestion, Survey
+from .placement_test import PlacementTest, PlacementTestResult
 
 # Fix for circular imports
 CourseAttribute.model_rebuild()
@@ -100,8 +119,33 @@ ClassGroup.model_rebuild()
 Grade.model_rebuild()
 Group.model_rebuild()
 Room.model_rebuild()
+CourseTestNode.model_rebuild()
 
 __all__ = [
+    "PlacementTest",
+    "PlacementTestResult",
+    "SurveyAnswer",
+    "SurveyQuestion",
+    "Survey",
+    "Thesis",
+    "ThesisMatch",
+    "DiplomaExamReport",
+    "RegistrationRoundCourse",
+    "TokenRegistration",
+    "TokenRegistrationRound",
+    "TokenRegistrationCourse",
+    "StudentPoints",
+    "StudentTestGrade",
+    "TaskNodeDetails",
+    "FolderNodeDetails",
+    "GradeNodeDetails",
+    "CourseTestNode",
+    "CourseTest",
+    "ExamSlot",
+    "ExamGroup",
+    "AdmissionCondition",
+    "Exam",
+    "ExaminationSession",
     "EmploymentGroup",
     "UserMatch",
     "CourseEditionGrades",

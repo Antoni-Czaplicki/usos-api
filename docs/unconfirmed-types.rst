@@ -3,14 +3,17 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 48 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 86 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
 - ``Activity``: group_number, slot_number
 - ``Consumer``: name, email, is_verified
 - ``CourseEditionConducted``: id
+- ``CourseTestNode``: stats
 - ``CoursesCart``: choice_number, registrations_count
 - ``DeprecatedInfo``: present_until
+- ``Exam``: code, preferences_limit, micro_round_length, micro_break_length, students_count
+- ``ExamGroup``: number
 - ``ExamReport``: type_id
 - ``ExamReport2``: edit_access
 - ``ExamReport2Session``: number, status
@@ -19,16 +22,27 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``ExamReportGradeDistributionItem``: grade_symbol, percentage
 - ``ExamReportIssuerGrade``: value_symbol, exam_session_number, comment, private_comment
 - ``ExamReportSession``: number, status
+- ``ExamSlot``: number, capacity, attendees_count, start, end
 - ``ExternalIds``: orcid
+- ``FolderNodeDetails``: points_min, points_max
 - ``Grade``: value_symbol, exam_session_number, comment, private_comment
+- ``GradeNodeDetails``: grade_type
 - ``PhoneType``: id, description
+- ``PlacementTestResult``: value
 - ``Position``: name
 - ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
 - ``Registration``: www_instance
 - ``RegistrationCourse``: limits, www_instance
 - ``RegistrationRound``: rank_code
+- ``RegistrationRoundCourse``: registrations_count, user_choice_number
 - ``RoomAttribute``: count
+- ``StudentPoints``: points, automatic_points, automatic_error, comment, last_changed
 - ``StudentProgramme``: admission_date
+- ``StudentTestGrade``: automatic_error, private_comment, comment
+- ``Survey``: can_i_fill_out, did_i_fill_out
+- ``TaskNodeDetails``: points_precision
+- ``TokenRegistrationCourse``: limits
+- ``TokenRegistrationRound``: selection_limit, is_dedicated, is_exchange, is_only_entitled, micro_round_length, micro_break_length, is_prioritized, first_round_scale
 - ``User``: first_name, middle_names, last_name, email, alt_email
 
 Other types than in the reference

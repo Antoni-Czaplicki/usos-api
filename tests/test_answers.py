@@ -34,7 +34,7 @@ OTHER_WORDS = {
     f"services/{described_by}.{where.split('.')[1]}": kind
     for where, (kind, _) in reference.IN_OTHER_WORDS.items()
     for described_by in MODELS[where.split(".")[0]].described_by
-}
+} | {"services/exams/condition.grade_value.decimal_value": "str"}
 VALUES = {
     "LangDict": {"pl": "tekst", "en": None},
     "bool": False,
@@ -75,12 +75,15 @@ def value_of(name: str, description: dict[str, Any], depth: int) -> Any:
         value = build(target or name, depth + 1) if depth < 2 else {}
     except KeyError:  # an object without a list of its fields
         value = {}
+    in_a_list = [value] if value else []
     if "mapping" in text:
-        return {"1": [value] if "arrays of" in text else value}
+        return {"1": in_a_list if re.search(r"\b(arrays|lists) of", text) else value}
     # Often only the plural of the name says that it is a list.
-    plural = re.search(r"([^s]s|_access)$", name) and kind != "object"
+    plural = re.search(r"([^s]s(?<!_details)(?<!_points)|_access)$", name) and (
+        kind != "object"
+    )
     many = kind == "list" or plural or re.search(r"(?i)\b(list|array) of\b", text)
-    return ([value] if value else []) if many else value
+    return in_a_list if many else value
 
 
 def paths(answer: Any, path: tuple[Any, ...] = ()) -> Iterator[tuple[Any, ...]]:
