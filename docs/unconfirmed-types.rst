@@ -3,13 +3,21 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 168 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 336 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
 - ``Activity``: group_number, slot_number
+- ``AlgorithmResult``: result
+- ``Attendance``: comment
+- ``AttendanceList``: group_number, has_any_entries
+- ``AttendanceQRCode``: code, expire_date
+- ``AttendanceRegistrationConfig``: warden, is_qr_allowed, is_code_allowed, qr_lifespan, start_date, end_date, code
+- ``AttendanceSummary``: attendances, absences, justified_absences, unknown, total_attendance, lists_number, has_unresolved_entries
 - ``BankAccount``: account_number, account_owner, name, title_prefix, faculty, currency, swift
 - ``CalendarEvent``: id
 - ``Card``: barcode_number, expiration_date, date_of_issue, student_number
+- ``CardData``: certificate, system_key, card_key, structure, expiration_date, date_of_write, student_number
+- ``CaseAddress``: email
 - ``CommitteeFunction``: name
 - ``CommitteeMember``: start_date, end_date, comment
 - ``Consumer``: name, email, is_verified
@@ -18,8 +26,14 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``CoursesCart``: choice_number, registrations_count
 - ``CustomGroup``: name
 - ``DeprecatedInfo``: present_until
+- ``DistributionChannel``: name
 - ``Document``: published_date, delivered_date
+- ``DormitoryAssignment``: number_of_places
+- ``DormitoryRoom``: number
+- ``EventChannel``: is_mandatory, send_by_default
+- ``EventChannelPreference``: schedule
 - ``EventSubscription``: event_type
+- ``EventType``: default_message
 - ``Exam``: code, preferences_limit, micro_round_length, micro_break_length, students_count
 - ``ExamGroup``: number
 - ``ExamReport``: type_id
@@ -31,6 +45,8 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``ExamReportIssuerGrade``: value_symbol, exam_session_number, comment, private_comment
 - ``ExamReportSession``: number, status
 - ``ExamSlot``: number, capacity, attendees_count, start, end
+- ``ExternalCourse``: name, name_en, comment, code, ects_credits, status, grade, grades_count, grades_sum
+- ``ExternalCourseUnit``: grade, hours_count
 - ``ExternalIds``: orcid
 - ``FolderNodeDetails``: points_min, points_max
 - ``Grade``: value_symbol, exam_session_number, comment, private_comment
@@ -40,13 +56,32 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``Installment``: amount, payment_date, number
 - ``InstallmentPlan``: currency
 - ``InstitutionalAddress``: email
+- ``LearningAgreement``: academic_year, eqf_level, latest_significant_version_id, technical_info, status
+- ``LearningAgreementApproval``: full_name, position, email
+- ``LearningAgreementComponent``: number, points_count, los_id, los_code, course_name, ects_credits, changes_description
+- ``LearningAgreementVersion``: status_description, comment, diff_from
+- ``MailingStatus``: total_pending_message_count, my_pending_message_count
 - ``MeetingDate``: seats_limit, reserve_seats_limit, registered_participants_count, accepted_participants_count, waiting_participants_count
+- ``MeetingNoteContent``: content
 - ``MeetingParticipant``: external_first_name, external_last_name, external_email, external_contact, lecturer_actions, user_actions, substantiation_message, rejection_substantiation_message
 - ``Message``: subject, date, content, attachments_lifetime, recipients_valid, recipients_count, emails_count
 - ``MessageAttachment``: filename, size, description
 - ``MessageRecipient``: email
 - ``MobileCard``: expected_expiration_date
 - ``MobileCardOrder``: token, distribution_pass, student_number, expiration_date
+- ``MobileUSOSConfig``: contact_email, usosweb_domain, enable_grades, enable_examreps, enable_tests, enable_employee_tests, enable_timetable, enable_calendar, enable_groups, enable_student_surveys, enable_employee_surveys, enable_mcards, enable_eid, enable_payments, enable_guide, enable_news, enable_map, enable_buildings, enable_qr_scanner, enable_theses, enable_attendance, enable_administrative_docs, enable_registrations, calendar_hide_links, calendar_hide_exam_sessions, calendar_hide_breaks, calendar_hide_holidays, calendar_hide_rector_days, calendar_hide_registrations, payments_show_accounts_tab, eid_show_user_id, usos_mail_show_extra_tabs, map_show_building_id, news_no_faculties_tab, enforce_biometric_for_staff, enforce_biometric_for_all, nfc_salt
+- ``Mobility``: why_cannot_create_la, esi, start_date, end_date, extended_date, isced_code, declared_language_level, mobility_window, application_year_of_study, year_of_study
+- ``MobilityChangeReason``: description
+- ``MobilityCourseMatch``: ects_credits
+- ``MobilityDecision``: state, decision_type, decision_date, deadline_date, substate, comment
+- ``MobilityDecisionCourse``: decision_type, credits, achievements, comment
+- ``MobilityDecisionPoints``: count, decision_type, comment
+- ``MobilityExternalUser``: first_name, last_name, email
+- ``MobilityInstitution``: erasmus_code, country_name
+- ``MobilityLanguage``: iso_code
+- ``NodeStats``: value, number_of_values
+- ``NotificationSchedule``: days
+- ``NotifierStatus``: total_pending_events_count
 - ``Payment``: id, saldo_amount, date_of_plan_choice, account_number, payment_deadline, bonus_deadline, bonus_amount, has_bonus, interest, total_amount, currency, faculty, default_choice_date
 - ``PhoneType``: id, description
 - ``PlacementTestResult``: value
@@ -55,12 +90,20 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``PreferenceItem``: value
 - ``PrimaryGroup``: auto_assigned
 - ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
+- ``RegisteredDevice``: instance_name, fcm_registration_token, last_success
 - ``Registration``: www_instance
 - ``RegistrationCourse``: limits, www_instance
 - ``RegistrationRound``: rank_code
 - ``RegistrationRoundCourse``: registrations_count, user_choice_number
 - ``Remittance``: remaining, description, amount, status, is_settled, date, currency, faculty
 - ``RoomAttribute``: count
+- ``SharedFile``: user_id, blob_id, filename, content_type
+- ``Slip``: template, student_programme, state, issuers_comment
+- ``SlipItem``: answerer_user_id
+- ``SlipQuestion``: question, desc_for_answerers, regexp_cleared, regexp_rejected, quick_answers
+- ``SlipTemplate``: lang, desc_for_issuers, fac, connected_tpl_ids, connected_tpl_ids_deep
+- ``SlipTemplateMatch``: lang, desc_for_issuers, fac, connected_tpl_ids, connected_tpl_ids_deep
+- ``SlipTemplateStats``: active, closed
 - ``Statement``: send_after, sent_at
 - ``StudentPoints``: points, automatic_points, automatic_error, comment, last_changed
 - ``StudentProgramme``: admission_date
@@ -78,8 +121,26 @@ Other types than in the reference
 - ``CourseAttribute2.value_type``: in the public answers, see scripts/observe_types.py
 - ``CourseAttributeValue.label``: in the public answers, see scripts/observe_types.py
 - ``FacultyMatch.match``: in the default value of the argument fields
+- ``SlipTemplateMatch.match``: in the text about the argument fields
+- ``Currency.id``: in the answers of the Wrocław Tech server
+- ``Currency.name``: in the answers of the Wrocław Tech server
+- ``PaymentType.id``: in the answers of the Wrocław Tech server
+- ``PaymentType.description``: in the answers of the Wrocław Tech server
 - ``ProgrammeStage.code``: was in 0.5.0
 - ``ProgrammeStage.description``: was in 0.5.0
+- ``NodePoints.node_id``: in the text about the module crstests
+- ``NodePoints.student_id``: in the text about the module crstests
+- ``NodePoints.grader_id``: in the text about the module crstests
+- ``NodePoints.points``: in the text about the module crstests
+- ``NodePoints.last_changed``: in the text about the module crstests
+- ``NodePoints.comment``: in the text about the module crstests
+- ``NodeGrade.node_id``: in the text about the module crstests
+- ``NodeGrade.student_id``: in the text about the module crstests
+- ``NodeGrade.grader_id``: in the text about the module crstests
+- ``NodeGrade.grade``: in the text about the module crstests
+- ``NodeGrade.last_changed``: in the text about the module crstests
+- ``NodeGrade.private_comment``: in the text about the module crstests
+- ``NodeGrade.public_comment``: in the text about the module crstests
 - ``GradeValue.decimal_value``: a text in grades/grade_type, with the word None for no number; read as a number
 - ``User.id``: text according to the reference, but it was a number in 0.5.0
 - ``Grade.exam_id``: text according to the reference, but it was a number in 0.5.0
@@ -88,6 +149,7 @@ Other types than in the reference
 - ``ExamReport2ClassGroup.grades``: a dictionary with the grades by user, as in 0.5.0
 - ``ExamReport2Session.all_grades``: a dictionary with the grades by user, as in 0.5.0
 - ``EmploymentPosition.faculty``: a faculty; the word LangDict is about its name
+- ``CourseEdition.grades``: one grade according to the reference; the server sends the grades of the course and its units
 - ``CourseUnit.profile_url``: courses/unit sends a list with one address, the address is used
 - ``ExamReportCourseUnit.profile_url``: as in CourseUnit
 - ``course_service.get_course.course_id``: one course; the reference repeats the text of courses/courses

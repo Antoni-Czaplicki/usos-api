@@ -113,6 +113,36 @@ class ThesisService(Service):
         )
         return [Thesis.model_validate(item) for item in response["authored_theses"]]
 
+    async def get_theses_of_users(
+        self,
+        user_ids: list[str] | list[int],
+        fields: Fields = None,
+    ) -> dict[str, list[Thesis]]:
+        """
+        Get the theses that several users wrote.
+
+        USOS API: `theses/users <https://apps.usos.pwr.edu.pl/developers/api/services/theses/#users>`__.
+
+        :param user_ids: IDs of the users.
+        :param fields: The fields of the theses you want to get.
+        :return: The theses by the ID of the user; users that do not exist are left out.
+        """
+        selector = (
+            fields
+            if isinstance(fields, str)
+            else "|".join(fields or ["id", "type", "title"])
+        )
+        response = await self.connection.post(
+            "services/theses/users",
+            user_ids=user_ids,
+            fields=f"authored_theses[{selector}]",
+        )
+        return {
+            key: [Thesis.model_validate(item) for item in value["authored_theses"]]
+            for key, value in response.items()
+            if value is not None
+        }
+
     async def add_to_search_history(
         self,
         thesis_id: str,

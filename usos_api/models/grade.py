@@ -73,7 +73,11 @@ class CourseEditionGrades(USOSModel):
     @field_validator("course_grades", mode="before")
     @classmethod
     def _join_sessions(cls, value: Any) -> Any:
-        """The API sends a dictionary for each exam report: the grades by session number."""
+        """
+        The API sends a dictionary for each exam report: the grades by session number.
+
+        ``courses/course_edition`` sends only one such dictionary, without a list around it.
+        """
         return _grades(value)
 
     @field_validator("course_units_grades", mode="before")
@@ -82,6 +86,8 @@ class CourseEditionGrades(USOSModel):
         return {unit: _grades(reports) for unit, reports in (value or {}).items()}
 
 
-def _grades(reports: list[dict[str, Any]] | None) -> list[Any]:
+def _grades(reports: list[dict[str, Any]] | dict[str, Any] | None) -> list[Any]:
     """Join the grades from the sessions of several exam reports; sessions without a grade are left out."""
+    if isinstance(reports, dict):
+        reports = [reports]
     return [grade for report in reports or [] for grade in report.values() if grade]

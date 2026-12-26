@@ -155,6 +155,39 @@ async def test_grades_of_a_course_edition(client, usos):
     assert grades.course_units_grades["11"] == []
 
 
+async def test_course_edition_with_grades(client, usos):
+    grade = {"value_symbol": "4,5", "exam_id": 1, "exam_session_number": 1}
+    usos.answer(
+        "services/courses/course_edition",
+        {
+            "course_id": "ALG",
+            "grades": {
+                "course_grades": {"1": grade, "2": None},
+                "course_units_grades": {"10": {"1": grade}, "11": None},
+            },
+        },
+    )
+
+    edition = await client.course_service.get_course_edition(
+        "ALG", "2026Z", fields=["course_id", "grades"]
+    )
+
+    assert [grade.value for grade in edition.grades.course_grades] == [4.5]
+    units = edition.grades.course_units_grades
+    assert [grade.value for grade in units["10"]] == [4.5]
+    assert units["11"] == []
+
+
+async def test_payment_with_a_type_that_is_an_object(client, usos):
+    name = {"pl": "nazwa", "en": ""}
+    payment = {"id": "7", "type": {"id": "", "description": name}}
+    usos.answer("services/payments/user_payments", [payment])
+
+    [payment] = await client.payment_service.get_user_payments()
+
+    assert payment.type.description.pl == "nazwa"
+
+
 async def test_grade_that_does_not_exist(client, usos):
     usos.answer("services/grades/grade", None)
 
@@ -337,8 +370,7 @@ async def test_payment_with_amounts_as_text(client, usos):
     [payment] = await client.payment_service.get_user_payments()
 
     assert payment.saldo_amount == -120.5
-    # The reference does not say what a currency looks like, so the value is kept as it is
-    assert payment.currency == {"id": "PLN"}
+    assert payment.currency.id == "PLN"
 
 
 async def test_custom_group_is_emptied_and_the_rest_stays(client, usos):
@@ -430,3 +462,59 @@ async def test_several_programmes(anonymous, usos):
         found = await anonymous.programme_service.get_programmes(ids)
         assert list(found) == ["A", "B"]
         assert usos.last.params["programme_ids"] == "A|B"
+
+
+async def test_theses_of_users(client, usos):
+    usos.answer(
+        "services/theses/users",
+        {"1": {"authored_theses": [{"id": "7"}]}, "2": None},
+    )
+    theses = await client.thesis_service.get_theses_of_users(["1", "2"], fields=["id"])
+    assert [thesis.id for thesis in theses["1"]] == ["7"]
+    assert "2" not in theses
+    assert usos.last.params == {"user_ids": "1|2", "fields": "authored_theses[id]"}
+
+
+async def test_attachment(client, usos):
+    usos.answer("services/mailclient/put_attachment", {"attachment_id": 5})
+    content = bytes(range(256))
+    attachment_id = await client.mail_service.add_attachment(
+        "3", content, "zażółć & 1.pdf", description="a|b = c"
+    )
+    assert attachment_id == "5"
+    assert usos.last.params == {
+        "message_id": "3",
+        "filename": "zażółć & 1.pdf",
+        "description": "a|b = c",
+    }
+    assert usos.last.files == {"data": ("zażółć & 1.pdf", content)}
+
+
+async def test_failed_upload(client, usos):
+    usos.answer("services/mailclient/put_attachment", {"message": "No."}, status=400)
+    with pytest.raises(USOSAPIException, match="No."):
+        await client.mail_service.add_attachment("3", b"file", "file.txt")
+
+
+async def test_questions_of_a_slip(client, usos):
+    usos.answer(
+        "services/slips/slip",
+        {
+            "id": "1",
+            "user_roles": ["client"],
+            "questions": {
+                "4": [{"id": "9", "answer": "Tak", "answer_status": "cleared"}]
+            },
+        },
+    )
+    slip = await client.slip_service.get_slip("1", fields="id|user_roles|questions")
+    assert slip.questions["4"][0].answer == "Tak"
+
+
+async def test_answers_without_an_id(client, usos):
+    usos.answer("services/attendance/create_from_tt2", {})
+    create = client.attendance_service.create_lists_from_timetable
+    assert await create("5", [1, 2], "intramural") is None
+    assert usos.last.params["group_numbers"] == "1|2"
+    usos.answer("services/slips/update_question", {"success": True})
+    assert await client.slip_service.update_question("5", question="Czy?") is None

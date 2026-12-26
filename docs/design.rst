@@ -39,13 +39,14 @@ Methods without a function
 
 :doc:`coverage` lists them, and ``client.call()`` reaches them. They were left out on purpose:
 
-- methods that need an administrative key;
-- back office of a university: mobility agreements (``mobility``), places in dormitories (``housing``), electronic
-  slips (``slips``), the settings of notifications (most of ``events2``), permissions of employees (``facperms``);
-- ``attendance``: all of it is beta, and the methods differ between universities, see :doc:`installations`;
-- older or smaller versions of methods that have a function, for example ``crstests/root_node`` or ``users/user2``;
-- editing the tree of a course test, and files sent to the server (``mailclient/put_attachment``, ``blobbox``);
-- ``oauth``: the client does this itself.
+- methods that need an administrative key, and deprecated methods;
+- older or smaller versions of methods that have a function: ``courses/course2``, ``users/user2`` and, in ``crstests``,
+  ``participant``, ``lecturer``, ``root_node``, ``root_nodes``, ``folder_node``, ``task_node``, ``grade_node``,
+  ``user_point`` and ``user_grade``, and ``events2/generate_one_time_code``;
+- ``events2/update_event_channel``, ``update_event_schedule``, ``update_event_type``, ``update_statement`` and
+  ``update_user_preference``: the reference does not say what to send;
+- ``oauth/proxy``, and ``oauth/revoke_consumer_key``, which ends the access of the whole application;
+- ``blobbox/put_unsigned``: the answer does not say how to reach the file.
 
 Adding a method
 ---------------

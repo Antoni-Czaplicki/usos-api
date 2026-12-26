@@ -110,7 +110,15 @@ from .registration import (
 from .thesis import Thesis, ThesisMatch, DiplomaExamReport
 from .survey import SurveyAnswer, SurveyQuestion, Survey
 from .placement_test import PlacementTest, PlacementTestResult
-from .payment import Installment, InstallmentPlan, Payment, Remittance, BankAccount
+from .payment import (
+    BankAccount,
+    Currency,
+    Installment,
+    InstallmentPlan,
+    Payment,
+    PaymentType,
+    Remittance,
+)
 from .card import Card, MobileCardOrder, MobileCard
 from .document import Document
 from .news import ArticleCategory, ArticleEvent, Article, ArticleMatch
@@ -135,6 +143,71 @@ from .committee import CommitteeFunction, CommitteeMember, Committee
 from .preference import PreferenceItem, Preference
 from .notification import EventSubscription, NotificationChannel, Statement
 
+from .attendance import (
+    AttendanceRegistrationConfig,
+    AttendanceQRCode,
+    AttendanceList,
+    Attendance,
+    AttendanceSummary,
+    StudentAttendance,
+)
+from .housing import (
+    AllocationPeriod,
+    DormitoryRoomType,
+    ResidentType,
+    Dormitory,
+    DormitoryRoom,
+    DormitoryAssignment,
+    DormitoryResidence,
+)
+from .slip import (
+    SlipTrigger,
+    SlipQuestion,
+    SlipTemplateStats,
+    SlipTemplate,
+    SlipItem,
+    Slip,
+    SlipUserRole,
+    SlipUserRoles,
+    SlipTemplateMatch,
+)
+from .mobility import (
+    MobilityLanguage,
+    MobilityPointsType,
+    MobilityChangeReason,
+    MobilityInstitution,
+    MobilityExternalUser,
+    LearningAgreementApproval,
+    LearningAgreementComponent,
+    LearningAgreementVersion,
+    MobilityDecisionPoints,
+    MobilityDecisionCourse,
+    ExternalCourseUnit,
+    ExternalCourse,
+    MobilityDecision,
+    LearningAgreement,
+    Mobility,
+    MobilityCourseMatch,
+)
+from .file import SharedFile
+from .consumer import MobileUSOSConfig
+from .card import CardData
+from .programme import FacultyPermission
+from .mail import CaseCategory, CaseAddress, MailingStatus
+from .meeting import MeetingNoteContent
+from .course_test import NodeStats, AlgorithmResult, NodePoints, NodeGrade
+from .notification import (
+    NotificationSchedule,
+    EventTypeSchedule,
+    EventType,
+    DistributionChannel,
+    EventPreference,
+    EventChannelPreference,
+    EventChannel,
+    NotifierStatus,
+    RegisteredDevice,
+)
+
 # Fix for circular imports
 CourseAttribute.model_rebuild()
 CourseUnit.model_rebuild()
@@ -146,8 +219,78 @@ Room.model_rebuild()
 CourseTestNode.model_rebuild()
 GuideEntry.model_rebuild()
 GuidePage.model_rebuild()
+Dormitory.model_rebuild()
+DormitoryAssignment.model_rebuild()
+EventType.model_rebuild()
+EventPreference.model_rebuild()
+DistributionChannel.model_rebuild()
+MobilityInstitution.model_rebuild()
+MobilityDecision.model_rebuild()
+LearningAgreement.model_rebuild()
+Mobility.model_rebuild()
+SlipItem.model_rebuild()
+Slip.model_rebuild()
 
 __all__ = [
+    "AttendanceRegistrationConfig",
+    "AttendanceQRCode",
+    "AttendanceList",
+    "Attendance",
+    "AttendanceSummary",
+    "StudentAttendance",
+    "AllocationPeriod",
+    "DormitoryRoomType",
+    "ResidentType",
+    "Dormitory",
+    "DormitoryRoom",
+    "DormitoryAssignment",
+    "DormitoryResidence",
+    "SlipTrigger",
+    "SlipQuestion",
+    "SlipTemplateStats",
+    "SlipTemplate",
+    "SlipItem",
+    "Slip",
+    "SlipUserRole",
+    "SlipUserRoles",
+    "SlipTemplateMatch",
+    "MobilityLanguage",
+    "MobilityPointsType",
+    "MobilityChangeReason",
+    "MobilityInstitution",
+    "MobilityExternalUser",
+    "LearningAgreementApproval",
+    "LearningAgreementComponent",
+    "LearningAgreementVersion",
+    "MobilityDecisionPoints",
+    "MobilityDecisionCourse",
+    "ExternalCourseUnit",
+    "ExternalCourse",
+    "MobilityDecision",
+    "LearningAgreement",
+    "Mobility",
+    "MobilityCourseMatch",
+    "SharedFile",
+    "MobileUSOSConfig",
+    "CardData",
+    "FacultyPermission",
+    "CaseCategory",
+    "CaseAddress",
+    "MailingStatus",
+    "MeetingNoteContent",
+    "NodeStats",
+    "AlgorithmResult",
+    "NodePoints",
+    "NodeGrade",
+    "NotificationSchedule",
+    "EventTypeSchedule",
+    "EventType",
+    "DistributionChannel",
+    "EventPreference",
+    "EventChannelPreference",
+    "EventChannel",
+    "NotifierStatus",
+    "RegisteredDevice",
     "EventSubscription",
     "NotificationChannel",
     "Statement",
@@ -183,8 +326,10 @@ __all__ = [
     "Installment",
     "InstallmentPlan",
     "Payment",
+    "PaymentType",
     "Remittance",
     "BankAccount",
+    "Currency",
     "PlacementTest",
     "PlacementTestResult",
     "SurveyAnswer",

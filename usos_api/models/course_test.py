@@ -5,7 +5,7 @@ from .course import CourseEdition
 from .exam_report import GradeType, GradeValue
 from .group import ClassGroup
 from .user import User
-from .base import Unconfirmed, USOSModel
+from .base import USOSModel, Unconfirmed
 from .lang_dict import LangDict
 
 
@@ -114,7 +114,7 @@ class CourseTestNode(USOSModel):
     task_node_details: TaskNodeDetails | None = None
     folder_node_details: FolderNodeDetails | None = None
     grade_node_details: GradeNodeDetails | None = None
-    stats: Unconfirmed[dict[str, Any]] | None = None
+    stats: Unconfirmed[list["NodeStats"]] | None = None
     students_points: StudentPoints | None = None
 
 
@@ -130,3 +130,56 @@ class CourseTest(USOSModel):
     class_groups: list[ClassGroup] | None = None
     is_public_template: bool | None = None
     root: CourseTestNode | None = None
+
+
+class NodeStats(USOSModel):
+    """
+    Class representing how often a value was given in a part of a course test.
+    """
+
+    described_by = ("crstests/node_stats",)
+
+    value: Unconfirmed[str] | None = None
+    number_of_values: Unconfirmed[int] | None = None
+
+
+class AlgorithmResult(USOSModel):
+    """
+    Class representing the result of a trial run of an algorithm.
+    """
+
+    described_by = ("crstests/test_algorithm",)
+
+    result: Unconfirmed[Any] | None = None
+    error: dict[str, Any] | None = None
+
+
+class NodePoints(USOSModel):
+    """
+    Class representing the points of the current user in one part of a course test.
+    """
+
+    described_by = ("crstests/user_points",)
+
+    node_id: str | None = None
+    student_id: str | None = None
+    grader_id: str | None = None
+    points: float | None = None
+    last_changed: datetime | None = None
+    comment: str | None = None
+
+
+class NodeGrade(USOSModel):
+    """
+    Class representing the grade of the current user in one part of a course test.
+    """
+
+    described_by = ("crstests/user_grades",)
+
+    node_id: str | None = None
+    student_id: str | None = None
+    grader_id: str | None = None
+    grade: GradeValue | None = None
+    last_changed: datetime | None = None
+    private_comment: str | None = None
+    public_comment: str | None = None

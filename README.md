@@ -30,7 +30,7 @@ asyncio.run(main())
 
 Get the keys from your university, for example at <https://apps.usos.pwr.edu.pl/developers/>.
 
-- Typed functions for 260 methods, and `client.call("module/method", …)` for all others.
+- Typed functions for 450 methods, and `client.call("module/method", …)` for all others.
 - Checked against the reference of the API: [which methods there are](https://usos-api.readthedocs.io/en/latest/coverage.html)
   and [how the servers of the universities differ](https://usos-api.readthedocs.io/en/latest/installations.html).
 - Python 3.10 or newer.
@@ -57,3 +57,7 @@ uv run scripts/reference.py check   # compare the code with the saved reference
 
 The tag starts the [Publish](.github/workflows/publish.yml) workflow. It stops if the tag, the version and the changelog
 do not agree, runs the tests, publishes to PyPI and makes the release on GitHub.
+
+## License
+
+[MIT](LICENSE)

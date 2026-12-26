@@ -1,4 +1,4 @@
-from ..models import Faculty, FacultyMatch, Page
+from ..models import Faculty, FacultyMatch, FacultyPermission, Page
 from .base import Fields, Service
 
 
@@ -131,3 +131,88 @@ class FacultyService(Service):
         return await self.connection.download(
             "services/fac/factsheet_get", fac_id=fac_id
         )
+
+    async def get_permissions_index(
+        self,
+        fields: Fields = None,
+    ) -> list[FacultyPermission]:
+        """
+        Get all permissions that employees can have in a faculty.
+
+        USOS API: `facperms/fpclass_index <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#fpclass_index>`__.
+
+        :param fields: The fields you want to get.
+        :return: The permissions.
+        """
+        response = await self.connection.post(
+            "services/facperms/fpclass_index",
+            fields=fields or ["id", "title", "summary"],
+        )
+        return [FacultyPermission.model_validate(item) for item in response]
+
+    async def get_permission(
+        self,
+        permission_id: str,
+        fields: Fields = None,
+    ) -> FacultyPermission:
+        """
+        Get a permission that employees can have in a faculty.
+
+        USOS API: `facperms/fpclass <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#fpclass>`__.
+
+        :param permission_id: ID of the permission.
+        :param fields: The fields you want to get.
+        :return: The permission.
+        """
+        response = await self.connection.post(
+            "services/facperms/fpclass",
+            fpclass_id=permission_id,
+            fields=fields or ["id", "title", "summary"],
+        )
+        return FacultyPermission.model_validate(response)
+
+    async def get_permissions(
+        self,
+        permission_ids: list[str],
+        fields: Fields = None,
+    ) -> dict[str, FacultyPermission]:
+        """
+        Get several permissions that employees can have in a faculty.
+
+        USOS API: `facperms/fpclasses <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#fpclasses>`__.
+
+        :param permission_ids: IDs of the permissions.
+        :param fields: The fields you want to get.
+        :return: The permissions by ID; those that do not exist are left out.
+        """
+        response = await self.connection.post(
+            "services/facperms/fpclasses",
+            fpclass_ids=permission_ids,
+            fields=fields or ["id", "title", "summary"],
+        )
+        return {
+            key: FacultyPermission.model_validate(value)
+            for key, value in response.items()
+            if value is not None
+        }
+
+    async def has_permission(
+        self,
+        permission_id: str,
+        faculty_id: str | None = None,
+    ) -> bool:
+        """
+        Check if the current user has a permission in a faculty.
+
+        USOS API: `facperms/has_facperm <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#has_facperm>`__.
+
+        :param permission_id: ID of the permission.
+        :param faculty_id: ID of the faculty; any faculty if left out.
+        :return: True if the user has the permission.
+        """
+        response = await self.connection.post(
+            "services/facperms/has_facperm",
+            fpclass_id=permission_id,
+            faculty_id=faculty_id,
+        )
+        return bool(response)
