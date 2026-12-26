@@ -71,6 +71,8 @@ def value_of(name: str, description: dict[str, Any], depth: int) -> Any:
     kind = kind_of(name, text)
     if target not in METHODS and kind not in ("list", "object"):
         return VALUES[kind]
+    if kind == "list" and "possible values" in text.lower():
+        return ["CODE"]
     try:
         value = build(target or name, depth + 1) if depth < 2 else {}
     except KeyError:  # an object without a list of its fields

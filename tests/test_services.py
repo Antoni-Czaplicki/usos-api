@@ -306,6 +306,41 @@ async def test_points_with_the_time_of_the_last_change(client, usos):
     assert sent["7"]["last_changed"] == "2026-12-01 10:30:00"
 
 
+async def test_article_without_an_event(client, usos):
+    nothing = {"start_date": None, "end_date": None, "city": None, "geo_lat": None}
+    pictures = {"original": None, "30x30": "https://usos.example/30.jpg"}
+    article = {"id": "1", "event": nothing, "image_urls": pictures}
+    usos.answer(
+        "services/news/search", {"items": [{"article": article}], "next_page": False}
+    )
+
+    page = await client.news_service.search_articles(category_ids=["a", "b"])
+
+    [match] = page.items
+    assert match.article.event.start_date is None
+    assert match.article.image_urls == pictures
+    assert usos.last.params == {"category_ids": "a|b"}
+
+
+async def test_photo(client, usos):
+    usos.answer("services/photos/photo", "picture")
+
+    assert await client.user_service.get_photo(7) == b"picture"
+
+
+async def test_payment_with_amounts_as_text(client, usos):
+    usos.answer(
+        "services/payments/user_payments",
+        [{"id": None, "saldo_amount": "-120.50", "currency": {"id": "PLN"}}],
+    )
+
+    [payment] = await client.payment_service.get_user_payments()
+
+    assert payment.saldo_amount == -120.5
+    # The reference does not say what a currency looks like, so the value is kept as it is
+    assert payment.currency == {"id": "PLN"}
+
+
 async def test_legacy_exam_reports_of_a_course_edition(client, usos):
     service = client.exam_report_service
     usos.answer(

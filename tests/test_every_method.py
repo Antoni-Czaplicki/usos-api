@@ -25,7 +25,11 @@ METHODS = reference.load()
 # Functions whose answer has another form than their result, with that answer.
 ANSWERS: dict[str, Any] = {
     "api_server_service.get_server_time": '"2026-10-01 08:15:00.000123"',
+    "card_service.order_mobile_card": {"success": True},
+    "card_service.revoke_mobile_card": {"success": True},
     "timetable_service.get_calendar_address": {"webcal_url": "text"},
+    "user_service.can_see_photo": {"can_see_photo": True, "errors": []},
+    "user_service.get_photo_visibility": {"desc_for_user": {"pl": "Nikt", "en": "No"}},
 }
 # Functions that turn a dictionary of objects into a list.
 BY_ID = {"course_service.get_courses"}

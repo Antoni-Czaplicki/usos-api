@@ -3,6 +3,7 @@ from ..models import (
     EmploymentFunction,
     EmploymentGroup,
     EmploymentPosition,
+    LangDict,
     Page,
     Position,
     UserMatch,
@@ -283,3 +284,51 @@ class UserService(Service):
             "services/users/employment_group", id=group_id, fields=fields
         )
         return EmploymentGroup.model_validate(response)
+
+    async def get_photo(
+        self,
+        user_id: str | int | None = None,
+        blank_photo: bool | None = None,
+    ) -> bytes:
+        """
+        Get the photo of a user.
+
+        USOS API: `photos/photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#photo>`__.
+
+        :param user_id: ID of the user; the current user if left out.
+        :param blank_photo: Get an empty picture instead of an error if the current user may not see the photo.
+        :return: The content of the file.
+        """
+        return await self.connection.download(
+            "services/photos/photo", user_id=user_id, blank_photo=blank_photo
+        )
+
+    async def can_see_photo(
+        self,
+        user_id: str | int | None = None,
+    ) -> bool:
+        """
+        Check if a user has a photo that the current user can see.
+
+        USOS API: `photos/can_see_photo <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#can_see_photo>`__.
+
+        :param user_id: ID of the user; the current user if left out.
+        :return: True or False.
+        """
+        response = await self.connection.post(
+            "services/photos/can_see_photo", user_id=user_id
+        )
+        return bool(response["can_see_photo"])
+
+    async def get_photo_visibility(
+        self,
+    ) -> LangDict:
+        """
+        Get a description of who can see the photo of the current user.
+
+        USOS API: `photos/my_photo_visibility <https://apps.usos.pwr.edu.pl/developers/api/services/photos/#my_photo_visibility>`__, scopes: ``photo``.
+
+        :return: One or two sentences for this user.
+        """
+        response = await self.connection.post("services/photos/my_photo_visibility")
+        return LangDict.model_validate(response["desc_for_user"])

@@ -11,13 +11,19 @@ from .services import (
     APIDocumentationService,
     APIServerService,
     BuildingService,
+    CalendarService,
+    CardService,
     CourseService,
     CourseTestService,
+    DocumentService,
     ExamReportService,
     ExamService,
     FacultyService,
     GradeService,
     GroupService,
+    GuideService,
+    NewsService,
+    PaymentService,
     PlacementTestService,
     ProgrammeService,
     RegistrationService,
@@ -54,6 +60,12 @@ class USOSClient:
     :var ThesisService thesis_service: Theses and the reports of diploma exams.
     :var SurveyService survey_service: Surveys about courses and lecturers.
     :var PlacementTestService placement_test_service: Placement tests, for example in foreign languages.
+    :var PaymentService payment_service: Payments of the current user.
+    :var CardService card_service: ID cards of the current user, also those in the mObywatel application.
+    :var DocumentService document_service: Official documents sent to the current user, for example decisions.
+    :var NewsService news_service: News of the university.
+    :var CalendarService calendar_service: The academic calendar: breaks, holidays, examination sessions.
+    :var GuideService guide_service: The guide of the university: chapters with pages and entries.
 
     :ivar USOSAPIConnection connection: The connection to the USOS API, used for making requests.
     """
@@ -104,6 +116,12 @@ class USOSClient:
         self.thesis_service = ThesisService(self.connection)
         self.survey_service = SurveyService(self.connection)
         self.placement_test_service = PlacementTestService(self.connection)
+        self.payment_service = PaymentService(self.connection)
+        self.card_service = CardService(self.connection)
+        self.document_service = DocumentService(self.connection)
+        self.news_service = NewsService(self.connection)
+        self.calendar_service = CalendarService(self.connection)
+        self.guide_service = GuideService(self.connection)
 
         self.helper = APIHelper(self)
 
