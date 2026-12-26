@@ -34,6 +34,7 @@ The type in the code is the most likely one. A value that does not fit is kept a
 Other types than in the reference
 ---------------------------------
 
+- ``Group.relationship_type``: in the text about the answer of groups/user
 - ``CourseAttribute2.value_type``: in the public answers, see scripts/observe_types.py
 - ``CourseAttributeValue.label``: in the public answers, see scripts/observe_types.py
 - ``FacultyMatch.match``: in the default value of the argument fields
@@ -49,5 +50,6 @@ Other types than in the reference
 - ``EmploymentPosition.faculty``: a faculty; the word LangDict is about its name
 - ``CourseUnit.profile_url``: courses/unit sends a list with one address, the address is used
 - ``ExamReportCourseUnit.profile_url``: as in CourseUnit
+- ``course_service.get_course.course_id``: one course; the reference repeats the text of courses/courses
 - ``group_service.get_group_by_id.group_id``: an ID is text everywhere else, and it is sent as text anyway
 - ``group_service.get_group_by_id.course_unit_id``: an ID is text everywhere else, and it is sent as text anyway

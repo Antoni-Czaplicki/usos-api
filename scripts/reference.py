@@ -50,6 +50,7 @@ LOCAL_FIELDS = {
 _ANSWERS = "in the public answers, see scripts/observe_types.py"
 _OLD = "was in 0.5.0"
 NOT_IN_REFERENCE = {
+    "Group.relationship_type": "in the text about the answer of groups/user",
     "CourseAttribute2.value_type": _ANSWERS,
     "CourseAttributeValue.label": _ANSWERS,
     "FacultyMatch.match": "in the default value of the argument fields",
@@ -77,6 +78,7 @@ DIFFERENT = {
 # The same for arguments.
 _ID = "an ID is text everywhere else, and it is sent as text anyway"
 DIFFERENT_ARGUMENTS = {
+    "course_service.get_course.course_id": "one course; the reference repeats the text of courses/courses",
     "group_service.get_group_by_id.group_id": _ID,
     "group_service.get_group_by_id.course_unit_id": _ID,
 }
@@ -86,10 +88,12 @@ _USER_TITLES = ("str", "either plain-text string or null")
 _NAME = ("str", "fields: first_name, last_name and until")
 _CONDUCTED = ("object", "id|course[id|name]|term[id|name]")
 _GROUP_NUMBER = ("int", "number of the group unique with regard to the course unit")
+_HIGHLIGHTED = ("str", "matching fragments highlighted with HTML")
 IN_OTHER_WORDS = {
     "Activity.room_number": ("str", "or empty string if unknown"),
     "ClassGroup.number": _GROUP_NUMBER,
     "Country.id": ("str", "an ISO 3166-1 code of the country"),
+    "CourseMatch.course_id": ("str", "same as id"),
     "CourseEditionConducted.course": _CONDUCTED,
     "CourseEditionConducted.term": _CONDUCTED,
     "EmploymentFunction.faculty": ("object", "faculty (id and name fields only)"),
@@ -99,8 +103,10 @@ IN_OTHER_WORDS = {
     "PreviousName.first_name": _NAME,
     "PreviousName.last_name": _NAME,
     "PreviousName.until": ("date", "until - a date on which the name was changed"),
+    "ProgrammeMatch.match": _HIGHLIGHTED,
     "Title.after": _USER_TITLES,
     "Title.before": _USER_TITLES,
+    "UserMatch.match": _HIGHLIGHTED,
     "User.sex": ("str", "capital M for male, F for female"),
 }
 _UNKNOWN = {"type": None, "default": None, "text": ""}
@@ -158,7 +164,7 @@ def stated_argument_type(argument: dict[str, Any]) -> str | None:
     if "pipe-separated" in argument["text"].lower():
         return "list"
     kind = stated_type(argument["text"])
-    return kind if kind in ("bool", "date", "datetime") else None
+    return kind if kind in ("bool", "date", "datetime", "list") else None
 
 
 def find_calls() -> Iterator[Call]:
@@ -550,7 +556,9 @@ def installations_page() -> str:
         "Installations",
         "=============",
         "",
-        f"Asked on {saved['date']}. {len(installations)} servers answered, "
+        f"The servers from the list of {saved['source']}, asked on {saved['date']}. "
+        "Other servers list more, see ``api_server_service.get_installations()``. "
+        f"{len(installations)} servers answered, "
         f"{len(saved['not_answering'])} did not. See :doc:`quickstart` for how to work with "
         "different servers.",
         "",

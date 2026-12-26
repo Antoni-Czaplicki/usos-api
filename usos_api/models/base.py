@@ -1,6 +1,7 @@
 from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 from pydantic import (
+    AliasChoices,
     BaseModel,
     ConfigDict,
     Field,
@@ -63,6 +64,6 @@ class Page(USOSModel, Generic[T]):
 
     described_by = ("progs/search", "news/search")
 
-    items: list[T] = []
+    items: list[T] = Field(default=[], validation_alias=AliasChoices("items", "users"))
     next_page: bool | None = None
     total: int | None = None

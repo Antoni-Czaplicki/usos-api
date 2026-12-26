@@ -2,8 +2,8 @@ import warnings
 from typing import Any
 
 from ..logger import get_logger
-from ..models import Group, Term
-from .base import Service
+from ..models import ClassGroup, CommonGroup, Group, Term
+from .base import Fields, Service
 
 _LOGGER = get_logger("GroupService")
 
@@ -184,3 +184,94 @@ class GroupService(Service):
             lang=lang,
         )
         return _groups_of_a_person(response, active_terms_only, ongoing_terms_only)
+
+    async def get_class_group(
+        self,
+        course_unit_id: str,
+        group_number: int,
+        fields: Fields = None,
+    ) -> ClassGroup:
+        """
+        Get a group with its course unit, lecturers and participants as objects.
+
+        USOS API: `groups/class_group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#class_group>`__.
+
+        :param course_unit_id: ID of the course unit.
+        :param group_number: The number of the group, unique within the course unit.
+        :param fields: The fields you want to get.
+        :return: The class group.
+        """
+        response = await self.connection.post(
+            "services/groups/class_group",
+            course_unit_id=course_unit_id,
+            group_number=group_number,
+            fields=fields,
+        )
+        return ClassGroup.model_validate(response)
+
+    async def get_common_groups(
+        self,
+        user_id: str | int,
+        fields: Fields = None,
+    ) -> list[CommonGroup]:
+        """
+        Get the groups that the current user shares with another user.
+
+        USOS API: `groups/common_groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#common_groups>`__, scopes: ``studies``.
+
+        :param user_id: ID of the user.
+        :param fields: The fields you want to get.
+        :return: The common groups.
+        """
+        response = await self.connection.post(
+            "services/groups/common_groups",
+            user_id=user_id,
+            fields=fields
+            or "group[course_unit_id|group_number|course_name|term_id]|my_role|his_role",
+        )
+        return [CommonGroup.model_validate(item) for item in response]
+
+    async def is_participant(
+        self,
+        course_unit_id: int,
+        group_number: int,
+    ) -> bool:
+        """
+        Check if the current user takes part in a group.
+
+        USOS API: `groups/is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_participant>`__.
+
+        :param course_unit_id: ID of the course unit.
+        :param group_number: The number of the group, unique within the course unit.
+        :return: True or False.
+        """
+        response: bool = await self.connection.post(
+            "services/groups/is_participant",
+            course_unit_id=course_unit_id,
+            group_number=group_number,
+        )
+        return response
+
+    async def is_lecturer(
+        self,
+        course_unit_id: int,
+        group_number: int,
+        user_id: str | int | None = None,
+    ) -> bool:
+        """
+        Check if a user is a lecturer of a group.
+
+        USOS API: `groups/is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_lecturer>`__.
+
+        :param course_unit_id: ID of the course unit.
+        :param group_number: The number of the group, unique within the course unit.
+        :param user_id: ID of the user; the current user if left out.
+        :return: True or False.
+        """
+        response: bool = await self.connection.post(
+            "services/groups/is_lecturer",
+            course_unit_id=course_unit_id,
+            group_number=group_number,
+            user_id=user_id,
+        )
+        return response

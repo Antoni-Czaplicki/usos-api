@@ -199,3 +199,26 @@ class User(USOSModel):
     phd_student_status: int | None = None
     library_card_id: str | None = None
     birth_certificate_data: BirthCertificateData | None = None
+
+
+class EmploymentGroup(USOSModel):
+    """
+    Class representing an employment group.
+    """
+
+    described_by = ("users/employment_group",)
+
+    id: str | None = None
+    name: LangDict | None = None
+    university_teachers: bool | None = None
+
+
+class UserMatch(USOSModel):
+    """
+    Class representing a user that was found in a search.
+    """
+
+    described_by = ("users/search2.items",)
+
+    user: User | None = None
+    match: str | None = None

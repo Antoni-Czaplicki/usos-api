@@ -85,6 +85,12 @@ from .user import (
     User,
 )
 from .timetable import Activity
+from .course import ClassType
+from .course import CourseMatch
+from .group import CommonGroup
+from .programme import ProgrammeMatch
+from .grade import CourseEditionGrades
+from .user import EmploymentGroup, UserMatch
 
 # Fix for circular imports
 CourseAttribute.model_rebuild()
@@ -96,6 +102,13 @@ Group.model_rebuild()
 Room.model_rebuild()
 
 __all__ = [
+    "EmploymentGroup",
+    "UserMatch",
+    "CourseEditionGrades",
+    "ProgrammeMatch",
+    "CommonGroup",
+    "CourseMatch",
+    "ClassType",
     "Activity",
     "ClassGroup",
     "CourseAttribute2",

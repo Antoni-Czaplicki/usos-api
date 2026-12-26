@@ -112,3 +112,14 @@ class StudentProgramme(USOSModel):
     admission_date: Unconfirmed[date] | None = None
     stages: list[ProgrammeStage] | None = []
     is_primary: bool | None = None
+
+
+class ProgrammeMatch(USOSModel):
+    """
+    Class representing a study programme that was found in a search.
+    """
+
+    described_by = ("progs/search.items",)
+
+    programme: Programme | None = None
+    match: str | None = None

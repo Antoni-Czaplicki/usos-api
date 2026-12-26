@@ -136,6 +136,39 @@ async def test_grades_with_gaps(client, usos):
     assert courses["WF-1"] == {"course_grades": [], "course_units_grades": {}}
 
 
+async def test_grades_of_a_course_edition(client, usos):
+    lecture, lab = {"value_symbol": "4,5"}, {"value_symbol": "5"}
+    usos.answer(
+        "services/grades/course_edition2",
+        {
+            "course_grades": [{"1": None, "2": lecture}],
+            "course_units_grades": {"10": [{"1": lecture}, {"1": lab}], "11": None},
+        },
+    )
+
+    grades = await client.grade_service.get_course_edition_grades("ALG", "2026Z")
+
+    assert [grade.value for grade in grades.course_grades] == [4.5]
+    # Both exam reports have a first session, and neither grade is lost
+    assert [grade.value for grade in grades.course_units_grades["10"]] == [4.5, 5]
+    assert grades.course_units_grades["11"] == []
+
+
+async def test_grade_that_does_not_exist(client, usos):
+    usos.answer("services/grades/grade", None)
+
+    assert await client.grade_service.get_grade("1", 1) is None
+
+
+async def test_staff_page_by_page(client, usos):
+    usos.answer("services/users/staff_index", {"users": [{"id": "1"}], "total": 9})
+
+    page = await client.user_service.get_staff_index(["W4"], num=1)
+
+    assert [user.id for user in page.items] == [1]
+    assert page.total == 9
+
+
 async def test_end_grades_with_weights(client, usos):
     usos.answer(
         "services/courses/user_ects_points",
@@ -274,3 +307,20 @@ async def test_class_group_keeps_the_grades_of_all_sessions(client, usos):
     group = await client.exam_report_service.get_class_group(1, "U", 1, ["grades"])
     assert [g.grade_value.symbol for g in group.student_grades] == ["2", "4"]
     assert group.grades["7"].grade_value.symbol == "4"  # as in 0.5.0
+
+
+async def test_what_the_user_is_in_a_group(client, usos):
+    group = {"course_unit_id": "1", "group_number": 2, "relationship_type": "lecturer"}
+    usos.answer(
+        "services/groups/user", {"terms": [{"id": "T"}], "groups": {"T": [group]}}
+    )
+    [found] = await client.group_service.get_groups_for_user()
+    assert found.relationship_type == "lecturer"
+
+
+async def test_several_programmes(anonymous, usos):
+    usos.answer("services/progs/programmes", {"A": {"id": "A"}, "B": {"id": "B"}})
+    for ids in (["A", "B"], "A|B"):
+        found = await anonymous.programme_service.get_programmes(ids)
+        assert list(found) == ["A", "B"]
+        assert usos.last.params["programme_ids"] == "A|B"

@@ -5,7 +5,7 @@ Coverage
 
 The reference of https://apps.usos.pwr.edu.pl/ (version 7.3.1.1-2, 2026-12-25) has 598 methods.
 470 of them can be used by an ordinary application and are not deprecated.
-72 of these have their own function. Every other method can be called with
+116 of these have their own function. Every other method can be called with
 :meth:`client.call() <usos_api.client.USOSClient.call>`.
 
 Notes: *beta* methods may change; *administrator* methods need a consumer key with administrative rights;
@@ -46,9 +46,9 @@ apisrv
 
    "`consumer <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#consumer>`__","``api_server_service.get_consumer_info``",""
    "`installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__","``detect_installation``",""
-   "`installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__","",""
+   "`installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__","``api_server_service.get_installations``",""
    "`mobile_usos_config <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__","","38 / 45"
-   "`now <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#now>`__","``test_connection``",""
+   "`now <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#now>`__","``api_server_service.get_server_time``, ``test_connection``",""
 
 apistlog
 --------
@@ -165,21 +165,21 @@ courses
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`classtype <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#classtype>`__","",""
+   "`classtype <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#classtype>`__","``course_service.get_class_type``",""
    "`classtypes_index <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#classtypes_index>`__","``course_service.get_class_types_index``",""
-   "`coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#coordinator>`__","",""
-   "`course <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course>`__","",""
+   "`coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#coordinator>`__","``course_service.get_coordinated_course_editions``",""
+   "`course <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course>`__","``course_service.get_course``",""
    "`course2 <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course2>`__","",""
-   "`course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_edition>`__","",""
-   "`course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_edition2>`__","",""
-   "`course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_unit>`__","",""
+   "`course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_edition>`__","``course_service.get_course_edition``",""
+   "`course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_edition2>`__","``course_service.get_course_edition_with_units``",""
+   "`course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_unit>`__","``course_service.get_course_unit_with_groups``",""
    "`courses <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#courses>`__","``course_service.get_courses``",""
-   "`is_coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_coordinator>`__","",""
-   "`is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_lecturer>`__","",""
-   "`is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_participant>`__","",""
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#search>`__","",""
-   "`unit <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#unit>`__","",""
-   "`units <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#units>`__","",""
+   "`is_coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_coordinator>`__","``course_service.is_coordinator``",""
+   "`is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_lecturer>`__","``course_service.is_lecturer``",""
+   "`is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_participant>`__","``course_service.is_participant``",""
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#search>`__","``course_service.search_courses``",""
+   "`unit <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#unit>`__","``course_service.get_course_unit``",""
+   "`units <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#units>`__","``course_service.get_course_units``",""
    "`user <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#user>`__","``course_service.get_user_course_editions``","beta"
    "`user_ects_points <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#user_ects_points>`__","``course_service.get_user_courses_ects``",""
 
@@ -191,7 +191,7 @@ credits
    :widths: 35 45 20
 
    "`student_programme <https://apps.usos.pwr.edu.pl/developers/api/services/credits/#student_programme>`__","","administrator"
-   "`used_sum <https://apps.usos.pwr.edu.pl/developers/api/services/credits/#used_sum>`__","",""
+   "`used_sum <https://apps.usos.pwr.edu.pl/developers/api/services/credits/#used_sum>`__","``programme_service.get_used_credits``",""
 
 crstests
 --------
@@ -457,13 +457,13 @@ grades
    :widths: 35 45 20
 
    "`course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#course_edition>`__","","deprecated"
-   "`course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#course_edition2>`__","",""
-   "`exam <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#exam>`__","",""
-   "`grade <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade>`__","",""
-   "`grade_type <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_type>`__","",""
-   "`grade_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_type_index>`__","",""
-   "`grade_types <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_types>`__","",""
-   "`latest <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#latest>`__","",""
+   "`course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#course_edition2>`__","``grade_service.get_course_edition_grades``",""
+   "`exam <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#exam>`__","``grade_service.get_exam_grades``",""
+   "`grade <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade>`__","``grade_service.get_grade``",""
+   "`grade_type <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_type>`__","``grade_service.get_grade_type``",""
+   "`grade_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_type_index>`__","``grade_service.get_grade_types_index``",""
+   "`grade_types <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#grade_types>`__","``grade_service.get_grade_types``",""
+   "`latest <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#latest>`__","``grade_service.get_latest_grades``",""
    "`terms <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#terms>`__","","deprecated"
    "`terms2 <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#terms2>`__","``grade_service.get_grades_by_terms``",""
    "`update_grade <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#update_grade>`__","","administrator, beta"
@@ -475,12 +475,12 @@ groups
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`class_group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#class_group>`__","",""
-   "`common_groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#common_groups>`__","","beta"
+   "`class_group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#class_group>`__","``group_service.get_class_group``",""
+   "`common_groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#common_groups>`__","``group_service.get_common_groups``","beta"
    "`group <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#group>`__","``group_service.get_group_by_id``",""
    "`groups <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#groups>`__","``group_service.get_groups_by_ids``",""
-   "`is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_lecturer>`__","",""
-   "`is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_participant>`__","",""
+   "`is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_lecturer>`__","``group_service.is_lecturer``",""
+   "`is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#is_participant>`__","``group_service.is_participant``",""
    "`lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#lecturer>`__","``group_service.get_groups_for_lecturer``",""
    "`participant <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#participant>`__","``group_service.get_groups_for_participant``",""
    "`user <https://apps.usos.pwr.edu.pl/developers/api/services/groups/#user>`__","``group_service.get_groups_for_user``",""
@@ -828,14 +828,14 @@ progs
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`programme <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#programme>`__","",""
-   "`programmes <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#programmes>`__","",""
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#search>`__","",""
-   "`search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#search_history_affect>`__","",""
-   "`stage <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#stage>`__","",""
+   "`programme <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#programme>`__","``programme_service.get_programme``",""
+   "`programmes <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#programmes>`__","``programme_service.get_programmes``",""
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#search>`__","``programme_service.search_programmes``",""
+   "`search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#search_history_affect>`__","``programme_service.add_to_search_history``",""
+   "`stage <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#stage>`__","``programme_service.get_stage``",""
    "`student <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student>`__","``programme_service.get_student_programmes``",""
-   "`student_programme <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programme>`__","",""
-   "`student_programmes <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programmes>`__","",""
+   "`student_programme <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programme>`__","``programme_service.get_student_programme``",""
+   "`student_programmes <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programmes>`__","``programme_service.get_student_programmes_by_ids``",""
 
 pwr_diploma
 -----------
@@ -947,10 +947,10 @@ terms
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#search>`__","","beta"
+   "`search <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#search>`__","``term_service.search_terms``","beta"
    "`term <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#term>`__","``term_service.get_term``",""
    "`terms <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#terms>`__","``term_service.get_terms``",""
-   "`terms_index <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#terms_index>`__","",""
+   "`terms_index <https://apps.usos.pwr.edu.pl/developers/api/services/terms/#terms_index>`__","``term_service.get_terms_index``",""
 
 theses
 ------
@@ -1011,24 +1011,24 @@ users
    :widths: 35 45 20
 
    "`change <https://apps.usos.pwr.edu.pl/developers/api/services/users/#change>`__","","beta"
-   "`employment_functions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_functions>`__","",""
-   "`employment_group <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_group>`__","",""
-   "`employment_groups_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_groups_index>`__","",""
-   "`employment_positions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_positions>`__","",""
+   "`employment_functions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_functions>`__","``user_service.get_employment_functions``",""
+   "`employment_group <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_group>`__","``user_service.get_employment_group``",""
+   "`employment_groups_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_groups_index>`__","``user_service.get_employment_groups_index``",""
+   "`employment_positions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_positions>`__","``user_service.get_employment_positions``",""
    "`pesel <https://apps.usos.pwr.edu.pl/developers/api/services/users/#pesel>`__","","administrator"
    "`photo <https://apps.usos.pwr.edu.pl/developers/api/services/users/#photo>`__","","deprecated"
-   "`position <https://apps.usos.pwr.edu.pl/developers/api/services/users/#position>`__","",""
+   "`position <https://apps.usos.pwr.edu.pl/developers/api/services/users/#position>`__","``user_service.get_position``",""
    "`search <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search>`__","","deprecated"
-   "`search2 <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search2>`__","",""
+   "`search2 <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search2>`__","``user_service.search_users``",""
    "`search_by_email <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_by_email>`__","","administrator"
    "`search_current_students <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_current_students>`__","","deprecated"
    "`search_current_teachers <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_current_teachers>`__","","deprecated"
-   "`search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_history_affect>`__","",""
+   "`search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_history_affect>`__","``user_service.add_to_search_history``",""
    "`search_staff <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_staff>`__","","deprecated"
    "`search_students <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_students>`__","","deprecated"
-   "`staff_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#staff_index>`__","",""
-   "`student_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#student_index>`__","",""
+   "`staff_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#staff_index>`__","``user_service.get_staff_index``",""
+   "`student_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#student_index>`__","``user_service.get_student_index``",""
    "`student_programmes <https://apps.usos.pwr.edu.pl/developers/api/services/users/#student_programmes>`__","","deprecated"
    "`user <https://apps.usos.pwr.edu.pl/developers/api/services/users/#user>`__","``user_service.get_user``",""
    "`user2 <https://apps.usos.pwr.edu.pl/developers/api/services/users/#user2>`__","",""
-   "`users <https://apps.usos.pwr.edu.pl/developers/api/services/users/#users>`__","",""
+   "`users <https://apps.usos.pwr.edu.pl/developers/api/services/users/#users>`__","``user_service.get_users``",""

@@ -131,3 +131,23 @@ async def test_objects_that_do_not_exist_are_another_error(client, usos):
     with pytest.raises(USOSAPIException) as error:
         await client.term_service.get_term("NOPE")
     assert type(error.value) is USOSAPIException
+
+
+async def test_list_of_all_servers(anonymous, usos):
+    usos.answer(
+        "services/apisrv/installations",
+        [
+            {
+                "base_url": "http://usos.example/",
+                "version": None,
+                "institution_name": {"pl": "Uczelnia", "en": "University"},
+                "contact_emails": [],
+            }
+        ],
+    )
+
+    [server] = await anonymous.api_server_service.get_installations()
+
+    assert server == Installation("https://usos.example/", name="University")
+    client = USOSClient(server, "key", "secret")
+    assert client.connection.base_address == "https://usos.example/"

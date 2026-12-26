@@ -1,6 +1,14 @@
 from ..exceptions import USOSAPIException
+from ..models import (
+    EmploymentFunction,
+    EmploymentGroup,
+    EmploymentPosition,
+    Page,
+    Position,
+    UserMatch,
+)
 from ..models.user import User
-from .base import Service
+from .base import Fields, Service
 
 
 class UserService(Service):
@@ -41,3 +49,237 @@ class UserService(Service):
         if response is None:
             raise USOSAPIException(f"The user {user_id} does not exist.")
         return User.model_validate(response)
+
+    async def get_users(
+        self,
+        user_ids: list[str] | list[int],
+        fields: Fields = None,
+    ) -> dict[str, User]:
+        """
+        Get several users.
+
+        USOS API: `users/users <https://apps.usos.pwr.edu.pl/developers/api/services/users/#users>`__.
+
+        :param user_ids: IDs of the users.
+        :param fields: The fields you want to get.
+        :return: The users by ID; those that do not exist are left out.
+        """
+        response = await self.connection.post(
+            "services/users/users", user_ids=user_ids, fields=fields
+        )
+        return {
+            key: User.model_validate(value)
+            for key, value in response.items()
+            if value is not None
+        }
+
+    async def search_users(
+        self,
+        lang: str,
+        query: str | None = None,
+        among: list[str] | None = None,
+        num: int | None = None,
+        start: int | None = None,
+        fields: Fields = None,
+    ) -> Page[UserMatch]:
+        """
+        Search the users by name.
+
+        USOS API: `users/search2 <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search2>`__.
+
+        :param lang: The language of the user, ``pl`` or ``en``.
+        :param query: The text to search for.
+        :param among: Groups of people to search: ``all``, ``students``, ``current_students``, ``staff``, ``current_staff``, ``current_teachers``; all if left out.
+        :param num: The number of results, usually at most 20.
+        :param start: The index of the first result, 0 by default.
+        :param fields: The fields you want to get.
+        :return: The user matches found, one page at a time.
+        """
+        response = await self.connection.post(
+            "services/users/search2",
+            lang=lang,
+            query=query,
+            among=among,
+            num=num,
+            start=start,
+            fields=fields,
+        )
+        return Page[UserMatch].model_validate(response)
+
+    async def add_to_search_history(
+        self,
+        user_id: str | int,
+    ) -> None:
+        """
+        Remember a user, so that searches of the current user show this user first.
+
+        USOS API: `users/search_history_affect <https://apps.usos.pwr.edu.pl/developers/api/services/users/#search_history_affect>`__.
+
+        :param user_id: ID of the user.
+        """
+        await self.connection.post(
+            "services/users/search_history_affect", user_id=user_id
+        )
+
+    async def get_staff_index(
+        self,
+        fac_ids: list[str],
+        teachers_only: bool | None = None,
+        num: int | None = None,
+        start: int | None = None,
+        fields: Fields = None,
+    ) -> Page[User]:
+        """
+        Get the staff of faculties.
+
+        USOS API: `users/staff_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#staff_index>`__.
+
+        :param fac_ids: The faculty IDs (usually a single faculty).
+        :param teachers_only: Leave out staff who are not active teachers.
+        :param num: The number of results, at most 100; 20 if left out.
+        :param start: The index of the first result, 0 by default.
+        :param fields: The fields you want to get.
+        :return: The users found, one page at a time.
+        """
+        response = await self.connection.post(
+            "services/users/staff_index",
+            fac_ids=fac_ids,
+            teachers_only=teachers_only,
+            num=num,
+            start=start,
+            fields=fields,
+        )
+        return Page[User].model_validate(response)
+
+    async def get_student_index(
+        self,
+        programme_ids: list[str] | None = None,
+        country_id: str | None = None,
+        num: int | None = None,
+        start: int | None = None,
+        fields: Fields = None,
+    ) -> Page[User]:
+        """
+        Get the students of study programmes.
+
+        USOS API: `users/student_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#student_index>`__.
+
+        :param programme_ids: The programme IDs (usually a single programme).
+        :param country_id: ``mine`` for students from the country of the current user; other countries need an administrative key.
+        :param num: The number of results, at most 100; 20 if left out.
+        :param start: The index of the first result, 0 by default.
+        :param fields: The fields you want to get.
+        :return: The users found, one page at a time.
+        """
+        response = await self.connection.post(
+            "services/users/student_index",
+            programme_ids=programme_ids,
+            country_id=country_id,
+            num=num,
+            start=start,
+            fields=fields,
+        )
+        return Page[User].model_validate(response)
+
+    async def get_employment_functions(
+        self,
+        user_id: str | int | None = None,
+        include_past: str | None = None,
+        fields: Fields = None,
+    ) -> list[EmploymentFunction]:
+        """
+        Get the functions of a staff member, for example dean.
+
+        USOS API: `users/employment_functions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_functions>`__.
+
+        :param user_id: ID of the user; the current user if left out.
+        :param include_past: ``true``, ``false`` or ``auto``, which adds past functions if you may see them; auto if left out.
+        :param fields: The fields you want to get.
+        :return: The employment functions.
+        """
+        response = await self.connection.post(
+            "services/users/employment_functions",
+            user_id=user_id,
+            include_past=include_past,
+            fields=fields,
+        )
+        return [EmploymentFunction.model_validate(item) for item in response]
+
+    async def get_employment_positions(
+        self,
+        user_id: str | int | None = None,
+        include_past: bool | None = None,
+        fields: Fields = None,
+    ) -> list[EmploymentPosition]:
+        """
+        Get the positions of a staff member, for example assistant professor.
+
+        USOS API: `users/employment_positions <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_positions>`__.
+
+        :param user_id: ID of the user; the current user if left out.
+        :param include_past: Also past positions; needs an administrative key.
+        :param fields: The fields you want to get.
+        :return: The employment positions.
+        """
+        response = await self.connection.post(
+            "services/users/employment_positions",
+            user_id=user_id,
+            include_past=include_past,
+            fields=fields,
+        )
+        return [EmploymentPosition.model_validate(item) for item in response]
+
+    async def get_position(
+        self,
+        position_id: str,
+        fields: Fields = None,
+    ) -> Position:
+        """
+        Get a position of staff members.
+
+        USOS API: `users/position <https://apps.usos.pwr.edu.pl/developers/api/services/users/#position>`__.
+
+        :param position_id: ID of a position.
+        :param fields: The fields you want to get.
+        :return: The position.
+        """
+        response = await self.connection.post(
+            "services/users/position", id=position_id, fields=fields
+        )
+        return Position.model_validate(response)
+
+    async def get_employment_groups_index(
+        self,
+        fields: Fields = None,
+    ) -> list[EmploymentGroup]:
+        """
+        Get all employment groups.
+
+        USOS API: `users/employment_groups_index <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_groups_index>`__.
+
+        :param fields: The fields you want to get.
+        :return: The employment groups.
+        """
+        response = await self.connection.post(
+            "services/users/employment_groups_index", fields=fields
+        )
+        return [EmploymentGroup.model_validate(item) for item in response]
+
+    async def get_employment_group(
+        self,
+        group_id: str,
+        fields: Fields = None,
+    ) -> EmploymentGroup:
+        """
+        Get an employment group.
+
+        USOS API: `users/employment_group <https://apps.usos.pwr.edu.pl/developers/api/services/users/#employment_group>`__.
+
+        :param group_id: ID of a group.
+        :param fields: The fields you want to get.
+        :return: The employment group.
+        """
+        response = await self.connection.post(
+            "services/users/employment_group", id=group_id, fields=fields
+        )
+        return EmploymentGroup.model_validate(response)

@@ -27,6 +27,13 @@ class ClassGroup(USOSModel):
 
 
 class Group(USOSModel):
+    """
+    Class representing a class group.
+
+    :ivar relationship_type: What the current user is in the group, ``participant`` or ``lecturer``. Only
+        ``get_groups_for_user()`` sends it.
+    """
+
     described_by = ("groups/group",)
 
     course_unit_id: str | None = None
@@ -51,3 +58,16 @@ class Group(USOSModel):
     course_bibliography: LangDict | None = None
     course_assessment_criteria: LangDict | None = None
     course_practical_placement: LangDict | None = None
+    relationship_type: str | None = None
+
+
+class CommonGroup(USOSModel):
+    """
+    Class representing a group that the current user shares with another user.
+    """
+
+    described_by = ("groups/common_groups",)
+
+    group: Group | None = None
+    my_role: str | None = None
+    his_role: str | None = None
