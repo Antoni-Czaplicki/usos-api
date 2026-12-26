@@ -29,6 +29,7 @@ answers have changed, see "Changes that can break an application".
 - The types of the fields are checked against the reference of the API. The package has type hints for mypy and other
   type checkers (`py.typed`).
 - `usos_api.__version__`.
+- The library has a license: MIT.
 
 ### Fixed
 

@@ -57,3 +57,7 @@ uv run scripts/reference.py check   # compare the code with the saved reference
 
 The tag starts the [Publish](.github/workflows/publish.yml) workflow. It stops if the tag, the version and the changelog
 do not agree, runs the tests, publishes to PyPI and makes the release on GitHub.
+
+## License
+
+[MIT](LICENSE)
