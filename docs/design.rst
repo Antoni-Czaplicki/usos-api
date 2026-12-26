@@ -28,12 +28,26 @@ Rules
 - *Null*: every field can be ``None``, lists that were never ``None`` in older versions are empty instead.
 - *Unknown fields* in an answer are ignored. The API adds fields without notice.
 
+Methods without a function
+--------------------------
+
+:doc:`coverage` lists them, and ``client.call()`` reaches them. They were left out on purpose:
+
+- methods that need an administrative key;
+- back office of a university: mobility agreements (``mobility``), places in dormitories (``housing``), electronic
+  slips (``slips``), the settings of notifications (most of ``events2``), permissions of employees (``facperms``);
+- ``attendance``: all of it is beta, and the methods differ between universities, see :doc:`installations`;
+- older or smaller versions of methods that have a function, for example ``crstests/root_node`` or ``users/user2``;
+- editing the tree of a course test, and files sent to the server (``mailclient/put_attachment``, ``blobbox``);
+- ``oauth``: the client does this itself.
+
 Adding a method
 ---------------
 
 1. Read its reference: ``uv run scripts/reference.py show tt/student``.
 2. Write the function next to the others of its module, and a model if it returns a new object.
-3. Add a test with a made-up answer.
+3. ``tests/test_every_method.py`` calls it with an answer made from its types. Add a test of your own if the function
+   changes the answer.
 4. Run ``uv run scripts/reference.py check`` and ``uv run scripts/reference.py docs``.
 
 Refreshing the reference

@@ -111,6 +111,7 @@ IN_OTHER_WORDS = {
     ),
     "Link.programme": ("object", "as in services/progs/programme"),
     "Link.stage": ("object", "may contain following fields"),
+    "Preference.list_items": ("list", "A list of dictionaries"),
     "PreviousName.first_name": _NAME,
     "PreviousName.last_name": _NAME,
     "PreviousName.until": ("date", "until - a date on which the name was changed"),
@@ -264,7 +265,7 @@ WORDINGS = {
 POSSIBLE_VALUES = re.compile(
     r"possible (values|vlaues)|(one|any) of (the )?following (values|codes)|\bone of: '"
     r"|\beither (be )?\w+(, \w+)*,? or \w+(\.|$)",
-    re.IGNORECASE,
+    re.IGNORECASE | re.MULTILINE,
 )
 
 

@@ -5,7 +5,7 @@ Coverage
 
 The reference of https://apps.usos.pwr.edu.pl/ (version 7.3.1.1-2, 2026-12-25) has 598 methods.
 470 of them can be used by an ordinary application and are not deprecated.
-202 of these have their own function. Every other method can be called with
+264 of these have their own function. Every other method can be called with
 :meth:`client.call() <usos_api.client.USOSClient.call>`.
 
 Notes: *beta* methods may change; *administrator* methods need a consumer key with administrative rights;
@@ -153,9 +153,9 @@ committees
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`committee <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committee>`__","","beta, 43 / 45"
-   "`committees_index <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committees_index>`__","","beta, 43 / 45"
-   "`function <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#function>`__","","beta, 43 / 45"
+   "`committee <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committee>`__","``committee_service.get_committee``","beta, 43 / 45"
+   "`committees_index <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committees_index>`__","``committee_service.get_committees``","beta, 43 / 45"
+   "`function <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#function>`__","``committee_service.get_function``","beta, 43 / 45"
    "`member <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#member>`__","","administrator, beta, 43 / 45"
 
 courses
@@ -263,12 +263,12 @@ csgroups
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`create <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#create>`__","","beta"
-   "`custom_group <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#custom_group>`__","","beta"
-   "`custom_groups <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#custom_groups>`__","","beta"
-   "`delete <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#delete>`__","","beta"
-   "`update <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#update>`__","","beta"
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#user>`__","","beta"
+   "`create <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#create>`__","``user_group_service.create_custom_group``","beta"
+   "`custom_group <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#custom_group>`__","``user_group_service.get_custom_group``","beta"
+   "`custom_groups <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#custom_groups>`__","``user_group_service.get_custom_groups``","beta"
+   "`delete <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#delete>`__","``user_group_service.delete_custom_groups``","beta"
+   "`update <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#update>`__","``user_group_service.update_custom_group``","beta"
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/csgroups/#user>`__","``user_group_service.get_custom_groups_of_user``","beta"
 
 emrex
 -----
@@ -292,10 +292,10 @@ events
    "`notifier_status <https://apps.usos.pwr.edu.pl/developers/api/services/events/#notifier_status>`__","","beta"
    "`register_fcm_token <https://apps.usos.pwr.edu.pl/developers/api/services/events/#register_fcm_token>`__","","beta"
    "`registered_fcm_tokens <https://apps.usos.pwr.edu.pl/developers/api/services/events/#registered_fcm_tokens>`__","","beta"
-   "`subscribe_event <https://apps.usos.pwr.edu.pl/developers/api/services/events/#subscribe_event>`__","","beta"
-   "`subscriptions <https://apps.usos.pwr.edu.pl/developers/api/services/events/#subscriptions>`__","","beta"
+   "`subscribe_event <https://apps.usos.pwr.edu.pl/developers/api/services/events/#subscribe_event>`__","``notification_service.subscribe``","beta"
+   "`subscriptions <https://apps.usos.pwr.edu.pl/developers/api/services/events/#subscriptions>`__","``notification_service.get_subscriptions``","beta"
    "`test_my_fcm <https://apps.usos.pwr.edu.pl/developers/api/services/events/#test_my_fcm>`__","","beta"
-   "`unsubscribe <https://apps.usos.pwr.edu.pl/developers/api/services/events/#unsubscribe>`__","","beta"
+   "`unsubscribe <https://apps.usos.pwr.edu.pl/developers/api/services/events/#unsubscribe>`__","``notification_service.unsubscribe``","beta"
 
 events2
 -------
@@ -317,13 +317,13 @@ events2
    "`generate_one_time_code <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#generate_one_time_code>`__","",""
    "`generate_one_time_code2 <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#generate_one_time_code2>`__","",""
    "`latest_notifications <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#latest_notifications>`__","",""
-   "`notification_channels_index <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notification_channels_index>`__","",""
+   "`notification_channels_index <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notification_channels_index>`__","``notification_service.get_channels_index``",""
    "`notifications_schedule <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notifications_schedule>`__","",""
    "`notifications_schedule_index <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notifications_schedule_index>`__","",""
-   "`personalized_statements <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#personalized_statements>`__","",""
+   "`personalized_statements <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#personalized_statements>`__","``notification_service.get_statements``",""
    "`search_statements <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#search_statements>`__","",""
    "`send_notification <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#send_notification>`__","","administrator"
-   "`statement <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#statement>`__","",""
+   "`statement <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#statement>`__","``notification_service.get_statement``",""
    "`update_event_channel <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#update_event_channel>`__","",""
    "`update_event_schedule <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#update_event_schedule>`__","",""
    "`update_event_type <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#update_event_type>`__","",""
@@ -565,28 +565,28 @@ mailclient
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#attachment>`__","",""
-   "`attachments <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#attachments>`__","",""
+   "`attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#attachment>`__","``mail_service.get_attachment``",""
+   "`attachments <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#attachments>`__","``mail_service.get_attachments``",""
    "`case_category <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#case_category>`__","",""
    "`cases_categories <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#cases_categories>`__","",""
-   "`copy_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#copy_message>`__","",""
-   "`create_and_send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#create_and_send_message>`__","",""
-   "`create_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#create_message>`__","",""
-   "`delete_attachments <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#delete_attachments>`__","",""
-   "`delete_messages <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#delete_messages>`__","",""
-   "`message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#message>`__","",""
-   "`message_address_limit <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#message_address_limit>`__","",""
-   "`messages <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#messages>`__","",""
+   "`copy_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#copy_message>`__","``mail_service.copy_message``",""
+   "`create_and_send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#create_and_send_message>`__","``mail_service.create_and_send_message``",""
+   "`create_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#create_message>`__","``mail_service.create_message``",""
+   "`delete_attachments <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#delete_attachments>`__","``mail_service.delete_attachments``",""
+   "`delete_messages <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#delete_messages>`__","``mail_service.delete_messages``",""
+   "`message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#message>`__","``mail_service.get_message``",""
+   "`message_address_limit <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#message_address_limit>`__","``mail_service.get_recipients_limit``",""
+   "`messages <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#messages>`__","``mail_service.get_messages``",""
    "`put_attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#put_attachment>`__","",""
-   "`recipients <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#recipients>`__","",""
-   "`recipients_group <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#recipients_group>`__","",""
-   "`refresh_recipients <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#refresh_recipients>`__","",""
-   "`retry_send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#retry_send_message>`__","",""
-   "`send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#send_message>`__","",""
-   "`update_attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_attachment>`__","",""
-   "`update_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_message>`__","",""
-   "`update_recipients_group <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_recipients_group>`__","",""
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#user>`__","",""
+   "`recipients <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#recipients>`__","``mail_service.get_recipients``",""
+   "`recipients_group <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#recipients_group>`__","``mail_service.get_recipients_group``",""
+   "`refresh_recipients <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#refresh_recipients>`__","``mail_service.refresh_recipients``",""
+   "`retry_send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#retry_send_message>`__","``mail_service.retry_send_message``",""
+   "`send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#send_message>`__","``mail_service.send_message``",""
+   "`update_attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_attachment>`__","``mail_service.update_attachment``",""
+   "`update_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_message>`__","``mail_service.update_message``",""
+   "`update_recipients_group <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_recipients_group>`__","``mail_service.update_recipients_group``",""
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#user>`__","``mail_service.get_user_messages``",""
 
 mailing
 -------
@@ -609,37 +609,37 @@ meetings
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`accept_participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#accept_participant>`__","",""
-   "`available_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#available_meetings>`__","",""
-   "`cart <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#cart>`__","",""
-   "`course_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#course_meetings>`__","",""
-   "`courses_with_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#courses_with_meetings>`__","",""
+   "`accept_participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#accept_participant>`__","``meeting_service.accept_participant``",""
+   "`available_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#available_meetings>`__","``meeting_service.get_available_meetings``",""
+   "`cart <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#cart>`__","``meeting_service.get_user_sign_ups``",""
+   "`course_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#course_meetings>`__","``meeting_service.get_course_meetings``",""
+   "`courses_with_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#courses_with_meetings>`__","``meeting_service.get_course_units_with_meetings``",""
    "`delete_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#delete_note>`__","",""
    "`generate_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#generate_meeting_dates>`__","",""
-   "`get_meeting_substantiations <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_meeting_substantiations>`__","",""
+   "`get_meeting_substantiations <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_meeting_substantiations>`__","``meeting_service.get_meeting_reasons``",""
    "`get_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_note>`__","",""
-   "`get_rejection_substantiations <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_rejection_substantiations>`__","",""
-   "`lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#lecturer>`__","",""
+   "`get_rejection_substantiations <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_rejection_substantiations>`__","``meeting_service.get_rejection_reasons``",""
+   "`lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#lecturer>`__","``meeting_service.get_lecturer_meetings``",""
    "`lecturer_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#lecturer_meeting_dates>`__","",""
-   "`meeting <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting>`__","",""
-   "`meeting_all_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_all_dates>`__","",""
-   "`meeting_date <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_date>`__","",""
-   "`meeting_date_participants <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_date_participants>`__","",""
-   "`meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_dates>`__","",""
-   "`meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meetings>`__","",""
+   "`meeting <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting>`__","``meeting_service.get_meeting``",""
+   "`meeting_all_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_all_dates>`__","``meeting_service.get_all_meeting_dates``",""
+   "`meeting_date <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_date>`__","``meeting_service.get_meeting_date``",""
+   "`meeting_date_participants <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_date_participants>`__","``meeting_service.get_participants``",""
+   "`meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_dates>`__","``meeting_service.get_meeting_dates_by_ids``",""
+   "`meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meetings>`__","``meeting_service.get_meetings``",""
    "`note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#note>`__","",""
-   "`open_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#open_meeting_dates>`__","",""
-   "`participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#participant>`__","",""
+   "`open_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#open_meeting_dates>`__","``meeting_service.get_open_dates_of_lecturer``",""
+   "`participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#participant>`__","``meeting_service.get_participant``",""
    "`participants <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#participants>`__","",""
    "`put_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#put_note>`__","",""
-   "`reject_participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#reject_participant>`__","",""
-   "`search_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#search_meeting_dates>`__","",""
-   "`sign_off <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_off>`__","",""
-   "`sign_up <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up>`__","",""
+   "`reject_participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#reject_participant>`__","``meeting_service.reject_participant``",""
+   "`search_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#search_meeting_dates>`__","``meeting_service.get_meeting_dates``",""
+   "`sign_off <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_off>`__","``meeting_service.sign_off``",""
+   "`sign_up <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up>`__","``meeting_service.sign_up``",""
    "`sign_up_non_usos_person <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up_non_usos_person>`__","",""
    "`sign_up_specific_user <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up_specific_user>`__","",""
    "`substantiation <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#substantiation>`__","",""
-   "`user_calendar <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#user_calendar>`__","",""
+   "`user_calendar <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#user_calendar>`__","``meeting_service.get_dates_of_lecturer``",""
 
 mobility
 --------
@@ -807,19 +807,19 @@ prgroups
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`admin <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#admin>`__","","beta"
+   "`admin <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#admin>`__","``user_group_service.get_administered_primary_groups``","beta"
    "`auto_assign_users <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#auto_assign_users>`__","","administrator, beta"
    "`create_descriptor <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#create_descriptor>`__","","administrator, beta"
    "`delete_descriptors <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#delete_descriptors>`__","","administrator, beta"
    "`descriptor <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#descriptor>`__","","administrator, beta"
    "`descriptors <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#descriptors>`__","","administrator, beta"
    "`descriptors_all <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#descriptors_all>`__","","administrator, beta"
-   "`primary_group <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#primary_group>`__","","beta"
-   "`primary_groups <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#primary_groups>`__","","beta"
+   "`primary_group <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#primary_group>`__","``user_group_service.get_primary_group``","beta"
+   "`primary_groups <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#primary_groups>`__","``user_group_service.get_primary_groups``","beta"
    "`schema <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#schema>`__","","administrator, beta"
    "`update_descriptor <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#update_descriptor>`__","","administrator, beta"
    "`update_user <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#update_user>`__","","administrator, beta"
-   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#user>`__","","beta"
+   "`user <https://apps.usos.pwr.edu.pl/developers/api/services/prgroups/#user>`__","``user_group_service.get_primary_groups_of_user``","beta"
 
 progs
 -----
@@ -998,9 +998,9 @@ uprefs
    :header: Method, Function, Notes
    :widths: 35 45 20
 
-   "`change_preference <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#change_preference>`__","",""
-   "`preference <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#preference>`__","",""
-   "`preferences <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#preferences>`__","",""
+   "`change_preference <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#change_preference>`__","``preference_service.change_preference``",""
+   "`preference <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#preference>`__","``preference_service.get_preference``",""
+   "`preferences <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#preferences>`__","``preference_service.get_preferences``",""
    "`values <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#values>`__","","administrator"
 
 users

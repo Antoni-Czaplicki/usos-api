@@ -3,19 +3,23 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 132 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 168 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
 - ``Activity``: group_number, slot_number
 - ``BankAccount``: account_number, account_owner, name, title_prefix, faculty, currency, swift
 - ``CalendarEvent``: id
 - ``Card``: barcode_number, expiration_date, date_of_issue, student_number
+- ``CommitteeFunction``: name
+- ``CommitteeMember``: start_date, end_date, comment
 - ``Consumer``: name, email, is_verified
 - ``CourseEditionConducted``: id
 - ``CourseTestNode``: stats
 - ``CoursesCart``: choice_number, registrations_count
+- ``CustomGroup``: name
 - ``DeprecatedInfo``: present_until
 - ``Document``: published_date, delivered_date
+- ``EventSubscription``: event_type
 - ``Exam``: code, preferences_limit, micro_round_length, micro_break_length, students_count
 - ``ExamGroup``: number
 - ``ExamReport``: type_id
@@ -35,12 +39,21 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``GuidePage``: title
 - ``Installment``: amount, payment_date, number
 - ``InstallmentPlan``: currency
+- ``InstitutionalAddress``: email
+- ``MeetingDate``: seats_limit, reserve_seats_limit, registered_participants_count, accepted_participants_count, waiting_participants_count
+- ``MeetingParticipant``: external_first_name, external_last_name, external_email, external_contact, lecturer_actions, user_actions, substantiation_message, rejection_substantiation_message
+- ``Message``: subject, date, content, attachments_lifetime, recipients_valid, recipients_count, emails_count
+- ``MessageAttachment``: filename, size, description
+- ``MessageRecipient``: email
 - ``MobileCard``: expected_expiration_date
 - ``MobileCardOrder``: token, distribution_pass, student_number, expiration_date
 - ``Payment``: id, saldo_amount, date_of_plan_choice, account_number, payment_deadline, bonus_deadline, bonus_amount, has_bonus, interest, total_amount, currency, faculty, default_choice_date
 - ``PhoneType``: id, description
 - ``PlacementTestResult``: value
 - ``Position``: name
+- ``Preference``: value
+- ``PreferenceItem``: value
+- ``PrimaryGroup``: auto_assigned
 - ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
 - ``Registration``: www_instance
 - ``RegistrationCourse``: limits, www_instance
@@ -48,6 +61,7 @@ The type in the code is the most likely one. A value that does not fit is kept a
 - ``RegistrationRoundCourse``: registrations_count, user_choice_number
 - ``Remittance``: remaining, description, amount, status, is_settled, date, currency, faculty
 - ``RoomAttribute``: count
+- ``Statement``: send_after, sent_at
 - ``StudentPoints``: points, automatic_points, automatic_error, comment, last_changed
 - ``StudentProgramme``: admission_date
 - ``StudentTestGrade``: automatic_error, private_comment, comment
