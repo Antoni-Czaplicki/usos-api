@@ -14,7 +14,7 @@ class PaymentService(Service):
         """
         Get everything that the current user has to pay for.
 
-        USOS API: `payments/user_payments <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_payments>`__, scopes: ``payments``.
+        USOS API: `payments/user_payments <https://apps.usos.edu.pl/developers/api/services/payments/#user_payments>`__, scopes: ``payments``.
 
         :param fields: The fields you want to get.
         :return: The payments.
@@ -33,7 +33,7 @@ class PaymentService(Service):
         """
         Get a payment.
 
-        USOS API: `payments/payment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#payment>`__, scopes: ``payments``.
+        USOS API: `payments/payment <https://apps.usos.edu.pl/developers/api/services/payments/#payment>`__, scopes: ``payments``.
 
         :param payment_id: ID of the payment.
         :param payment_type: The type of the payment: ``dormitory``, ``tuition_fee``, ``deposit``, ``interest``,
@@ -54,7 +54,7 @@ class PaymentService(Service):
         """
         Get the money that the current user has paid.
 
-        USOS API: `payments/user_remittances <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_remittances>`__, scopes: ``payments``.
+        USOS API: `payments/user_remittances <https://apps.usos.edu.pl/developers/api/services/payments/#user_remittances>`__, scopes: ``payments``.
 
         :param fields: The fields you want to get.
         :return: The remittances.
@@ -72,7 +72,7 @@ class PaymentService(Service):
         """
         Get one remittance.
 
-        USOS API: `payments/remittance <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#remittance>`__, scopes: ``payments``.
+        USOS API: `payments/remittance <https://apps.usos.edu.pl/developers/api/services/payments/#remittance>`__, scopes: ``payments``.
 
         :param remittance_id: ID of the remittance.
         :param fields: The fields you want to get.
@@ -89,7 +89,7 @@ class PaymentService(Service):
         """
         Get the bank accounts for the payments of the current user.
 
-        USOS API: `payments/user_accounts <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#user_accounts>`__, scopes: ``payments``.
+        USOS API: `payments/user_accounts <https://apps.usos.edu.pl/developers/api/services/payments/#user_accounts>`__, scopes: ``payments``.
 
         :return: The bank accounts.
         """
@@ -104,7 +104,7 @@ class PaymentService(Service):
         """
         Get a plan of installments.
 
-        USOS API: `payments/installment_plan <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#installment_plan>`__, scopes: ``payments``.
+        USOS API: `payments/installment_plan <https://apps.usos.edu.pl/developers/api/services/payments/#installment_plan>`__, scopes: ``payments``.
 
         :param plan_id: ID of the plan.
         :return: The installment plan.
@@ -122,7 +122,7 @@ class PaymentService(Service):
         """
         Get one installment of a plan.
 
-        USOS API: `payments/installment <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#installment>`__, scopes: ``payments``.
+        USOS API: `payments/installment <https://apps.usos.edu.pl/developers/api/services/payments/#installment>`__, scopes: ``payments``.
 
         :param plan_id: ID of the plan.
         :param number: The number of the installment.
@@ -141,7 +141,7 @@ class PaymentService(Service):
         """
         Choose the plan of installments for a payment.
 
-        USOS API: `payments/choose_installment_plan <https://apps.usos.pwr.edu.pl/developers/api/services/payments/#choose_installment_plan>`__, scopes: ``payments``.
+        USOS API: `payments/choose_installment_plan <https://apps.usos.edu.pl/developers/api/services/payments/#choose_installment_plan>`__, scopes: ``payments``.
 
         :param payment_id: ID of the payment.
         :param plan_id: ID of the plan.

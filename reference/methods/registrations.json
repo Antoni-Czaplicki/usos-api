@@ -11,13 +11,11 @@
    "registration_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Registration ID"
    },
    "fields": {
     "required": false,
     "default": "id|name|status|registration_mode|start_date|end_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of registration_round method."
    }
   },
@@ -36,7 +34,6 @@
    "fields": {
     "required": false,
     "default": "course|term|user_registration_status|is_registration_valid|limits|is_linkage_required|registrations_count",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -90,25 +87,21 @@
    "faculty_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of faculty that registrations should be returned"
    },
    "active_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Only active registrations"
    },
    "user_related": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Only registrations related to user"
    },
    "fields": {
     "required": false,
     "default": "id|description|message|type|status|is_linkage_required|www_instance",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of registration method."
    }
   },
@@ -127,25 +120,21 @@
    "faculty_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of faculty that registrations should be returned"
    },
    "active_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Only active registrations"
    },
    "user_related": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Only registrations related to user"
    },
    "fields": {
     "required": false,
     "default": "id|description|message|status|is_linkage_required",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of token_registration method."
    }
   },
@@ -164,13 +153,11 @@
    "ranking_code": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Ranking code"
    },
    "fields": {
     "required": false,
     "default": "code|name|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -216,31 +203,26 @@
    "round_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Registration round ID"
    },
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course code"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Cycle code"
    },
    "user_programme_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "User program ID"
    },
    "user_stage_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "User stage ID"
    }
   },
@@ -259,13 +241,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Registration id"
    },
    "fields": {
     "required": false,
     "default": "id|description|message|type|status|is_linkage_required|www_instance",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -319,25 +299,21 @@
    "registration_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Registration id"
    },
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course id"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Term id"
    },
    "fields": {
     "required": false,
     "default": "course_id|term_id|status|limits",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -374,13 +350,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Registration round id"
    },
    "fields": {
     "required": false,
     "default": "id|name|status|registration_mode|start_date|end_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -447,13 +421,11 @@
    "registration_round_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Registration round ID"
    },
    "fields": {
     "required": false,
     "default": "course|term_id|status|limits|is_linkage_required|registrations_count",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -500,31 +472,26 @@
    "start_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Round that ends after selected date will be returned"
    },
    "end_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Round that starts before selected date will be returned.Note that maximal allowed period is one month"
    },
    "faculty_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of faculty that registration rounds should be returned"
    },
    "user_related": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Only registrations related to user"
    },
    "fields": {
     "required": false,
     "default": "id|name|status|registration_mode|start_date|end_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of registration_round method."
    }
   },
@@ -543,31 +510,26 @@
    "start_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Round that ends after selected date will be returned"
    },
    "end_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Round that starts before selected date will be returned.Note that maximal allowed period is one month"
    },
    "faculty_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of faculty that registration rounds should be returned"
    },
    "user_related": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Only registrations related to user"
    },
    "fields": {
     "required": false,
     "default": "id|name|start_date|end_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of token_registration_round method."
    }
   },
@@ -586,13 +548,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Token registration id"
    },
    "fields": {
     "required": false,
     "default": "id|description|message|status|is_linkage_required",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -643,25 +603,21 @@
    "registration_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Token registration id"
    },
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course id"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Term id"
    },
    "fields": {
     "required": false,
     "default": "course_id|term_id|status|limits|start_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -704,13 +660,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Token registration round id"
    },
    "fields": {
     "required": false,
     "default": "id|name|start_date|end_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -772,19 +726,16 @@
    "round_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of registration round"
    },
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of term"
    }
   },
@@ -805,13 +756,11 @@
    "active_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Only active registrations"
    },
    "fields": {
     "required": false,
     "default": "id|description|message|type|status|is_linkage_required|www_instance",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of registration method."
    }
   },
@@ -832,13 +781,11 @@
    "active_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Only active registrations"
    },
    "fields": {
     "required": false,
     "default": "id|description|message|status|is_linkage_required",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of token_registration method."
    }
   },

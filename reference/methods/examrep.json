@@ -13,19 +13,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of academic term"
    },
    "fields": {
     "required": false,
     "default": "course_exam|course_units_exams",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -52,19 +49,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of academic term"
    },
    "fields": {
     "required": false,
     "default": "id|type_id|type_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
    }
   },
@@ -91,13 +85,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam."
    },
    "fields": {
     "required": false,
     "default": "id|type_id|type_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -142,7 +134,7 @@
    },
    "grades_distribution": {
     "secondary": true,
-    "text": "List of objects of the following structure:\nList of objects of the following structure:\n- grade_symbol - symbol of a grade\n- percentage - percentage of all final grades with this value (empty grades are omitted)"
+    "text": "List of objects of the following structure:\n- grade_symbol - symbol of a grade\n- percentage - percentage of all final grades with this value (empty grades are omitted)"
    }
   }
  },
@@ -158,19 +150,16 @@
    "exam_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam report"
    },
    "number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "number of exam session"
    },
    "fields": {
     "required": false,
     "default": "number|examrep_id|status|description|deadline|is_editable",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -195,7 +184,7 @@
    },
    "grades": {
     "secondary": true,
-    "text": "Dictionary mapping IDs of participants of the course their grades",
+    "text": "Dictionary mapping IDs of participants of the course their grades\nAdditional permissions note: Consumer key with administrative access is required",
     "object": "services/grades/grade"
    },
    "issuer_grades": {
@@ -217,13 +206,11 @@
    "term_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of academic term"
    },
    "fields": {
     "required": false,
     "default": "id|type_id|type_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
    }
   },
@@ -242,13 +229,11 @@
    "fields": {
     "required": false,
     "default": "id|type_id|type_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
    },
    "term_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of academic term"
    }
   },

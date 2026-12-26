@@ -18,7 +18,7 @@ class TimetableService(Service):
         """
         Get all activities of the current user, as a student and as a teacher.
 
-        USOS API: `tt/user <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#user>`__, scopes: ``studies``.
+        USOS API: `tt/user <https://apps.usos.edu.pl/developers/api/services/tt/#user>`__, scopes: ``studies``.
 
         :param start: The first day; today if left out.
         :param days: The number of days, at most 7; 7 if left out.
@@ -39,7 +39,7 @@ class TimetableService(Service):
         """
         Get the activities related to the studies of the current user.
 
-        USOS API: `tt/student <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#student>`__, scopes: ``studies``.
+        USOS API: `tt/student <https://apps.usos.edu.pl/developers/api/services/tt/#student>`__, scopes: ``studies``.
 
         :param start: The first day; today if left out.
         :param days: The number of days, at most 7; 7 if left out.
@@ -61,7 +61,7 @@ class TimetableService(Service):
         """
         Get the public activities of a staff member, by default of the current user.
 
-        USOS API: `tt/staff <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#staff>`__.
+        USOS API: `tt/staff <https://apps.usos.edu.pl/developers/api/services/tt/#staff>`__.
 
         :param user_id: ID of a staff member.
         :param start: The first day; today if left out.
@@ -84,7 +84,7 @@ class TimetableService(Service):
         """
         Get the activities in a room.
 
-        USOS API: `tt/room <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#room>`__.
+        USOS API: `tt/room <https://apps.usos.edu.pl/developers/api/services/tt/#room>`__.
 
         :param room_id: ID of the room.
         :param start: The first day; today if left out.
@@ -108,7 +108,7 @@ class TimetableService(Service):
         """
         Get the activities of a course in a term.
 
-        USOS API: `tt/course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#course_edition>`__.
+        USOS API: `tt/course_edition <https://apps.usos.edu.pl/developers/api/services/tt/#course_edition>`__.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term during which the course edition is run.
@@ -137,7 +137,7 @@ class TimetableService(Service):
         """
         Get the activities of several courses.
 
-        USOS API: `tt/course_editions <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#course_editions>`__.
+        USOS API: `tt/course_editions <https://apps.usos.edu.pl/developers/api/services/tt/#course_editions>`__.
 
         :param course_editions: The IDs of the course and the term of each course edition.
         :param start: The first day; today if left out.
@@ -165,7 +165,7 @@ class TimetableService(Service):
         """
         Get the activities of a class group.
 
-        USOS API: `tt/classgroup <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup>`__.
+        USOS API: `tt/classgroup <https://apps.usos.edu.pl/developers/api/services/tt/#classgroup>`__.
 
         :param unit_id: ID of class group's "parent" course unit.
         :param group_number: Group number of the class.
@@ -194,7 +194,7 @@ class TimetableService(Service):
         """
         Get the activities of several class groups.
 
-        USOS API: `tt/classgroups <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroups>`__.
+        USOS API: `tt/classgroups <https://apps.usos.edu.pl/developers/api/services/tt/#classgroups>`__.
 
         :param groups: The ID of the course unit and the number of each group.
         :param start: The first day; today if left out.
@@ -220,7 +220,7 @@ class TimetableService(Service):
         """
         Get all activities of a class group in the whole term.
 
-        USOS API: `tt/classgroup_dates2 <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup_dates2>`__.
+        USOS API: `tt/classgroup_dates2 <https://apps.usos.edu.pl/developers/api/services/tt/#classgroup_dates2>`__.
 
         :param unit_id: ID of class group's "parent" course unit.
         :param group_number: Group number of the class.
@@ -243,7 +243,7 @@ class TimetableService(Service):
         """
         Get the dates of all activities of a class group.
 
-        USOS API: `tt/classgroup_dates <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#classgroup_dates>`__.
+        USOS API: `tt/classgroup_dates <https://apps.usos.edu.pl/developers/api/services/tt/#classgroup_dates>`__.
 
         :param unit_id: ID of class group's "parent" course unit.
         :param group_number: Group number of the class.
@@ -263,7 +263,7 @@ class TimetableService(Service):
         """
         Get the coming activities of a user as an iCalendar file.
 
-        USOS API: `tt/upcoming_ical <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#upcoming_ical>`__.
+        USOS API: `tt/upcoming_ical <https://apps.usos.edu.pl/developers/api/services/tt/#upcoming_ical>`__.
 
         :param user_id: ID of the user. With an access token it has to be the current user.
         :param lang: The language of the user, ``pl`` or ``en``.
@@ -281,7 +281,7 @@ class TimetableService(Service):
         """
         Get a private address of the calendar of the current user, for calendar applications.
 
-        USOS API: `tt/upcoming_share <https://apps.usos.pwr.edu.pl/developers/api/services/tt/#upcoming_share>`__, scopes: ``studies``.
+        USOS API: `tt/upcoming_share <https://apps.usos.edu.pl/developers/api/services/tt/#upcoming_share>`__, scopes: ``studies``.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :return: The address. Whoever has it can read the timetable.

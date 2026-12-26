@@ -11,13 +11,11 @@
    "name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Name of a method (begins with \"services/\")."
    },
    "fields": {
     "required": false,
     "default": "(most of them)",
-    "type": null,
     "text": "Pipe-separated list of fields which you are interested in.\nInitially, this method did not take the fields parameter. That's why, for backwards compatibility, all the fields which were exposed by this method before the fields parameter was added, are now also included by default."
    }
   },
@@ -48,7 +46,6 @@
    "name": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Name of a module (begins with \"services/\")."
    }
   },

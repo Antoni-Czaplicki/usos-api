@@ -17,7 +17,7 @@ class SurveyService(Service):
         """
         Get the surveys that the current user can fill out.
 
-        USOS API: `surveys/surveys_to_fill2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_to_fill2>`__, scopes: ``surveys_filling``.
+        USOS API: `surveys/surveys_to_fill2 <https://apps.usos.edu.pl/developers/api/services/surveys/#surveys_to_fill2>`__, scopes: ``surveys_filling``.
 
         :param include_filled_out: Also surveys that the user has filled out.
         :param fields: The fields you want to get.
@@ -38,7 +38,7 @@ class SurveyService(Service):
         """
         Get a survey.
 
-        USOS API: `surveys/survey2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#survey2>`__.
+        USOS API: `surveys/survey2 <https://apps.usos.edu.pl/developers/api/services/surveys/#survey2>`__.
 
         :param survey_id: ID of the survey.
         :param fields: The fields you want to get.
@@ -57,7 +57,7 @@ class SurveyService(Service):
         """
         Get several surveys.
 
-        USOS API: `surveys/surveys2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys2>`__.
+        USOS API: `surveys/surveys2 <https://apps.usos.edu.pl/developers/api/services/surveys/#surveys2>`__.
 
         :param survey_ids: IDs of the surveys.
         :param fields: The fields you want to get.
@@ -81,7 +81,7 @@ class SurveyService(Service):
         """
         Send the answers of the current user to a survey. They cannot be changed later.
 
-        USOS API: `surveys/fill_out2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#fill_out2>`__, scopes: ``surveys_filling``.
+        USOS API: `surveys/fill_out2 <https://apps.usos.edu.pl/developers/api/services/surveys/#fill_out2>`__, scopes: ``surveys_filling``.
 
         :param survey_id: ID of the survey.
         :param answers: The answers by the ID of the question: ``{"12": {"answers": ["34"], "comment": None}}``.
@@ -102,7 +102,7 @@ class SurveyService(Service):
         """
         Get the surveys about the current user as a lecturer.
 
-        USOS API: `surveys/surveys_about_me2 <https://apps.usos.pwr.edu.pl/developers/api/services/surveys/#surveys_about_me2>`__, scopes: ``surveys_reports``.
+        USOS API: `surveys/surveys_about_me2 <https://apps.usos.edu.pl/developers/api/services/surveys/#surveys_about_me2>`__, scopes: ``surveys_reports``.
 
         :param term_ids: Only course surveys from these terms.
         :param fields: The fields you want to get.

@@ -10,7 +10,11 @@ themselves are not saved.
 
 import argparse
 import itertools
+import json
 import re
+import time
+import urllib.parse
+import urllib.request
 from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
@@ -18,13 +22,33 @@ from typing import Any
 from urllib.error import HTTPError
 
 from reference import load
-from update_reference import DEFAULT_SERVER, REFERENCE, get, write
+from update_reference import OTHER_SERVER, PAUSE, REFERENCE, SSL_CONTEXT, write
 
 METHODS = load()
 SECOND_SERVER = "https://usosapps.uw.edu.pl/"
 SAMPLE = 4  # objects per method
 # Fields that are about the user of a token, or about other people.
 PRIVATE = {"grades", "participants", "passing_status", "staff", "user_groups"}
+
+
+def get(server: str, service: str, cache: Path, **params: str) -> Any:
+    """Ask a server without signing the request, or read the answer from the cache."""
+    host = re.sub(r"\W+", "_", server.split("//")[1].strip("/"))
+    name = "__".join([service.split("/", 1)[1], *params.values()])
+    file = cache / host / (re.sub(r"[^\w.-]+", "_", name)[:120] + ".json")
+    if file.exists():
+        return json.loads(file.read_text())
+    url = f"{server}{service}?{urllib.parse.urlencode(params)}"
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "usos-api-reference-copy"}
+    )
+    with urllib.request.urlopen(request, timeout=15, context=SSL_CONTEXT) as response:
+        text = response.read().decode()
+    answer = json.loads(text)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text)
+    time.sleep(PAUSE)
+    return answer
 
 
 def kind(value: Any) -> str | None:
@@ -42,7 +66,7 @@ def kind(value: Any) -> str | None:
 
 class Observer:
     def __init__(self, cache: Path) -> None:
-        self.server = DEFAULT_SERVER
+        self.server = OTHER_SERVER
         self.cache = cache
         self.kinds: dict[str, dict[str, set[str]]] = defaultdict(
             lambda: defaultdict(set)

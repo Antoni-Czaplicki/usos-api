@@ -11,13 +11,11 @@
    "allocation_period_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the allocation period"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -54,13 +52,11 @@
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of allocation_period method."
    },
    "as_object": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
    }
   },
@@ -79,13 +75,11 @@
    "allocation_period_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of allocation period IDs"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of allocation_period method."
    }
   },
@@ -106,13 +100,11 @@
    "assignment_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the assignment/application"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -181,13 +173,11 @@
    "assignment_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an unused assignment"
    },
    "new_expiry_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Datetime string. New expiry date."
    }
   },
@@ -208,13 +198,11 @@
    "assignment_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of assignment IDs."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of assignment method."
    }
   },
@@ -235,31 +223,26 @@
    "assignment_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The ID of the user's assignment. The user may have multiple assignments (e.g. for different academic terms), that's why we need a specific assignment ID here (instead of just user_id)."
    },
    "dormroom_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the room person will be checked into"
    },
    "check_in_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Check-in date, if not given it defaults to now.\nThe residence registration period (check-in and planned check-out dates) must be contained within the period defined by the user's assignment."
    },
    "check_out_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Planned check-out date - if not given it defaults to a final day of the assignment period.\nThe residence registration period (check-in and planned check-out dates) must be contained within the period defined by the user's assignment."
    },
    "resident_type_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of the resident type - if not given it defaults to the value stored in the assignment (if there is no such value stored in the assignment, an error is raised)."
    }
   },
@@ -280,13 +263,11 @@
    "residence_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the residence. This ID can be obtained from the residences field of the assignment method."
    },
    "check_out_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Check-out date. If not given it defaults to now.\nThe residence period (check-in and planned check-out dates) must fit within period defined in the user's assignment."
    }
   },
@@ -305,13 +286,11 @@
    "dormitory_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of dormitory IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormitory method."
    }
   },
@@ -330,13 +309,11 @@
    "dormitory_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a dormitory."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -371,13 +348,11 @@
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormitory method."
    },
    "as_object": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
    }
   },
@@ -398,13 +373,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a user."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of services/users/user method."
    }
   },
@@ -425,13 +398,11 @@
    "user_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of user IDs."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of services/users/user method."
    }
   },
@@ -452,13 +423,11 @@
    "dormroom_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a dormitory room."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -494,13 +463,11 @@
    "dormroom_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the type of room"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -525,13 +492,11 @@
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormroom_type method."
    },
    "as_object": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
    }
   },
@@ -550,13 +515,11 @@
    "dormroom_type_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of dormroom type IDs"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormroom_type method."
    }
   },
@@ -577,13 +540,11 @@
    "dormroom_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of dormitory room IDs."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormroom method."
    }
   },
@@ -604,13 +565,11 @@
    "residence_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a residence"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -656,13 +615,11 @@
    "residence_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of residence IDs."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of residence method."
    }
   },
@@ -681,13 +638,11 @@
    "resident_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the type of resident"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -712,13 +667,11 @@
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of resident_type method."
    },
    "as_object": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
    }
   },
@@ -737,13 +690,11 @@
    "resident_type_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of resident type IDs"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of resident_type method."
    }
   },
@@ -764,13 +715,11 @@
    "allocation_period_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an allocation period."
    },
    "dormitory_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a dormitory."
    }
   },

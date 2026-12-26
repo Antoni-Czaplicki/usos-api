@@ -11,13 +11,11 @@
    "scopes": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of requested scopes"
    },
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of user whoose token will be returned"
    }
   },

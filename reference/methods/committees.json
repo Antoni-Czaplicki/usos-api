@@ -11,13 +11,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of term committee"
    },
    "fields": {
     "required": false,
-    "default": "name|id|faculty|end_date|start_date|functions",
-    "type": null,
+    "default": "name|start_date|faculty|id|end_date|functions",
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -25,28 +23,28 @@
    "name": {
     "text": "Name of the committee"
    },
-   "id": {
-    "text": "ID of a committee"
+   "start_date": {
+    "text": "Start date of the committee term"
    },
    "faculty": {
     "text": "ID of organizational unit",
     "object": "services/fac/faculty"
    },
+   "id": {
+    "text": "ID of a committee"
+   },
    "end_date": {
     "text": "End date of the committee term"
-   },
-   "start_date": {
-    "text": "Start date of the committee term"
-   },
-   "functions": {
-    "secondary": true,
-    "text": "List of committee functions",
-    "object": "services/committees/function"
    },
    "members": {
     "secondary": true,
     "text": "List of committee members",
     "object": "services/committees/member"
+   },
+   "functions": {
+    "secondary": true,
+    "text": "List of committee functions",
+    "object": "services/committees/function"
    }
   }
  },
@@ -62,19 +60,16 @@
    "faculty_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Id of a faculty"
    },
    "with_subfaculties": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "If true, committees of subfaculties will be also on the list"
    },
    "fields": {
     "required": false,
-    "default": "name|id|faculty|end_date|start_date",
-    "type": null,
+    "default": "name|start_date|faculty|id|end_date",
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of committee method."
    }
   },
@@ -93,13 +88,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of committee function"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -124,19 +117,16 @@
    "committee_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of term committee"
    },
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of user"
    },
    "fields": {
     "required": false,
     "default": "user|committee_id|function_id|start_date|end_date|comment",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },

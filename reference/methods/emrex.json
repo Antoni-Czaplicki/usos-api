@@ -11,7 +11,6 @@
    "blob_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Blob ID."
    }
   },
@@ -30,7 +29,6 @@
    "blob_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Blob ID."
    }
   },
@@ -49,7 +47,6 @@
    "elmo": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "XML in ELMO format."
    }
   },
@@ -68,25 +65,21 @@
    "blob_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Blob ID"
    },
    "signature": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Signature of document"
    },
    "release_date": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Release date of document"
    },
    "description": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Description of document"
    }
   },

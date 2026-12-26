@@ -15,19 +15,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of academic term"
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
    }
   },
@@ -54,19 +51,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of academic term"
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
    }
   },
@@ -93,19 +87,16 @@
    "exam_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam"
    },
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "User whose grades will be returned."
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
    }
   },
@@ -126,25 +117,21 @@
    "exam_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam"
    },
    "exam_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "number of exam session"
    },
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "User whose grades will be returned."
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -171,7 +158,7 @@
     "text": "comment visible for student and examinees"
    },
    "private_comment": {
-    "text": "comment visible only for examinees. Access to private comment is allowed only with administrative consumer key"
+    "text": "comment visible only for examinees. Access to private comment is allowed only with administrative consumer key\nAdditional permissions note: Consumer key with administrative access is required"
    },
    "grade_type_id": {
     "text": "ID of grade type (e.g. \"ECTS\" for ECTS grading system)"
@@ -219,13 +206,11 @@
    "grade_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Identifier of the type."
    },
    "fields": {
     "required": false,
     "default": "id|name|is_current",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -256,7 +241,6 @@
    "fields": {
     "required": false,
     "default": "id|name|is_current",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of grade_type method."
    }
   },
@@ -275,13 +259,11 @@
    "grade_type_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of grade type IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name|is_current",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of grade_type method."
    }
   },
@@ -302,13 +284,11 @@
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Grades modified selected number of days ago will be returned"
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of grade method."
    }
   },
@@ -331,30 +311,21 @@
    "term_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "pipe-separated list of academic term ids"
    },
    "course_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "pipe-separated list of course ids to limit results further"
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
    }
   },
-  "fields": {
-   "course_grades": {
-    "text": "Dictionary describing grades related to course edition's main exam. Returned dictionary will have structure as defined in exam method, or null if course edition is not related with any exam report"
-   },
-   "course_units_grades": {
-    "text": "Dictionary mapping course unit ID that are related to exam report to dictionaries describing exam grades as defined in exam method"
-   }
-  }
+  "fields": {},
+  "returns": "Multilevel dictionary mapping term_id and course_id to object returned by exam. If term_id given in the term_ids param does not exist it will be mapped to Null."
  },
  "services/grades/terms2": {
   "brief": "Get grades of a user on given terms",
@@ -370,30 +341,21 @@
    "term_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "pipe-separated list of academic term ids"
    },
    "course_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "pipe-separated list of course ids to limit results further"
    },
    "fields": {
     "required": false,
     "default": "value_symbol|passes|value_description|exam_id|exam_session_number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of grade method."
    }
   },
-  "fields": {
-   "course_grades": {
-    "text": "Dictionary describing grades related to course edition's main exam. Returned dictionary will have structure as defined in exam method, or null if course edition is not related with any exam report"
-   },
-   "course_units_grades": {
-    "text": "Dictionary mapping course unit ID that are related to exam report to dictionaries describing exam grades as defined in exam method"
-   }
-  }
+  "fields": {},
+  "returns": "Multilevel dictionary mapping term_id and course_id to object returned by course_edition2. If term_id given in the term_ids param does not exist it will be mapped to Null."
  },
  "services/grades/update_grade": {
   "brief": "Update user's grade.",
@@ -407,49 +369,41 @@
    "student_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of user whoose grade will be updated"
    },
    "exam_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam"
    },
    "exam_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "number of exam session"
    },
    "value_symbol": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Symbolic value of a grade"
    },
    "comment": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Public comment"
    },
    "private_comment": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Private comment"
    },
    "date_modified": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Date used to avoid concurrency problems. If you expect that grade doesn't exist in database you should pass empty string."
    },
    "date_acquisition": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Date of grade acquisition."
    }
   },

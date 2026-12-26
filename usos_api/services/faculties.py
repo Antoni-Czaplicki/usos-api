@@ -15,7 +15,7 @@ class FacultyService(Service):
         """
         Get a faculty.
 
-        USOS API: `fac/faculty <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculty>`__.
+        USOS API: `fac/faculty <https://apps.usos.edu.pl/developers/api/services/fac/#faculty>`__.
 
         :param fac_id: ID of the faculty.
         :param fields: The fields you want to get.
@@ -34,7 +34,7 @@ class FacultyService(Service):
         """
         Get several faculties.
 
-        USOS API: `fac/faculties <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#faculties>`__.
+        USOS API: `fac/faculties <https://apps.usos.edu.pl/developers/api/services/fac/#faculties>`__.
 
         :param fac_ids: The faculty IDs.
         :param fields: The fields you want to get.
@@ -61,7 +61,7 @@ class FacultyService(Service):
         """
         Search the faculties by name or code.
 
-        USOS API: `fac/search <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#search>`__.
+        USOS API: `fac/search <https://apps.usos.edu.pl/developers/api/services/fac/#search>`__.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param query: The text to search for.
@@ -89,7 +89,7 @@ class FacultyService(Service):
         """
         Get the IDs of all units below a faculty.
 
-        USOS API: `fac/subfaculties_deep <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#subfaculties_deep>`__.
+        USOS API: `fac/subfaculties_deep <https://apps.usos.edu.pl/developers/api/services/fac/#subfaculties_deep>`__.
 
         :param fac_id: ID of the faculty.
         :return: The IDs of the units, without the faculty itself.
@@ -106,7 +106,7 @@ class FacultyService(Service):
         """
         Get the IDs of the faculties that a pattern stands for.
 
-        USOS API: `fac/resolve_facpattern <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#resolve_facpattern>`__.
+        USOS API: `fac/resolve_facpattern <https://apps.usos.edu.pl/developers/api/services/fac/#resolve_facpattern>`__.
 
         :param facpattern: The pattern, in the format that the USOS API calls ``facpattern``.
         :return: The IDs of the faculties.
@@ -123,7 +123,7 @@ class FacultyService(Service):
         """
         Get the information for exchange students as a PDF file.
 
-        USOS API: `fac/factsheet_get <https://apps.usos.pwr.edu.pl/developers/api/services/fac/#factsheet_get>`__.
+        USOS API: `fac/factsheet_get <https://apps.usos.edu.pl/developers/api/services/fac/#factsheet_get>`__.
 
         :param fac_id: ID of the faculty.
         :return: The content of the file.
@@ -139,7 +139,7 @@ class FacultyService(Service):
         """
         Get all permissions that employees can have in a faculty.
 
-        USOS API: `facperms/fpclass_index <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#fpclass_index>`__.
+        USOS API: `facperms/fpclass_index <https://apps.usos.edu.pl/developers/api/services/facperms/#fpclass_index>`__.
 
         :param fields: The fields you want to get.
         :return: The permissions.
@@ -158,7 +158,7 @@ class FacultyService(Service):
         """
         Get a permission that employees can have in a faculty.
 
-        USOS API: `facperms/fpclass <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#fpclass>`__.
+        USOS API: `facperms/fpclass <https://apps.usos.edu.pl/developers/api/services/facperms/#fpclass>`__.
 
         :param permission_id: ID of the permission.
         :param fields: The fields you want to get.
@@ -179,7 +179,7 @@ class FacultyService(Service):
         """
         Get several permissions that employees can have in a faculty.
 
-        USOS API: `facperms/fpclasses <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#fpclasses>`__.
+        USOS API: `facperms/fpclasses <https://apps.usos.edu.pl/developers/api/services/facperms/#fpclasses>`__.
 
         :param permission_ids: IDs of the permissions.
         :param fields: The fields you want to get.
@@ -204,7 +204,7 @@ class FacultyService(Service):
         """
         Check if the current user has a permission in a faculty.
 
-        USOS API: `facperms/has_facperm <https://apps.usos.pwr.edu.pl/developers/api/services/facperms/#has_facperm>`__.
+        USOS API: `facperms/has_facperm <https://apps.usos.edu.pl/developers/api/services/facperms/#has_facperm>`__.
 
         :param permission_id: ID of the permission.
         :param faculty_id: ID of the faculty; any faculty if left out.

@@ -34,7 +34,7 @@ class CourseService(Service):
         """
         Get user courses ECTS.
 
-        USOS API: `courses/user_ects_points <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#user_ects_points>`__.
+        USOS API: `courses/user_ects_points <https://apps.usos.edu.pl/developers/api/services/courses/#user_ects_points>`__.
 
         :return: The user courses ECTS.
         """
@@ -53,7 +53,7 @@ class CourseService(Service):
         """
         Get courses by their IDs.
 
-        USOS API: `courses/courses <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#courses>`__.
+        USOS API: `courses/courses <https://apps.usos.edu.pl/developers/api/services/courses/#courses>`__.
 
         :param course_ids: The IDs of the courses to get.
         :param fields: The fields to include in the response.
@@ -82,7 +82,7 @@ class CourseService(Service):
         This is a BETA method. We're looking for beta-testers. Until we find them, there's a substantial probability it won't stay backwards-compatible!
         If you are planning on using this method, please let us know. Then, we will work with you and move it out of beta as soon as we can.
 
-        USOS API: `courses/user <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#user>`__.
+        USOS API: `courses/user <https://apps.usos.edu.pl/developers/api/services/courses/#user>`__.
 
         :param active_terms_only: Return only these course editions which are related to the currently active academic terms. Apparently, this parameter does not always work as expected, so you can use `ongoing_terms_only` instead.
         :param ongoing_terms_only: Return only these course editions which are related to the currently ongoing academic terms (filtered locally based on start and finish dates).
@@ -108,7 +108,7 @@ class CourseService(Service):
         """
         Get class type descriptions indexed by class type ID.
 
-        USOS API: `courses/classtypes_index <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#classtypes_index>`__.
+        USOS API: `courses/classtypes_index <https://apps.usos.edu.pl/developers/api/services/courses/#classtypes_index>`__.
 
         :return: A dictionary mapping class type IDs to class type descriptions.
         """
@@ -125,7 +125,7 @@ class CourseService(Service):
         """
         Get a course. For several courses use :meth:`get_courses`.
 
-        USOS API: `courses/course <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course>`__.
+        USOS API: `courses/course <https://apps.usos.edu.pl/developers/api/services/courses/#course>`__.
 
         :param course_id: ID of the course.
         :param fields: The fields you want to get.
@@ -149,7 +149,7 @@ class CourseService(Service):
         """
         Search the courses by name or code.
 
-        USOS API: `courses/search <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#search>`__.
+        USOS API: `courses/search <https://apps.usos.edu.pl/developers/api/services/courses/#search>`__.
 
         :param lang: The language of the user, ``pl`` or ``en``.
         :param query: A part of the name or code of the course.
@@ -181,7 +181,7 @@ class CourseService(Service):
         """
         Get a course in a term.
 
-        USOS API: `courses/course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_edition>`__.
+        USOS API: `courses/course_edition <https://apps.usos.edu.pl/developers/api/services/courses/#course_edition>`__.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term.
@@ -205,7 +205,7 @@ class CourseService(Service):
         """
         Get a course in a term with its course, term and units as objects.
 
-        USOS API: `courses/course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_edition2>`__.
+        USOS API: `courses/course_edition2 <https://apps.usos.edu.pl/developers/api/services/courses/#course_edition2>`__.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term.
@@ -229,7 +229,7 @@ class CourseService(Service):
         """
         Get the course editions that a user coordinates.
 
-        USOS API: `courses/coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#coordinator>`__.
+        USOS API: `courses/coordinator <https://apps.usos.edu.pl/developers/api/services/courses/#coordinator>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :param active_terms_only: Only course editions from active terms; true if left out.
@@ -252,7 +252,7 @@ class CourseService(Service):
         """
         Get a course unit: the classes of one type in a course edition.
 
-        USOS API: `courses/unit <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#unit>`__.
+        USOS API: `courses/unit <https://apps.usos.edu.pl/developers/api/services/courses/#unit>`__.
 
         :param unit_id: ID of a unit.
         :param fields: The fields you want to get.
@@ -271,7 +271,7 @@ class CourseService(Service):
         """
         Get several course units.
 
-        USOS API: `courses/units <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#units>`__.
+        USOS API: `courses/units <https://apps.usos.edu.pl/developers/api/services/courses/#units>`__.
 
         :param unit_ids: The unit IDs.
         :param fields: The fields you want to get.
@@ -294,7 +294,7 @@ class CourseService(Service):
         """
         Get a course unit with its course edition and groups as objects.
 
-        USOS API: `courses/course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#course_unit>`__.
+        USOS API: `courses/course_unit <https://apps.usos.edu.pl/developers/api/services/courses/#course_unit>`__.
 
         :param course_unit_id: ID of the course unit.
         :param fields: The fields you want to get.
@@ -312,7 +312,7 @@ class CourseService(Service):
         """
         Get a type of classes.
 
-        USOS API: `courses/classtype <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#classtype>`__.
+        USOS API: `courses/classtype <https://apps.usos.edu.pl/developers/api/services/courses/#classtype>`__.
 
         :param class_type_id: ID of the type.
         :return: The class type.
@@ -330,7 +330,7 @@ class CourseService(Service):
         """
         Check if the current user takes part in a course edition.
 
-        USOS API: `courses/is_participant <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_participant>`__.
+        USOS API: `courses/is_participant <https://apps.usos.edu.pl/developers/api/services/courses/#is_participant>`__.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term.
@@ -350,7 +350,7 @@ class CourseService(Service):
         """
         Check if a user is a lecturer of a course edition.
 
-        USOS API: `courses/is_lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_lecturer>`__.
+        USOS API: `courses/is_lecturer <https://apps.usos.edu.pl/developers/api/services/courses/#is_lecturer>`__.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term.
@@ -374,7 +374,7 @@ class CourseService(Service):
         """
         Check if a user is a coordinator of a course edition.
 
-        USOS API: `courses/is_coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/courses/#is_coordinator>`__.
+        USOS API: `courses/is_coordinator <https://apps.usos.edu.pl/developers/api/services/courses/#is_coordinator>`__.
 
         :param course_id: ID of the course.
         :param term_id: ID of the term.

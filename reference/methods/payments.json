@@ -13,13 +13,11 @@
    "payment_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of payment"
    },
    "plan_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of installment plan"
    }
   },
@@ -40,13 +38,11 @@
    "installment_plan_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an installment plan"
    },
    "number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "number of installment"
    }
   },
@@ -82,7 +78,6 @@
    "installment_plan_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a plan"
    }
   },
@@ -116,19 +111,16 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of installment plan"
    },
    "type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Payment type\nPossible values: dormitory, tuition_fee, deposit, interest, retake_of_study_period, conditional_promotion, course_registration, course_retake, credit_point, token, others."
    },
    "fields": {
     "required": false,
     "default": "id|user|saldo_amount|chosen_installment_plan|who_chose_plan|date_of_plan_choice|available_installment_plans|type|description|state|account_number|payment_deadline|bonus_deadline|bonus_amount|has_bonus|interest|total_amount|currency|faculty|default_choice_date|debt_type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -216,13 +208,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of remittance"
    },
    "fields": {
     "required": false,
     "default": "id|remaining|description|amount|status|is_settled|date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -309,7 +299,6 @@
    "fields": {
     "required": false,
     "default": "id|user|saldo_amount|chosen_installment_plan|who_chose_plan|date_of_plan_choice|available_installment_plans|type|description|state|account_number|payment_deadline|bonus_deadline|bonus_amount|has_bonus|interest|total_amount|currency|faculty|default_choice_date|debt_type",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of payment method."
    }
   },
@@ -330,7 +319,6 @@
    "fields": {
     "required": false,
     "default": "id|remaining|description|amount|status|is_settled|date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of remittance method."
    }
   },

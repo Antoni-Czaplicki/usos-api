@@ -10,7 +10,7 @@ class USOSAPIException(Exception):
 
     :ivar status: The HTTP status of the answer, or None if there was no answer.
     :ivar details: The error description sent by the server, empty if it sent none. The keys are explained in the
-        `USOS API reference <https://apps.usos.pwr.edu.pl/developers/api/definitions/errors/>`_.
+        `USOS API reference <https://apps.usos.edu.pl/developers/api/definitions/errors/>`_.
     """
 
     def __init__(

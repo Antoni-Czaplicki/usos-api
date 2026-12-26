@@ -14,7 +14,7 @@ class FileService(Service):
         """
         Get the content of a file, for example of a document (``Document.id_blobbox``).
 
-        USOS API: `blobbox/get <https://apps.usos.pwr.edu.pl/developers/api/services/blobbox/#get>`__.
+        USOS API: `blobbox/get <https://apps.usos.edu.pl/developers/api/services/blobbox/#get>`__.
 
         :param file_id: ID of the file.
         :return: The content of the file.
@@ -28,7 +28,7 @@ class FileService(Service):
         """
         Get the type of the content of a file, for example ``application/pdf``. The API guesses it from the content.
 
-        USOS API: `blobbox/inspect_blob <https://apps.usos.pwr.edu.pl/developers/api/services/blobbox/#inspect_blob>`__.
+        USOS API: `blobbox/inspect_blob <https://apps.usos.edu.pl/developers/api/services/blobbox/#inspect_blob>`__.
 
         :param file_id: ID of the file.
         :return: The type of the content.
@@ -46,7 +46,7 @@ class FileService(Service):
         """
         Get what a link to a file stands for.
 
-        USOS API: `fileshare/parse_link <https://apps.usos.pwr.edu.pl/developers/api/services/fileshare/#parse_link>`__.
+        USOS API: `fileshare/parse_link <https://apps.usos.edu.pl/developers/api/services/fileshare/#parse_link>`__.
 
         :param link: The link to a file.
         :return: The file and its owner.

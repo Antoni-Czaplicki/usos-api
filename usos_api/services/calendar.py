@@ -19,7 +19,7 @@ class CalendarService(Service):
         """
         Get the events of a faculty in a period.
 
-        USOS API: `calendar/search <https://apps.usos.pwr.edu.pl/developers/api/services/calendar/#search>`__.
+        USOS API: `calendar/search <https://apps.usos.edu.pl/developers/api/services/calendar/#search>`__.
 
         :param faculty_id: ID of the faculty.
         :param start_date: Only events that end after this day.
@@ -44,7 +44,7 @@ class CalendarService(Service):
         """
         Get an event.
 
-        USOS API: `calendar/calendar_event <https://apps.usos.pwr.edu.pl/developers/api/services/calendar/#calendar_event>`__.
+        USOS API: `calendar/calendar_event <https://apps.usos.edu.pl/developers/api/services/calendar/#calendar_event>`__.
 
         :param event_id: ID of the event.
         :param fields: The fields you want to get.

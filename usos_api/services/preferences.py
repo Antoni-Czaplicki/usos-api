@@ -16,7 +16,7 @@ class PreferenceService(Service):
         """
         Get a preference or a group of preferences.
 
-        USOS API: `uprefs/preference <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#preference>`__.
+        USOS API: `uprefs/preference <https://apps.usos.edu.pl/developers/api/services/uprefs/#preference>`__.
 
         :param preference_id: ID of the preference or the group; the reference lists the few that do not change.
         :param preferred_types: The types of preferences that your application can show.
@@ -40,7 +40,7 @@ class PreferenceService(Service):
         """
         Get several preferences.
 
-        USOS API: `uprefs/preferences <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#preferences>`__.
+        USOS API: `uprefs/preferences <https://apps.usos.edu.pl/developers/api/services/uprefs/#preferences>`__.
 
         :param preference_ids: IDs of the preferences.
         :param preferred_types: The types of preferences that your application can show.
@@ -67,7 +67,7 @@ class PreferenceService(Service):
         """
         Change a preference.
 
-        USOS API: `uprefs/change_preference <https://apps.usos.pwr.edu.pl/developers/api/services/uprefs/#change_preference>`__, scopes: ``change_all_preferences``.
+        USOS API: `uprefs/change_preference <https://apps.usos.edu.pl/developers/api/services/uprefs/#change_preference>`__, scopes: ``change_all_preferences``.
 
         :param preference_id: ID of the preference.
         :param value: The new value.

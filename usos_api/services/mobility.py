@@ -34,7 +34,7 @@ class MobilityService(Service):
         """
         Get the exchanges of the current user as a student.
 
-        USOS API: `mobility/student <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#student>`__.
+        USOS API: `mobility/student <https://apps.usos.edu.pl/developers/api/services/mobility/#student>`__.
 
         :param fields: The fields you want to get.
         :return: The exchanges.
@@ -62,7 +62,7 @@ class MobilityService(Service):
         """
         Get the exchanges that the current user looks after as a coordinator.
 
-        USOS API: `mobility/coordinator <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#coordinator>`__.
+        USOS API: `mobility/coordinator <https://apps.usos.edu.pl/developers/api/services/mobility/#coordinator>`__.
 
         :param la_status: Only exchanges whose learning agreement has this status.
         :param latest_version_status: Only exchanges whose latest version of the learning agreement has this status.
@@ -103,7 +103,7 @@ class MobilityService(Service):
         """
         Get an exchange.
 
-        USOS API: `mobility/mobility <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#mobility>`__.
+        USOS API: `mobility/mobility <https://apps.usos.edu.pl/developers/api/services/mobility/#mobility>`__.
 
         :param mobility_id: ID of the mobility.
         :param fields: The fields you want to get.
@@ -122,7 +122,7 @@ class MobilityService(Service):
         """
         Get a learning agreement.
 
-        USOS API: `mobility/la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#la>`__.
+        USOS API: `mobility/la <https://apps.usos.edu.pl/developers/api/services/mobility/#la>`__.
 
         :param agreement_id: ID of the learning agreement.
         :param fields: The fields you want to get.
@@ -141,7 +141,7 @@ class MobilityService(Service):
         """
         Get a version of a learning agreement.
 
-        USOS API: `mobility/la_version <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#la_version>`__.
+        USOS API: `mobility/la_version <https://apps.usos.edu.pl/developers/api/services/mobility/#la_version>`__.
 
         :param version_id: ID of the version.
         :param fields: The fields you want to get.
@@ -160,7 +160,7 @@ class MobilityService(Service):
         """
         Get one entry of a learning agreement.
 
-        USOS API: `mobility/component <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#component>`__.
+        USOS API: `mobility/component <https://apps.usos.edu.pl/developers/api/services/mobility/#component>`__.
 
         :param component_id: ID of the component.
         :param fields: The fields you want to get.
@@ -179,7 +179,7 @@ class MobilityService(Service):
         """
         Get an approval of a version of a learning agreement.
 
-        USOS API: `mobility/approval <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#approval>`__.
+        USOS API: `mobility/approval <https://apps.usos.edu.pl/developers/api/services/mobility/#approval>`__.
 
         :param approval_id: ID of the approval.
         :param fields: The fields you want to get.
@@ -197,7 +197,7 @@ class MobilityService(Service):
         """
         Get the learning agreement of an exchange as a PDF file.
 
-        USOS API: `mobility/fetch_pdf <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#fetch_pdf>`__.
+        USOS API: `mobility/fetch_pdf <https://apps.usos.edu.pl/developers/api/services/mobility/#fetch_pdf>`__.
 
         :param mobility_id: ID of the mobility.
         :return: The content of the file.
@@ -214,7 +214,7 @@ class MobilityService(Service):
         """
         Get a decision about what is recognised.
 
-        USOS API: `mobility/decision <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#decision>`__.
+        USOS API: `mobility/decision <https://apps.usos.edu.pl/developers/api/services/mobility/#decision>`__.
 
         :param decision_id: ID of the decision.
         :param fields: The fields you want to get.
@@ -234,7 +234,7 @@ class MobilityService(Service):
         """
         Get points that a decision recognises.
 
-        USOS API: `mobility/decision_points <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#decision_points>`__.
+        USOS API: `mobility/decision_points <https://apps.usos.edu.pl/developers/api/services/mobility/#decision_points>`__.
 
         :param points_id: ID of the points.
         :param decision_id: ID of the decision.
@@ -258,7 +258,7 @@ class MobilityService(Service):
         """
         Get a course that a decision recognises.
 
-        USOS API: `mobility/decisions_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#decisions_course>`__.
+        USOS API: `mobility/decisions_course <https://apps.usos.edu.pl/developers/api/services/mobility/#decisions_course>`__.
 
         :param course_id: ID of the course within the decision.
         :param decision_id: ID of the decision.
@@ -282,7 +282,7 @@ class MobilityService(Service):
         """
         Get a course that a student took abroad.
 
-        USOS API: `mobility/external_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_course>`__.
+        USOS API: `mobility/external_course <https://apps.usos.edu.pl/developers/api/services/mobility/#external_course>`__.
 
         :param external_course_id: ID of the external course.
         :param decision_id: ID of the decision.
@@ -307,7 +307,7 @@ class MobilityService(Service):
         """
         Get the classes of one type in a course abroad.
 
-        USOS API: `mobility/external_course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_course_unit>`__.
+        USOS API: `mobility/external_course_unit <https://apps.usos.edu.pl/developers/api/services/mobility/#external_course_unit>`__.
 
         :param external_course_id: ID of the external course.
         :param decision_id: ID of the decision.
@@ -332,7 +332,7 @@ class MobilityService(Service):
         """
         Get a person from another institution.
 
-        USOS API: `mobility/external_user <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_user>`__.
+        USOS API: `mobility/external_user <https://apps.usos.edu.pl/developers/api/services/mobility/#external_user>`__.
 
         :param external_user_id: ID of the external user.
         :param fields: The fields you want to get.
@@ -351,7 +351,7 @@ class MobilityService(Service):
         """
         Get an institution that takes part in exchanges.
 
-        USOS API: `mobility/institution <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#institution>`__.
+        USOS API: `mobility/institution <https://apps.usos.edu.pl/developers/api/services/mobility/#institution>`__.
 
         :param institution_id: ID of the institution.
         :param fields: The fields you want to get.
@@ -369,7 +369,7 @@ class MobilityService(Service):
         """
         Get all languages of courses.
 
-        USOS API: `mobility/languages_index <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#languages_index>`__.
+        USOS API: `mobility/languages_index <https://apps.usos.edu.pl/developers/api/services/mobility/#languages_index>`__.
 
         :param fields: The fields you want to get.
         :return: The languages.
@@ -387,7 +387,7 @@ class MobilityService(Service):
         """
         Get a language of courses.
 
-        USOS API: `mobility/language <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#language>`__.
+        USOS API: `mobility/language <https://apps.usos.edu.pl/developers/api/services/mobility/#language>`__.
 
         :param language_id: ID of the language.
         :param fields: The fields you want to get.
@@ -405,7 +405,7 @@ class MobilityService(Service):
         """
         Get all types of points.
 
-        USOS API: `mobility/points_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#points_type_index>`__.
+        USOS API: `mobility/points_type_index <https://apps.usos.edu.pl/developers/api/services/mobility/#points_type_index>`__.
 
         :param fields: The fields you want to get.
         :return: The types of points.
@@ -423,7 +423,7 @@ class MobilityService(Service):
         """
         Get a type of points.
 
-        USOS API: `mobility/points_type <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#points_type>`__.
+        USOS API: `mobility/points_type <https://apps.usos.edu.pl/developers/api/services/mobility/#points_type>`__.
 
         :param points_type_id: ID of the points type.
         :param fields: The fields you want to get.
@@ -442,7 +442,7 @@ class MobilityService(Service):
         """
         Get the reasons for a change that can be chosen.
 
-        USOS API: `mobility/change_reasons <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#change_reasons>`__.
+        USOS API: `mobility/change_reasons <https://apps.usos.edu.pl/developers/api/services/mobility/#change_reasons>`__.
 
         :param change_type: ``updated`` or ``deleted``.
         :param fields: The fields you want to get.
@@ -461,7 +461,7 @@ class MobilityService(Service):
         """
         Get a reason for a change.
 
-        USOS API: `mobility/change_reason <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#change_reason>`__.
+        USOS API: `mobility/change_reason <https://apps.usos.edu.pl/developers/api/services/mobility/#change_reason>`__.
 
         :param reason_id: ID of the reason.
         :param fields: The fields you want to get.
@@ -482,7 +482,7 @@ class MobilityService(Service):
         """
         Search the courses of the own university for a learning agreement.
 
-        USOS API: `mobility/search_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#search_course>`__.
+        USOS API: `mobility/search_course <https://apps.usos.edu.pl/developers/api/services/mobility/#search_course>`__.
 
         :param query: The name or the code of a course.
         :param lang: The language of the name, ``pl`` or ``en``.
@@ -510,7 +510,7 @@ class MobilityService(Service):
         """
         Change an exchange. What is left out stays as it is.
 
-        USOS API: `mobility/update_mobility <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_mobility>`__.
+        USOS API: `mobility/update_mobility <https://apps.usos.edu.pl/developers/api/services/mobility/#update_mobility>`__.
 
         :param mobility_id: ID of the mobility.
         :param start_date: The first day.
@@ -538,7 +538,7 @@ class MobilityService(Service):
         """
         Make a learning agreement for an exchange.
 
-        USOS API: `mobility/create_la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#create_la>`__.
+        USOS API: `mobility/create_la <https://apps.usos.edu.pl/developers/api/services/mobility/#create_la>`__.
 
         :param mobility_id: ID of the mobility.
         :param mobility_type: ``semester``, ``blended`` or ``doctoral``.
@@ -563,7 +563,7 @@ class MobilityService(Service):
         """
         Change a learning agreement. What is left out stays as it is.
 
-        USOS API: `mobility/update_la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_la>`__.
+        USOS API: `mobility/update_la <https://apps.usos.edu.pl/developers/api/services/mobility/#update_la>`__.
 
         :param agreement_id: ID of the learning agreement.
         :param eqf_level: The level of the studies in the European Qualifications Framework.
@@ -586,7 +586,7 @@ class MobilityService(Service):
         """
         Change the status of a learning agreement.
 
-        USOS API: `mobility/update_la_status <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_la_status>`__.
+        USOS API: `mobility/update_la_status <https://apps.usos.edu.pl/developers/api/services/mobility/#update_la_status>`__.
 
         :param agreement_id: ID of the learning agreement.
         :param status: ``editable``, ``decision_editable``, ``coordinator_approved`` or ``approved``.
@@ -602,7 +602,7 @@ class MobilityService(Service):
         """
         Delete a learning agreement.
 
-        USOS API: `mobility/delete_la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_la>`__.
+        USOS API: `mobility/delete_la <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_la>`__.
 
         :param agreement_id: ID of the learning agreement.
         """
@@ -615,7 +615,7 @@ class MobilityService(Service):
         """
         Tell the other university again that a learning agreement has changed (CNR, change notification request).
 
-        USOS API: `mobility/create_cnr <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#create_cnr>`__.
+        USOS API: `mobility/create_cnr <https://apps.usos.edu.pl/developers/api/services/mobility/#create_cnr>`__.
 
         :param agreement_id: ID of the learning agreement.
         """
@@ -630,7 +630,7 @@ class MobilityService(Service):
         """
         Make a new version of a learning agreement.
 
-        USOS API: `mobility/create_draft <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#create_draft>`__.
+        USOS API: `mobility/create_draft <https://apps.usos.edu.pl/developers/api/services/mobility/#create_draft>`__.
 
         :param agreement_id: ID of the learning agreement.
         :param copy_from_final_version: Copy the entries of the final version.
@@ -652,7 +652,7 @@ class MobilityService(Service):
         """
         Approve a version of a learning agreement in the name of the current user.
 
-        USOS API: `mobility/approve <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#approve>`__.
+        USOS API: `mobility/approve <https://apps.usos.edu.pl/developers/api/services/mobility/#approve>`__.
 
         :param version_id: ID of the version.
         """
@@ -665,7 +665,7 @@ class MobilityService(Service):
         """
         Take back the approvals of a version of a learning agreement.
 
-        USOS API: `mobility/cancel_approvals <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#cancel_approvals>`__.
+        USOS API: `mobility/cancel_approvals <https://apps.usos.edu.pl/developers/api/services/mobility/#cancel_approvals>`__.
 
         :param version_id: ID of the version.
         """
@@ -680,7 +680,7 @@ class MobilityService(Service):
         """
         Cancel a version of a learning agreement.
 
-        USOS API: `mobility/cancel_version <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#cancel_version>`__.
+        USOS API: `mobility/cancel_version <https://apps.usos.edu.pl/developers/api/services/mobility/#cancel_version>`__.
 
         :param version_id: ID of the version.
         :return: ID of the learning agreement.
@@ -697,7 +697,7 @@ class MobilityService(Service):
         """
         Delete an empty version of a learning agreement.
 
-        USOS API: `mobility/delete_version <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_version>`__.
+        USOS API: `mobility/delete_version <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_version>`__.
 
         :param version_id: ID of the version.
         :return: ID of the learning agreement.
@@ -731,7 +731,7 @@ class MobilityService(Service):
         """
         Add an entry to a version of a learning agreement.
 
-        USOS API: `mobility/create_component <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#create_component>`__.
+        USOS API: `mobility/create_component <https://apps.usos.edu.pl/developers/api/services/mobility/#create_component>`__.
 
         :param version_id: ID of the version.
         :param copy_from_component_id: ID of the entry to copy. Without it ``component_type`` is needed.
@@ -797,7 +797,7 @@ class MobilityService(Service):
         """
         Change an entry of a learning agreement. What is left out stays as it is.
 
-        USOS API: `mobility/update_component <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_component>`__.
+        USOS API: `mobility/update_component <https://apps.usos.edu.pl/developers/api/services/mobility/#update_component>`__.
 
         :param component_id: ID of the component.
         :param course_id: ID of the course at the own university.
@@ -845,7 +845,7 @@ class MobilityService(Service):
         """
         Delete an entry of a learning agreement.
 
-        USOS API: `mobility/delete_component <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_component>`__.
+        USOS API: `mobility/delete_component <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_component>`__.
 
         :param component_id: ID of the component.
         :param reason_id: ID of the reason.
@@ -869,7 +869,7 @@ class MobilityService(Service):
         """
         Add a contact person at the other institution.
 
-        USOS API: `mobility/create_external_user <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#create_external_user>`__.
+        USOS API: `mobility/create_external_user <https://apps.usos.edu.pl/developers/api/services/mobility/#create_external_user>`__.
 
         :param first_name: The first name.
         :param last_name: The last name.
@@ -899,7 +899,7 @@ class MobilityService(Service):
         """
         Change a contact person at the other institution.
 
-        USOS API: `mobility/update_external_user <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_user>`__.
+        USOS API: `mobility/update_external_user <https://apps.usos.edu.pl/developers/api/services/mobility/#update_external_user>`__.
 
         :param external_user_id: ID of the external user.
         :param first_name: The first name.
@@ -933,7 +933,7 @@ class MobilityService(Service):
         """
         Change a decision about what is recognised.
 
-        USOS API: `mobility/update_decision <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_decision>`__.
+        USOS API: `mobility/update_decision <https://apps.usos.edu.pl/developers/api/services/mobility/#update_decision>`__.
 
         :param decision_id: ID of the decision.
         :param term_id: ID of the term.
@@ -968,7 +968,7 @@ class MobilityService(Service):
         """
         Connect a learning agreement with a decision that exists.
 
-        USOS API: `mobility/la_to_decision <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#la_to_decision>`__.
+        USOS API: `mobility/la_to_decision <https://apps.usos.edu.pl/developers/api/services/mobility/#la_to_decision>`__.
 
         :param agreement_id: ID of the learning agreement.
         :param decision_id: ID of the decision.
@@ -989,7 +989,7 @@ class MobilityService(Service):
         """
         Change a course that a decision recognises.
 
-        USOS API: `mobility/update_decision_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_decision_course>`__.
+        USOS API: `mobility/update_decision_course <https://apps.usos.edu.pl/developers/api/services/mobility/#update_decision_course>`__.
 
         :param course_id: ID of the course within the decision.
         :param decision_id: ID of the decision.
@@ -1011,7 +1011,7 @@ class MobilityService(Service):
         """
         Delete a course from a decision.
 
-        USOS API: `mobility/delete_decisions_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_decisions_course>`__.
+        USOS API: `mobility/delete_decisions_course <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_decisions_course>`__.
 
         :param course_id: ID of the course within the decision.
         """
@@ -1029,7 +1029,7 @@ class MobilityService(Service):
         """
         Change points that a decision recognises.
 
-        USOS API: `mobility/update_decision_points <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_decision_points>`__.
+        USOS API: `mobility/update_decision_points <https://apps.usos.edu.pl/developers/api/services/mobility/#update_decision_points>`__.
 
         :param points_id: ID of the points.
         :param decision_id: ID of the decision.
@@ -1051,7 +1051,7 @@ class MobilityService(Service):
         """
         Delete points from a decision.
 
-        USOS API: `mobility/delete_decisions_points <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_decisions_points>`__.
+        USOS API: `mobility/delete_decisions_points <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_decisions_points>`__.
 
         :param points_id: ID of the points.
         """
@@ -1074,7 +1074,7 @@ class MobilityService(Service):
         """
         Change a course that a student took abroad.
 
-        USOS API: `mobility/update_external_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_course>`__.
+        USOS API: `mobility/update_external_course <https://apps.usos.edu.pl/developers/api/services/mobility/#update_external_course>`__.
 
         :param external_course_id: ID of the external course.
         :param decision_id: ID of the decision.
@@ -1106,7 +1106,7 @@ class MobilityService(Service):
         """
         Delete a course that a student took abroad.
 
-        USOS API: `mobility/delete_external_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_external_course>`__.
+        USOS API: `mobility/delete_external_course <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_external_course>`__.
 
         :param external_course_id: ID of the external course.
         """
@@ -1125,7 +1125,7 @@ class MobilityService(Service):
         """
         Change the classes of one type in a course abroad.
 
-        USOS API: `mobility/update_external_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_unit>`__.
+        USOS API: `mobility/update_external_unit <https://apps.usos.edu.pl/developers/api/services/mobility/#update_external_unit>`__.
 
         :param external_course_id: ID of the external course.
         :param decision_id: ID of the decision.
@@ -1151,7 +1151,7 @@ class MobilityService(Service):
         """
         Delete the classes of one type from a course abroad.
 
-        USOS API: `mobility/delete_external_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_external_unit>`__.
+        USOS API: `mobility/delete_external_unit <https://apps.usos.edu.pl/developers/api/services/mobility/#delete_external_unit>`__.
 
         :param external_course_id: ID of the external course.
         :param decision_id: ID of the decision.

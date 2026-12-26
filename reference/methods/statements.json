@@ -11,13 +11,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of user"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement_declaration method."
    }
   },
@@ -36,25 +34,21 @@
    "statement_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "ID of the statement"
    },
    "statement_code": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "code of the statement"
    },
    "version": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "version of the statement"
    },
    "fields": {
     "required": false,
     "default": "id|title|content",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -104,13 +98,11 @@
    "declaration_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of declaration"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -152,13 +144,11 @@
    "declaration_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of declaration IDs."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement_declaration method."
    }
   },
@@ -177,13 +167,11 @@
    "statement_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of statement IDs."
    },
    "fields": {
     "required": false,
     "default": "id|title|content",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement method."
    }
   },
@@ -202,13 +190,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of user"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of statement_declaration method."
    }
   },
@@ -227,7 +213,6 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of user"
    }
   },

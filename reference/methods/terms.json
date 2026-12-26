@@ -11,19 +11,16 @@
    "query": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. Query is not tokenized and (as a whole) is matched against any part of term name or id. Proper tokenization will likely be added in the future.\nReturns all terms that satisfy other criteria if omitted."
    },
    "min_finish_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Date string (YYYY-MM-DD). If given, then only those terms which are finished on this day (inclusive), or later, will be returned."
    },
    "max_start_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Date string (YYYY-MM-DD). If given, then only those terms which start on this day (inclusive), or earlier, will be returned."
    }
   },
@@ -42,7 +39,6 @@
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an Academic Term."
    }
   },
@@ -61,7 +57,6 @@
    "term_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of Academic Term IDs."
    }
   },
@@ -80,13 +75,11 @@
    "term_type": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "One of following values: year, semester, trimester"
    },
    "active_only": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "List only active terms"
    }
   },

@@ -1,59 +1,55 @@
 """
-Save a copy of the public USOS API reference in ``reference/``.
+Save a copy of the USOS API reference in ``reference/``.
 
-The API describes itself without signing in. This script asks one server for all of its methods. It sends one request
-at a time, waits between requests and keeps the raw answers in a cache folder, so a second run asks only for what is
-missing.
+The baseline is the mother server, https://apps.usos.edu.pl/, where the authors of the USOS API publish the reference. They
+ask not to call API methods there, so this script reads the pages of the documentation, one for each module.
 
-    uv run scripts/update_reference.py --cache /tmp/usos-reference
+    uv run scripts/update_reference.py
 
 Look at ``git diff reference/`` afterwards: it shows what has changed since the last copy.
 """
 
-import argparse
 import datetime
 import html
 import json
 import re
 import time
-import urllib.parse
 import urllib.request
-from collections import defaultdict
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 from usos_api.transport import new_ssl_context
 
 REFERENCE = Path(__file__).resolve().parents[1] / "reference"
-DEFAULT_SERVER = "https://apps.usos.pwr.edu.pl/"
+MOTHER_SERVER = "https://apps.usos.edu.pl/"
+# Methods that the library uses and the mother server does not describe.
+OTHER_SERVER = "https://apps.usos.pwr.edu.pl/"
+ONLY_ON_OTHER_SERVER = {
+    "attendance": (
+        "attendance_registration_config",
+        "get_qr_code",
+        "register_attendance",
+        "update_attendance_registration_config",
+    ),
+    "credits": ("used_sum",),
+}
 PAUSE = 0.3  # seconds between two requests
-METHOD_FIELDS = (
-    "name|description|brief_description|auth_options|arguments|returns|errors"
-    "|result_fields|beta|deprecated"
-)
 # Every method takes these two, and this library always uses JSON.
 COMMON_ARGUMENTS = {"format", "callback"}
 SSL_CONTEXT = new_ssl_context()
 
 
-def get(server: str, service: str, cache: Path, **params: str) -> Any:
-    """Ask a server without signing the request, or read the answer from the cache."""
-    host = re.sub(r"\W+", "_", server.split("//")[1].strip("/"))
-    name = "__".join([service.split("/", 1)[1], *params.values()])
-    file = cache / host / (re.sub(r"[^\w.-]+", "_", name)[:120] + ".json")
-    if file.exists():
-        return json.loads(file.read_text())
-    url = f"{server}{service}?{urllib.parse.urlencode(params)}"
+def get_page(server: str, path: str = "") -> str:
+    """Read a page of the documentation."""
     request = urllib.request.Request(
-        url, headers={"User-Agent": "usos-api-reference-copy"}
+        f"{server}developers/api/{path}",
+        headers={"User-Agent": "usos-api-reference-copy"},
     )
-    with urllib.request.urlopen(request, timeout=15, context=SSL_CONTEXT) as response:
-        text = response.read().decode()
-    answer = json.loads(text)
-    file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(text)
+    with urllib.request.urlopen(request, timeout=30, context=SSL_CONTEXT) as response:
+        text: str = response.read().decode()
     time.sleep(PAUSE)
-    return answer
+    return text
 
 
 def plain(text: str | None) -> str:
@@ -79,67 +75,132 @@ def plain(text: str | None) -> str:
     )
 
 
-def result_fields(method: dict[str, Any]) -> dict[str, Any]:
-    """
-    Describe the fields of the returned object.
+def between(text: str, start: str, end: str) -> str:
+    """Cut out the text between two others, empty if the first one is not there."""
+    return text.partition(start)[2].partition(end)[0]
 
-    The type is only given as text. It is the beginning of the description in ``returns``, which the separate list of
-    fields leaves out.
-    """
-    returns = re.sub(r"\s+", " ", method["returns"] or "")
-    fields = {}
-    for field in method["result_fields"] or []:
-        description: dict[str, Any] = {}
-        start = re.search(rf"<b>{re.escape(field['name'])}</b> ?- ?", returns)
-        rest = returns[start.end() :] if start else ""
-        summary = plain(rest.split("</p>")[0].split("<ul>")[0]).rstrip(" .;,")
-        text = plain(field["description"]).rstrip(" .;,")
-        if not field["is_primary"]:
-            description["secondary"] = True
-        description["text"] = "\n".join(dict.fromkeys(filter(None, (summary, text))))
+
+def list_items(text: str) -> Iterator[tuple[int, str, str]]:
+    """Read the items of nested HTML lists: the level, the text and the beginning of the item above."""
+    starts: list[int] = []  # where the open items begin, one for each level
+    level = 0
+    tags = list(re.finditer(r"<(/?)(ul|ol|li)\b[^>]*>", text))
+    for number, tag in enumerate(tags):
+        if tag[2] != "li":
+            level += -1 if tag[1] else 1
+        elif not tag[1]:
+            starts[level - 1 :] = [tag.end()]
+            inner = 0
+            end = len(text)
+            for later in tags[number + 1 :]:  # an item may lack its closing tag
+                if inner == 0 and (later[2] == "li" or later[1]):
+                    end = later.start()
+                    break
+                if later[2] != "li":
+                    inner += -1 if later[1] else 1
+            above = text[starts[level - 2] :][:40] if level > 1 else ""
+            yield level, text[tag.end() : end], above
+
+
+def result_fields(module: str, returns: str) -> dict[str, Any]:
+    """Read the fields of the returned object. They may be split into primary and secondary ones."""
+    fields: dict[str, Any] = {}
+    # Most lists are written by a program, which leaves a space in <li >. The others need an introduction.
+    beginning = returns.partition("<ul>")[0]
+    if "<li >" not in returns and not re.search(
+        r"(selected|available)\s+(result\s+)?fields", beginning, re.IGNORECASE
+    ):
+        return fields
+    for level, item, above in list_items(returns):
+        group = re.match(r"\s*(?:<p>)?(Primary|Secondary)", above)
+        name = re.match(r"\s*(?:<p>)?\s*<b>(\w+)</b>\s*-(.*)", item, re.DOTALL)
+        if not name or level != (2 if group else 1):
+            continue
+        summary, end, text = re.split(r"(</p>|(?=<ul>)|$)", name[2], maxsplit=1)
         reference = re.search(
-            r"references objects returned by <a href='[^']*'>([^<]+)</a>",
-            rest.split("<li >")[0],
+            r"<p>\s*This field references objects returned by\s*<a [^>]*>([^<]+)</a>.*?</p>",
+            text,
+            re.DOTALL,
         )
+        description: dict[str, Any] = {}
+        if group and group[1] == "Secondary":
+            description["secondary"] = True
         if reference:
-            name = reference.group(1)
-            if "/" not in name:
-                name = f"{method['name'].rsplit('/', 1)[0]}/{name}"
-            description["object"] = name
-        fields[field["name"]] = description
+            text = text.replace(reference[0], "")
+        lines = [plain(part).strip(" .;,\n") for part in (summary, text)]
+        description["text"] = "\n".join(filter(None, lines))
+        if reference:
+            other = reference[1]
+            description["object"] = (
+                other if "/" in other else f"services/{module}/{other}"
+            )
+        fields[name[1]] = description
     return fields
 
 
-def convert(method: dict[str, Any]) -> dict[str, Any]:
-    """Keep what matters of a method, in a form in which changes are easy to see."""
-    auth = method["auth_options"]
-    converted = {
-        "brief": plain(method["brief_description"]),
-        "beta": bool(method["beta"]),
-        "deprecated": (
-            {"by": method["deprecated"].get("deprecated_by")}
-            if method["deprecated"]
-            else None
-        ),
-        "administrative_only": auth["administrative_only"],
-        "consumer": auth["consumer"],
-        "token": auth["token"],
-        "scopes": sorted(auth["scopes"]),
-        "arguments": {
-            argument["name"]: {
-                "required": argument["is_required"],
-                "default": argument["default_value"],
-                "type": argument["type"] or None,
-                "text": plain(argument["description"]),
+def arguments(text: str) -> dict[str, Any]:
+    found = {}
+    for name, need, description in re.findall(
+        r"<td class='argname'>([^<]+)</td>\s*<td class='(\w+)'>[^<]*</td>\s*<td class='argdesc'>(.*?)</td>\s*</tr>",
+        text,
+        re.DOTALL,
+    ):
+        default = re.match(
+            r"\s*<p>Default value: <b>(.*?)</b></p>", description, re.DOTALL
+        )
+        if name not in COMMON_ARGUMENTS:
+            found[name] = {
+                "required": need == "required",
+                "default": html.unescape(default[1]) if default else None,
+                "text": plain(description[default.end() if default else 0 :]),
             }
-            for argument in method["arguments"]
-            if argument["name"] not in COMMON_ARGUMENTS
-        },
-        "fields": result_fields(method),
-    }
-    if not converted["fields"]:
-        converted["returns"] = plain(method["returns"])
-    return converted
+    return found
+
+
+def read_page(page: str) -> dict[str, dict[str, Any]]:
+    """Read the methods of a module, in a form in which changes are easy to see."""
+    briefs = dict(
+        re.findall(
+            r"<td class='name'><a href='#(\w+)'>.*?<td class='brief'>(.*?)</td>",
+            page,
+            re.DOTALL,
+        )
+    )
+    methods = {}
+    for part in re.split(r"<h3 id='\w+'>", page)[1:]:
+        name = part.split()[0]
+        if not name.startswith("services/"):
+            continue
+        access = between(part, "<table class='method", "<td class='caption'")
+        description = between(
+            part, "<td class='description'", "<tbody class='details'>"
+        )
+        returns = between(part, "<b>Returned&nbsp;value:</b></p>", "</td></tr>")
+        need = dict(re.findall(r"(Consumer|Token): <span class='(\w+)'", access))
+        scopes = between(access, "Scopes:", "</td>")
+        replacement = re.search(
+            r"Suggested replacement: <a [^>]*>([^<]+)<", description
+        )
+        brief = re.sub(r"<span\b.*?</span>", "", briefs[name.split("/")[2]])
+        fields = result_fields(name.split("/")[1], returns)
+        methods[name] = {
+            "brief": plain(brief),
+            "beta": "beta-warning" in description,
+            "deprecated": (
+                {"by": replacement[1] if replacement else None}
+                if access.startswith(" deprecated")
+                else None
+            ),
+            "administrative_only": "(administrative)" in access,
+            "consumer": need["Consumer"],
+            "token": need["Token"],
+            "scopes": sorted(re.findall(r"<span class='(?!ignored)\w+'>(\w+)", scopes)),
+            "arguments": arguments(part),
+            "fields": fields,
+        }
+        if not fields:
+            methods[name]["returns"] = plain(returns)
+    return methods
 
 
 def write(file: Path, data: Any) -> None:
@@ -148,37 +209,32 @@ def write(file: Path, data: Any) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--server", default=DEFAULT_SERVER)
-    parser.add_argument("--cache", type=Path, required=True)
-    options = parser.parse_args()
+    start = get_page(MOTHER_SERVER)
+    names = sorted(set(re.findall(r"/developers/api/services/(\w+)/", start)))
+    modules = {
+        name: read_page(get_page(MOTHER_SERVER, f"services/{name}/")) for name in names
+    }
+    for module, only_here in ONLY_ON_OTHER_SERVER.items():
+        page = read_page(get_page(OTHER_SERVER, f"services/{module}/"))
+        for short in only_here:
+            name = f"services/{module}/{short}"
+            if name not in modules.setdefault(module, {}):
+                modules[module][name] = {"server": OTHER_SERVER} | page[name]
 
-    index = get(options.server, "services/apiref/method_index", options.cache)
-    modules: dict[str, dict[str, Any]] = defaultdict(dict)
-    for name in sorted(entry["name"] for entry in index):
-        method = get(
-            options.server,
-            "services/apiref/method",
-            options.cache,
-            name=name,
-            fields=METHOD_FIELDS,
-        )
-        modules[name.split("/")[1]][name] = convert(method)
     for old in (REFERENCE / "methods").glob("*.json"):
         old.unlink()
     for module, methods in modules.items():
-        write(REFERENCE / "methods" / f"{module}.json", methods)
-
-    about = get(options.server, "services/apisrv/installation", options.cache)
+        write(REFERENCE / "methods" / f"{module}.json", dict(sorted(methods.items())))
+    version = re.search(r"USOS API ver\. ([\w.-]+)", start)
     write(
         REFERENCE / "source.json",
         {
-            "server": options.server,
-            "version": about["machine_version"],
+            "server": MOTHER_SERVER,
+            "version": version[1] if version else None,
             "date": datetime.date.today().isoformat(),
         },
     )
-    print(f"{len(index)} methods")
+    print(sum(map(len, modules.values())), "methods")
 
 
 if __name__ == "__main__":

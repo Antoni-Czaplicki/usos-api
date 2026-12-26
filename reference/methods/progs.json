@@ -11,13 +11,11 @@
    "programme_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a programme."
    },
    "fields": {
     "required": false,
     "default": "id|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -67,13 +65,11 @@
    "programme_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of programme IDs."
    },
    "fields": {
     "required": false,
     "default": "id|description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of programme method."
    }
   },
@@ -92,31 +88,26 @@
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
    },
    "fields": {
     "required": false,
     "default": "items[programme[id]|match]|next_page",
-    "type": null,
     "text": "A selector of result fields you are interested in."
    },
    "query": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the programme title, but we'll try to be smart about it."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that currently no more than 100 items will be returned for any query, even if more than 100 matches were found."
    }
   },
@@ -141,7 +132,6 @@
    "programme_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The ID of the programme you want saved to the search history."
    }
   },
@@ -160,13 +150,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a stage"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -191,25 +179,21 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "fields": {
     "required": false,
     "default": "id|programme",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_programme method."
    },
    "active_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "By default, you will get only student programmes with the status equal to active or graduated_before_diploma. Set this to false if you want to include all student programmes. Please note, that only these student programmes which you have access to will be included. And even if you have access to a student programme, some of its fields may still be hidden (see the student_programme method for details)."
    },
    "old_programs": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Get only programs which ended in past"
    }
   },
@@ -228,13 +212,11 @@
    "student_programme_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a student programme.\nIf the student programme does not exist or you don't have the access to view it, you will get a HTTP 400 response."
    },
    "fields": {
     "required": false,
     "default": "id|programme",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -275,13 +257,11 @@
    "student_programme_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of student programme IDs."
    },
    "fields": {
     "required": false,
     "default": "id|programme",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_programme method."
    }
   },

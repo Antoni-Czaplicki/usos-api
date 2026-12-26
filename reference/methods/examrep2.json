@@ -13,25 +13,21 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of exam report"
    },
    "course_unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course unit"
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "group number"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -60,13 +56,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of student"
    },
    "fields": {
     "required": false,
     "default": "id|description|is_general_report|sessions",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of examrep method."
    }
   },
@@ -85,13 +79,11 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "identifier of exam report"
    },
    "fields": {
     "required": false,
     "default": "id|description|is_general_report|sessions",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -148,19 +140,16 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam report"
    },
    "examrep_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "number of exam report session"
    },
    "fields": {
     "required": false,
     "default": "examrep_id|number|status|description|deadline|is_open",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -188,12 +177,12 @@
    },
    "all_grades": {
     "secondary": true,
-    "text": "List of all grades in this exam report that access token issuer can read",
+    "text": "List of all grades in this exam report that access token issuer can read\nAdditional permissions note: Access token with extra scope grades is needed, and SSL connection is required",
     "object": "services/examrep2/student_grade"
    },
    "issuer_grade": {
     "secondary": true,
-    "text": "Access token issuer grade",
+    "text": "Access token issuer grade\nAdditional permissions note: Access token with extra scope grades is needed, and SSL connection is required",
     "object": "services/examrep2/user_grade"
    },
    "read_access": {
@@ -222,25 +211,21 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Id of exam report"
    },
    "examrep_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of exam report session"
    },
    "type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "type of access"
    },
    "fields": {
     "required": false,
     "default": "cause|groups|exam_groups|unassigned",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -273,13 +258,11 @@
    "examrep_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Identifier of exam report type"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -308,13 +291,11 @@
    "grade_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Identifier of the type."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -344,19 +325,16 @@
    "grade_type_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of grade type"
    },
    "order_key": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Order key of grade value"
    },
    "fields": {
     "required": false,
     "default": "order_key|symbol|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -396,19 +374,16 @@
    "only_writable": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "return only reports that can be edited by access token issuer right now"
    },
    "active_terms_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "return only reports from active academic terms"
    },
    "fields": {
     "required": false,
     "default": "id|description|is_general_report|sessions",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examrep method."
    }
   },
@@ -429,25 +404,21 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of exam report"
    },
    "examrep_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of exam report session"
    },
    "student_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of student"
    },
    "fields": {
     "required": false,
     "default": "grade_value|comment|private_comment|user",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -509,19 +480,16 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of exam report"
    },
    "student_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of student"
    },
    "fields": {
     "required": false,
     "default": "grade_value|comment|private_comment|user",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_grade method."
    }
   },
@@ -542,49 +510,41 @@
    "student_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of user whoose grade will be updated"
    },
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an exam"
    },
    "examrep_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "number of exam session"
    },
    "value_symbol": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Symbolic value of a grade"
    },
    "comment": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Public comment"
    },
    "private_comment": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Private comment"
    },
    "date_modified": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Date used to avoid concurrency problems. If you expect that grade doesn't exist in database you should pass empty string."
    },
    "date_acquisition": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Date of grade acquisition. This field is optional, however you may sometimes be forced to input the date (if the grade doesn't exist and the exam session requires this date, see is_acquisition_date_required field of examrep_session method)."
    }
   },
@@ -605,19 +565,16 @@
    "examrep_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of exam report"
    },
    "examrep_session_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Number of exam report session"
    },
    "fields": {
     "required": false,
     "default": "grade_value|comment|last_updated",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },

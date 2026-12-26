@@ -102,4 +102,4 @@ answer is then plain dictionaries and lists:
    course["name"]["pl"]
 
 ``client.download()`` does the same for methods that answer with a file. The parameters are described in the
-`reference of the USOS API <https://apps.usos.pwr.edu.pl/developers/api/>`_.
+`reference of the USOS API <https://apps.usos.edu.pl/developers/api/>`_.

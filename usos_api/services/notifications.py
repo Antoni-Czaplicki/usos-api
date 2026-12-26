@@ -31,7 +31,7 @@ class NotificationService(Service):
         """
         Let the API send an event to your server, for example each new grade.
 
-        USOS API: `events/subscribe_event <https://apps.usos.pwr.edu.pl/developers/api/services/events/#subscribe_event>`__.
+        USOS API: `events/subscribe_event <https://apps.usos.edu.pl/developers/api/services/events/#subscribe_event>`__.
 
         :param event_type: What to send: ``crstests/user_grade``, ``crstests/user_point`` or ``grades/grade``.
         :param callback_url: The address of your server that gets the events.
@@ -53,7 +53,7 @@ class NotificationService(Service):
         """
         Get the subscriptions of this application.
 
-        USOS API: `events/subscriptions <https://apps.usos.pwr.edu.pl/developers/api/services/events/#subscriptions>`__.
+        USOS API: `events/subscriptions <https://apps.usos.edu.pl/developers/api/services/events/#subscriptions>`__.
 
         :param fields: The fields you want to get.
         :return: The event subscriptions.
@@ -72,7 +72,7 @@ class NotificationService(Service):
         """
         Stop the sending of events. Choose the subscriptions by their ID, event or address.
 
-        USOS API: `events/unsubscribe <https://apps.usos.pwr.edu.pl/developers/api/services/events/#unsubscribe>`__.
+        USOS API: `events/unsubscribe <https://apps.usos.edu.pl/developers/api/services/events/#unsubscribe>`__.
 
         :param subscription_id: Only the subscription with this ID.
         :param event_type: Only subscriptions of this event.
@@ -92,7 +92,7 @@ class NotificationService(Service):
         """
         Get all ways to notify users.
 
-        USOS API: `events2/notification_channels_index <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notification_channels_index>`__.
+        USOS API: `events2/notification_channels_index <https://apps.usos.edu.pl/developers/api/services/events2/#notification_channels_index>`__.
 
         :param fields: The fields you want to get.
         :return: The notification channels.
@@ -109,7 +109,7 @@ class NotificationService(Service):
         """
         Get the messages of the university to the current user.
 
-        USOS API: `events2/personalized_statements <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#personalized_statements>`__.
+        USOS API: `events2/personalized_statements <https://apps.usos.edu.pl/developers/api/services/events2/#personalized_statements>`__.
 
         :param fields: The fields you want to get.
         :return: The statements.
@@ -127,7 +127,7 @@ class NotificationService(Service):
         """
         Get one message of the university.
 
-        USOS API: `events2/statement <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#statement>`__.
+        USOS API: `events2/statement <https://apps.usos.edu.pl/developers/api/services/events2/#statement>`__.
 
         :param statement_id: ID of the statement.
         :param fields: The fields you want to get.
@@ -144,7 +144,7 @@ class NotificationService(Service):
         """
         Get how many events USOS API still has to send to applications.
 
-        USOS API: `events/notifier_status <https://apps.usos.pwr.edu.pl/developers/api/services/events/#notifier_status>`__.
+        USOS API: `events/notifier_status <https://apps.usos.edu.pl/developers/api/services/events/#notifier_status>`__.
 
         :return: The state of the queue.
         """
@@ -158,7 +158,7 @@ class NotificationService(Service):
         """
         Get the devices of the current user that get notifications through Firebase Cloud Messaging.
 
-        USOS API: `events/registered_fcm_tokens <https://apps.usos.pwr.edu.pl/developers/api/services/events/#registered_fcm_tokens>`__.
+        USOS API: `events/registered_fcm_tokens <https://apps.usos.edu.pl/developers/api/services/events/#registered_fcm_tokens>`__.
 
         :param fields: The fields you want to get.
         :return: The devices.
@@ -177,7 +177,7 @@ class NotificationService(Service):
         """
         Send the notifications of the current user to a device through Firebase Cloud Messaging.
 
-        USOS API: `events/register_fcm_token <https://apps.usos.pwr.edu.pl/developers/api/services/events/#register_fcm_token>`__.
+        USOS API: `events/register_fcm_token <https://apps.usos.edu.pl/developers/api/services/events/#register_fcm_token>`__.
 
         :param token: The token of the device from Firebase Cloud Messaging.
         :param instance_id: ID of the installation of the application. A device with the same ID is replaced.
@@ -197,7 +197,7 @@ class NotificationService(Service):
         """
         Send a notification to all devices of the current user.
 
-        USOS API: `events/test_my_fcm <https://apps.usos.pwr.edu.pl/developers/api/services/events/#test_my_fcm>`__.
+        USOS API: `events/test_my_fcm <https://apps.usos.edu.pl/developers/api/services/events/#test_my_fcm>`__.
 
         :param message: The text of the notification.
         """
@@ -213,7 +213,7 @@ class NotificationService(Service):
         """
         Search the messages of the university.
 
-        USOS API: `events2/search_statements <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#search_statements>`__.
+        USOS API: `events2/search_statements <https://apps.usos.edu.pl/developers/api/services/events2/#search_statements>`__.
 
         :param start: Only messages that end after this moment.
         :param end: Only messages that start before this moment.
@@ -237,7 +237,7 @@ class NotificationService(Service):
         """
         Delete a message of the university.
 
-        USOS API: `events2/delete_statement <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#delete_statement>`__.
+        USOS API: `events2/delete_statement <https://apps.usos.edu.pl/developers/api/services/events2/#delete_statement>`__.
 
         :param statement_id: ID of the message.
         """
@@ -251,7 +251,7 @@ class NotificationService(Service):
         """
         Add a user to the recipients of a message of the university.
 
-        USOS API: `events2/add_recipient <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#add_recipient>`__, scopes: ``events``.
+        USOS API: `events2/add_recipient <https://apps.usos.edu.pl/developers/api/services/events2/#add_recipient>`__, scopes: ``events``.
 
         :param statement_id: ID of the message.
         :param user_id: ID of the user.
@@ -268,7 +268,7 @@ class NotificationService(Service):
         """
         Remove a user from the recipients of a message of the university.
 
-        USOS API: `events2/delete_recipient <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#delete_recipient>`__, scopes: ``events``.
+        USOS API: `events2/delete_recipient <https://apps.usos.edu.pl/developers/api/services/events2/#delete_recipient>`__, scopes: ``events``.
 
         :param statement_id: ID of the message.
         :param user_id: ID of the user.
@@ -286,7 +286,7 @@ class NotificationService(Service):
         """
         Get all types of events about which users are notified.
 
-        USOS API: `events2/event_types_index <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#event_types_index>`__.
+        USOS API: `events2/event_types_index <https://apps.usos.edu.pl/developers/api/services/events2/#event_types_index>`__.
 
         :param fields: The fields you want to get.
         :return: The types of events.
@@ -304,7 +304,7 @@ class NotificationService(Service):
         """
         Get a type of events.
 
-        USOS API: `events2/event_type <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#event_type>`__.
+        USOS API: `events2/event_type <https://apps.usos.edu.pl/developers/api/services/events2/#event_type>`__.
 
         :param event_type_id: ID of the event type.
         :param fields: The fields you want to get.
@@ -324,7 +324,7 @@ class NotificationService(Service):
         """
         Get the settings of one way of notifying for one type of events.
 
-        USOS API: `events2/event_channel <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#event_channel>`__.
+        USOS API: `events2/event_channel <https://apps.usos.edu.pl/developers/api/services/events2/#event_channel>`__.
 
         :param event_type_id: ID of the event type.
         :param channel_id: ID of the channel.
@@ -347,7 +347,7 @@ class NotificationService(Service):
         """
         Get a way of notifying.
 
-        USOS API: `events2/distribution_channel <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#distribution_channel>`__.
+        USOS API: `events2/distribution_channel <https://apps.usos.edu.pl/developers/api/services/events2/#distribution_channel>`__.
 
         :param channel_id: ID of the channel.
         :param fields: The fields you want to get.
@@ -365,7 +365,7 @@ class NotificationService(Service):
         """
         Get all schedules: how often notifications can be sent.
 
-        USOS API: `events2/notifications_schedule_index <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notifications_schedule_index>`__.
+        USOS API: `events2/notifications_schedule_index <https://apps.usos.edu.pl/developers/api/services/events2/#notifications_schedule_index>`__.
 
         :param fields: The fields you want to get.
         :return: The schedules.
@@ -383,7 +383,7 @@ class NotificationService(Service):
         """
         Get a schedule.
 
-        USOS API: `events2/notifications_schedule <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#notifications_schedule>`__.
+        USOS API: `events2/notifications_schedule <https://apps.usos.edu.pl/developers/api/services/events2/#notifications_schedule>`__.
 
         :param schedule_id: ID of the schedule.
         :param fields: The fields you want to get.
@@ -404,7 +404,7 @@ class NotificationService(Service):
         """
         Get a schedule that can be chosen for a type of events.
 
-        USOS API: `events2/event_type_schedule <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#event_type_schedule>`__.
+        USOS API: `events2/event_type_schedule <https://apps.usos.edu.pl/developers/api/services/events2/#event_type_schedule>`__.
 
         :param event_type_schedule_id: ID of the event type schedule.
         :param fields: The fields you want to get.
@@ -424,7 +424,7 @@ class NotificationService(Service):
         """
         Get what the current user has chosen for all types of events.
 
-        USOS API: `events2/user_preferences <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#user_preferences>`__, scopes: ``events``.
+        USOS API: `events2/user_preferences <https://apps.usos.edu.pl/developers/api/services/events2/#user_preferences>`__, scopes: ``events``.
 
         :param fields: The fields you want to get.
         :return: The choices.
@@ -442,7 +442,7 @@ class NotificationService(Service):
         """
         Get what the current user has chosen for a type of events.
 
-        USOS API: `events2/event_preference <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#event_preference>`__, scopes: ``events``.
+        USOS API: `events2/event_preference <https://apps.usos.edu.pl/developers/api/services/events2/#event_preference>`__, scopes: ``events``.
 
         :param event_channel_id: ID of the event channel.
         :param fields: The fields you want to get.
@@ -462,7 +462,7 @@ class NotificationService(Service):
         """
         Get if the current user is notified in one way, and how often.
 
-        USOS API: `events2/event_channel_preference <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#event_channel_preference>`__, scopes: ``events``.
+        USOS API: `events2/event_channel_preference <https://apps.usos.edu.pl/developers/api/services/events2/#event_channel_preference>`__, scopes: ``events``.
 
         :param event_channel_id: ID of the event channel.
         :return: The choice.
@@ -479,7 +479,7 @@ class NotificationService(Service):
         """
         Get the latest notifications of the current user. The reference does not describe their fields.
 
-        USOS API: `events2/latest_notifications <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#latest_notifications>`__, scopes: ``events``.
+        USOS API: `events2/latest_notifications <https://apps.usos.edu.pl/developers/api/services/events2/#latest_notifications>`__, scopes: ``events``.
 
         :return: The notifications as they came.
         """
@@ -492,7 +492,7 @@ class NotificationService(Service):
         """
         Send a code that can be used once to the current user.
 
-        USOS API: `events2/generate_one_time_code2 <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#generate_one_time_code2>`__.
+        USOS API: `events2/generate_one_time_code2 <https://apps.usos.edu.pl/developers/api/services/events2/#generate_one_time_code2>`__.
 
         :return: The ``id`` of the code and the ``message`` for the user.
         """
@@ -509,7 +509,7 @@ class NotificationService(Service):
         """
         Check a code that was sent to the current user. A wrong code raises a ``USOSAPIException``.
 
-        USOS API: `events2/validate_one_time_code <https://apps.usos.pwr.edu.pl/developers/api/services/events2/#validate_one_time_code>`__.
+        USOS API: `events2/validate_one_time_code <https://apps.usos.edu.pl/developers/api/services/events2/#validate_one_time_code>`__.
 
         :param code_id: ID from :meth:`send_one_time_code`.
         :param code: The code that the user has typed.

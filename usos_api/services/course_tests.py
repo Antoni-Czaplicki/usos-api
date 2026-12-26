@@ -29,7 +29,7 @@ class CourseTestService(Service):
         """
         Get the tests of the courses that the current user attends.
 
-        USOS API: `crstests/participant2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#participant2>`__, scopes: ``crstests``.
+        USOS API: `crstests/participant2 <https://apps.usos.edu.pl/developers/api/services/crstests/#participant2>`__, scopes: ``crstests``.
 
         :param active_terms_only: Only tests from active terms; true if left out.
         :param fields: The fields you want to get.
@@ -51,7 +51,7 @@ class CourseTestService(Service):
         """
         Get the tests that the current user can grade as a lecturer.
 
-        USOS API: `crstests/lecturer2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#lecturer2>`__, scopes: ``crstests``.
+        USOS API: `crstests/lecturer2 <https://apps.usos.edu.pl/developers/api/services/crstests/#lecturer2>`__, scopes: ``crstests``.
 
         :param active_terms_only: Only tests from active terms; true if left out.
         :param include_templates: Also templates of tests.
@@ -74,7 +74,7 @@ class CourseTestService(Service):
         """
         Get the tests of a student that the current user can see as a lecturer.
 
-        USOS API: `crstests/examinee <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#examinee>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/examinee <https://apps.usos.edu.pl/developers/api/services/crstests/#examinee>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param student_id: ID of the student.
         :param fields: The fields you want to get.
@@ -93,7 +93,7 @@ class CourseTestService(Service):
         """
         Get a test.
 
-        USOS API: `crstests/course_test <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#course_test>`__, scopes: ``crstests``.
+        USOS API: `crstests/course_test <https://apps.usos.edu.pl/developers/api/services/crstests/#course_test>`__, scopes: ``crstests``.
 
         :param test_id: ID of the test.
         :param fields: The fields you want to get.
@@ -112,7 +112,7 @@ class CourseTestService(Service):
         """
         Get a part of a test with the parts below it.
 
-        USOS API: `crstests/node2 <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node2>`__, scopes: ``crstests``.
+        USOS API: `crstests/node2 <https://apps.usos.edu.pl/developers/api/services/crstests/#node2>`__, scopes: ``crstests``.
 
         :param node_id: ID of the part of the test.
         :param fields: The fields you want to get.
@@ -131,7 +131,7 @@ class CourseTestService(Service):
         """
         Get the points of the current user in a task.
 
-        USOS API: `crstests/student_point <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#student_point>`__, scopes: ``crstests``.
+        USOS API: `crstests/student_point <https://apps.usos.edu.pl/developers/api/services/crstests/#student_point>`__, scopes: ``crstests``.
 
         :param node_id: ID of the part of the test.
         :param fields: The fields you want to get.
@@ -150,7 +150,7 @@ class CourseTestService(Service):
         """
         Get a grade of the current user from a test.
 
-        USOS API: `crstests/student_grade <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#student_grade>`__, scopes: ``crstests``.
+        USOS API: `crstests/student_grade <https://apps.usos.edu.pl/developers/api/services/crstests/#student_grade>`__, scopes: ``crstests``.
 
         :param node_id: ID of the part of the test.
         :param fields: The fields you want to get.
@@ -169,7 +169,7 @@ class CourseTestService(Service):
         """
         Give points to students. Points that somebody else changed in the meantime are not overwritten, the API answers with an error.
 
-        USOS API: `crstests/update_points <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_points>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/update_points <https://apps.usos.edu.pl/developers/api/services/crstests/#update_points>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param new_points: The new points by the ID of the student, in the form that the reference describes.
         :param node_id: ID of the part of the test.
@@ -186,7 +186,7 @@ class CourseTestService(Service):
         """
         Give grades to students. Grades that somebody else changed in the meantime are not overwritten, the API answers with an error.
 
-        USOS API: `crstests/update_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_grades>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/update_grades <https://apps.usos.edu.pl/developers/api/services/crstests/#update_grades>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the part of the test.
         :param new_grades: The new grades by the ID of the student, in the form that the reference describes.
@@ -203,7 +203,7 @@ class CourseTestService(Service):
         """
         Get what only a task has: the limits of points and the algorithm.
 
-        USOS API: `crstests/task_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#task_node_details>`__, scopes: ``crstests``.
+        USOS API: `crstests/task_node_details <https://apps.usos.edu.pl/developers/api/services/crstests/#task_node_details>`__, scopes: ``crstests``.
 
         :param node_id: ID of the task.
         :param fields: The fields you want to get.
@@ -222,7 +222,7 @@ class CourseTestService(Service):
         """
         Get what only a folder has: the sums of points.
 
-        USOS API: `crstests/folder_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#folder_node_details>`__, scopes: ``crstests``.
+        USOS API: `crstests/folder_node_details <https://apps.usos.edu.pl/developers/api/services/crstests/#folder_node_details>`__, scopes: ``crstests``.
 
         :param node_id: ID of the folder.
         :param fields: The fields you want to get.
@@ -243,7 +243,7 @@ class CourseTestService(Service):
         """
         Get what only a grade has: its type and the algorithm.
 
-        USOS API: `crstests/grade_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#grade_node_details>`__, scopes: ``crstests``.
+        USOS API: `crstests/grade_node_details <https://apps.usos.edu.pl/developers/api/services/crstests/#grade_node_details>`__, scopes: ``crstests``.
 
         :param node_id: ID of the part of the test with the grade.
         :param fields: The fields you want to get.
@@ -271,7 +271,7 @@ class CourseTestService(Service):
         """
         Get how often each value was given in a part of a test.
 
-        USOS API: `crstests/node_stats <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#node_stats>`__, scopes: ``crstests``.
+        USOS API: `crstests/node_stats <https://apps.usos.edu.pl/developers/api/services/crstests/#node_stats>`__, scopes: ``crstests``.
 
         :param node_id: ID of the part of the test.
         :return: The values with their numbers.
@@ -288,7 +288,7 @@ class CourseTestService(Service):
         """
         Get the points of the current user in several tasks at once.
 
-        USOS API: `crstests/user_points <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#user_points>`__, scopes: ``crstests``.
+        USOS API: `crstests/user_points <https://apps.usos.edu.pl/developers/api/services/crstests/#user_points>`__, scopes: ``crstests``.
 
         :param node_ids: IDs of the tasks, all from one test.
         :return: The points; tasks without points are left out.
@@ -305,7 +305,7 @@ class CourseTestService(Service):
         """
         Get several grades of the current user from a test at once.
 
-        USOS API: `crstests/user_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#user_grades>`__, scopes: ``crstests``, ``grades``.
+        USOS API: `crstests/user_grades <https://apps.usos.edu.pl/developers/api/services/crstests/#user_grades>`__, scopes: ``crstests``, ``grades``.
 
         :param node_ids: IDs of the parts with grades, all from one test.
         :return: The grades; parts without a grade are left out.
@@ -322,7 +322,7 @@ class CourseTestService(Service):
         """
         Get the class groups of a test.
 
-        USOS API: `crstests/groups <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#groups>`__.
+        USOS API: `crstests/groups <https://apps.usos.edu.pl/developers/api/services/crstests/#groups>`__.
 
         :param root_id: ID of the root of the test.
         :return: Dictionaries with ``course_unit_id`` and ``group_number``.
@@ -338,7 +338,7 @@ class CourseTestService(Service):
         """
         Get all public templates of tests.
 
-        USOS API: `crstests/public_templates <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#public_templates>`__.
+        USOS API: `crstests/public_templates <https://apps.usos.edu.pl/developers/api/services/crstests/#public_templates>`__.
 
         :return: The roots of the templates as they came.
         """
@@ -355,7 +355,7 @@ class CourseTestService(Service):
         """
         Try an algorithm for points or grades without saving it.
 
-        USOS API: `crstests/test_algorithm <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#test_algorithm>`__, scopes: ``crstests``.
+        USOS API: `crstests/test_algorithm <https://apps.usos.edu.pl/developers/api/services/crstests/#test_algorithm>`__, scopes: ``crstests``.
 
         :param node_id: ID of the task or the grade.
         :param algorithm: The source of the algorithm.
@@ -379,7 +379,7 @@ class CourseTestService(Service):
         """
         Give the current user access to a test as a lecturer of the course.
 
-        USOS API: `crstests/subscribe <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#subscribe>`__.
+        USOS API: `crstests/subscribe <https://apps.usos.edu.pl/developers/api/services/crstests/#subscribe>`__.
 
         :param node_id: ID of the root of the test.
         """
@@ -392,7 +392,7 @@ class CourseTestService(Service):
         """
         Take away the access of the current user to a test.
 
-        USOS API: `crstests/unsubscribe <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#unsubscribe>`__.
+        USOS API: `crstests/unsubscribe <https://apps.usos.edu.pl/developers/api/services/crstests/#unsubscribe>`__.
 
         :param node_id: ID of the root of the test.
         """
@@ -413,7 +413,7 @@ class CourseTestService(Service):
         """
         Change a test. What is left out stays as it is.
 
-        USOS API: `crstests/change_root_node_properties <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_root_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_root_node_properties <https://apps.usos.edu.pl/developers/api/services/crstests/#change_root_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the root of the test.
         :param name_pl: The Polish name.
@@ -451,7 +451,7 @@ class CourseTestService(Service):
         """
         Change a folder of a test. What is left out stays as it is.
 
-        USOS API: `crstests/change_folder_node_properties <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_folder_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_folder_node_properties <https://apps.usos.edu.pl/developers/api/services/crstests/#change_folder_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the folder.
         :param name_pl: The Polish name.
@@ -491,7 +491,7 @@ class CourseTestService(Service):
         """
         Change a task of a test. What is left out stays as it is.
 
-        USOS API: `crstests/change_task_node_properties <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_task_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_task_node_properties <https://apps.usos.edu.pl/developers/api/services/crstests/#change_task_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the task.
         :param name_pl: The Polish name.
@@ -540,7 +540,7 @@ class CourseTestService(Service):
         """
         Change the settings of a grade in a test. What is left out stays as it is.
 
-        USOS API: `crstests/change_grade_node_properties <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_grade_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_grade_node_properties <https://apps.usos.edu.pl/developers/api/services/crstests/#change_grade_node_properties>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the part of the test with the grade.
         :param name_pl: The Polish name.
@@ -576,7 +576,7 @@ class CourseTestService(Service):
         """
         Change who can do what with a test.
 
-        USOS API: `crstests/change_root_node_permissions <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_root_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_root_node_permissions <https://apps.usos.edu.pl/developers/api/services/crstests/#change_root_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the root of the test.
         :param permissions: The new permissions by the ID of the user, in the form that the reference describes.
@@ -598,7 +598,7 @@ class CourseTestService(Service):
         """
         Change who can do what with a folder of a test.
 
-        USOS API: `crstests/change_folder_node_permissions <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_folder_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_folder_node_permissions <https://apps.usos.edu.pl/developers/api/services/crstests/#change_folder_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the folder.
         :param permissions: The new permissions by the ID of the user, in the form that the reference describes.
@@ -620,7 +620,7 @@ class CourseTestService(Service):
         """
         Change who can do what with a task of a test.
 
-        USOS API: `crstests/change_task_node_permissions <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_task_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_task_node_permissions <https://apps.usos.edu.pl/developers/api/services/crstests/#change_task_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the task.
         :param permissions: The new permissions by the ID of the user, in the form that the reference describes.
@@ -642,7 +642,7 @@ class CourseTestService(Service):
         """
         Change who can do what with a grade in a test.
 
-        USOS API: `crstests/change_grade_node_permissions <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#change_grade_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
+        USOS API: `crstests/change_grade_node_permissions <https://apps.usos.edu.pl/developers/api/services/crstests/#change_grade_node_permissions>`__, scopes: ``crstests``, ``staff_perspective``.
 
         :param node_id: ID of the part of the test with the grade.
         :param permissions: The new permissions by the ID of the user, in the form that the reference describes.

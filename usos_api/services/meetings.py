@@ -24,7 +24,7 @@ class MeetingService(Service):
         """
         Get all meetings that the current user can attend.
 
-        USOS API: `meetings/available_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#available_meetings>`__.
+        USOS API: `meetings/available_meetings <https://apps.usos.edu.pl/developers/api/services/meetings/#available_meetings>`__.
 
         :param fields: The fields you want to get.
         :return: The meetings.
@@ -42,7 +42,7 @@ class MeetingService(Service):
         """
         Get the meetings of a course that the current user attends.
 
-        USOS API: `meetings/course_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#course_meetings>`__.
+        USOS API: `meetings/course_meetings <https://apps.usos.edu.pl/developers/api/services/meetings/#course_meetings>`__.
 
         :param course_id: ID of the course.
         :param fields: The fields you want to get.
@@ -60,7 +60,7 @@ class MeetingService(Service):
         """
         Get the course units of the current user that have meetings.
 
-        USOS API: `meetings/courses_with_meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#courses_with_meetings>`__.
+        USOS API: `meetings/courses_with_meetings <https://apps.usos.edu.pl/developers/api/services/meetings/#courses_with_meetings>`__.
 
         :param fields: The fields you want to get.
         :return: The course units.
@@ -78,7 +78,7 @@ class MeetingService(Service):
         """
         Get the meetings that a user runs as a lecturer.
 
-        USOS API: `meetings/lecturer <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#lecturer>`__.
+        USOS API: `meetings/lecturer <https://apps.usos.edu.pl/developers/api/services/meetings/#lecturer>`__.
 
         :param user_id: ID of the user; the current user if left out.
         :param fields: The fields you want to get.
@@ -97,7 +97,7 @@ class MeetingService(Service):
         """
         Get a meeting.
 
-        USOS API: `meetings/meeting <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting>`__.
+        USOS API: `meetings/meeting <https://apps.usos.edu.pl/developers/api/services/meetings/#meeting>`__.
 
         :param meeting_id: ID of the meeting.
         :param fields: The fields you want to get.
@@ -116,7 +116,7 @@ class MeetingService(Service):
         """
         Get several meetings.
 
-        USOS API: `meetings/meetings <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meetings>`__.
+        USOS API: `meetings/meetings <https://apps.usos.edu.pl/developers/api/services/meetings/#meetings>`__.
 
         :param meeting_ids: IDs of the meetings.
         :param fields: The fields you want to get.
@@ -139,7 +139,7 @@ class MeetingService(Service):
         """
         Get the dates of a meeting for which the current user can sign up.
 
-        USOS API: `meetings/search_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#search_meeting_dates>`__.
+        USOS API: `meetings/search_meeting_dates <https://apps.usos.edu.pl/developers/api/services/meetings/#search_meeting_dates>`__.
 
         :param meeting_id: ID of the meeting.
         :param fields: The fields you want to get.
@@ -160,7 +160,7 @@ class MeetingService(Service):
         """
         Get all dates of a meeting.
 
-        USOS API: `meetings/meeting_all_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_all_dates>`__.
+        USOS API: `meetings/meeting_all_dates <https://apps.usos.edu.pl/developers/api/services/meetings/#meeting_all_dates>`__.
 
         :param meeting_id: ID of the meeting.
         :param fields: The fields you want to get.
@@ -179,7 +179,7 @@ class MeetingService(Service):
         """
         Get the dates of the open meetings of a lecturer.
 
-        USOS API: `meetings/open_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#open_meeting_dates>`__.
+        USOS API: `meetings/open_meeting_dates <https://apps.usos.edu.pl/developers/api/services/meetings/#open_meeting_dates>`__.
 
         :param lecturer_id: ID of the lecturer.
         :param fields: The fields you want to get.
@@ -202,7 +202,7 @@ class MeetingService(Service):
         """
         Get the dates of the meetings of a lecturer in a period.
 
-        USOS API: `meetings/user_calendar <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#user_calendar>`__.
+        USOS API: `meetings/user_calendar <https://apps.usos.edu.pl/developers/api/services/meetings/#user_calendar>`__.
 
         :param lecturer_id: ID of the lecturer.
         :param start: The first day; today if left out.
@@ -227,7 +227,7 @@ class MeetingService(Service):
         """
         Get a date of a meeting.
 
-        USOS API: `meetings/meeting_date <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_date>`__.
+        USOS API: `meetings/meeting_date <https://apps.usos.edu.pl/developers/api/services/meetings/#meeting_date>`__.
 
         :param meeting_date_id: ID of the date.
         :param fields: The fields you want to get.
@@ -248,7 +248,7 @@ class MeetingService(Service):
         """
         Get several dates of meetings.
 
-        USOS API: `meetings/meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_dates>`__.
+        USOS API: `meetings/meeting_dates <https://apps.usos.edu.pl/developers/api/services/meetings/#meeting_dates>`__.
 
         :param meeting_date_ids: IDs of the dates.
         :param fields: The fields you want to get.
@@ -272,7 +272,7 @@ class MeetingService(Service):
         """
         Get everything that the current user has signed up for.
 
-        USOS API: `meetings/cart <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#cart>`__.
+        USOS API: `meetings/cart <https://apps.usos.edu.pl/developers/api/services/meetings/#cart>`__.
 
         :param fields: The fields you want to get.
         :return: The meeting participants.
@@ -288,7 +288,7 @@ class MeetingService(Service):
         """
         Get one participant of a meeting.
 
-        USOS API: `meetings/participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#participant>`__.
+        USOS API: `meetings/participant <https://apps.usos.edu.pl/developers/api/services/meetings/#participant>`__.
 
         :param participant_id: ID of the participant.
         :param fields: The fields you want to get.
@@ -309,7 +309,7 @@ class MeetingService(Service):
         """
         Get the people who signed up for a date of a meeting.
 
-        USOS API: `meetings/meeting_date_participants <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#meeting_date_participants>`__.
+        USOS API: `meetings/meeting_date_participants <https://apps.usos.edu.pl/developers/api/services/meetings/#meeting_date_participants>`__.
 
         :param meeting_date_id: ID of the date.
         :param fields: The fields you want to get.
@@ -331,7 +331,7 @@ class MeetingService(Service):
         """
         Get the reasons for a meeting that students can choose from.
 
-        USOS API: `meetings/get_meeting_substantiations <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_meeting_substantiations>`__.
+        USOS API: `meetings/get_meeting_substantiations <https://apps.usos.edu.pl/developers/api/services/meetings/#get_meeting_substantiations>`__.
 
         :param fac_id: ID of the faculty.
         :param with_parents: Also reasons of the units above this faculty; true if left out.
@@ -355,7 +355,7 @@ class MeetingService(Service):
         """
         Get the reasons for turning somebody down that lecturers can choose from.
 
-        USOS API: `meetings/get_rejection_substantiations <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_rejection_substantiations>`__.
+        USOS API: `meetings/get_rejection_substantiations <https://apps.usos.edu.pl/developers/api/services/meetings/#get_rejection_substantiations>`__.
 
         :param fac_id: ID of the faculty.
         :param with_parents: Also reasons of the units above this faculty; true if left out.
@@ -379,7 +379,7 @@ class MeetingService(Service):
         """
         Sign the current user up for a date of a meeting.
 
-        USOS API: `meetings/sign_up <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up>`__.
+        USOS API: `meetings/sign_up <https://apps.usos.edu.pl/developers/api/services/meetings/#sign_up>`__.
 
         :param meeting_date_id: ID of the date.
         :param reason_id: ID of the reason.
@@ -400,7 +400,7 @@ class MeetingService(Service):
         """
         Sign the current user off from a date of a meeting.
 
-        USOS API: `meetings/sign_off <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_off>`__.
+        USOS API: `meetings/sign_off <https://apps.usos.edu.pl/developers/api/services/meetings/#sign_off>`__.
 
         :param meeting_date_id: ID of the date.
         :param message_lang_code: The language of the message to people whose place in the queue changes, ``pl`` or ``en``; Polish if left out.
@@ -419,7 +419,7 @@ class MeetingService(Service):
         """
         Accept a participant as the lecturer.
 
-        USOS API: `meetings/accept_participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#accept_participant>`__.
+        USOS API: `meetings/accept_participant <https://apps.usos.edu.pl/developers/api/services/meetings/#accept_participant>`__.
 
         :param participant_id: ID of the participant.
         :param message_lang_code: The language of the message to people whose place in the queue changes, ``pl`` or ``en``; Polish if left out.
@@ -440,7 +440,7 @@ class MeetingService(Service):
         """
         Turn a participant down as the lecturer.
 
-        USOS API: `meetings/reject_participant <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#reject_participant>`__.
+        USOS API: `meetings/reject_participant <https://apps.usos.edu.pl/developers/api/services/meetings/#reject_participant>`__.
 
         :param participant_id: ID of the participant.
         :param reason_id: ID of the reason.
@@ -463,7 +463,7 @@ class MeetingService(Service):
         """
         Get the dates of a meeting that the current user runs as a lecturer.
 
-        USOS API: `meetings/lecturer_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#lecturer_meeting_dates>`__.
+        USOS API: `meetings/lecturer_meeting_dates <https://apps.usos.edu.pl/developers/api/services/meetings/#lecturer_meeting_dates>`__.
 
         :param meeting_id: ID of the meeting.
         :param fields: The fields you want to get.
@@ -484,7 +484,7 @@ class MeetingService(Service):
         """
         Get several participants of meetings.
 
-        USOS API: `meetings/participants <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#participants>`__.
+        USOS API: `meetings/participants <https://apps.usos.edu.pl/developers/api/services/meetings/#participants>`__.
 
         :param participant_ids: IDs of the participants.
         :param fields: The fields you want to get.
@@ -509,7 +509,7 @@ class MeetingService(Service):
         """
         Get a reason for a meeting or for turning somebody down.
 
-        USOS API: `meetings/substantiation <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#substantiation>`__.
+        USOS API: `meetings/substantiation <https://apps.usos.edu.pl/developers/api/services/meetings/#substantiation>`__.
 
         :param reason_id: ID of the reason.
         :param fields: The fields you want to get.
@@ -528,7 +528,7 @@ class MeetingService(Service):
         """
         Get a note about a user.
 
-        USOS API: `meetings/note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#note>`__.
+        USOS API: `meetings/note <https://apps.usos.edu.pl/developers/api/services/meetings/#note>`__.
 
         :param note_id: ID of the note.
         :param fields: The fields you want to get.
@@ -550,7 +550,7 @@ class MeetingService(Service):
         """
         Get the note about a user from one faculty and one term.
 
-        USOS API: `meetings/get_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_note>`__.
+        USOS API: `meetings/get_note <https://apps.usos.edu.pl/developers/api/services/meetings/#get_note>`__.
 
         :param fac_id: ID of the faculty.
         :param term_id: ID of the term.
@@ -580,7 +580,7 @@ class MeetingService(Service):
         """
         Write a note about a user. It replaces the note of the same type from the same faculty and term.
 
-        USOS API: `meetings/put_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#put_note>`__.
+        USOS API: `meetings/put_note <https://apps.usos.edu.pl/developers/api/services/meetings/#put_note>`__.
 
         :param fac_id: ID of the faculty.
         :param term_id: ID of the term.
@@ -605,7 +605,7 @@ class MeetingService(Service):
         """
         Delete a note about a user.
 
-        USOS API: `meetings/delete_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#delete_note>`__.
+        USOS API: `meetings/delete_note <https://apps.usos.edu.pl/developers/api/services/meetings/#delete_note>`__.
 
         :param note_id: ID of the note.
         :param note_type: ``private`` or ``public``.
@@ -628,7 +628,7 @@ class MeetingService(Service):
         """
         Work out the dates of a meeting that repeats. Nothing is saved.
 
-        USOS API: `meetings/generate_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#generate_meeting_dates>`__.
+        USOS API: `meetings/generate_meeting_dates <https://apps.usos.edu.pl/developers/api/services/meetings/#generate_meeting_dates>`__.
 
         :param start_date: The first day of the period.
         :param end_date: The last day of the period.
@@ -664,7 +664,7 @@ class MeetingService(Service):
         """
         Sign another user up for a date of a meeting as the lecturer.
 
-        USOS API: `meetings/sign_up_specific_user <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up_specific_user>`__.
+        USOS API: `meetings/sign_up_specific_user <https://apps.usos.edu.pl/developers/api/services/meetings/#sign_up_specific_user>`__.
 
         :param user_id: ID of the user.
         :param meeting_date_id: ID of the date.
@@ -695,7 +695,7 @@ class MeetingService(Service):
         """
         Sign a person who is not in USOS up for a date of a meeting as the lecturer.
 
-        USOS API: `meetings/sign_up_non_usos_person <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up_non_usos_person>`__.
+        USOS API: `meetings/sign_up_non_usos_person <https://apps.usos.edu.pl/developers/api/services/meetings/#sign_up_non_usos_person>`__.
 
         :param meeting_date_id: ID of the date.
         :param first_name: The first name.

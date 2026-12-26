@@ -37,7 +37,7 @@ class SlipService(Service):
         """
         Search the issued slips.
 
-        USOS API: `slips/search_slips <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#search_slips>`__, scopes: ``slips``.
+        USOS API: `slips/search_slips <https://apps.usos.edu.pl/developers/api/services/slips/#search_slips>`__, scopes: ``slips``.
 
         :param lang: The language of the results, ``pl`` or ``en``.
         :param my_roles: Only slips in which the current user has one of these roles: ``issuer``, ``answerer``, ``client`` or ``template_admin``.
@@ -78,7 +78,7 @@ class SlipService(Service):
         """
         Get an issued slip.
 
-        USOS API: `slips/slip <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#slip>`__, scopes: ``slips``.
+        USOS API: `slips/slip <https://apps.usos.edu.pl/developers/api/services/slips/#slip>`__, scopes: ``slips``.
 
         :param slip_id: ID of the slip.
         :param fields: The fields you want to get.
@@ -97,7 +97,7 @@ class SlipService(Service):
         """
         Get several issued slips.
 
-        USOS API: `slips/slips <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#slips>`__, scopes: ``slips``.
+        USOS API: `slips/slips <https://apps.usos.edu.pl/developers/api/services/slips/#slips>`__, scopes: ``slips``.
 
         :param slip_ids: IDs of the slips.
         :param fields: The fields you want to get.
@@ -120,7 +120,7 @@ class SlipService(Service):
         """
         Get a question on an issued slip with its answer.
 
-        USOS API: `slips/slipquestion <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#slipquestion>`__, scopes: ``slips``.
+        USOS API: `slips/slipquestion <https://apps.usos.edu.pl/developers/api/services/slips/#slipquestion>`__, scopes: ``slips``.
 
         :param item_id: ID of the question on the slip.
         :param fields: The fields you want to get.
@@ -139,7 +139,7 @@ class SlipService(Service):
         """
         Get several questions on issued slips with their answers.
 
-        USOS API: `slips/slipquestions <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#slipquestions>`__, scopes: ``slips``.
+        USOS API: `slips/slipquestions <https://apps.usos.edu.pl/developers/api/services/slips/#slipquestions>`__, scopes: ``slips``.
 
         :param item_ids: IDs of the questions on slips.
         :param fields: The fields you want to get.
@@ -167,7 +167,7 @@ class SlipService(Service):
         """
         Get the questions on slips that the current user can answer.
 
-        USOS API: `slips/to_be_answered <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#to_be_answered>`__, scopes: ``slips``.
+        USOS API: `slips/to_be_answered <https://apps.usos.edu.pl/developers/api/services/slips/#to_be_answered>`__, scopes: ``slips``.
 
         :param lang: The language of the results, ``pl`` or ``en``.
         :param unanswered_before: Also questions answered after this moment.
@@ -196,7 +196,7 @@ class SlipService(Service):
         """
         Get the roles of the current user in this module.
 
-        USOS API: `slips/user_roles <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#user_roles>`__.
+        USOS API: `slips/user_roles <https://apps.usos.edu.pl/developers/api/services/slips/#user_roles>`__.
 
         :return: The roles.
         """
@@ -214,7 +214,7 @@ class SlipService(Service):
         """
         Search the users who can answer questions on slips.
 
-        USOS API: `slips/search_answerer <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#search_answerer>`__, scopes: ``slips``.
+        USOS API: `slips/search_answerer <https://apps.usos.edu.pl/developers/api/services/slips/#search_answerer>`__, scopes: ``slips``.
 
         :param lang: The language of the results, ``pl`` or ``en``.
         :param query: The name of a user.
@@ -244,7 +244,7 @@ class SlipService(Service):
         """
         Search the users who can issue slips.
 
-        USOS API: `slips/search_issuer <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#search_issuer>`__, scopes: ``slips``.
+        USOS API: `slips/search_issuer <https://apps.usos.edu.pl/developers/api/services/slips/#search_issuer>`__, scopes: ``slips``.
 
         :param lang: The language of the results, ``pl`` or ``en``.
         :param query: The name of a user.
@@ -278,7 +278,7 @@ class SlipService(Service):
         """
         Search the templates of slips.
 
-        USOS API: `slips/search_templates <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#search_templates>`__.
+        USOS API: `slips/search_templates <https://apps.usos.edu.pl/developers/api/services/slips/#search_templates>`__.
 
         :param lang: The language of the results, ``pl`` or ``en``.
         :param query: A part of the name of the template or its ID.
@@ -313,7 +313,7 @@ class SlipService(Service):
         """
         Get a template of slips.
 
-        USOS API: `slips/template <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#template>`__.
+        USOS API: `slips/template <https://apps.usos.edu.pl/developers/api/services/slips/#template>`__.
 
         :param template_id: ID of the template.
         :param fields: The fields you want to get.
@@ -332,7 +332,7 @@ class SlipService(Service):
         """
         Get several templates of slips.
 
-        USOS API: `slips/templates <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#templates>`__.
+        USOS API: `slips/templates <https://apps.usos.edu.pl/developers/api/services/slips/#templates>`__.
 
         :param template_ids: IDs of the templates.
         :param fields: The fields you want to get.
@@ -355,7 +355,7 @@ class SlipService(Service):
         """
         Get a question of a template.
 
-        USOS API: `slips/question <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#question>`__.
+        USOS API: `slips/question <https://apps.usos.edu.pl/developers/api/services/slips/#question>`__.
 
         :param question_id: ID of the question.
         :param fields: The fields you want to get.
@@ -374,7 +374,7 @@ class SlipService(Service):
         """
         Get several questions of templates.
 
-        USOS API: `slips/questions <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#questions>`__.
+        USOS API: `slips/questions <https://apps.usos.edu.pl/developers/api/services/slips/#questions>`__.
 
         :param question_ids: IDs of the questions.
         :param fields: The fields you want to get.
@@ -396,7 +396,7 @@ class SlipService(Service):
         """
         Get all automatic actions that questions can have.
 
-        USOS API: `slips/trigger_index <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#trigger_index>`__.
+        USOS API: `slips/trigger_index <https://apps.usos.edu.pl/developers/api/services/slips/#trigger_index>`__.
 
         :param fields: The fields you want to get.
         :return: The triggers.
@@ -414,7 +414,7 @@ class SlipService(Service):
         """
         Get an automatic action that questions can have.
 
-        USOS API: `slips/trigger <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#trigger>`__.
+        USOS API: `slips/trigger <https://apps.usos.edu.pl/developers/api/services/slips/#trigger>`__.
 
         :param trigger_id: ID of the trigger.
         :param fields: The fields you want to get.
@@ -433,7 +433,7 @@ class SlipService(Service):
         """
         Get several automatic actions that questions can have.
 
-        USOS API: `slips/triggers <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#triggers>`__.
+        USOS API: `slips/triggers <https://apps.usos.edu.pl/developers/api/services/slips/#triggers>`__.
 
         :param trigger_ids: IDs of the triggers.
         :param fields: The fields you want to get.
@@ -457,7 +457,7 @@ class SlipService(Service):
         """
         Issue a slip.
 
-        USOS API: `slips/issue_slip <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#issue_slip>`__, scopes: ``slips``.
+        USOS API: `slips/issue_slip <https://apps.usos.edu.pl/developers/api/services/slips/#issue_slip>`__, scopes: ``slips``.
 
         :param template_id: ID of the template.
         :param client_user_id: ID of the user who gets the slip.
@@ -483,7 +483,7 @@ class SlipService(Service):
         """
         Change an issued slip. What is left out stays as it is.
 
-        USOS API: `slips/update_slip <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#update_slip>`__, scopes: ``slips``.
+        USOS API: `slips/update_slip <https://apps.usos.edu.pl/developers/api/services/slips/#update_slip>`__, scopes: ``slips``.
 
         :param slip_id: ID of the slip.
         :param state: ``active`` or ``closed``.
@@ -509,7 +509,7 @@ class SlipService(Service):
         """
         Answer a question on an issued slip or choose who can answer it. What is left out stays as it is.
 
-        USOS API: `slips/update_slipquestion <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#update_slipquestion>`__, scopes: ``slips``.
+        USOS API: `slips/update_slipquestion <https://apps.usos.edu.pl/developers/api/services/slips/#update_slipquestion>`__, scopes: ``slips``.
 
         :param item_id: ID of the question on the slip.
         :param answer: The answer; an empty text removes it.
@@ -529,7 +529,7 @@ class SlipService(Service):
         """
         Delete an issued slip.
 
-        USOS API: `slips/delete_slip <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#delete_slip>`__, scopes: ``slips``.
+        USOS API: `slips/delete_slip <https://apps.usos.edu.pl/developers/api/services/slips/#delete_slip>`__, scopes: ``slips``.
 
         :param slip_id: ID of the slip.
         """
@@ -544,7 +544,7 @@ class SlipService(Service):
         """
         Make a template of slips.
 
-        USOS API: `slips/create_template <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#create_template>`__, scopes: ``slips_admin``.
+        USOS API: `slips/create_template <https://apps.usos.edu.pl/developers/api/services/slips/#create_template>`__, scopes: ``slips_admin``.
 
         :param faculty_id: ID of the faculty.
         :param name: The name, at most 75 characters.
@@ -570,7 +570,7 @@ class SlipService(Service):
         """
         Change a template of slips. What is left out stays as it is.
 
-        USOS API: `slips/update_template <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#update_template>`__, scopes: ``slips_admin``.
+        USOS API: `slips/update_template <https://apps.usos.edu.pl/developers/api/services/slips/#update_template>`__, scopes: ``slips_admin``.
 
         :param template_id: ID of the template.
         :param faculty_id: ID of the faculty.
@@ -600,7 +600,7 @@ class SlipService(Service):
         """
         Delete a template of slips.
 
-        USOS API: `slips/delete_template <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#delete_template>`__, scopes: ``slips_admin``.
+        USOS API: `slips/delete_template <https://apps.usos.edu.pl/developers/api/services/slips/#delete_template>`__, scopes: ``slips_admin``.
 
         :param template_id: ID of the template.
         """
@@ -614,7 +614,7 @@ class SlipService(Service):
         """
         Add a question to a template.
 
-        USOS API: `slips/add_question <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#add_question>`__, scopes: ``slips_admin``.
+        USOS API: `slips/add_question <https://apps.usos.edu.pl/developers/api/services/slips/#add_question>`__, scopes: ``slips_admin``.
 
         :param template_id: ID of the template.
         :param question: The question, at most 100 characters, with a question mark at the end.
@@ -645,7 +645,7 @@ class SlipService(Service):
         """
         Change a question of a template. What is left out stays as it is.
 
-        USOS API: `slips/update_question <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#update_question>`__, scopes: ``slips_admin``.
+        USOS API: `slips/update_question <https://apps.usos.edu.pl/developers/api/services/slips/#update_question>`__, scopes: ``slips_admin``.
 
         :param question_id: ID of the question.
         :param question: The question, at most 100 characters, with a question mark at the end.
@@ -690,7 +690,7 @@ class SlipService(Service):
         """
         Delete a question from a template.
 
-        USOS API: `slips/delete_question <https://apps.usos.pwr.edu.pl/developers/api/services/slips/#delete_question>`__, scopes: ``slips_admin``.
+        USOS API: `slips/delete_question <https://apps.usos.edu.pl/developers/api/services/slips/#delete_question>`__, scopes: ``slips_admin``.
 
         :param question_id: ID of the question.
         """

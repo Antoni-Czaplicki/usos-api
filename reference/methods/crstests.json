@@ -6,41 +6,11 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "node_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of node ids. All the node_ids supplied should belong to one test tree."
    }
   },
@@ -54,41 +24,11 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "node_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of node ids. All the node_ids supplied should belong to one test tree."
    }
   },
@@ -110,19 +50,16 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "set": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    },
    "remove_from_subtree": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    }
   },
@@ -144,43 +81,36 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "results_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the results from this node will be visible to students"
    },
    "rules_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the rules from this node will be visible to students"
    },
    "description_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Description of the node (in polish)"
    },
    "description_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Description of the node (in english)"
    }
   },
@@ -202,19 +132,16 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "set": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    },
    "remove_from_subtree": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    }
   },
@@ -236,61 +163,51 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "results_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the results from this node will be visible to students"
    },
    "rules_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the rules from this node will be visible to students"
    },
    "algorithm": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "source code of the algorithm used for automatic grading, (see algorithm note)"
    },
    "variables": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "variables of the algorithm used for automatic grading (see algorithm note)"
    },
    "algorithm_description_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "description of the algorithm (in polish) used for automatic grading"
    },
    "algorithm_description_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "description of the algorithm (in polish) used for automatic grading"
    },
    "dependencies": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "dependencies of the algorithm used for automatic grading JSON encoded dictionary mapping node IDs to handles. (see algorithm note)"
    }
   },
@@ -312,19 +229,16 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "set": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    },
    "remove_from_subtree": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    }
   },
@@ -346,55 +260,46 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "results_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the results from this node will be visible to students"
    },
    "rules_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the rules from this node will be visible to students"
    },
    "description_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Description of the node (in polish)"
    },
    "description_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Description of the node (in english)"
    },
    "public": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, should the template be visible to others, only permitted for roots of templates"
    },
    "limit_to_groups": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "string - 'false' if the root should not be limited to groups or List of strings. Each of the following format (without quotes): \"(unit_id|group_number)\" representing the groups this test should be limited to."
    }
   },
@@ -416,19 +321,16 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "set": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    },
    "remove_from_subtree": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from user ID to lists of PermissionsObjects"
    }
   },
@@ -450,79 +352,66 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "results_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the results from this node will be visible to students"
    },
    "rules_visible_to_students": {
     "required": false,
     "default": null,
-    "type": "bool",
     "text": "boolean, if true the rules from this node will be visible to students"
    },
    "algorithm": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "source code of the algorithm used for automatic grading, (see algorithm note)"
    },
    "variables": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "variables of the algorithm used for automatic grading (see algorithm note)"
    },
    "algorithm_description_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "description of the algorithm (in polish) used for automatic grading"
    },
    "algorithm_description_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "description of the algorithm (in polish) used for automatic grading"
    },
    "dependencies": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "dependencies of the algorithm used for automatic grading JSON encoded dictionary mapping node IDs to handles. (see algorithm note)"
    },
    "points_precision": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "integer in range [0, 3], the number of digits after the decimal dot"
    },
    "points_min": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "minimal number of points for a task, should be less or equal to 0, only permitted for task node"
    },
    "points_max": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "maximal number of points for a task, should be greater than 0, only permitted for task node"
    }
   },
@@ -536,53 +425,21 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "root_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the root of a template."
    },
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Course ID of a course edition."
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Term ID of a course edition."
    }
   },
@@ -603,13 +460,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course test"
    },
    "fields": {
     "required": false,
     "default": "course_edition|is_limited_to_groups|class_groups|is_public_template|root",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -642,59 +497,26 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "parent_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the parent node for our new node. The type of this node must be root or folder."
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "order": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "integer - order (see ordering)"
    }
   },
@@ -708,65 +530,31 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "parent_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the parent node for our new node. The type of this node must be root or folder."
    },
    "grade_type": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the grade type. Same as 'grade_type_id' parameter of the grade_type method."
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "order": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "integer - order (see ordering)"
    }
   },
@@ -780,59 +568,26 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "description_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Description (in polish)"
    },
    "description_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Description (in english)"
    }
   },
@@ -846,77 +601,41 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "parent_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the parent node for our new node. The type of this node must be root or folder."
    },
    "name_pl": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the node (in english)."
    },
    "order": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "integer - order (see ordering)"
    },
    "points_min": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Minimal number of points available for this task. Default value = 0.0"
    },
    "points_max": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Maximal number of points available for this task. Default value = 10.0"
    },
    "points_precision": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "The number of digits after the decimal point. It should be used while displaying points from this node. Default value = 1"
    }
   },
@@ -930,41 +649,11 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the root of the subtree to delete."
    }
   },
@@ -978,53 +667,21 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the node which is the root of the subtree we want to duplicate."
    },
    "name_pl": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Name of the root of the duplicated subtree (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the root of the duplicated subtree (in english)."
    }
   },
@@ -1038,53 +695,21 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "root_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the root of the tree to duplicate."
    },
    "name_pl": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Name of the new test (in polish)."
    },
    "name_en": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Name of the new test (in english)."
    }
   },
@@ -1106,13 +731,11 @@
    "student_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of student whose tests will be returned"
    },
    "fields": {
     "required": false,
     "default": "course_edition|is_limited_to_groups|class_groups|is_public_template|root",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of course_test method."
    }
   },
@@ -1133,13 +756,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -1194,13 +815,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a node"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1232,13 +851,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -1309,13 +926,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a node"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1357,7 +972,6 @@
    "root_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a root of a test (this test must be a template)."
    }
   },
@@ -1378,15 +992,12 @@
   "arguments": {},
   "fields": {
    "tests": {
-    "secondary": true,
     "text": "A dictionary mapping from term IDs to a list of dictionaries representing roots of tests, each of the following structure: The dictionary will contain primary fields from root_node method. Please note: templates to which the token issuer has read access will not be listed, they will be in the templates field of the result"
    },
    "templates": {
-    "secondary": true,
     "text": "List of dictionaries representing roots of tests which are templates, each of the following structure: The dictionary will contain primary fields from root_node method"
    },
    "terms": {
-    "secondary": true,
     "text": "A dictionary mapping from term IDs (the keys of tests field) to the results of the term method. Only primary keys will be present"
    }
   }
@@ -1405,19 +1016,16 @@
    "fields": {
     "required": false,
     "default": "course_edition|is_limited_to_groups|class_groups|is_public_template|root",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of course_test method."
    },
    "active_terms_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Return only tests from active academic terms"
    },
    "include_templates": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Also return templates"
    }
   },
@@ -1431,53 +1039,21 @@
   "administrative_only": true,
   "consumer": "required",
   "token": "required",
-  "scopes": [
-   "adm_documents",
-   "cards",
-   "change_all_preferences",
-   "crstests",
-   "dorm_admin",
-   "edit_user_attrs",
-   "email",
-   "events",
-   "grades",
-   "grades_write",
-   "mailclient",
-   "mobile_numbers",
-   "offline_access",
-   "other_emails",
-   "payments",
-   "personal",
-   "photo",
-   "placement_tests",
-   "session_debugging_perms",
-   "slips",
-   "slips_admin",
-   "staff_perspective",
-   "student_exams",
-   "student_exams_write",
-   "studies",
-   "surveys_filling",
-   "surveys_reports",
-   "theses_protocols_write"
-  ],
+  "scopes": [],
   "arguments": {
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the node to move."
    },
    "new_parent_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the new parent of the moved node. Please note: the new parent can't belong to subtree You try to move"
    },
    "new_order": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "New order of the moved node."
    }
   },
@@ -1498,19 +1074,16 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the subtree root.\nPlease note that this node doesn't have to be a RootNode."
    },
    "recursive": {
     "required": true,
     "default": null,
-    "type": "bool",
     "text": "boolean - if true the whole subtree will be returned, otherwise only direct subnodes will be returned"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -1531,13 +1104,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the subtree root"
    },
    "fields": {
     "required": false,
     "default": "id|order|name|description|results_visible_to_students|rules_visible_to_students|type|subnodes",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1627,7 +1198,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a node."
    }
   },
@@ -1646,7 +1216,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of node ids"
    }
   },
@@ -1667,7 +1236,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a node"
    }
   },
@@ -1693,11 +1261,9 @@
   "arguments": {},
   "fields": {
    "tests": {
-    "secondary": true,
     "text": "A dictionary mapping from term IDs to list of dictionaries representing roots of tests, each of the following structure: The dictionary will contain primary fields from root_node method"
    },
    "terms": {
-    "secondary": true,
     "text": "A dictionary mapping from term IDs (the keys of tests field) to the results of the term method. Only primary keys will be present"
    }
   }
@@ -1716,13 +1282,11 @@
    "fields": {
     "required": false,
     "default": "course_edition|is_limited_to_groups|class_groups|is_public_template|root",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of course_test method."
    },
    "active_terms_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Return only tests from active academic terms"
    }
   },
@@ -1755,13 +1319,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -1825,13 +1387,11 @@
    "node_ids": {
     "required": true,
     "default": null,
-    "type": "[str]",
     "text": "Pipe-separated list of root node IDs."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of fields, same as in root_node."
    }
   },
@@ -1852,13 +1412,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the node."
    },
    "fields": {
     "required": false,
     "default": "grade_value|automatic_grade_value|comment|last_changed",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1910,13 +1468,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The node id."
    },
    "fields": {
     "required": false,
     "default": "points|comment|grader|last_changed",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -1961,7 +1517,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    }
   },
@@ -1982,13 +1537,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -2065,13 +1618,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a node"
    },
    "fields": {
     "required": false,
     "default": "points_min|points_max|points_precision|dependencies|variables|algorithm|algorithm_description",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -2121,25 +1672,21 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the node."
    },
    "algorithm": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Algorithm source to test"
    },
    "variables": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Variable definitions used in the algorithm (see algorithm note)"
    },
    "parameters": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Semicolon separated name=value pairs defining algorithm variables"
    }
   },
@@ -2164,7 +1711,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "node ID"
    }
   },
@@ -2186,13 +1732,11 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the grade node."
    },
    "new_grades": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from student ids to dictionaries of the following structure (these fields, except 'order' field match the fields of the TestGradeObject object):\n- public_comment - Comment intended to be viewed by the student\n- private_comment - Private comment of the grader, which should not be visible to the student\n- order - order of the given grade. Please consult grade_type for further information about possible values of this field. This field can also be equal to null or -1. Null signifies that the grade is empty and if some other grade was give in a node using automatic grading then that value will be used in further computations. Whereas the value of -1 means that the grade is empty and when some other grade was given in a node using automatic grading then it will not be used.\n- last_changed - This field is used to prevent simultaneous update of grades by two graders. It should be set to the 'last_changed' field You should previously fetch, or null if You believe a grade for this student haven't been given yet. So the workflow to use this method is: Firstly fetch available grades to retrieve 'last_changed' fields. Then try to update grades using the 'last_changed' values You fetched."
    }
   },
@@ -2214,13 +1758,11 @@
    "new_points": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Dictionary mapping from student ids to dictionaries of the following structure (these fields match the fields of the TestPointsObject object):\n- public_comment - Comment intended to be viewed by the student (maximal length is 300 characters)\n- points - number of points given to the student\n- last_changed - This field is used to prevent simultaneous update of points by two graders. It should be set to the 'last_changed' field You should previously fetch, or null if You believe a points for this student haven't been given yet. So the workflow to use this method is: Firstly fetch available points to retrieve 'last_changed' fields. Then try to update points using the 'last_changed' values You fetched."
    },
    "node_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the task node."
    }
   },
@@ -2239,7 +1781,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": "int_id",
     "text": "The node id."
    }
   },
@@ -2258,19 +1799,16 @@
    "operation": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Operation that has been applied to user course test grade."
    },
    "node_id": {
     "required": true,
     "default": null,
-    "type": "int_id",
     "text": "The node id."
    },
    "related_user_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A list with one element: the ID of a user whose course points have been modified."
    }
   },
@@ -2292,7 +1830,6 @@
    "node_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of node ids. All the node_ids supplied should belong to one test tree."
    }
   },
@@ -2311,7 +1848,6 @@
    "user_grade_modified_params": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A list of dictionaries containing fields and values that match the parameters of user_grade_modified method."
    }
   },
@@ -2330,7 +1866,6 @@
    "node_id": {
     "required": true,
     "default": null,
-    "type": "int_id",
     "text": "The node id."
    }
   },
@@ -2349,19 +1884,16 @@
    "operation": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Operation that has been applied to user course points."
    },
    "node_id": {
     "required": true,
     "default": null,
-    "type": "int_id",
     "text": "The node id."
    },
    "related_user_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A list with one element: the ID of a user whose course points have been modified."
    }
   },
@@ -2382,7 +1914,6 @@
    "node_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of node ids. All the node_ids supplied should belong to one test tree."
    }
   },
@@ -2401,7 +1932,6 @@
    "user_point_modified_params": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A list of dictionaries containing fields and values that match the parameters of user_point_modified method."
    }
   },

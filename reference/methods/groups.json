@@ -11,19 +11,16 @@
    "course_unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of course unit"
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Group number"
    },
    "fields": {
     "required": false,
     "default": "course_unit_id|number",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -74,13 +71,11 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the \"other\" user"
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -109,19 +104,16 @@
    "course_unit_id": {
     "required": true,
     "default": null,
-    "type": "int",
     "text": "ID of a course unit."
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": "int",
     "text": "Group number unique with regard to the course unit."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -213,13 +205,11 @@
    "group_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of pairs identyfing groups (in the following format: \"(course_unit_id,group_number)|...\")."
    },
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
    }
   },
@@ -238,19 +228,16 @@
    "course_unit_id": {
     "required": true,
     "default": null,
-    "type": "int",
     "text": "ID of a course unit."
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": "int",
     "text": "Group number unique with regard to the course unit."
    },
    "user_id": {
     "required": false,
     "default": "access token issuer.",
-    "type": "int",
     "text": "ID of a user."
    }
   },
@@ -269,13 +256,11 @@
    "course_unit_id": {
     "required": true,
     "default": null,
-    "type": "int",
     "text": "ID of a course unit."
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": "int",
     "text": "Group number unique with regard to the course unit."
    }
   },
@@ -294,25 +279,21 @@
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
    },
    "user_id": {
     "required": false,
     "default": "access token issuer.",
-    "type": "int",
     "text": "ID of a user."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Either pl or en - resulting list of groups will be sorted by the course name in the specified language."
    },
    "active_terms": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Return only these groups which are related to the currently active academic terms."
    }
   },
@@ -333,19 +314,16 @@
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Either pl or en - resulting list of groups will be sorted by the course name in the specified language."
    },
    "active_terms": {
     "required": false,
     "default": "false",
-    "type": "boolean",
     "text": "Return only these groups which are related to the currently active academic terms."
    }
   },
@@ -364,19 +342,16 @@
    "fields": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
    },
    "lang": {
     "required": false,
     "default": "pl",
-    "type": null,
     "text": "Either pl or en - resulting list of groups will be sorted by the course name in the specified language."
    },
    "active_terms": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Return only these groups which are related to the currently active academic terms."
    }
   },

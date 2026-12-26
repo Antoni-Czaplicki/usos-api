@@ -19,7 +19,7 @@ class APIDocumentationService(Service):
         """
         Get information about a specific method.
 
-        USOS API: `apiref/method <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#method>`__.
+        USOS API: `apiref/method <https://apps.usos.edu.pl/developers/api/services/apiref/#method>`__.
 
         :param method: The method to get information about.
         :param fields: The fields to include in the response.
@@ -38,7 +38,7 @@ class APIDocumentationService(Service):
         """
         Get a list of API methods with brief descriptions.
 
-        USOS API: `apiref/method_index <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#method_index>`__.
+        USOS API: `apiref/method_index <https://apps.usos.edu.pl/developers/api/services/apiref/#method_index>`__.
 
         :return: List of objects representing the methods.
         """
@@ -49,7 +49,7 @@ class APIDocumentationService(Service):
         """
         Get information about a specific module.
 
-        USOS API: `apiref/module <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#module>`__.
+        USOS API: `apiref/module <https://apps.usos.edu.pl/developers/api/services/apiref/#module>`__.
 
         :param module_name: The name of the module.
         :return: Object representing the module.
@@ -65,7 +65,7 @@ class APIDocumentationService(Service):
         """
         Get a list of all scopes available in the USOS API installation.
 
-        USOS API: `apiref/scopes <https://apps.usos.pwr.edu.pl/developers/api/services/apiref/#scopes>`__.
+        USOS API: `apiref/scopes <https://apps.usos.edu.pl/developers/api/services/apiref/#scopes>`__.
 
         :return: List of scope information objects.
         """

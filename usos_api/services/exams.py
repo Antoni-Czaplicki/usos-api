@@ -19,7 +19,7 @@ class ExamService(Service):
         Without ``fields`` a server can refuse the call, because some of the default fields are only for administrators.
         ``fields=["id", "name", "groups[number]"]`` works.
 
-        USOS API: `exams/student_exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#student_exams>`__, scopes: ``studies``.
+        USOS API: `exams/student_exams <https://apps.usos.edu.pl/developers/api/services/exams/#student_exams>`__, scopes: ``studies``.
 
         :param fields: The fields you want to get.
         :return: The exams.
@@ -37,7 +37,7 @@ class ExamService(Service):
         """
         Get an exam.
 
-        USOS API: `exams/exam <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exam>`__.
+        USOS API: `exams/exam <https://apps.usos.edu.pl/developers/api/services/exams/#exam>`__.
 
         :param exam_id: ID of the exam.
         :param fields: The fields you want to get.
@@ -56,7 +56,7 @@ class ExamService(Service):
         """
         Get several exams.
 
-        USOS API: `exams/exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exams>`__.
+        USOS API: `exams/exams <https://apps.usos.edu.pl/developers/api/services/exams/#exams>`__.
 
         :param exam_ids: IDs of the exams.
         :param fields: The fields you want to get.
@@ -85,7 +85,7 @@ class ExamService(Service):
         Without ``fields`` a server can refuse the call, because some of the default fields are only for administrators.
         ``fields=["id", "name", "groups[number]"]`` works.
 
-        USOS API: `exams/search_exams_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#search_exams_registrations>`__.
+        USOS API: `exams/search_exams_registrations <https://apps.usos.edu.pl/developers/api/services/exams/#search_exams_registrations>`__.
 
         :param start_date: Only registrations that end after this day.
         :param end_date: Only registrations that start before this day, at most one month later.
@@ -113,7 +113,7 @@ class ExamService(Service):
         """
         Get a group of an exam with its slots.
 
-        USOS API: `exams/group <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#group>`__.
+        USOS API: `exams/group <https://apps.usos.edu.pl/developers/api/services/exams/#group>`__.
 
         :param exam_id: ID of the exam.
         :param group_number: The number of the group within the exam.
@@ -137,7 +137,7 @@ class ExamService(Service):
         """
         Get a group of an exam with the people who take it.
 
-        USOS API: `exams/exam_group <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#exam_group>`__.
+        USOS API: `exams/exam_group <https://apps.usos.edu.pl/developers/api/services/exams/#exam_group>`__.
 
         :param exam_id: ID of the exam.
         :param group_number: The number of the group within the exam.
@@ -162,7 +162,7 @@ class ExamService(Service):
         """
         Get a time slot of an exam group.
 
-        USOS API: `exams/slot <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#slot>`__.
+        USOS API: `exams/slot <https://apps.usos.edu.pl/developers/api/services/exams/#slot>`__.
 
         :param exam_id: ID of the exam.
         :param group_number: The number of the group within the exam.
@@ -188,7 +188,7 @@ class ExamService(Service):
         """
         Get the grade that is needed to be admitted to an exam.
 
-        USOS API: `exams/condition <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#condition>`__.
+        USOS API: `exams/condition <https://apps.usos.edu.pl/developers/api/services/exams/#condition>`__.
 
         :param exam_id: ID of the exam.
         :param exam_report_id: ID of the exam report.
@@ -211,7 +211,7 @@ class ExamService(Service):
         """
         Get an examination session.
 
-        USOS API: `exams/examination_session <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#examination_session>`__.
+        USOS API: `exams/examination_session <https://apps.usos.edu.pl/developers/api/services/exams/#examination_session>`__.
 
         :param session_id: ID of the examination session.
         :param fields: The fields you want to get.
@@ -230,7 +230,7 @@ class ExamService(Service):
         """
         Get several examination sessions.
 
-        USOS API: `exams/examination_sessions <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#examination_sessions>`__.
+        USOS API: `exams/examination_sessions <https://apps.usos.edu.pl/developers/api/services/exams/#examination_sessions>`__.
 
         :param session_ids: IDs of the examination sessions.
         :param fields: The fields you want to get.
@@ -252,7 +252,7 @@ class ExamService(Service):
         """
         Get the examination sessions that the current user administers.
 
-        USOS API: `exams/administrator <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#administrator>`__, scopes: ``staff_perspective``.
+        USOS API: `exams/administrator <https://apps.usos.edu.pl/developers/api/services/exams/#administrator>`__, scopes: ``staff_perspective``.
 
         :param fields: The fields you want to get.
         :return: The examination sessions by the ID of the faculty.

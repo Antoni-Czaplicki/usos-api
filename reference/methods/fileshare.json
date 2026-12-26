@@ -11,25 +11,21 @@
    "blob_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the blob which holds the contents of your file. It must exist and you must be the owner of this blob.\nIt should be saved with public read access rights (if it isn't, you will still get the link, but users won't be able to download the file).\nWhen blob expires, users will be redirected to your custom 404 page (see the set_404 method for details)."
    },
    "filename": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Blobs don't have names. How do you want to name your file?\nYou don't need to get rid of spaces and/or special national characters. Most browsers can handle them properly (they get them replaced with characters compatible with their OS). However, you should make sure that your filename:\n- does not begin with a dot,\n- does not exceed 255 characters in length.\n  USOS API will take care of the rest of difficult cases (if it doesn't, contact the developers). Note, that during the process, your filename may get changed (invalid characters replaced, etc.)."
    },
    "content_type": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "If you know the right content type of the file, you may pass it here.\nNote, that many browsers guess content type correctly, based on the file extension (USOS API also may attempt to guess)."
    },
    "prefer_save": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "By default, user's browser selects appropriate action based on file extension (and/or content type). Usually leaving this decision for the browser is the best you can do. However, if you really think the user should save the file (as opposed to viewing it), then set this parameter to true.\nNote, that this is only a hint. In the future, we may ignore this parameter completely or we may let the users choose the action for themselves."
    }
   },
@@ -48,7 +44,6 @@
    "link": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The link you got from the create_link method. It doesn't have to be a link produced by yourself. (Note, that you don't need a consumer key to use this method.)"
    }
   },
@@ -67,7 +62,6 @@
    "url": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "URL of your custom HTTP 404 page, or \"none\" if you don't want to use one. In case of error, users will be redirected there. We MAY append some extra parameters to your URL, to make it easier for you to recover from the error:\n- usosapi_consumer_key - your Consumer Key (useful if you want to register one 404 page for multiple Consumer Keys),\n- usosapi_blob_id - ID of the blob which the user was trying to access (and which got deleted),\n- usosapi_user_id - ID of the user who uploaded the blob (present only for blobs which were uploaded by a user),\n- usosapi_filename - filename which was used for serving the file (may differ from the one you've originally provided),\n- usosapi_date_blob_created - datetime string, represents the date when the blob was initially uploaded. Users may attempt to use old links years after blobs are deleted!\n  Important: All of these extra parameters are optional. We will try to pass all of them, but we may even end up appending none of them. You should be prepared for any configuration."
    }
   },

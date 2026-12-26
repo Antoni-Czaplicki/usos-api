@@ -11,13 +11,11 @@
    "article_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the article you want to retrieve information on."
    },
    "fields": {
     "required": false,
     "default": "id|author|publication_date|title|headline_html",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -73,13 +71,11 @@
    "article_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of article IDs to be retrieved."
    },
    "fields": {
     "required": false,
     "default": "id|author|publication_date|title|headline_html",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of article method."
    }
   },
@@ -98,7 +94,6 @@
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -123,37 +118,31 @@
    "from_date": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Datetime string. If given, then only those articles which have publication date greater or equal to this date, will be returned."
    },
    "facpattern": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Optional filter of faculties in the \"facpattern\" format, as described in the services/fac/resolve_facpattern method. If given, then only such news which belong to the faculties matching this pattern will be returned."
    },
    "category_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The list of article category IDs. If given, then only such articles which are in one of the specified categories, will be returned. Existing categories may be retrieved via the category_index method."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of articles to return. The maximum allowed value is 100."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "The index of the first matching article that is to be included in the response (zero-based)."
    },
    "fields": {
     "required": false,
     "default": "items[article[id]]|next_page|total",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },

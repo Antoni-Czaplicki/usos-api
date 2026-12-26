@@ -25,7 +25,7 @@ class HousingService(Service):
         """
         Get all dormitories.
 
-        USOS API: `housing/dormitory_index <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormitory_index>`__.
+        USOS API: `housing/dormitory_index <https://apps.usos.edu.pl/developers/api/services/housing/#dormitory_index>`__.
 
         :param fields: The fields you want to get.
         :return: The dormitories.
@@ -43,7 +43,7 @@ class HousingService(Service):
         """
         Get a dormitory.
 
-        USOS API: `housing/dormitory <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormitory>`__.
+        USOS API: `housing/dormitory <https://apps.usos.edu.pl/developers/api/services/housing/#dormitory>`__.
 
         :param dormitory_id: ID of the dormitory.
         :param fields: The fields you want to get.
@@ -62,7 +62,7 @@ class HousingService(Service):
         """
         Get several dormitories.
 
-        USOS API: `housing/dormitories <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormitories>`__.
+        USOS API: `housing/dormitories <https://apps.usos.edu.pl/developers/api/services/housing/#dormitories>`__.
 
         :param dormitory_ids: IDs of the dormitories.
         :param fields: The fields you want to get.
@@ -85,7 +85,7 @@ class HousingService(Service):
         """
         Get a room of a dormitory.
 
-        USOS API: `housing/dormroom <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormroom>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/dormroom <https://apps.usos.edu.pl/developers/api/services/housing/#dormroom>`__, scopes: ``dorm_admin``.
 
         :param room_id: ID of the room.
         :param fields: The fields you want to get.
@@ -104,7 +104,7 @@ class HousingService(Service):
         """
         Get several rooms of dormitories.
 
-        USOS API: `housing/dormrooms <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormrooms>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/dormrooms <https://apps.usos.edu.pl/developers/api/services/housing/#dormrooms>`__, scopes: ``dorm_admin``.
 
         :param room_ids: IDs of the rooms.
         :param fields: The fields you want to get.
@@ -126,7 +126,7 @@ class HousingService(Service):
         """
         Get all types of rooms.
 
-        USOS API: `housing/dormroom_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormroom_type_index>`__.
+        USOS API: `housing/dormroom_type_index <https://apps.usos.edu.pl/developers/api/services/housing/#dormroom_type_index>`__.
 
         :param fields: The fields you want to get.
         :return: The types of rooms.
@@ -144,7 +144,7 @@ class HousingService(Service):
         """
         Get a type of rooms.
 
-        USOS API: `housing/dormroom_type <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormroom_type>`__.
+        USOS API: `housing/dormroom_type <https://apps.usos.edu.pl/developers/api/services/housing/#dormroom_type>`__.
 
         :param room_type_id: ID of the room type.
         :param fields: The fields you want to get.
@@ -165,7 +165,7 @@ class HousingService(Service):
         """
         Get several types of rooms.
 
-        USOS API: `housing/dormroom_types <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormroom_types>`__.
+        USOS API: `housing/dormroom_types <https://apps.usos.edu.pl/developers/api/services/housing/#dormroom_types>`__.
 
         :param room_type_ids: IDs of the room types.
         :param fields: The fields you want to get.
@@ -189,7 +189,7 @@ class HousingService(Service):
         """
         Get all types of residents.
 
-        USOS API: `housing/resident_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#resident_type_index>`__.
+        USOS API: `housing/resident_type_index <https://apps.usos.edu.pl/developers/api/services/housing/#resident_type_index>`__.
 
         :param fields: The fields you want to get.
         :return: The types of residents.
@@ -207,7 +207,7 @@ class HousingService(Service):
         """
         Get a type of residents.
 
-        USOS API: `housing/resident_type <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#resident_type>`__.
+        USOS API: `housing/resident_type <https://apps.usos.edu.pl/developers/api/services/housing/#resident_type>`__.
 
         :param resident_type_id: ID of the resident type.
         :param fields: The fields you want to get.
@@ -228,7 +228,7 @@ class HousingService(Service):
         """
         Get several types of residents.
 
-        USOS API: `housing/resident_types <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#resident_types>`__.
+        USOS API: `housing/resident_types <https://apps.usos.edu.pl/developers/api/services/housing/#resident_types>`__.
 
         :param resident_type_ids: IDs of the resident types.
         :param fields: The fields you want to get.
@@ -252,7 +252,7 @@ class HousingService(Service):
         """
         Get all periods for which places in dormitories are given, the oldest first.
 
-        USOS API: `housing/allocation_period_index <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#allocation_period_index>`__.
+        USOS API: `housing/allocation_period_index <https://apps.usos.edu.pl/developers/api/services/housing/#allocation_period_index>`__.
 
         :param fields: The fields you want to get.
         :return: The periods.
@@ -270,7 +270,7 @@ class HousingService(Service):
         """
         Get a period for which places in dormitories are given.
 
-        USOS API: `housing/allocation_period <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#allocation_period>`__.
+        USOS API: `housing/allocation_period <https://apps.usos.edu.pl/developers/api/services/housing/#allocation_period>`__.
 
         :param allocation_period_id: ID of the allocation period.
         :param fields: The fields you want to get.
@@ -291,7 +291,7 @@ class HousingService(Service):
         """
         Get several periods for which places in dormitories are given.
 
-        USOS API: `housing/allocation_periods <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#allocation_periods>`__.
+        USOS API: `housing/allocation_periods <https://apps.usos.edu.pl/developers/api/services/housing/#allocation_periods>`__.
 
         :param allocation_period_ids: IDs of the allocation periods.
         :param fields: The fields you want to get.
@@ -316,7 +316,7 @@ class HousingService(Service):
         """
         Get a place in a dormitory that was given to a user.
 
-        USOS API: `housing/assignment <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#assignment>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/assignment <https://apps.usos.edu.pl/developers/api/services/housing/#assignment>`__, scopes: ``dorm_admin``.
 
         :param assignment_id: ID of the assignment.
         :param fields: The fields you want to get.
@@ -335,7 +335,7 @@ class HousingService(Service):
         """
         Get several places in dormitories that were given to users.
 
-        USOS API: `housing/assignments <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#assignments>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/assignments <https://apps.usos.edu.pl/developers/api/services/housing/#assignments>`__, scopes: ``dorm_admin``.
 
         :param assignment_ids: IDs of the assignments.
         :param fields: The fields you want to get.
@@ -358,7 +358,7 @@ class HousingService(Service):
         """
         Get the IDs of the places whose users have not moved in yet.
 
-        USOS API: `housing/unused_assignment_ids <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#unused_assignment_ids>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/unused_assignment_ids <https://apps.usos.edu.pl/developers/api/services/housing/#unused_assignment_ids>`__, scopes: ``dorm_admin``.
 
         :param allocation_period_id: ID of the allocation period.
         :param dormitory_id: ID of the dormitory.
@@ -379,7 +379,7 @@ class HousingService(Service):
         """
         Get the stay of a user in a room.
 
-        USOS API: `housing/residence <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#residence>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/residence <https://apps.usos.edu.pl/developers/api/services/housing/#residence>`__, scopes: ``dorm_admin``.
 
         :param residence_id: ID of the residence.
         :param fields: The fields you want to get.
@@ -398,7 +398,7 @@ class HousingService(Service):
         """
         Get the stays of users in rooms.
 
-        USOS API: `housing/residences <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#residences>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/residences <https://apps.usos.edu.pl/developers/api/services/housing/#residences>`__, scopes: ``dorm_admin``.
 
         :param residence_ids: IDs of the residences.
         :param fields: The fields you want to get.
@@ -421,7 +421,7 @@ class HousingService(Service):
         """
         Get a user as the administrator of a dormitory.
 
-        USOS API: `housing/dormitory_user <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormitory_user>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/dormitory_user <https://apps.usos.edu.pl/developers/api/services/housing/#dormitory_user>`__, scopes: ``dorm_admin``.
 
         :param user_id: ID of the user.
         :param fields: The fields you want to get.
@@ -440,7 +440,7 @@ class HousingService(Service):
         """
         Get several users as the administrator of a dormitory.
 
-        USOS API: `housing/dormitory_users <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#dormitory_users>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/dormitory_users <https://apps.usos.edu.pl/developers/api/services/housing/#dormitory_users>`__, scopes: ``dorm_admin``.
 
         :param user_ids: IDs of the users.
         :param fields: The fields you want to get.
@@ -463,7 +463,7 @@ class HousingService(Service):
         """
         Give a user more time to move in.
 
-        USOS API: `housing/assignment_extend <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#assignment_extend>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/assignment_extend <https://apps.usos.edu.pl/developers/api/services/housing/#assignment_extend>`__, scopes: ``dorm_admin``.
 
         :param assignment_id: ID of the assignment.
         :param new_expiry_date: The last moment for moving in.
@@ -485,7 +485,7 @@ class HousingService(Service):
         """
         Register that a user has moved in.
 
-        USOS API: `housing/check_in <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#check_in>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/check_in <https://apps.usos.edu.pl/developers/api/services/housing/#check_in>`__, scopes: ``dorm_admin``.
 
         :param assignment_id: ID of the assignment.
         :param room_id: ID of the room.
@@ -512,7 +512,7 @@ class HousingService(Service):
         """
         Register that a user has moved out.
 
-        USOS API: `housing/check_out <https://apps.usos.pwr.edu.pl/developers/api/services/housing/#check_out>`__, scopes: ``dorm_admin``.
+        USOS API: `housing/check_out <https://apps.usos.edu.pl/developers/api/services/housing/#check_out>`__, scopes: ``dorm_admin``.
 
         :param residence_id: ID of the residence.
         :param check_out_date: When the user moved out; now if left out.

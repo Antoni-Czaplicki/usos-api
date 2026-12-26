@@ -11,49 +11,41 @@
    "user_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The ID of the user whose data is to be updated. Required if you don't use an Access Token."
    },
    "email": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "If given, then user's email address will be replaced with the given value.\nAdministrative Consumer Key required."
    },
    "alt_email": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "If given, then user's alternative email address will be replaced with the given value.\nScope required: edit_user_attrs."
    },
    "homepage_url": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "If given, then user's homepage URL will be replaced with the given value.\nAdministrative Consumer Key required."
    },
    "phone_numbers": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Pipe-separated list of strings. If given, then user's official phone numbers will be replaced with the given values. Note, that currently only staff members are allowed to have phone numbers, and no more than two of them. This may change in future.\nAdministrative Consumer Key required."
    },
    "mobile_numbers": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "Pipe-separated list of strings. If given, then user's mobile phone numbers will be replaced with the given values. This may change in future.\nAdministrative Consumer Key required."
    },
    "room_id": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "ID of a room. If given, then the user's current office room will be replaced with the given one. Note, that only staff members are allowed to have an office room.\nAdministrative Consumer Key required."
    },
    "revenue_office_id": {
     "required": false,
     "default": "(unchanged)",
-    "type": null,
     "text": "ID of revenue office. If given, then user's revenue office ID will be replaced with the given one.\nAdministrative Consumer Key required."
    }
   },
@@ -72,19 +64,16 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "fields": {
     "required": false,
     "default": "function|faculty",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "include_past": {
     "required": false,
     "default": "auto",
-    "type": null,
     "text": "One of the following values:\n- false - only current employments will be returned.\n- true - try to return both current, and past employments. Currently only administrative requests and the user himself can access his past employments. If you don't have proper permissions, then only the current employments will be returned.\n- auto - for backward compatibility, you should avoid using this; if auto if provided, then the value of include_past will be determined automatically with the following algorithm:\n  If an Access Token is given and the issuer of this token equals to user_id then true.\n  If method is called with an Administrative Request then true.\n  Else - false."
    }
   },
@@ -112,13 +101,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a group"
    },
    "fields": {
     "required": false,
     "default": "id|name|university_teachers",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -146,7 +133,6 @@
    "fields": {
     "required": false,
     "default": "id|name|university_teachers",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of employment_group method."
    }
   },
@@ -165,19 +151,16 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "include_past": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "By default past employments are omnited. To disable this behaviout setset parameter to true. Note that only administrative consumersare allowed to do this."
    },
    "fields": {
     "required": false,
     "default": "position|faculty",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -203,13 +186,11 @@
    "pesel": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pesel number. Must be an exact match."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
    }
   },
@@ -244,13 +225,11 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a position"
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -281,19 +260,16 @@
    "name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    }
   },
@@ -318,46 +294,37 @@
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
    },
    "fields": {
     "required": false,
     "default": "items|next_page",
-    "type": null,
     "text": "Or, more precisely: items[user[id]|match]|next_page\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "query": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it. For example, we may choose to find a student by his/her student number, or email address etc. Also, even more similar features may be added in time. However, these extra searching features are currently not documented and are not guaranteed to work in the future."
    },
    "among": {
     "required": false,
     "default": "all",
-    "type": null,
     "text": "Pipe-separated list of \"primary user classes\" among which to search. If you provide more than one then the results will include users which fall into at least one of the given classes. (So, this method allows you to \"OR\" these conditions, but not \"AND\" them.)\nAllowed class codes include:\n- all - all the users;\n- students - users which are - or once have been - students. This includes ex-students and graduates;\n- current_students - users which currently are students. A \"current student\" is one that is currently studying in at at least one study programme;\n- staff - users which are - or once have been - staff members. This includes all staff members in the USOS database, employed presently or in the past,\n- current_staff - users which currently are staff members. This does not include staff members employed in the past,\n- current_teachers - staff members which are currently teaching."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that no more than 100 items can ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    }
   },
   "fields": {
    "items": {
     "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- user - a user object, as described in the user method.\n- match - user's name, with matching fragments highlighted with HTML <b> tag. For example, is you searched for \"kowal\", then match might be \"Jan <b>Kowal</b>ski\".\n  Please note, that the match may contain other data except the user's name! For example, if you provide a student number in your query, then the match may also include this student number, etc"
-   },
-   "next_page": {
-    "text": "boolean, indicates if there is a next page of results for this query"
    }
   }
  },
@@ -373,13 +340,11 @@
    "email": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Email address. Must be an exact match (case insensitive)."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
    }
   },
@@ -400,19 +365,16 @@
    "name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    }
   },
@@ -433,19 +395,16 @@
    "name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    }
   },
@@ -464,7 +423,6 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "The ID of the user to be saved into the search history."
    }
   },
@@ -485,19 +443,16 @@
    "name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    }
   },
@@ -518,19 +473,16 @@
    "name": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "The search query. The most obvious value for this field is the user's name, but we'll try to be smart about it (for example, it allows you to find a student by his/her student number, etc.)."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "The number of search results to return. The maximum allowed value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    }
   },
@@ -549,43 +501,32 @@
    "fac_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of faculty IDs (usually a single faculty). Staff members of these faculties will be returned."
    },
    "teachers_only": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "If set to true then the results will be additionally filtered and will contain active academic teachers only."
    },
    "fields": {
     "required": false,
     "default": "users|next_page|total",
-    "type": null,
     "text": "Or, more precisely: users[id|first_name|last_name]|next_page|total\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "num": {
     "required": false,
     "default": "20",
-    "type": null,
     "text": "The maximum number of items to return on one \"page\". The maximum allowed value of num is 100."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)"
    }
   },
   "fields": {
    "users": {
     "text": "a list of users which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the structure described in the user method. You may access more fields with a subfield selector)"
-   },
-   "next_page": {
-    "text": "boolean, indicates if there is a next page of results for this query"
-   },
-   "total": {
-    "text": "integer, total number of matched items"
    }
   }
  },
@@ -601,43 +542,32 @@
    "programme_ids": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Pipe-separated list of programme IDs (usually a single programme). Students of these programmes will be returned."
    },
    "country_id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "If you are an Administrative Consumer, then you can use this method to retrieve all the students which have the nationality of the given country. Supply a single ISO 3166-1 alpha-2 code in this parameter.\nIf you have an Access Token, then you can also use the special \"mine\" value, which will return the students of the same nationality as your user has. This will also work with non-administrative consumers, however the results can be very limited, depending on your scopes and the preferences of your user and other users of the same nationality (some students may agree to share more data than others).\nImportant: This parameter is designed for mobility applications and it won't work for the Polish nationality. You will receive an empty response if you supply 'PL', or when your user is Polish."
    },
    "fields": {
     "required": false,
     "default": "users|next_page|total",
-    "type": null,
     "text": "Or, more precisely: users[id|first_name|last_name]|next_page|total\nA selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "num": {
     "required": false,
     "default": "20",
-    "type": null,
     "text": "The maximum number of items to return on one \"page\". The maximum allowed value of num is 100."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)"
    }
   },
   "fields": {
    "users": {
     "text": "a list of users which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument. (The list is ordered by name.)\nEach item on this list is a dictionary of the structure described in the user method. You may access more fields with a subfield selector)"
-   },
-   "next_page": {
-    "text": "boolean, indicates if there is a next page of results for this query"
-   },
-   "total": {
-    "text": "integer, total number of matched items"
    }
   }
  },
@@ -675,13 +605,11 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -793,7 +721,7 @@
     "text": "BETA boolean, true if the issuer of your Access Token should be allowed to debug sessions of this user\nThis field is for Administrative Consumers only. There is a number of users which are allowed to debug sessions as other users (in other words, they can sign in to various applications as selected other users). You can use this USOS API method to help you judge if your user should be allowed to do that"
    },
    "external_ids": {
-    "text": "Dictionary following structure:\nDictionary following structure:\n- orcid - User's ORCID idientifier. See orcid.org for more details.\n- pbn_id - User's PBN ID"
+    "text": "Dictionary following structure:\n- orcid - User's ORCID idientifier. See orcid.org for more details.\n- pbn_id - User's PBN ID"
    },
    "phd_student_status": {
     "text": "integer (0, 1 or 2)\nThis indicates the user's status of \"being a student of phd programme. The meaning of the possible values is same as student_status"
@@ -818,13 +746,11 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -864,13 +790,11 @@
    "user_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "List of user IDs."
    },
    "fields": {
     "required": false,
     "default": "id|first_name|last_name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
    }
   },

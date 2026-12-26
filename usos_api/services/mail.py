@@ -24,7 +24,7 @@ class MailService(Service):
         """
         Get the messages of the current user.
 
-        USOS API: `mailclient/user <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#user>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/user <https://apps.usos.edu.pl/developers/api/services/mailclient/#user>`__, scopes: ``mailclient``.
 
         :param status: Only messages with these states: ``draft``, ``pending``, ``sent``, ``error``.
         :param fields: The fields you want to get.
@@ -43,7 +43,7 @@ class MailService(Service):
         """
         Get a message.
 
-        USOS API: `mailclient/message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/message <https://apps.usos.edu.pl/developers/api/services/mailclient/#message>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param fields: The fields you want to get.
@@ -62,7 +62,7 @@ class MailService(Service):
         """
         Get several messages.
 
-        USOS API: `mailclient/messages <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#messages>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/messages <https://apps.usos.edu.pl/developers/api/services/mailclient/#messages>`__, scopes: ``mailclient``.
 
         :param message_ids: IDs of the messages.
         :param fields: The fields you want to get.
@@ -93,7 +93,7 @@ class MailService(Service):
         """
         Write a message and send it at once.
 
-        USOS API: `mailclient/create_and_send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#create_and_send_message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/create_and_send_message <https://apps.usos.edu.pl/developers/api/services/mailclient/#create_and_send_message>`__, scopes: ``mailclient``.
 
         :param subject: The subject, at most 200 characters.
         :param content: The text, at most 15,000 characters.
@@ -135,7 +135,7 @@ class MailService(Service):
         """
         Write the draft of a message. Choose the recipients with :meth:`update_recipients_group`, then send it with :meth:`send_message`.
 
-        USOS API: `mailclient/create_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#create_message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/create_message <https://apps.usos.edu.pl/developers/api/services/mailclient/#create_message>`__, scopes: ``mailclient``.
 
         :param subject: The subject, at most 200 characters.
         :param from_inst_address_id: ID of the institutional address to send from; the author's own address if left out.
@@ -172,7 +172,7 @@ class MailService(Service):
         """
         Change the draft of a message. What is left out stays as it is.
 
-        USOS API: `mailclient/update_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/update_message <https://apps.usos.edu.pl/developers/api/services/mailclient/#update_message>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param subject: The subject, at most 200 characters.
@@ -202,7 +202,7 @@ class MailService(Service):
         """
         Make a copy of a message.
 
-        USOS API: `mailclient/copy_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#copy_message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/copy_message <https://apps.usos.edu.pl/developers/api/services/mailclient/#copy_message>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :return: ID of the copy.
@@ -220,7 +220,7 @@ class MailService(Service):
         """
         Send a message.
 
-        USOS API: `mailclient/send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#send_message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/send_message <https://apps.usos.edu.pl/developers/api/services/mailclient/#send_message>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param lang: The language of what USOS adds to the message, ``pl`` or ``en``; Polish if left out.
@@ -237,7 +237,7 @@ class MailService(Service):
         """
         Send a message again to those who did not get it because of an error.
 
-        USOS API: `mailclient/retry_send_message <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#retry_send_message>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/retry_send_message <https://apps.usos.edu.pl/developers/api/services/mailclient/#retry_send_message>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param lang: The language of what USOS adds to the message, ``pl`` or ``en``; Polish if left out.
@@ -253,7 +253,7 @@ class MailService(Service):
         """
         Delete messages.
 
-        USOS API: `mailclient/delete_messages <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#delete_messages>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/delete_messages <https://apps.usos.edu.pl/developers/api/services/mailclient/#delete_messages>`__, scopes: ``mailclient``.
 
         :param message_ids: IDs of the messages.
         :return: IDs of the messages that were deleted.
@@ -271,7 +271,7 @@ class MailService(Service):
         """
         Get the people and groups that a message is written to.
 
-        USOS API: `mailclient/recipients_group <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#recipients_group>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/recipients_group <https://apps.usos.edu.pl/developers/api/services/mailclient/#recipients_group>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param fields: The fields you want to get.
@@ -296,7 +296,7 @@ class MailService(Service):
         """
         Choose who gets a message. What is left out stays as it is; a new list replaces the old one.
 
-        USOS API: `mailclient/update_recipients_group <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_recipients_group>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/update_recipients_group <https://apps.usos.edu.pl/developers/api/services/mailclient/#update_recipients_group>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param primary_group_ids: IDs of primary groups that get the message.
@@ -323,7 +323,7 @@ class MailService(Service):
         """
         Make the list of recipients of a message again from its groups.
 
-        USOS API: `mailclient/refresh_recipients <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#refresh_recipients>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/refresh_recipients <https://apps.usos.edu.pl/developers/api/services/mailclient/#refresh_recipients>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param email_source: Which addresses of the users to use: ``primary_only``, ``alt_only``, ``primary_preferred`` or ``alt_preferred``; primary_only if left out.
@@ -342,7 +342,7 @@ class MailService(Service):
         """
         Get the recipients of a message one by one, with the state of the sending.
 
-        USOS API: `mailclient/recipients <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#recipients>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/recipients <https://apps.usos.edu.pl/developers/api/services/mailclient/#recipients>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param fields: The fields you want to get.
@@ -361,7 +361,7 @@ class MailService(Service):
         """
         Get the highest allowed number of recipients of a message.
 
-        USOS API: `mailclient/message_address_limit <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#message_address_limit>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/message_address_limit <https://apps.usos.edu.pl/developers/api/services/mailclient/#message_address_limit>`__, scopes: ``mailclient``.
 
         :return: The number, or None if there is no limit.
         """
@@ -379,7 +379,7 @@ class MailService(Service):
         """
         Get what is known about an attachment.
 
-        USOS API: `mailclient/attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#attachment>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/attachment <https://apps.usos.edu.pl/developers/api/services/mailclient/#attachment>`__, scopes: ``mailclient``.
 
         :param attachment_id: ID of the attachment.
         :param fields: The fields you want to get.
@@ -398,7 +398,7 @@ class MailService(Service):
         """
         Get what is known about several attachments.
 
-        USOS API: `mailclient/attachments <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#attachments>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/attachments <https://apps.usos.edu.pl/developers/api/services/mailclient/#attachments>`__, scopes: ``mailclient``.
 
         :param attachment_ids: IDs of the attachments.
         :param fields: The fields you want to get.
@@ -423,7 +423,7 @@ class MailService(Service):
         """
         Change the description of an attachment.
 
-        USOS API: `mailclient/update_attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#update_attachment>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/update_attachment <https://apps.usos.edu.pl/developers/api/services/mailclient/#update_attachment>`__, scopes: ``mailclient``.
 
         :param attachment_id: ID of the attachment.
         :param description: A description of the file, at most 200 characters.
@@ -441,7 +441,7 @@ class MailService(Service):
         """
         Delete attachments.
 
-        USOS API: `mailclient/delete_attachments <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#delete_attachments>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/delete_attachments <https://apps.usos.edu.pl/developers/api/services/mailclient/#delete_attachments>`__, scopes: ``mailclient``.
 
         :param attachment_ids: IDs of the attachments.
         :return: IDs of the attachments that were deleted.
@@ -459,7 +459,7 @@ class MailService(Service):
         """
         Get an institutional address, from which several people can write.
 
-        USOS API: `instaddr/inst_address <https://apps.usos.pwr.edu.pl/developers/api/services/instaddr/#inst_address>`__, scopes: ``mailclient``.
+        USOS API: `instaddr/inst_address <https://apps.usos.edu.pl/developers/api/services/instaddr/#inst_address>`__, scopes: ``mailclient``.
 
         :param address_id: ID of the address.
         :param fields: The fields you want to get.
@@ -478,7 +478,7 @@ class MailService(Service):
         """
         Get the addresses of the university by the matter in which students write.
 
-        USOS API: `mailclient/cases_categories <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#cases_categories>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/cases_categories <https://apps.usos.edu.pl/developers/api/services/mailclient/#cases_categories>`__, scopes: ``mailclient``.
 
         :param active_only: Only addresses in use; true if left out.
         :param fields: The fields you want to get.
@@ -499,7 +499,7 @@ class MailService(Service):
         """
         Get a category of matters in which students write to the university.
 
-        USOS API: `mailclient/case_category <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#case_category>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/case_category <https://apps.usos.edu.pl/developers/api/services/mailclient/#case_category>`__, scopes: ``mailclient``.
 
         :param category_id: ID of the category.
         :param fields: The fields you want to get.
@@ -518,7 +518,7 @@ class MailService(Service):
         """
         Get how many e-mails USOS API still has to send.
 
-        USOS API: `mailing/system_status <https://apps.usos.pwr.edu.pl/developers/api/services/mailing/#system_status>`__.
+        USOS API: `mailing/system_status <https://apps.usos.edu.pl/developers/api/services/mailing/#system_status>`__.
 
         :return: The state of the queue.
         """
@@ -536,7 +536,7 @@ class MailService(Service):
         """
         Attach a file to the draft of a message.
 
-        USOS API: `mailclient/put_attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#put_attachment>`__, scopes: ``mailclient``.
+        USOS API: `mailclient/put_attachment <https://apps.usos.edu.pl/developers/api/services/mailclient/#put_attachment>`__, scopes: ``mailclient``.
 
         :param message_id: ID of the message.
         :param content: The content of the file.

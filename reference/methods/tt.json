@@ -11,31 +11,26 @@
    "unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of class group's \"parent\" course unit."
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Group number of the class."
    },
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -54,13 +49,11 @@
    "unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of class group's \"parent\" course unit."
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Group number of the class."
    }
   },
@@ -79,19 +72,16 @@
    "unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of class group's \"parent\" course unit."
    },
    "group_number": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Group number of the class."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -110,31 +100,26 @@
    "classgroup_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of class group IDs. Since there's no such thing as a class group ID (each class group is identified by two columns, not one!), we have to develop one for the purpose of this argument. Class group ID is \"unit_id|group_number\", where unit_id and group_number are keys which identify the class group (you'll get something like \"unit|group|unit|group|...\" etc.)."
    },
    "partial": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "If set to true, response will be wrapped with PartialResponse object. This will allow invalid references to be treated as warnings, instead of errors."
    },
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -153,31 +138,26 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the course."
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the term during which the course edition is run."
    },
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -196,31 +176,26 @@
    "course_edition_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of course edition IDs. Since there's no such thing as a course edition ID (each course edition is identified by two columns, not one!), we have to develop one for this purpose. Course Edition ID is \"course_id|term_id\", where course_id and term_id are keys which identify the course_edition (you'll get something like \"course|term|course|term|...\" etc.)."
    },
    "partial": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "If set to true, response will be wrapped with PartialResponse object. This will allow invalid references to be treated as warnings, instead of errors."
    },
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -239,25 +214,21 @@
    "room_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the room."
    },
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -276,25 +247,21 @@
    "user_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "ID of a staff member. Required, if you don't sign your request with a proper Access Token."
    },
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -315,19 +282,16 @@
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },
@@ -346,19 +310,16 @@
    "user_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of the user. (If you use an Access Token, then it has to match this user.)"
    },
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Preferred language of the calendar and its entries. This should be either pl or en."
    },
    "key": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Optional secret key generated for this user. Use the upcoming_share method to retrieve it.\nIf key is provided, then no other authentication is required. If you have the key, then you may access this method anonymously."
    }
   },
@@ -379,7 +340,6 @@
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Preferred language of the calendar and its entries. This should be either pl or en."
    }
   },
@@ -403,19 +363,16 @@
    "start": {
     "required": false,
     "default": "today",
-    "type": null,
     "text": "A date string, yyyy-mm-dd format. A first (earliest) day to include in the results."
    },
    "days": {
     "required": false,
     "default": "7",
-    "type": null,
     "text": "Number of days (starting with start) to include in the results. No more than 7 is allowed."
    },
    "fields": {
     "required": false,
     "default": "start_time|end_time|name",
-    "type": null,
     "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
    }
   },

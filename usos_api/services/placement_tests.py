@@ -13,7 +13,7 @@ class PlacementTestService(Service):
         """
         Get the IDs of all placement tests.
 
-        USOS API: `plctests/tests_index <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#tests_index>`__.
+        USOS API: `plctests/tests_index <https://apps.usos.edu.pl/developers/api/services/plctests/#tests_index>`__.
 
         :return: The IDs.
         """
@@ -30,7 +30,7 @@ class PlacementTestService(Service):
         """
         Get a placement test.
 
-        USOS API: `plctests/test <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#test>`__.
+        USOS API: `plctests/test <https://apps.usos.edu.pl/developers/api/services/plctests/#test>`__.
 
         :param test_id: ID of the test.
         :param fields: The fields you want to get.
@@ -49,7 +49,7 @@ class PlacementTestService(Service):
         """
         Get the result of the current user from a placement test.
 
-        USOS API: `plctests/test_result <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#test_result>`__, scopes: ``placement_tests``.
+        USOS API: `plctests/test_result <https://apps.usos.edu.pl/developers/api/services/plctests/#test_result>`__, scopes: ``placement_tests``.
 
         :param test_id: ID of the test.
         :param fields: The fields you want to get.
@@ -67,7 +67,7 @@ class PlacementTestService(Service):
         """
         Get all results of the current user.
 
-        USOS API: `plctests/user <https://apps.usos.pwr.edu.pl/developers/api/services/plctests/#user>`__, scopes: ``placement_tests``.
+        USOS API: `plctests/user <https://apps.usos.edu.pl/developers/api/services/plctests/#user>`__, scopes: ``placement_tests``.
 
         :param fields: The fields you want to get.
         :return: The results by the ID of the test.

@@ -11,63 +11,50 @@
    "contact_chip_uid": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Unique ID of integrated circuit card"
    },
    "contactless_chip_uid": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Unique ID of contacless smart card"
    },
    "fields": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Pipe separated list of requested fields"
    },
    "barcode_number": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Barcode printed on a card"
    }
   },
   "fields": {
    "user": {
-    "secondary": true,
     "text": "dictionaries describing the owner of selected card; each dictionary contains fields from primary section in {method_link 'services/users/user'} method"
    },
    "id": {
-    "secondary": true,
     "text": "ID of a card"
    },
    "contact_chip_uid": {
-    "secondary": true,
     "text": "unique ID of integrated circuit card"
    },
    "contactless_chip_uid": {
-    "secondary": true,
     "text": "unique ID of contacless smart card"
    },
    "barcode_number": {
-    "secondary": true,
     "text": "barcode printed on a card"
    },
    "type": {
-    "secondary": true,
     "text": "type of card, one of: 'student', 'phd', 'staff', 'graduate', 'academic_teacher'"
    },
    "expiration_date": {
-    "secondary": true,
     "text": "ID card expiration date"
    },
    "date_of_issue": {
-    "secondary": true,
     "text": "card's date of issue"
    },
    "student_number": {
-    "secondary": true,
     "text": "Student number printed on a card"
    }
   }
@@ -113,31 +100,26 @@
    "date_prolonged": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Date that will be saved"
    },
    "id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a card"
    },
    "contact_chip_uid": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Unique ID of integrated circuit card"
    },
    "contactless_chip_uid": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Unique ID of contacless smart card"
    },
    "barcode_number": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Barcode printed on a card"
    }
   },
@@ -160,7 +142,6 @@
    "fields": {
     "required": false,
     "default": "why_cannot_order|why_cannot_revoke|orders",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -191,7 +172,6 @@
    "fields": {
     "required": false,
     "default": "why_cannot_order|why_cannot_revoke|expected_expiration_date|latest_order|orders",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -231,13 +211,11 @@
    "order_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Identifier of an order"
    },
    "fields": {
     "required": false,
     "default": "id|order_date|status|token|distribution_pass|student_number|expiration_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -279,13 +257,11 @@
    "order_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Identifier of an order"
    },
    "fields": {
     "required": false,
     "default": "id|order_date|status|token|distribution_pass|student_number|expiration_date",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -327,7 +303,6 @@
    "order_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Identifier of an order"
    }
   },
@@ -349,31 +324,26 @@
    "fields": {
     "required": false,
     "default": "certificate|system_key|card_key|structure|expiration_date|date_of_write|student_number|can_be_written|card",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "id": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "ID of a card"
    },
    "contact_chip_uid": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Unique ID of integrated circuit card"
    },
    "contactless_chip_uid": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Unique ID of contacless smart card"
    },
    "barcode_number": {
     "required": false,
     "default": "(empty string)",
-    "type": null,
     "text": "Barcode printed on a card"
    }
   },
@@ -436,7 +406,6 @@
    "fields": {
     "required": false,
     "default": "certificate|system_key|card_key|structure|expiration_date|date_of_write|student_number|can_be_written|card",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_card_data method."
    }
   },

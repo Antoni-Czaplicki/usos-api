@@ -11,7 +11,6 @@
    "id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a classtype."
    }
   },
@@ -48,19 +47,16 @@
    "user_id": {
     "required": false,
     "default": "(access token issuer)",
-    "type": null,
     "text": "ID of a user."
    },
    "active_terms_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "If true, only course editions from active academic terms will be returned"
    },
    "fields": {
     "required": false,
     "default": "course|term",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of course_edition2 method."
    }
   },
@@ -79,13 +75,11 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of course IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -159,13 +153,11 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of course IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -211,19 +203,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of an academic term"
    },
    "fields": {
     "required": false,
     "default": "course_id|course_name|term_id|user_groups",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -253,7 +242,7 @@
     "text": "one of following values: passed, failed, not_yet_passed"
    },
    "user_groups": {
-    "text": "Access token issuer's groups",
+    "text": "Access token issuer's groups\nAdditional permissions note: Access token is required, and SSL connection is required",
     "object": "services/groups/group"
    },
    "description": {
@@ -299,19 +288,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID"
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID"
    },
    "fields": {
     "required": false,
     "default": "course|term",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -355,13 +341,11 @@
    "course_unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course unit"
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -414,13 +398,11 @@
    "course_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of course IDs."
    },
    "fields": {
     "required": false,
     "default": "id|name",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of course method."
    }
   },
@@ -439,19 +421,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course unit (first part of primary key)."
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a term (second part of primary key)."
    },
    "user_id": {
     "required": false,
     "default": "access token issuer.",
-    "type": "int",
     "text": "ID of a user."
    }
   },
@@ -470,19 +449,16 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course unit (first part of primary key)."
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a term (second part of primary key)."
    },
    "user_id": {
     "required": false,
     "default": "access token issuer.",
-    "type": "int",
     "text": "ID of a user."
    }
   },
@@ -501,13 +477,11 @@
    "course_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a course unit."
    },
    "term_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a term."
    }
   },
@@ -526,43 +500,36 @@
    "lang": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "A code of the preferred language (\"pl\" or \"en\"). It will influence the order and other display properties of the returned matches."
    },
    "name": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "Course name (or part of it). USOS API will match this against names and IDs of courses."
    },
    "fields": {
     "required": false,
     "default": "course_id|match",
-    "type": null,
     "text": "Pipe-separated list of fields. See the returned value section below for the list of available fields."
    },
    "num": {
     "required": false,
     "default": "6",
-    "type": null,
     "text": "Identifies the number of search results to return. The maximum value of num is 20."
    },
    "start": {
     "required": false,
     "default": "0",
-    "type": null,
     "text": "Indicates the first matching result that should be included in the search results. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search result will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
    },
    "fac_id": {
     "required": false,
     "default": null,
-    "type": null,
     "text": "A faculty ID. If given, it restricts the search to courses run by this faculty."
    },
    "fac_deep": {
     "required": false,
     "default": "false",
-    "type": null,
     "text": "Boolean. Valid only when used along with the fac_id parameter. By default, fac_id restricts the search to courses run ONLY by a given faculty. Set fac_deep to \"true\" in order to also include courses run by subfaculties of this faculty."
    }
   },
@@ -581,13 +548,11 @@
    "unit_id": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "ID of a unit."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    }
   },
@@ -652,13 +617,11 @@
    "unit_ids": {
     "required": true,
     "default": null,
-    "type": null,
     "text": "Pipe-separated list of unit IDs."
    },
    "fields": {
     "required": false,
     "default": "id",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of unit method."
    }
   },
@@ -677,13 +640,11 @@
    "fields": {
     "required": false,
     "default": "course_editions",
-    "type": null,
     "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
    },
    "active_terms_only": {
     "required": false,
     "default": "true",
-    "type": null,
     "text": "Return only these course editions which are related to the currently active academic terms."
    }
   },
