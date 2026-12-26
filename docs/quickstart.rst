@@ -111,6 +111,36 @@ method by its name, with the parameters from the `reference <https://apps.usos.p
     # Some methods answer with a file instead of JSON
     calendar = await client.download("tt/upcoming_ical", user_id="1234", lang="en")
 
+
+Different universities
+----------------------
+
+Every university runs its own server, and the versions differ a little. The base address is all the client needs. If a
+server does not have a method or a field, you get an error that names the server:
+
+.. code-block:: python
+
+    try:
+        await client.call("attendance/get_qr_code", list_id="1")
+    except MethodNotAvailableException as error:
+        print(error)  # services/attendance/get_qr_code is not available on https://…
+
+To know that before you call a method, let the client ask the server once and keep the answer:
+
+.. code-block:: python
+
+    installation = await client.detect_installation()
+    installation.save("pwr.json")
+    installation.version  # "7.3.1.1-2"
+    installation.has_method("attendance/get_qr_code")  # True
+
+    # Next time, without a request: the description takes the place of the address
+    client = USOSClient(Installation.load("pwr.json"), consumer_key, consumer_secret)
+
+Detect it again after the university has updated USOS. Only a detected description has the list of methods. One that you
+write by hand, ``Installation(address, name="…", version="…")``, adds the name and the version to the errors and changes
+nothing else. :doc:`installations` lists the known servers and what they lack.
+
 Errors
 ------
 

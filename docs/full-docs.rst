@@ -18,6 +18,19 @@ Connection
    :members:
    :show-inheritance:
 
+Installation
+^^^^^^^^^^^^
+
+.. autoclass:: usos_api.installation.Installation
+   :members:
+
+Errors
+^^^^^^
+
+.. automodule:: usos_api.exceptions
+   :members: USOSAPIException, MethodNotAvailableException, FieldNotAvailableException
+   :show-inheritance:
+
 Auth
 ^^^^
 

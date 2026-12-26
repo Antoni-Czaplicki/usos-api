@@ -36,6 +36,7 @@ from usos_api.models.base import Unconfirmed, USOSModel  # noqa: E402
 
 COVERAGE = ROOT / "docs" / "coverage.rst"
 UNCONFIRMED = ROOT / "docs" / "unconfirmed-types.rst"
+INSTALLATIONS = ROOT / "docs" / "installations.rst"
 PAGES = "https://apps.usos.pwr.edu.pl/developers/api"
 
 # Fields that the library adds itself.
@@ -109,6 +110,7 @@ OTHER = {
     "services/oauth/access_token": "authorize",
     "services/oauth/revoke_token": "connection.auth_manager.logout",
     "services/apisrv/now": "test_connection",
+    "services/apisrv/installation": "detect_installation",
 }
 
 
@@ -529,6 +531,52 @@ def unconfirmed_page(unconfirmed: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def installations_page() -> str:
+    """List the known servers and the methods that some of them do not have."""
+    saved = load_installations()
+    installations = saved["installations"]
+    lacking: dict[str, set[str]] = defaultdict(set)
+    for installation in installations:
+        for name in installation["missing"]:
+            lacking[name].add(installation["version"])
+    count = {
+        name: sum(name not in i["missing"] for i in installations) for name in lacking
+    }
+    lines = [
+        ".. Written by scripts/reference.py docs, do not edit.",
+        "",
+        "Installations",
+        "=============",
+        "",
+        f"Asked on {saved['date']}. {len(installations)} servers answered, "
+        f"{len(saved['not_answering'])} did not. See :doc:`quickstart` for how to work with "
+        "different servers.",
+        "",
+        ".. csv-table::",
+        "   :header: University, Address, Version, Missing methods, Own methods",
+        "   :widths: 40 30 12 9 9",
+        "",
+    ]
+    for i in installations:
+        row = (i["name"], i["base_url"], i["version"], len(i["missing"]))
+        lines.append("   " + ",".join(f'"{cell}"' for cell in (*row, i["additional"])))
+    lines += [
+        "",
+        "Methods that some servers do not have",
+        "-------------------------------------",
+        "",
+        ".. csv-table::",
+        "   :header: Method, Servers that have it, Versions without it",
+        "   :widths: 45 15 40",
+        "",
+    ]
+    for name, versions in sorted(lacking.items()):
+        have = f"{count[name]} / {len(installations)}"
+        short = name.removeprefix("services/")
+        lines.append(f'   "{short}","{have}","{", ".join(sorted(versions))}"')
+    return "\n".join(lines) + "\n"
+
+
 def show(name: str, method: dict[str, Any]) -> None:
     """Print the reference of one method."""
     print(name, "-", method["brief"])
@@ -567,6 +615,7 @@ def main() -> int:
     pages = {
         COVERAGE: coverage(methods),
         UNCONFIRMED: unconfirmed_page(unconfirmed),
+        INSTALLATIONS: installations_page(),
     }
     if options.command == "docs":
         for file, text in pages.items():

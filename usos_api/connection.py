@@ -9,12 +9,14 @@ from .auth import AuthManager
 from .encoding import encode_params
 from .exceptions import (
     ConnectionFailedException,
+    MethodNotAvailableException,
     USOSAPIException,
     decode_answer,
     error_from_response,
 )
+from .installation import Installation
 from .logger import get_logger
-from .transport import DEFAULT_TIMEOUT, check_base_address, new_session, send
+from .transport import DEFAULT_TIMEOUT, new_session, send
 
 _LOGGER = get_logger("usos-api")
 _DOWNLOAD_LOGGER = get_logger("usos-api-download")
@@ -27,7 +29,7 @@ class USOSAPIConnection:
 
     def __init__(
         self,
-        api_base_address: str,
+        api_base_address: str | Installation,
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
@@ -38,14 +40,18 @@ class USOSAPIConnection:
         """
         Initialize the USOS API connection.
 
-        :param api_base_address: The base address of the USOS API.
+        :param api_base_address: The base address of the USOS API, or the description of the server.
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
         :param timeout: The time in seconds after which a request is given up, None for no limit.
         :param ssl_context: Your own settings for checking the certificate of the server. Without them the authorities of the computer and of certifi are accepted.
         """
-        self.base_address = check_base_address(api_base_address)
+        self._installation = (
+            api_base_address
+            if isinstance(api_base_address, Installation)
+            else Installation(api_base_address)
+        )
         self.auth_manager = AuthManager(
             self.base_address,
             consumer_key,
@@ -78,6 +84,25 @@ class USOSAPIConnection:
         :param traceback: The traceback.
         """
         await self.close()
+
+    @property
+    def installation(self) -> Installation:
+        """What is known about the server, at least its address."""
+        return self._installation
+
+    @installation.setter
+    def installation(self, installation: Installation) -> None:
+        if installation.base_url != self.base_address:
+            raise ValueError(
+                f"This is the description of {installation.base_url}, but the client is for {self.base_address}. "
+                "Make a new client for another server."
+            )
+        self._installation = installation
+
+    @property
+    def base_address(self) -> str:
+        """The base address of the USOS API, with a slash at the end."""
+        return self._installation.base_url
 
     async def open(self) -> None:
         """
@@ -128,6 +153,7 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
+        self._check_method(service)
         url = f"{self.base_address}{service}"
         params = encode_params(kwargs)
         if params:
@@ -137,7 +163,7 @@ class USOSAPIConnection:
         async with send(
             self._open_session, "GET", URL(url, encoded=True), headers=headers
         ) as response:
-            await self._handle_response_errors(response)
+            await self._handle_response_errors(response, service)
             return decode_answer(service, await response.read())
 
     async def post(self, service: str, **kwargs: Any) -> Any:
@@ -164,6 +190,7 @@ class USOSAPIConnection:
         return await self._post(service, kwargs)
 
     async def _post(self, service: str, params: dict[str, Any]) -> bytes:
+        self._check_method(service)
         url, headers, body = self.auth_manager.sign_request(
             f"{self.base_address}{service}",
             http_method="POST",
@@ -173,15 +200,30 @@ class USOSAPIConnection:
         async with send(
             self._open_session, "POST", url, data=body, headers=headers
         ) as response:
-            await self._handle_response_errors(response)
+            await self._handle_response_errors(response, service)
             return await response.read()
 
-    async def _handle_response_errors(self, response: aiohttp.ClientResponse) -> None:
+    def _check_method(self, service: str) -> None:
+        """
+        Refuse a method that the server is known not to have.
+        """
+        if self.installation.has_method(service) is False:
+            raise MethodNotAvailableException(service, str(self.installation))
+
+    async def _handle_response_errors(
+        self, response: aiohttp.ClientResponse, service: str
+    ) -> None:
         """
         Handle errors in the response.
 
         :param response: The response to handle.
+        :param service: The service that was called.
         :raises USOSAPIException: If an error occurred.
         """
         if response.status != 200:
-            raise error_from_response(response.status, await response.text())
+            raise error_from_response(
+                response.status,
+                await response.text(),
+                service,
+                str(self.installation),
+            )
