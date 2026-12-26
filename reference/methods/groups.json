@@ -1,0 +1,386 @@
+{
+ "services/groups/class_group": {
+  "brief": "Get information on a given group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Group number"
+   },
+   "fields": {
+    "required": false,
+    "default": "course_unit_id|number",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "course_unit_id": {
+    "text": "ID of the course unit related to the group"
+   },
+   "number": {
+    "text": "number of the group unique with regard to the course unit"
+   },
+   "url": {
+    "text": "group homepage URL (or null if none)"
+   },
+   "description": {
+    "text": "a LangDict"
+   },
+   "literature": {
+    "text": "a LangDict object"
+   },
+   "course_unit": {
+    "secondary": true,
+    "text": "Class unit related to this class group",
+    "object": "services/courses/course_unit"
+   },
+   "lecturers": {
+    "secondary": true,
+    "text": "group lecturers",
+    "object": "services/users/user2"
+   },
+   "participants": {
+    "secondary": true,
+    "text": "group participants",
+    "object": "services/users/user2"
+   }
+  }
+ },
+ "services/groups/common_groups": {
+  "brief": "Get a list of common classgroups of two users",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the \"other\" user"
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "group": {
+    "text": "a classgroup object\nUse a subfield selector to indicate which fields of the group object you want. You may access only the primary fields",
+    "object": "services/groups/group"
+   },
+   "my_role": {
+    "text": "Access Token's issuer's role in this classgroup\nEither participant or lecturer"
+   },
+   "his_role": {
+    "text": "other user's role in this classgroup\nEither participant or lecturer"
+   }
+  }
+ },
+ "services/groups/group": {
+  "brief": "Get information on a given group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": "int",
+    "text": "ID of a course unit."
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": "int",
+    "text": "Group number unique with regard to the course unit."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of informational fields/sections you're interested in. This must be any subset of keys, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "course_unit_id": {
+    "text": "ID of the course unit related to the group"
+   },
+   "group_number": {
+    "text": "number of the group unique with regard to the course unit"
+   },
+   "class_type": {
+    "text": "a LangDict object identyfing class type"
+   },
+   "class_type_id": {
+    "text": "class type id"
+   },
+   "group_url": {
+    "text": "group homepage URL (or null if none)"
+   },
+   "course_id": {
+    "text": "course ID"
+   },
+   "course_name": {
+    "text": "a LangDict object with the courses name"
+   },
+   "course_homepage_url": {
+    "text": "courses homepage URL (or null if none)"
+   },
+   "course_profile_url": {
+    "text": "courses profile URL"
+   },
+   "course_is_currently_conducted": {
+    "text": "boolean, indicates if the course is conducted in one of active academic terms"
+   },
+   "course_fac_id": {
+    "text": "ID of a faculty which runs this course"
+   },
+   "course_lang_id": {
+    "text": "ID of a language in which the course is conducted, or null if language is unknown"
+   },
+   "term_id": {
+    "text": "ID of academic term to which this group is related"
+   },
+   "lecturers": {
+    "text": "an array of dictionaries describing lecturers of this group; each dictionary contains fields from primary section in services/users/user method"
+   },
+   "participants": {
+    "text": "an array of dictionaries describing participants of this group; each dictionary contains fields from primary section in services/users/user method.\nAdditional permissions note: Access Token with the 'studies' scope required (or administrative access). Note that only lecturer or participant can ask for group participants"
+   },
+   "group_description": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "group_literature": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "course_learning_outcomes": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "course_description": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "course_bibliography": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "course_assessment_criteria": {
+    "secondary": true,
+    "text": "a LangDict object"
+   },
+   "course_practical_placement": {
+    "secondary": true,
+    "text": "a LangDict object"
+   }
+  }
+ },
+ "services/groups/groups": {
+  "brief": "Get information on multiple groups.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "group_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of pairs identyfing groups (in the following format: \"(course_unit_id,group_number)|...\")."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your group_ids will be mapped to dictionary's keys, and each value will contain the description of a group, as defined in the group method."
+ },
+ "services/groups/is_lecturer": {
+  "brief": "Is user a group lecturer.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": "int",
+    "text": "ID of a course unit."
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": "int",
+    "text": "Group number unique with regard to the course unit."
+   },
+   "user_id": {
+    "required": false,
+    "default": "access token issuer.",
+    "type": "int",
+    "text": "ID of a user."
+   }
+  },
+  "fields": {},
+  "returns": "Boolean value - true if user corresponds to Access Token is lecturer of the group, false otherwise."
+ },
+ "services/groups/is_participant": {
+  "brief": "Is student participant of the group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": "int",
+    "text": "ID of a course unit."
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": "int",
+    "text": "Group number unique with regard to the course unit."
+   }
+  },
+  "fields": {},
+  "returns": "Boolean value - true if student participates in the group."
+ },
+ "services/groups/lecturer": {
+  "brief": "Get public list of groups lectured by given staff member.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
+   },
+   "user_id": {
+    "required": false,
+    "default": "access token issuer.",
+    "type": "int",
+    "text": "ID of a user."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Either pl or en - resulting list of groups will be sorted by the course name in the specified language."
+   },
+   "active_terms": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Return only these groups which are related to the currently active academic terms."
+   }
+  },
+  "fields": {},
+  "returns": "The same as defined in participant method."
+ },
+ "services/groups/participant": {
+  "brief": "Get groups related to given user's study",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Either pl or en - resulting list of groups will be sorted by the course name in the specified language."
+   },
+   "active_terms": {
+    "required": false,
+    "default": "false",
+    "type": "boolean",
+    "text": "Return only these groups which are related to the currently active academic terms."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary with the following fields:\n- groups - a dictionary mapping an Academic Term to an array of dictionaries as defined in the group method sorted by the course name in the specified language.\n- terms - a list of academic terms referenced (by ID) in the exams section sorted anti-chronologically. Format will be the same as in the terms/terms method."
+ },
+ "services/groups/user": {
+  "brief": "Get all groups related to the user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of fields (as in the group method). Only primary fields are allowed."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Either pl or en - resulting list of groups will be sorted by the course name in the specified language."
+   },
+   "active_terms": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Return only these groups which are related to the currently active academic terms."
+   }
+  },
+  "fields": {},
+  "returns": "The same as defined in participant method extended by field relationship_type - which determines the relationship between the token issuer (if available) and this group (allowed values are: participant, or lecturer)."
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "services/news/article": {
+  "brief": "Retrieve a single news article by ID.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "article_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the article you want to retrieve information on."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|author|publication_date|title|headline_html",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the article"
+   },
+   "author": {
+    "text": "langdict; the author of the article"
+   },
+   "publication_date": {
+    "text": "datetime string; article publication date"
+   },
+   "title": {
+    "text": "langdict; title of the article"
+   },
+   "headline_html": {
+    "text": "HTML langdict (langdict with HTML in its values); headline of the article"
+   },
+   "content_html": {
+    "text": "HTML langdict (langdict with HTML in its values); content of the article"
+   },
+   "expiry_date": {
+    "text": "datetime string; date from which the article is considered \"archived\""
+   },
+   "category": {
+    "text": "category of the article",
+    "object": "services/news/category_index"
+   },
+   "faculty": {
+    "text": "faculty the article is related to\nYou can use primary subfields from services/fac/faculty method"
+   },
+   "image_urls": {
+    "text": "dictionary of URLs or nulls; these URLs point to different versions of the main image for this article\nEach value contains either the URL an image, or null if the article does not have an image. All of these returned images are the same, but in various dimensions. Use a subfield selector to choose the wanted sizes/dimensions of the image.\nCurrently available subfields:\n- original - original version of the image. This image may come in any dimensions. It can actually be smaller than the ones in other fields.\n- 1:1 aspect ratio images:\n  - 30x30 - 30px x 30px,\n  - 40x40 - 40px x 40px,\n  - 60x60 - 60px x 60px,\n  - 80x80 - 80px x 80px,\n  - 120x120 - 120px x 120px,\n  - 135x135 - 135px x 135px,\n  - 160x160 - 160px x 160px,\n  - 180x180 - 180px x 180px,\n  - 270x270 - 270px x 270px,\n  - 360x260 - 360px x 360px,\n  - 540x540 - 540px x 540px,\n  - 720x720 - 720px x 720px,\n- 16:9 aspect ratio images:\n  - 270x152 - 270px x 152px,\n  - 360x203 - 360px x 203px,\n  - 540x304 - 540px x 304px,\n  - 720x405 - 720px x 405px,\n  - 1080x608 - 1080px x 608px,\n  - 1440x810 - 1440px x 810px"
+   },
+   "image_description": {
+    "text": "langdict; description/caption of the image\nIt may contain, for example, the title of the image, the photographer's name, or copyright notes"
+   },
+   "event": {
+    "text": "dictionary; describes the event associated with the article\nIf no event is associated with this article, then this dictionary will still be non-null, but all of its fields will contain nulls.\nIt has the following structure:\n- start_date - datetime string or null; the beginning of the event,\n- end_date - datetime string or null; the end of the event,\n- city - string or null; name of the city/locality of the event\",\n- address - string or null; address of the event with no city/locality included,\n- geo_lat - float or null; geographical latitude of the event's place (in degrees, north is positive),\n- geo_long: float or null; geographical longitude of the event's place (in degrees, east is positive)"
+   }
+  }
+ },
+ "services/news/articles": {
+  "brief": "Retrieve multiple articles by their IDs.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "article_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of article IDs to be retrieved."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|author|publication_date|title|headline_html",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of article method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your article_ids to article objects, as defined in the aricle method.\nIf the article cannot be found, or you don't have access to it, then the ID you have supplied will still be present in this response, but the value mapped to it will be null (instead of an object)."
+ },
+ "services/news/category_index": {
+  "brief": "Retrieve the list of all existing article categories.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the category"
+   },
+   "name": {
+    "text": "langdict; name of the category"
+   }
+  }
+ },
+ "services/news/search": {
+  "brief": "Search for articles with simple filters.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "from_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Datetime string. If given, then only those articles which have publication date greater or equal to this date, will be returned."
+   },
+   "facpattern": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Optional filter of faculties in the \"facpattern\" format, as described in the services/fac/resolve_facpattern method. If given, then only such news which belong to the faculties matching this pattern will be returned."
+   },
+   "category_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The list of article category IDs. If given, then only such articles which are in one of the specified categories, will be returned. Existing categories may be retrieved via the category_index method."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of articles to return. The maximum allowed value is 100."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "The index of the first matching article that is to be included in the response (zero-based)."
+   },
+   "fields": {
+    "required": false,
+    "default": "items[article[id]]|next_page|total",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of matching articles. The length of this list is limited to num items. You can access further results by specifing the start argument\nEach item on this list is a dictionary of the following structure (more keys may be added in the future):\n- article - article object as described in the article method"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results"
+   },
+   "total": {
+    "text": "integer, a total number of matched items; if the number of matched items is huge, then USOS API may return an approximate count (especially if start is equal to 0)"
+   }
+  }
+ }
+}

@@ -1,0 +1,848 @@
+{
+ "services/registrations/course_registration_rounds": {
+  "brief": "Get list of course registration rounds",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "registration_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|status|registration_mode|start_date|end_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of registration_round method."
+   }
+  },
+  "fields": {},
+  "returns": "List of course registration rounds, each one as defined in registration_round."
+ },
+ "services/registrations/courses_cart": {
+  "brief": "Get user courses cart with registrations information.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "course|term|user_registration_status|is_registration_valid|limits|is_linkage_required|registrations_count",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "links": {
+    "text": "list of programmes and stages to which the course was linked to\nEach list element is a dictionary of following structure:\n- programme - programme (as in services/progs/programme);\n- stage - stage or null if the course was not pinned to specific stage, may contain following fields:\n  - id - ID of stage;\n  - name - LangDict, name of stage"
+   },
+   "course": {
+    "text": "course related to cart entry",
+    "object": "services/courses/course"
+   },
+   "term": {
+    "text": "term of the entry",
+    "object": "services/terms/term"
+   },
+   "user_registration_status": {
+    "text": "Registration status\nPossible values:\n- accepted - user's application was accepted\n- ask - user has applied for the course\n- refused_permanently - user's application was refused permanently\n- refused - user's application was refused\n- not_concerning - user is registered\n- cancelled - user is signed out from the course (has withdrawn an accepted application)\n- cancelled_ask - user has withdrawn an application"
+   },
+   "is_registration_valid": {
+    "text": "boolean, is registration valid or null if the course is not in any registration\nIn some rare cases, the course can be available in active round of two different registrations at once.\nThis is an error state and we block registrations for those courses. If registration is not valid, some fields may be returned as if there was no registration to the course"
+   },
+   "choice_number": {
+    "text": "user choice number if priorities are required, null else"
+   },
+   "limits": {
+    "text": "integer, registration limits or null if the course is not in any registration"
+   },
+   "is_linkage_required": {
+    "text": "boolean, is linkage required or null if the course is not in any registration"
+   },
+   "registrations_count": {
+    "text": "number of currently registered users or null if the course is not in any registration"
+   },
+   "registration_status": {
+    "text": "Status of current registration\nPossible values:\n- register_and_unregister - user can register to and unregister from course\n- unregister_only - user can only unregister from course\n- closed - the registration is closed\n- register_only - user can only register to course\n- null - the course is not in any registration"
+   },
+   "active_registration_round_id": {
+    "text": "ID of active registration round or null if the course is not in any registrations or no round is active"
+   }
+  }
+ },
+ "services/registrations/faculty_registrations": {
+  "brief": "Get faculty registrations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "faculty_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of faculty that registrations should be returned"
+   },
+   "active_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Only active registrations"
+   },
+   "user_related": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Only registrations related to user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|message|type|status|is_linkage_required|www_instance",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of registration method."
+   }
+  },
+  "fields": {},
+  "returns": "List of registration objects, as defined in registration method."
+ },
+ "services/registrations/faculty_token_registrations": {
+  "brief": "Get faculty token registrations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "faculty_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of faculty that registrations should be returned"
+   },
+   "active_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Only active registrations"
+   },
+   "user_related": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Only registrations related to user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|message|status|is_linkage_required",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of token_registration method."
+   }
+  },
+  "fields": {},
+  "returns": "List of registration objects, as defined in token_registration method."
+ },
+ "services/registrations/ranking": {
+  "brief": "Get details of specified ranking",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "ranking_code": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Ranking code"
+   },
+   "fields": {
+    "required": false,
+    "default": "code|name|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "code": {
+    "text": "Code"
+   },
+   "name": {
+    "text": "LangDict, ranking name"
+   },
+   "description": {
+    "text": "LangDict, description"
+   },
+   "is_summary": {
+    "text": "is summary"
+   },
+   "course_group_flag": {
+    "text": "Course group flag"
+   },
+   "ranking_code": {
+    "text": "Ranking code"
+   },
+   "faculty": {
+    "text": "An associated faculty",
+    "object": "services/fac/faculty"
+   },
+   "precision": {
+    "text": "Precision"
+   }
+  }
+ },
+ "services/registrations/register": {
+  "brief": "Register to a course.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "round_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration round ID"
+   },
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Course code"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Cycle code"
+   },
+   "user_programme_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "User program ID"
+   },
+   "user_stage_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "User stage ID"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/registrations/registration": {
+  "brief": "Get registration details",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|message|type|status|is_linkage_required|www_instance",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Registration id"
+   },
+   "description": {
+    "text": "LangDict"
+   },
+   "message": {
+    "text": "LangDict"
+   },
+   "type": {
+    "text": "A string"
+   },
+   "status": {
+    "text": "A string"
+   },
+   "faculty": {
+    "text": "An associated faculty",
+    "object": "services/fac/faculty"
+   },
+   "is_linkage_required": {
+    "text": "true if linkage is required"
+   },
+   "www_instance": {
+    "text": "WWW instance code this registration belongs to"
+   },
+   "rounds": {
+    "secondary": true,
+    "text": "Associated registration rounds",
+    "object": "services/registrations/registration_round"
+   },
+   "related_courses": {
+    "secondary": true,
+    "text": "Related course editions",
+    "object": "services/registrations/registration_course"
+   }
+  }
+ },
+ "services/registrations/registration_course": {
+  "brief": "Get details of course related to registrations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "registration_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration id"
+   },
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Course id"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Term id"
+   },
+   "fields": {
+    "required": false,
+    "default": "course_id|term_id|status|limits",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "registration_id": {
+    "text": "Registration id"
+   },
+   "course_id": {
+    "text": "Course id"
+   },
+   "term_id": {
+    "text": "Term id"
+   },
+   "status": {
+    "text": "A string"
+   },
+   "limits": {
+    "text": "Registration limits"
+   },
+   "www_instance": {
+    "text": "WWW instance code this registration belongs to"
+   }
+  }
+ },
+ "services/registrations/registration_round": {
+  "brief": "Get registration round details",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration round id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|status|registration_mode|start_date|end_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Registration round ID"
+   },
+   "name": {
+    "text": "LangDict, registration name"
+   },
+   "status": {
+    "text": "Status of the round\nPossible values:\n- active\n- preparing\n- closed"
+   },
+   "registration_mode": {
+    "text": "Registration mode\nPossible values:\n- double_for_courses - two-step for courses\n- double_for_group_with_ask - two-step for groups by asking\n- double_group_manual - two-step for groups without approval\n- direct_for__courses_and_groups - direct for courses and groups"
+   },
+   "start_date": {
+    "text": "datetime, round start"
+   },
+   "end_date": {
+    "text": "datetime, round end"
+   },
+   "selection_limit": {
+    "text": "integer, number of choices in this round"
+   },
+   "is_dedicated": {
+    "text": "boolean, is round dedicated"
+   },
+   "is_overflow_allowed": {
+    "text": "boolean, is overflow allowed"
+   },
+   "is_exchange": {
+    "text": "boolean, is this round a group exchange one"
+   },
+   "is_only_entitled": {
+    "text": "boolean, is round only for students with permissions"
+   },
+   "rank_code": {
+    "text": "Code of rank used in this round"
+   },
+   "ranking": {
+    "text": "ranking",
+    "object": "services/registrations/ranking"
+   },
+   "is_processed": {
+    "text": "boolean, is round processed"
+   },
+   "registration": {
+    "secondary": true,
+    "text": "Related registration",
+    "object": "services/registrations/registration"
+   }
+  }
+ },
+ "services/registrations/registration_round_courses": {
+  "brief": "Get list of course registration entries for specific registration round.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "registration_round_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Registration round ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "course|term_id|status|limits|is_linkage_required|registrations_count",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "course": {
+    "text": "Course object",
+    "object": "services/courses/course"
+   },
+   "term_id": {
+    "text": "ID of term"
+   },
+   "status": {
+    "text": "status of course registration\nPossible values:\n- register_and_unregister - user can register to and unregister from course\n- unregister_only - user can only unregister from course\n- closed - the registration is closed\n- register_only - user can only register to course"
+   },
+   "limits": {
+    "text": "integer, registration limits"
+   },
+   "is_linkage_required": {
+    "text": "boolean, is linkage required"
+   },
+   "registrations_count": {
+    "text": "number of currently registered users"
+   },
+   "user_registration_status": {
+    "text": "status of user registration\nPossible values:\n- accepted - user's application was accepted\n- ask - user has applied for the course\n- refused_permanently - user's application was refused permanently\n- refused - user's application was refused\n- not_concerning - user is registered\n- cancelled - user is signed out from the course (has withdrawn an accepted application)\n- cancelled_ask - user has withdrawn an application\n- null - user did not try to register to the course"
+   },
+   "user_choice_number": {
+    "text": "number of choice if registration requires priorities and user has registered to the course or else null"
+   },
+   "is_registration_valid": {
+    "text": "boolean, is registration correctly defined\nRegistration will fail if trying registration is not defined correctly"
+   }
+  }
+ },
+ "services/registrations/search_rounds": {
+  "brief": "Search for registrations rounds in calendar",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "start_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Round that ends after selected date will be returned"
+   },
+   "end_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Round that starts before selected date will be returned.Note that maximal allowed period is one month"
+   },
+   "faculty_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of faculty that registration rounds should be returned"
+   },
+   "user_related": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Only registrations related to user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|status|registration_mode|start_date|end_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of registration_round method."
+   }
+  },
+  "fields": {},
+  "returns": "List of registrations rounds objects"
+ },
+ "services/registrations/search_token_rounds": {
+  "brief": "Search for token registrations rounds in calendar",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "start_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Round that ends after selected date will be returned"
+   },
+   "end_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Round that starts before selected date will be returned.Note that maximal allowed period is one month"
+   },
+   "faculty_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of faculty that registration rounds should be returned"
+   },
+   "user_related": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Only registrations related to user"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|start_date|end_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of token_registration_round method."
+   }
+  },
+  "fields": {},
+  "returns": "List of token registrations rounds objects, as defined in token_registration_round method."
+ },
+ "services/registrations/token_registration": {
+  "brief": "Get token registration details",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Token registration id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|message|status|is_linkage_required",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Token registration id"
+   },
+   "description": {
+    "text": "LangDict"
+   },
+   "message": {
+    "text": "LangDict"
+   },
+   "status": {
+    "text": "A string"
+   },
+   "faculty": {
+    "text": "An associated faculty",
+    "object": "services/fac/faculty"
+   },
+   "is_linkage_required": {
+    "text": "true if linkage is required"
+   },
+   "short_description": {
+    "text": "A string with short description of registration"
+   },
+   "rounds": {
+    "secondary": true,
+    "text": "Associated registration rounds",
+    "object": "services/registrations/token_registration_round"
+   },
+   "related_courses": {
+    "secondary": true,
+    "text": "Related course editions",
+    "object": "services/registrations/token_registration_course"
+   }
+  }
+ },
+ "services/registrations/token_registration_course": {
+  "brief": "Get details of course related to token registration",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "registration_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Token registration id"
+   },
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Course id"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Term id"
+   },
+   "fields": {
+    "required": false,
+    "default": "course_id|term_id|status|limits|start_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "registration_id": {
+    "text": "Token registration id"
+   },
+   "course_id": {
+    "text": "Course id"
+   },
+   "term_id": {
+    "text": "Term id"
+   },
+   "status": {
+    "text": "A string"
+   },
+   "limits": {
+    "text": "Registration limits"
+   },
+   "tst_code": {
+    "text": "A string"
+   },
+   "lower_limit": {
+    "text": "A string"
+   },
+   "start_date": {
+    "text": "A string"
+   }
+  }
+ },
+ "services/registrations/token_registration_round": {
+  "brief": "Get token registration round details",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Token registration round id"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|start_date|end_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Registration round id"
+   },
+   "name": {
+    "text": "LangDict"
+   },
+   "start_date": {
+    "text": "A datetime string"
+   },
+   "end_date": {
+    "text": "A datetime string"
+   },
+   "selection_limit": {
+    "text": "Number of choices in this round"
+   },
+   "is_dedicated": {
+    "text": "Is dedicated round"
+   },
+   "is_exchange": {
+    "text": "Is exchange"
+   },
+   "is_only_entitled": {
+    "text": "Is only for students with permissions"
+   },
+   "micro_round_length": {
+    "text": "Length of one micro round"
+   },
+   "micro_break_length": {
+    "text": "Break between micro rounds"
+   },
+   "is_prioritized": {
+    "text": "Is prioritized"
+   },
+   "first_round_scale": {
+    "text": "Scale of first round"
+   },
+   "registration": {
+    "secondary": true,
+    "text": "Related registration",
+    "object": "services/registrations/token_registration"
+   }
+  }
+ },
+ "services/registrations/unregister": {
+  "brief": "Unregister from course.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "round_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of registration round"
+   },
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of term"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/registrations/user_registrations": {
+  "brief": "Get user registrations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "active_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Only active registrations"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|message|type|status|is_linkage_required|www_instance",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of registration method."
+   }
+  },
+  "fields": {},
+  "returns": "List of registration objects, as defined in registration method."
+ },
+ "services/registrations/user_token_registrations": {
+  "brief": "Get user token registrations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "studies"
+  ],
+  "arguments": {
+   "active_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Only active registrations"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|message|status|is_linkage_required",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of token_registration method."
+   }
+  },
+  "fields": {},
+  "returns": "List of registration objects, as defined in token_registration method."
+ }
+}

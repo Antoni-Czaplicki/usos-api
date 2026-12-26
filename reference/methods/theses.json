@@ -1,0 +1,339 @@
+{
+ "services/theses/authorship_preference": {
+  "brief": "Get information about whether users prefer sharing their theses' authorship.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "user_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs. They must be valid user IDs, if they're not, then the results are undetermined - you may get an error, but you may also get fake/invalid values."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your user_ids will be mapped to dictionary's keys, and each value will be a boolean — true if a person allows to show their authorship for their theses."
+ },
+ "services/theses/exam_report": {
+  "brief": "Get diploma exam report.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "report_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the report"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|status",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the exam"
+   },
+   "name": {
+    "text": "LangDict, exam name"
+   },
+   "status": {
+    "text": "status of the exam\nPossible values:\n- passed - exam was passed;\n- failed - exam was failed;\n- did_not_sit - examinee did not sit without justification;\n- in_progress - exam is currently in progress;\n- grading - exam is completed, but grading has not completed"
+   },
+   "theses": {
+    "text": "list of theses defended in exam",
+    "object": "services/theses/thesis"
+   }
+  }
+ },
+ "services/theses/exam_reports": {
+  "brief": "Get information on multiple exam reports.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "report_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of report IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|status",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam_report method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your report_ids will be mapped to dictionary's keys, and each value will contain the description of one exam report, as defined in the exam_report method.\nFor invalid report_ids (exam reports which do not exist) null will be returned (instead of the exam report object)."
+ },
+ "services/theses/search": {
+  "brief": "Search for theses.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
+   },
+   "fields": {
+    "required": false,
+    "default": "items[thesis[id|type|title]|match]|next_page",
+    "type": null,
+    "text": "A selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "query": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the thesis title, but we'll try to be smart about it. For example, we can also try to find theses by keywords, or by the names of their authors or supervisors, etc. Keep in mind that these extra searching features are not guaranteed to work in the future.\nAlso note, that if you're searching by providing the author's name, then some results may be hidden, in accordance to user preferences. Only authors, supervisors and reviewers can see all the theses."
+   },
+   "type": {
+    "required": false,
+    "default": "all",
+    "type": null,
+    "text": "Pipe-separated list of thesis types among which to search. For the list of allowed values see the type field of the thesis method.\nAn extra value of all can be used to indicate all available types (this is the default)."
+   },
+   "fac_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs. If given, then the results will be limited to only those theses which have been submitted to one of the given faculties."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that currently no more than 100 items will be returned for any query, even if more than 100 matches were found."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- thesis - the thesis object, as described in the thesis method.\n- match - thesis title with matching fragments highlighted with HTML <b> tag.\n  The match may also contain other text, it is not limited to the the thesis title. For example, if you provide a part of the thesis author's name in your query, then the match may also include the name of the author, etc"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   }
+  }
+ },
+ "services/theses/search_history_affect": {
+  "brief": "Add a thesis to search history.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "ths_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The ID of the thesis you want saved to the search history."
+   }
+  },
+  "fields": {},
+  "returns": "Currently, it always returns {\"success\": true}."
+ },
+ "services/theses/sign_report": {
+  "brief": "Sign the exam report.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective",
+   "theses_protocols_write"
+  ],
+  "arguments": {
+   "report_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of exam report"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/theses/signable_reports": {
+  "brief": "Get diploma exam reports that can get signed by user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "staff_perspective"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|status",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam_report method."
+   }
+  },
+  "fields": {},
+  "returns": "List of exam report object will be returned, as described in exam_report method."
+ },
+ "services/theses/theses": {
+  "brief": "Get information on multiple theses.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "ths_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of thesis IDs."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of thesis method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your ths_ids will be mapped to dictionary's keys, and each value will contain the description of one thesis, as defined in the thesis method.\nFor invalid ths_ids (theses which do not exist) null will be returned (instead of the thesis object)."
+ },
+ "services/theses/thesis": {
+  "brief": "Get information on a single thesis.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "ths_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the thesis."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|type|title",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "the ID of the thesis"
+   },
+   "type": {
+    "text": "thesis type\nOne of the following values: doctoral, master, licentiate, engineer or postgraduate. Other types may come in the future, you must be ready for them (for example, you should display them as \"unknown types\")"
+   },
+   "title": {
+    "text": "string (not a LangDict). The primary title of the thesis\nMost of USOS entities have at most two names - in Polish and in English. However, theses may have as much as three different titles. This is the primary title. Other titles (in Polish and in English) can be found in the titles fields"
+   },
+   "titles": {
+    "text": "LangDict object. Polish and English names of the thesis"
+   },
+   "language": {
+    "text": "dictionary. Language of thesis\nThe dictionary currently contains these subfields:\n- code - language code. Note that these codes are set internally by university.\n- iso_code - language code, as specified in ISO 6391, or null if not set"
+   },
+   "authors": {
+    "text": "a list of thesis authors\nEach element of this list is a services/users/user object. You can use a subfield selector to ask for specific user fields (the default is id|first_name|last_name)"
+   },
+   "supervisors": {
+    "text": "a list of thesis supervisors\nEach element of this list is a services/users/user object. You can use a subfield selector to ask for specific user fields (the default is id|first_name|last_name)"
+   },
+   "faculty": {
+    "text": "the faculty to which this thesis has been submitted to\nThis an an object in the formated described in the services/fac/faculty method. You can use a subfield selector to ask for specific faculty fields (the default is id|name)"
+   }
+  }
+ },
+ "services/theses/user": {
+  "brief": "Get theses-related information on a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the user."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "authored_theses": {
+    "text": "the list of all theses authored by the user\nA list of thesis objects, as defined in the thesis method. Use a subfield selector to access specific thesis fields.\nNote, that some theses may be hidden, in accordance to user preferences. Only authors, supervisors and reviewers can see all the theses",
+    "object": "services/theses/thesis"
+   }
+  }
+ },
+ "services/theses/users": {
+  "brief": "Get theses-related information on multiple users.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of user method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your user_ids will be mapped to dictionary's keys, and each value will contain an object with user-related thesis data, as defined in the user method.\nFor invalid user_ids (users which do not exist) null will be returned (instead of a dictionary)."
+ }
+}

@@ -1,0 +1,645 @@
+{
+ "services/examrep2/class_group": {
+  "brief": "Get class group and grades in given group for given exam report",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of exam report"
+   },
+   "course_unit_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course unit"
+   },
+   "group_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "group number"
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "class_group": {
+    "text": "Object representing group",
+    "object": "services/groups/class_group"
+   },
+   "grades": {
+    "text": "List of grades objects",
+    "object": "services/examrep2/student_grade"
+   }
+  }
+ },
+ "services/examrep2/examinee": {
+  "brief": "Get exam reports that allows access token issuer to update grades of given student",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of student"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|is_general_report|sessions",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of examrep method."
+   }
+  },
+  "fields": {},
+  "returns": "List of exam report objects that allows access token issuer to update grade of given student"
+ },
+ "services/examrep2/examrep": {
+  "brief": "Get info about exam report",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "identifier of exam report"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|is_general_report|sessions",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "identifier of exam report"
+   },
+   "description": {
+    "text": "description of exam report (LangDict object)"
+   },
+   "counts_into_average": {
+    "text": "True if grades given in this exam report counts into average"
+   },
+   "grade_type": {
+    "text": "Grade type related to given exam report",
+    "object": "services/examrep2/grade_type"
+   },
+   "is_general_report": {
+    "text": "True if report is a general report assigned to course edition"
+   },
+   "sessions": {
+    "text": "List of exam report session objects related to this report. Ordered by session number",
+    "object": "services/examrep2/examrep_session"
+   },
+   "edit_access": {
+    "text": "Flag describing access rights"
+   },
+   "course_edition": {
+    "secondary": true,
+    "text": "Course edition that report is assigned to",
+    "object": "services/courses/course_edition2"
+   },
+   "course_unit": {
+    "secondary": true,
+    "text": "Report may be assigned to course unit. If it is, related object will be returned",
+    "object": "services/courses/course_unit"
+   },
+   "active_sessions": {
+    "secondary": true,
+    "text": "List of exam report sessions that have status allowing edition and deadline is in the future",
+    "object": "services/examrep2/examrep_session"
+   }
+  }
+ },
+ "services/examrep2/examrep_session": {
+  "brief": "Get info about exam report session.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam report"
+   },
+   "examrep_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "number of exam report session"
+   },
+   "fields": {
+    "required": false,
+    "default": "examrep_id|number|status|description|deadline|is_open",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "examrep_id": {
+    "text": "ID of exam report"
+   },
+   "number": {
+    "text": "number of exam session"
+   },
+   "status": {
+    "text": "exam session's status"
+   },
+   "description": {
+    "text": "description of an exam session (LangDict object)"
+   },
+   "deadline": {
+    "text": "a datetime string, date when exam session becomes expired"
+   },
+   "is_open": {
+    "text": "true if exam session is not expired yet, and has status allowing edition"
+   },
+   "is_acquisition_date_required": {
+    "text": "true if setting grades for this exam session requires passing acquisition date"
+   },
+   "all_grades": {
+    "secondary": true,
+    "text": "List of all grades in this exam report that access token issuer can read",
+    "object": "services/examrep2/student_grade"
+   },
+   "issuer_grade": {
+    "secondary": true,
+    "text": "Access token issuer grade",
+    "object": "services/examrep2/user_grade"
+   },
+   "read_access": {
+    "secondary": true,
+    "text": "Access for read grades in this exam report session",
+    "object": "services/examrep2/examrep_session_access"
+   },
+   "write_access": {
+    "secondary": true,
+    "text": "Access for write grades in this exam report session",
+    "object": "services/examrep2/examrep_session_access"
+   }
+  }
+ },
+ "services/examrep2/examrep_session_access": {
+  "brief": "Get access token issuer to exam report",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Id of exam report"
+   },
+   "examrep_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of exam report session"
+   },
+   "type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "type of access"
+   },
+   "fields": {
+    "required": false,
+    "default": "cause|groups|exam_groups|unassigned",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "cause": {
+    "text": "Information from derives access to exam report. Possible vlaues: coordinator, lecturer, examiner"
+   },
+   "groups": {
+    "text": "If access is granted to selected groups, list of them is returned",
+    "object": "services/groups/class_group"
+   },
+   "exam_groups": {
+    "text": "If access is granted to selected exam groups, list of them is returned",
+    "object": "services/exams/exam_group"
+   },
+   "unassigned": {
+    "text": "True if access is granted to users not assigned to any group"
+   }
+  }
+ },
+ "services/examrep2/examrep_type": {
+  "brief": "Exam report type",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "examrep_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of exam report type"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "identifier of exam report type"
+   },
+   "name": {
+    "text": "name of exam report type (LangDict object)"
+   },
+   "grade_type": {
+    "text": "Grade type related to given exam report type",
+    "object": "services/examrep2/grade_type"
+   }
+  }
+ },
+ "services/examrep2/grade_type": {
+  "brief": "Get info about grade type.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "grade_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of the type."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Identifier of the grade type"
+   },
+   "name": {
+    "text": "a LangDict object with the grade type name"
+   },
+   "values": {
+    "secondary": true,
+    "text": "Array of dictionaries that describe grades",
+    "object": "services/examrep2/grade_value"
+   }
+  }
+ },
+ "services/examrep2/grade_value": {
+  "brief": "Get information about grade value",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "grade_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of grade type"
+   },
+   "order_key": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Order key of grade value"
+   },
+   "fields": {
+    "required": false,
+    "default": "order_key|symbol|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "grade_type": {
+    "text": "Grade type",
+    "object": "services/examrep2/grade_type"
+   },
+   "order_key": {
+    "text": "numberic value used to identify and sort grades"
+   },
+   "symbol": {
+    "text": "Grade symbolic value, e.g. 5, ZAL"
+   },
+   "passes": {
+    "text": "boolean, true if student passes course with this grade"
+   },
+   "decimal_value": {
+    "text": "numerical value of this grade"
+   },
+   "name": {
+    "text": "LangDict object with grade description"
+   }
+  }
+ },
+ "services/examrep2/grader": {
+  "brief": "Get exam reports that access token issuer has access",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "only_writable": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "return only reports that can be edited by access token issuer right now"
+   },
+   "active_terms_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "return only reports from active academic terms"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description|is_general_report|sessions",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of examrep method."
+   }
+  },
+  "fields": {},
+  "returns": "List of objects from method examrep"
+ },
+ "services/examrep2/student_grade": {
+  "brief": "Get information about single user's grade",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of exam report"
+   },
+   "examrep_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of exam report session"
+   },
+   "student_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of student"
+   },
+   "fields": {
+    "required": false,
+    "default": "grade_value|comment|private_comment|user",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "grade_value": {
+    "text": "Grade value, may be null",
+    "object": "services/examrep2/grade_value"
+   },
+   "comment": {
+    "text": "Comment for student"
+   },
+   "private_comment": {
+    "text": "Comment for graders"
+   },
+   "user": {
+    "text": "Graded student",
+    "object": "services/users/user2"
+   },
+   "grader": {
+    "text": "User who was last editing grade",
+    "object": "services/users/user2"
+   },
+   "last_updated": {
+    "text": "Datetime of last edition of grade"
+   },
+   "is_editable": {
+    "text": "True if access token issuer has write access to grade"
+   },
+   "resignation": {
+    "text": "True if student resigned from passing course"
+   },
+   "inactive_links": {
+    "text": "True if course is linked to inactive course"
+   },
+   "why_cannot_edit": {
+    "text": "If is_editable is not true, one of following values will be returned:resignation, inactive_links, inactive_links_only"
+   },
+   "date_acquisition": {
+    "text": "datetime of grade acquisition"
+   },
+   "examrep_session": {
+    "secondary": true,
+    "text": "Exam report session",
+    "object": "services/examrep2/examrep_session"
+   }
+  }
+ },
+ "services/examrep2/student_grades": {
+  "brief": "Get information about all user's grade from single exam report",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of exam report"
+   },
+   "student_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of student"
+   },
+   "fields": {
+    "required": false,
+    "default": "grade_value|comment|private_comment|user",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_grade method."
+   }
+  },
+  "fields": {},
+  "returns": "List of objects"
+ },
+ "services/examrep2/update_student_grade": {
+  "brief": "Update user's grade.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades_write"
+  ],
+  "arguments": {
+   "student_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of user whoose grade will be updated"
+   },
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam"
+   },
+   "examrep_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "number of exam session"
+   },
+   "value_symbol": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Symbolic value of a grade"
+   },
+   "comment": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Public comment"
+   },
+   "private_comment": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Private comment"
+   },
+   "date_modified": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Date used to avoid concurrency problems. If you expect that grade doesn't exist in database you should pass empty string."
+   },
+   "date_acquisition": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Date of grade acquisition. This field is optional, however you may sometimes be forced to input the date (if the grade doesn't exist and the exam session requires this date, see is_acquisition_date_required field of examrep_session method)."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/examrep2/user_grade": {
+  "brief": "Get information about access token user's grade",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "grades"
+  ],
+  "arguments": {
+   "examrep_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of exam report"
+   },
+   "examrep_session_number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of exam report session"
+   },
+   "fields": {
+    "required": false,
+    "default": "grade_value|comment|last_updated",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "grade_value": {
+    "text": "Grade value, may be null",
+    "object": "services/examrep2/grade_value"
+   },
+   "comment": {
+    "text": "Comment for student"
+   },
+   "user": {
+    "text": "Graded student",
+    "object": "services/users/user2"
+   },
+   "grader": {
+    "text": "User who was last editing grade",
+    "object": "services/users/user2"
+   },
+   "last_updated": {
+    "text": "Datetime of last edition of grade"
+   }
+  }
+ }
+}

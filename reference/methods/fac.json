@@ -1,0 +1,158 @@
+{
+ "services/fac/factsheet_get": {
+  "brief": "Retrieve faculty's factsheet",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty"
+   }
+  },
+  "fields": {},
+  "returns": "Either a PDF file (with a valid Content-Type header), or a HTTP 4xx error response."
+ },
+ "services/fac/faculties": {
+  "brief": "Get information on mulitple faculties.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fac_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Pipe-separated list of fields you're interested in. This must be a subset of keys described in the faculty method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary with your fac_ids mapped to its keys. The value for a specific key depends whether it exists or not.\n- It it exists, the value will be of the same format as the one returned in the faculty method.\n- If it does not exist, the value will be null."
+ },
+ "services/fac/faculty": {
+  "brief": "Get information on a given faculty.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty. If it doesn't exist, you will get a HTTP 400 error."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Pipe-separated list of fields you're interested in. This must be a subset of keys described in the returns section."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the fields you have supplied in your fields parameter. Available fields are:\n- id - the ID of faculty,\n- name - a LangDict object with the name of the faculty,\n- profile_url - faculty's USOSweb URL,\n- homepage_url - faculty's home page URL,\n- phone_numbers - a list of strings, each string represents one phone number of this faculty (in undocumented format),\n- phone_numbers2 - a list of objects, each object represents one phone number of this faculty.\n  Currently available subfields:\n  - comment - phone number comment (might be null),\n  - number - string with phone number (in undocumented format),\n  - type - type of phone number.\n- postal_address - string; short, plain-text postal address of the faculty or null if address is unknown,\n- email - string: faculty's email address.\n- is_public - boolean; indicates if this faculty should be shown to an \"average user\". There are many faculties which serve purely administrative purpose and are of no interest to most of the users. E.g. USOSweb displays only those faculties which are marked as public.\n- stats - various faculty statistics. You need to use a subfield selector to access these values!\n  Important: These values are approximate and can be null. Null means that we cannot determine the value at the moment (or you don't have access to see it).\n  - course_count - total number of courses organized by this faculty and its subfaculties,\n  - programme_count - total number of programmes run by this faculty and its subfaculties,\n  - staff_count - total number of staff members employed by this faculty and its subfaculties,\n  - subfaculty_count - total number of subfaculties of this faculty, including all the descendant faculties (subfaculties of the subfaculties),\n  - public_subfaculty_count - as above, but only public faculties will count (in most of the cases you probably should use this one, instead of the one above!).\n- path - a list of ancestor faculties, starting from the root, and not including this faculty. For root faculties, this list will be empty.\n  Each item on this list is a faculty object, as returned by the faculty method. You must use the subfield selector to supply the list of fields which you require. You can use only a subset of faculty fields in this subfield selector: only id, name and profile_url are allowed.\n- static_map_urls - various maps of the surrounds of the faculty compound (with the faculty marked, if possible). Use the subfield selector to choose the map size(s).\n  Currently available subfields:\n  - 100x100 - 100px x 100px,\n  - 200x200 - 200px x 200px,\n  - 300x300 - 300px x 300px,\n  - 400x200 - 400px x 200px,\n  - 600x300 - 600px x 300px,\n  - 800x400 - 800px x 400px,\n  - 1000x250 - 1000px x 250px.\n    Every one of these fields may contain null and you should be prepared for that (some faculties simply don't have any exact location).\n  Even when it's not null, the URL is NOT guaranteed to be valid. For example, if our tile-map backend fails on us, then the URL will lead you to a HTTP 404 page. We will try to return null if we expect the URL to be invalid, but we do not guarantee this.\n  The image which the URL points to, should be cached according to its Cache-Control and Expires headers. If you're displaying the image in a browser then you don't have to worry about the caching yourself (the browser will cache it for you).\n- logo_urls - the URLs of the logo of the faculty, in various dimensions, or a set URLs of placeholder images if this faculty does not have a logo. Use the subfield selector to choose the wanted size/dimensions of the logo.\n  Currently available subfields:\n  - 50x50 - 50px x 50px,\n  - 100x100 - 100px x 100px,\n  - 200x200 - 200px x 200px,\n  - screen - full-screen version of the logo, the dimensions are undocumented and may vary on faculty and/or USOS API version (since screens are getting bigger in time).\n    Note, that in some rare cases, this image can be actually smaller than the others. This happens when we don't have a high resolution logo of a faculty and the original has to be enlarged in order to fit into 200x200 dimensions, etc.\n    The image which the URL points to, should be cached according to its Cache-Control and Expires headers. If you're displaying the image in a browser then you don't have to worry about the caching yourself (the browser will cache it for you).\n- cover_urls - the URLs of the cover of the faculty, in various dimensions, or a set of nulls if this faculty does not have a cover. Use the subfield selector to choose the wanted size/dimensions of the cover.\n  Currently available subfields:\n  - 400x200 - 400px x 200px,\n  - 1000x250 - 1000px x 250px,\n  - 1000x350 - 1000px x 350px,\n  - screen - full-screen version of the cover; the exact dimensions are undocumented and may vary on faculty and/or USOS API version (since screens are getting bigger in time).\n    Note, that in some rare cases, this image can be actually smaller than the others. This happens when we don't have a high resolution cover of a faculty and the original has to be enlarged in order to fit into 400x200 dimensions, etc.\n    The image which the URL points to, should be cached according to its Cache-Control and Expires headers. If you're displaying the image in a browser then you don't have to worry about the caching yourself (the browser will cache it for you).\n- pdf_factsheet_url - string or null; If not null, then it will contain a publicly accessible URL of the faculty's PDF factsheet (a collection of information for incoming mobility students, and external IRO staff members)."
+ },
+ "services/fac/resolve_facpattern": {
+  "brief": "Resolve facpattern value into a list of faculty IDs.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "facpattern": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The pattern, as desribed in the method above."
+   }
+  },
+  "fields": {},
+  "returns": "A list of faculty IDs which matched the given pattern.\nIf any of the facpattern entries refers to a non-existent faculty, USOS API will respond with a HTTP 400 error."
+ },
+ "services/fac/search": {
+  "brief": "Search among faculties.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Code of the preferred language. This usually should match the language of your user interface."
+   },
+   "query": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The query to search with. Part of faculty's name or code, etc."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|match",
+    "type": null,
+    "text": "Pipe-separated list of fields. All fields described in the faculty method are allowed plus one more:\n- match - HTML string. It will include faculty's name, but it may also contain other data (such as faculty's code). Fragments that have matched your query will be highlighted with a <b> tag."
+   },
+   "visibility": {
+    "required": false,
+    "default": "public",
+    "type": null,
+    "text": "One of the following values:\n- public - search among only such faculties which were marked as \"publicly visible\",\n- all - search among all faculties."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Indicates the first matching search result that should be included in the response. This parameter uses a zero-based index, meaning the first result is 0, the second result is 1 and so forth.\nNote, that no more than 100 search results will ever be returned for any query, even if more than 100 matches were found. If you need more, than probably you're looking at a wrong method. Contact us if you're not sure."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- items - a list of matching faculties. The length of this list is limited to num items. You can access more results by specifying the start parameter.\n  Items on the list are dictionaries of selected fields.\n- next_page - boolean, indicates if there is a next page of results for this query."
+ },
+ "services/fac/subfaculties_deep": {
+  "brief": "Get all descendant faculty IDs.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty."
+   }
+  },
+  "fields": {},
+  "returns": "A list of strings - all descendant faculty IDs of the given faculty (the root faculty is not included)."
+ }
+}

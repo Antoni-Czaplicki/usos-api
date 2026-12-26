@@ -24,6 +24,8 @@ class ProgrammeService:
         """
         Get the programmes of a student.
 
+        USOS API: `progs/student <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student>`__.
+
         :param user_id: The ID of the student. If None, the currently authorized user is used.
         :param fields: The fields to include in the response. Whole list of fields can be found `here <https://apps.usos.pwr.edu.pl/developers/api/services/progs/#student_programme>`_.
         :param active_only: Whether to get only programmes with the status `active` or `graduated_before_diploma`.

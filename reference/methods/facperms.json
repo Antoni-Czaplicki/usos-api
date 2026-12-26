@@ -1,0 +1,255 @@
+{
+ "services/facperms/delete": {
+  "brief": "DELETE an existing user-faculty-permission row.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fpclass_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty permission class ID."
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID."
+   },
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty ID."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true, \"existed\": true} if the row existed and was successfully deleted.\n{\"success\": true, \"existed\": false} if the row did not exist.\nIn case of failure (e.g. due to insufficient permissions), use the user_messages field to display a proper message for the user."
+ },
+ "services/facperms/effective_fac_ids": {
+  "brief": "Get a list of faculty IDs in which the user has a role.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fpclass_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty permission class."
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the user."
+   }
+  },
+  "fields": {},
+  "returns": "Unordered list of strings - IDs of the faculties."
+ },
+ "services/facperms/fpclass": {
+  "brief": "Get information on a given permission class.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fpclass_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty permission class.\nMany of the IDs are not backward-compatible. They may either disappear or change their meaning at any time. You should avoid hardcoding IDs in your code. Use the fpclass_index method instead."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "the ID of the permission class"
+   },
+   "title": {
+    "text": "A LangDict object. A short title for the permission/role (in plaintext)"
+   },
+   "summary": {
+    "text": "A LangDict object\nA short description of the permission/role - usually one or two sentences in a single paragraph. May contain simple HTML markup and links to external resources"
+   }
+  }
+ },
+ "services/facperms/fpclass_index": {
+  "brief": "Get the full list of faculty permission classes.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of fpclass method."
+   }
+  },
+  "fields": {},
+  "returns": "Ordered list of fpclass objects (currently there are no categories to group them by, just this list)."
+ },
+ "services/facperms/fpclasses": {
+  "brief": "Get information on multiple permission classes.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fpclass_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of faculty permission class IDs."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of fpclass method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your fpclass_ids will be mapped to dictionary's keys, and each value will contain the description of one permission class, as defined in the fpclass method."
+ },
+ "services/facperms/has_facperm": {
+  "brief": "Check if access token issuer has selected facperm",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fpclass_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty permission class."
+   },
+   "faculty_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a faculty. If not selected, true will be returned if userhas persmission in some faculty"
+   }
+  },
+  "fields": {},
+  "returns": "True if user has permission, false in the other case"
+ },
+ "services/facperms/replace": {
+  "brief": "INSERT new or UPDATE existing user-faculty-permission row.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fpclass_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty permission class ID."
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID."
+   },
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty ID."
+   },
+   "with_subfaculties": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "By default, the permissions are propagated down the tree of facultues. Set this to false if you want the permission to effect only this single faculty (without its subfaculties)."
+   },
+   "auto_remove_redundant": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "By default, if the change would have rendered some of the existing permissions redundant, then the change will be aborted (with a proper user message).\nSet this to true if you'd like all the redundant entries removed instead."
+   }
+  },
+  "fields": {},
+  "returns": "{\"success\": true, \"existed\": false} if the insert succeeded.\n{\"success\": true, \"existed\": true} if the exact same row was already present and it was updated.\nIn case of failure, use the user_messages field to display a proper message for the user."
+ },
+ "services/facperms/select": {
+  "brief": "Perform a SELECT on the user-faculty-permission rows.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "fpclass_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of faculty permission class IDs. If given, then only such rows will be returned which contain any of the given IDs.\nThe validity of these references is validated lazily. This means that you won't get a HTTP 400 error if you provide an invalid reference here."
+   },
+   "user_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of user IDs. If given, then only such rows will be returned which contain any of the given IDs.\nThe validity of these references is validated lazily. This means that you won't get a HTTP 400 error if you provide an invalid reference here."
+   },
+   "fac_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs. If given, then only such rows will be returned which contain any of the given IDs.\nThe validity of these references is validated lazily. This means that you won't get a HTTP 400 error if you provide an invalid reference here."
+   }
+  },
+  "fields": {
+   "fpclass": {
+    "text": "the object with the faculty permission class description",
+    "object": "services/facperms/fpclass"
+   },
+   "user": {
+    "text": "the object with the user description",
+    "object": "services/users/user"
+   },
+   "faculty": {
+    "text": "the object with the faculty description"
+   },
+   "with_subfaculties": {
+    "text": "Boolean. True if the permission is propagated to all the subfaculties of the selected faculty"
+   }
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "services/apisrv/consumer": {
+  "brief": "Get information on the Consumer.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of fields you're interested with."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of fields you have asked for. Available fields are:\n- name - the application name you have provided when you have registered for your Consumer Key,\n- url - the application URL which you have provided when you have registered for your Consumer Key or null if you didn't provide any,\n- email - the email address you have provided when you have registered for your Consumer Key,\n- date_registered - datetime string, the date when you have registered your Consumer Key,\n- administrative_methods - the list of names of USOS API methods you've been granted administrative access to,\n- token_scopes - the list of scopes which the user have granted you access to or null if you didn't provide an Access Token with your request.\n- is_verified - whether you are marked as verified."
+ },
+ "services/apisrv/installation": {
+  "brief": "Get information on this USOS API installation.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "base_url|version|machine_version|usos_schema_version|institution_name|contact_emails",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "base_url": {
+    "text": "base URL of this installation\nFor backward compatibility, this will always start with the \"http://\" protocol. You should use \"https://\" in your method calls though!"
+   },
+   "version": {
+    "text": "a \"version string\" of this USOS API installation\nThe structure of this string is undocumented. It may contain anything (e.g. an information that the version is unknown). It is designed to be understood by humans, not machines. Compare this to machine_version field.\nSome possible values (this may change in time!):\n- 5.2.0.0-3, 63432a1 (2012-07-03)\n- 5.2.0.0-3 (2012-07-03)\n- 5.2.0.0-3, 63432a1, dirty\n- 5.2.0.0-unknown"
+   },
+   "machine_version": {
+    "text": "machine-readable version, in 0.0.0.0-0 format\nThis value is suitable to be read by machines. We can guarantee that it matches the following regular expression: [0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+ (for example \"6.2.10.0-13\"). This string won't always be as accurate as the one in the version field, but it will be supplied in a documented and backward-compatible way, thus allowing an easy way of feature-detection for external applications.\nYou may assume that if a non-beta feature is implemented in version X, then the same feature will also work (in backward-compatible manner) on all versions higher than X. Keep in mind that you need to use a customized comparison method for these strings (it is invalid to compare versions strings lexicographically).\nWe cannot guarantee that all USOS API versions will come in this format in the future, but we do guarantee that this field will always return values in this particular format. If USOS API switches its versioning scheme, then this field will get deprecated, and simply keep returning the version string matching the last of the USOS API versions which has been released in this format"
+   },
+   "usos_schema_version": {
+    "text": "version string of the USOS database used by this installation"
+   },
+   "institution_name": {
+    "text": "a LangDict object with the name of the institution which is the owner of this installation, or null if it is unknown"
+   },
+   "institution": {
+    "text": "the \"primary\" faculty object\nThis will contain a single selected faculty object, as described in the services/fac/faculty method. This primary institution faculty is also often a common ancestor of most of the faculties is the faculty forest (but sometimes it is not)"
+   },
+   "contact_emails": {
+    "text": "a list of strings, email addresses of local USOS API administrators"
+   },
+   "schac_id": {
+    "text": "unique institution ID in SCHAC format\nSCHAC ID consists of the primary institution domain name, stripped of any \"www.\" prefixes, etc"
+   },
+   "mcards_support": {
+    "text": "True if mCards (mLegitymacje) are supported"
+   },
+   "mobile_usos_support": {
+    "text": "True if Mobile USOS is supported"
+   }
+  }
+ },
+ "services/apisrv/installations": {
+  "brief": "Get a list of all public USOS API installations.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A list of dictionaries, each dictionary in of the same structure that the one returned in the installation method, but the number of fields is limited to the following:\n- base_url\n- version\n- institution_name\n- contact_emails"
+ },
+ "services/apisrv/mobile_usos_config": {
+  "brief": "Get Mobile USOS configuration.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "contact_email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "contact_email": {
+    "text": "E-mail address for users to contact the University"
+   },
+   "usosweb_domain": {
+    "text": "Domain of USOSweb installation"
+   },
+   "enable_grades": {
+    "text": "Should grades module be enabled"
+   },
+   "enable_examreps": {
+    "text": "Should exam reports module be enabled"
+   },
+   "enable_tests": {
+    "text": "Should tests module be enabled"
+   },
+   "enable_employee_tests": {
+    "text": "Should employee tests module be enabled"
+   },
+   "enable_timetable": {
+    "text": "Should timetable module be enabled"
+   },
+   "enable_calendar": {
+    "text": "Should calendar module be enabled"
+   },
+   "enable_groups": {
+    "text": "Should groups module be enabled"
+   },
+   "enable_student_surveys": {
+    "text": "Should student surveys module be enabled"
+   },
+   "enable_employee_surveys": {
+    "text": "Should employee surveys module be enabled"
+   },
+   "enable_mcards": {
+    "text": "Should mObywatel integration module be enabled"
+   },
+   "enable_eid": {
+    "text": "Should eid module be enabled"
+   },
+   "enable_payments": {
+    "text": "Should payments module be enabled"
+   },
+   "enable_guide": {
+    "text": "Should guide module be enabled"
+   },
+   "enable_news": {
+    "text": "Should news module be enabled"
+   },
+   "enable_map": {
+    "text": "Should map module be enabled"
+   },
+   "enable_buildings": {
+    "text": "Should buildings module be enabled"
+   },
+   "enable_qr_scanner": {
+    "text": "Should QR scanner module be enabled"
+   },
+   "enable_theses": {
+    "text": "Should theses module be enabled"
+   },
+   "enable_attendance": {
+    "text": "Should attendance module be enabled"
+   },
+   "enable_administrative_docs": {
+    "text": "Should administrative docs module be enabled"
+   },
+   "enable_registrations": {
+    "text": "Should registrations module be enabled"
+   },
+   "calendar_hide_links": {
+    "text": "Should linkage periods be hidden in calendar"
+   },
+   "calendar_hide_exam_sessions": {
+    "text": "Should exam sessions be hidden in calendar"
+   },
+   "calendar_hide_breaks": {
+    "text": "Should breaks be hidden in calendar"
+   },
+   "calendar_hide_holidays": {
+    "text": "Should holidays be hidden in calendar"
+   },
+   "calendar_hide_rector_days": {
+    "text": "Should rector and dean days be hidden in calendar"
+   },
+   "calendar_hide_registrations": {
+    "text": "Should registration periods be hidden in calendar"
+   },
+   "payments_show_accounts_tab": {
+    "text": "Should accounts tab be shown in payments"
+   },
+   "eid_show_user_id": {
+    "text": "Should user ID be shown in eID"
+   },
+   "usos_mail_show_extra_tabs": {
+    "text": "Should extra tabs be shown in USOSmail"
+   },
+   "map_show_building_id": {
+    "text": "Should building IDs be shown in map"
+   },
+   "news_no_faculties_tab": {
+    "text": "Should My Faculties tab in news be hidden"
+   },
+   "enforce_biometric_for_staff": {
+    "text": "Should biometric authentication be enforced for staff"
+   },
+   "enforce_biometric_for_all": {
+    "text": "Should biometric authentication be enforced for all"
+   },
+   "nfc_salt": {
+    "text": "Salt for NFC communication"
+   }
+  }
+ },
+ "services/apisrv/now": {
+  "brief": "Get current USOS API time.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "A DateTime string (first 19 characters), followed by a dot and a 6-digit fractional part of a second (\"yyyy-mm-dd hh:mm:ss.dddddd\"). This represents the current USOS API server local time (all DateTime strings API methods return are in local time, unless stated otherwise)."
+ }
+}

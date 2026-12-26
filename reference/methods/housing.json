@@ -1,0 +1,780 @@
+{
+ "services/housing/allocation_period": {
+  "brief": "Get information on a single allocation period",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "allocation_period_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the allocation period"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of this allocation period"
+   },
+   "term_id": {
+    "text": "ID of an academic term binded to this allocation period"
+   },
+   "status_name": {
+    "text": "LangDict with a short status name of this allocation period"
+   },
+   "status_desc": {
+    "text": "LangDict with a longer description of what the status name is about"
+   },
+   "start_date": {
+    "text": "datetime string, the start date of the allocation period"
+   },
+   "end_date": {
+    "text": "datetime string, the end date of the allocation period"
+   }
+  }
+ },
+ "services/housing/allocation_period_index": {
+  "brief": "Get the index of all allocation periods.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of allocation_period method."
+   },
+   "as_object": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of allocation_period objects, ordered by the start field."
+ },
+ "services/housing/allocation_periods": {
+  "brief": "Get information on multiple allocation periods",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "allocation_period_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of allocation period IDs"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of allocation_period method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your allocation_period_ids will be mapped to dictionary's keys, and each value will contain an allocation_period object, or null, if no allocation period by given ID was found."
+ },
+ "services/housing/assignment": {
+  "brief": "Get data on a given assignment.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "assignment_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the assignment/application"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of this assignment"
+   },
+   "user": {
+    "text": "the user who is applying for a room in dormitory",
+    "object": "services/users/user"
+   },
+   "dormitory": {
+    "text": "the dormitory applied for",
+    "object": "services/housing/dormitory"
+   },
+   "resident_type": {
+    "text": "a resident type the user has been recognised as\nNote that in case of resident_type requested, but not provided in Assignment model (it is not an obligatory field in USOS), blank result is returned",
+    "object": "services/housing/resident_type"
+   },
+   "dormroom_type": {
+    "text": "the room type which the user has been assigned",
+    "object": "services/housing/dormroom_type"
+   },
+   "allocation_period": {
+    "text": "an allocation period during which this assignment was created",
+    "object": "services/housing/allocation_period"
+   },
+   "number_of_places": {
+    "text": "number of places awarded to the user\nOne person can live at only one dormitory at a time. However, in some cases (e.g. families with children) more than one place can be awarded to one user. In that case, number_of_places field will have a value greater than one"
+   },
+   "assigned_from": {
+    "text": "a datetime string; start date of the assignment\nThis indicates the earliest possible date at which the user is allowed to checked in"
+   },
+   "expiry_date": {
+    "text": "a datetime string or null, latest date for check-in\nThis indicates the latest possible date at which the user is required to check in.\nAssignments may have an expiry date. If they do, then the user cannot be checked-in after that date passes, and his place may be reassigned to some other user"
+   },
+   "can_i_extend": {
+    "text": "boolean; indicates if the requester is allowed to extend the expiry date of this assignment\nCurrently, only dormitory administrators are allowed to extend expiry dates via USOS API"
+   },
+   "why_cant_i_extend": {
+    "text": "LangDict or null\nIf the requester is not allowed to extend the expiry date of this assignment, this field will briefly explain why. This is intended to be displayed for the users"
+   },
+   "assigned_to": {
+    "text": "a datetime string; end date of the assignment\nThis indicates the latest possible date at which the user is required to check out"
+   },
+   "trustee_name": {
+    "text": "a LangDict object\nAssignments are always awarded by somebody. This field may give a clue on who or what this somebody is.\nSome examples of common values:\n- Department of Physics,\n- International Students Office pool,\n- Rector's pool"
+   },
+   "residences": {
+    "text": "list; a history of residence registrations\nOne assignment can be checked-in and checked-out multiple times within the assignment period. The history of these operations is recorded and can be retrieved with this field.\nThis field will contain a list of all associated residence objects, ordered by check-in dates",
+    "object": "services/housing/residence"
+   }
+  }
+ },
+ "services/housing/assignment_extend": {
+  "brief": "Extend assignment's expiry date.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "assignment_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an unused assignment"
+   },
+   "new_expiry_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Datetime string. New expiry date."
+   }
+  },
+  "fields": {},
+  "returns": "Returns {\"success\": true} on success. Raises HTTP 400 (with user_messages) on failure."
+ },
+ "services/housing/assignments": {
+  "brief": "Get information on multiple assignments.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "assignment_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of assignment IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of assignment method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Your assignment_ids will be its keys. Values will be assignment objects, or nulls, if no assignment by such ID was found (or your user does not have proper permissions to access it)."
+ },
+ "services/housing/check_in": {
+  "brief": "Check an user into dormitory",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "assignment_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The ID of the user's assignment. The user may have multiple assignments (e.g. for different academic terms), that's why we need a specific assignment ID here (instead of just user_id)."
+   },
+   "dormroom_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the room person will be checked into"
+   },
+   "check_in_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Check-in date, if not given it defaults to now.\nThe residence registration period (check-in and planned check-out dates) must be contained within the period defined by the user's assignment."
+   },
+   "check_out_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Planned check-out date - if not given it defaults to a final day of the assignment period.\nThe residence registration period (check-in and planned check-out dates) must be contained within the period defined by the user's assignment."
+   },
+   "resident_type_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of the resident type - if not given it defaults to the value stored in the assignment (if there is no such value stored in the assignment, an error is raised)."
+   }
+  },
+  "fields": {},
+  "returns": "If a check in is successful, a following dictionary will be returned:\n- success - always true,\n- residence_id - ID of the newly created residence."
+ },
+ "services/housing/check_out": {
+  "brief": "Check out a user from a dormitory.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "residence_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the residence. This ID can be obtained from the residences field of the assignment method."
+   },
+   "check_out_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Check-out date. If not given it defaults to now.\nThe residence period (check-in and planned check-out dates) must fit within period defined in the user's assignment."
+   }
+  },
+  "fields": {},
+  "returns": "On successful checkout {\"success\": true} will be returned. HTTP 4xx errors will be raised on error."
+ },
+ "services/housing/dormitories": {
+  "brief": "Get information on multiple dormitories.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "dormitory_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of dormitory IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormitory method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Your dormitory_ids will be its keys. Values will be dormitory objects, or nulls, if no dormitory by such ID was found."
+ },
+ "services/housing/dormitory": {
+  "brief": "Get information on a single dormitory.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "dormitory_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a dormitory."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of this dormitory"
+   },
+   "name": {
+    "text": "name of a dormitory, a LangDict object"
+   },
+   "short_name": {
+    "text": "a LangDict object with a very short \"code\" of thedormitory, can be empty (!)"
+   },
+   "can_i_manage": {
+    "text": "boolean; true if the requesting user has permissions to manage this dormitory"
+   },
+   "dormrooms": {
+    "text": "a list of dormrooms available in this dormitory, or null if you don't have the access to see it\nEvery element on this list is of the same format as the one described in the dormroom method. You can use a subfield selector to access more subfields.\nYou will need the dorm_admin scope in order to access this field. If you do have the scope, but your user doesn't have proper permissions, you will receive null here.\nThe list will be ordered by room number",
+    "object": "services/housing/dormroom"
+   }
+  }
+ },
+ "services/housing/dormitory_index": {
+  "brief": "Get the index of all dormitories.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormitory method."
+   },
+   "as_object": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
+   }
+  },
+  "fields": {},
+  "returns": "An unordered list of dormitory objects."
+ },
+ "services/housing/dormitory_user": {
+  "brief": "Get information on a given user.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a user."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of services/users/user method."
+   }
+  },
+  "fields": {},
+  "returns": "The services/users/user object. If the referenced user does not exist, an error is raised."
+ },
+ "services/housing/dormitory_users": {
+  "brief": "Get information on multiple users.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "user_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of user IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|first_name|last_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of services/users/user method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Your dormitory_ids will be its keys. Values will be dormitory objects, or nulls, if no dormitory by such ID was found."
+ },
+ "services/housing/dormroom": {
+  "brief": "Get information on a single dormitory room.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "dormroom_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a dormitory room."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of this dormitory room"
+   },
+   "number": {
+    "text": "room number (string, not an integer!)"
+   },
+   "type": {
+    "text": "an object describing the room type\nAs described in the dormroom_type method (subfields allowed)",
+    "object": "services/housing/dormroom_type"
+   },
+   "dormitory": {
+    "text": "a parent dormitory of this room\nAs described in the dormitory method (subfields allowed)",
+    "object": "services/housing/dormitory"
+   },
+   "capacity": {
+    "text": "integer, a maximum number of occupants"
+   }
+  }
+ },
+ "services/housing/dormroom_type": {
+  "brief": "Get information on a single dormroom type",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "dormroom_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the type of room"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of this type"
+   },
+   "name": {
+    "text": "LangDict with a name of this type of room\nIn the majority of cases names will be reasonable short (e.g. \"single rooms\" or \"quadruple room with bunk beds\"). However, in theory, they may be even 200 characters long!"
+   }
+  }
+ },
+ "services/housing/dormroom_type_index": {
+  "brief": "Get a list of all dormroom types.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormroom_type method."
+   },
+   "as_object": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of dormroom_type objects."
+ },
+ "services/housing/dormroom_types": {
+  "brief": "Get information on multiple dormroom types",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "dormroom_type_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of dormroom type IDs"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormroom_type method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your dormroom_type_ids will be mapped to dictionary's keys, and each value will contain a dormroom_type object, or null, if no dormroom_type by given ID was found."
+ },
+ "services/housing/dormrooms": {
+  "brief": "Get information on multiple dormitory rooms.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "dormroom_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of dormitory room IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of dormroom method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Your dormroom_ids will be its keys. Values will be dormroom objects, or nulls, if no dormroom by such ID was found OR your user doesn't have proper permissions to see it."
+ },
+ "services/housing/residence": {
+  "brief": "Get information on a single residence",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "residence_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a residence"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the residence"
+   },
+   "assignment": {
+    "text": "an assignment object associated with this residence, or null if this residence has no such association",
+    "object": "services/housing/assignment"
+   },
+   "user": {
+    "text": "a dormitory_user associated with this residence\nPlease note, that the assignment field may contain null, but the user will always contain some value",
+    "object": "services/users/user"
+   },
+   "dormroom": {
+    "text": "a dormroom to which the user has checked in",
+    "object": "services/housing/dormroom"
+   },
+   "check_in_date": {
+    "text": "datetime string; indicates when the user has checked in"
+   },
+   "check_out_date": {
+    "text": "datetime string; indicates when the user has checked out OR (if its in the future) when he is planning to check out"
+   },
+   "resident_type": {
+    "text": "a resident_type assigned to this user during this residence",
+    "object": "services/housing/resident_type"
+   }
+  }
+ },
+ "services/housing/residences": {
+  "brief": "Get information on multiple residences.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "residence_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of residence IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of residence method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Your residence_ids will be its keys. Values will be residence objects, or nulls, if no residence by such ID was found (or you don't have access to see it)."
+ },
+ "services/housing/resident_type": {
+  "brief": "Get information on a single resident type",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "resident_type_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the type of resident"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of this type"
+   },
+   "name": {
+    "text": "LangDict with a short name"
+   }
+  }
+ },
+ "services/housing/resident_type_index": {
+  "brief": "Get a list of all resident types.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of resident_type method."
+   },
+   "as_object": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "if true an object is returned instead of a list. The object will be of the same structure as the one returned by the dormroom_types method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of resident_type objects."
+ },
+ "services/housing/resident_types": {
+  "brief": "Get information on multiple resident types",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "resident_type_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of resident type IDs"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of resident_type method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your resident_type_ids will be mapped to dictionary's keys, and each value will contain a resident_type object, or null, if no resident type by given ID was found."
+ },
+ "services/housing/unused_assignment_ids": {
+  "brief": "Get a list of assignments which were not checked-in yet.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "dorm_admin"
+  ],
+  "arguments": {
+   "allocation_period_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an allocation period."
+   },
+   "dormitory_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a dormitory."
+   }
+  },
+  "fields": {},
+  "returns": "Unordered list of assignment IDs."
+ }
+}

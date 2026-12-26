@@ -1,0 +1,99 @@
+{
+ "services/emrex/delete_elmo": {
+  "brief": "Delete an ELMO file.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "blob_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Blob ID."
+   }
+  },
+  "fields": {},
+  "returns": "Same response as services/blobbox/delete method"
+ },
+ "services/emrex/get_elmo": {
+  "brief": "Download an ELMO file.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "blob_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Blob ID."
+   }
+  },
+  "fields": {},
+  "returns": "Same response as services/blobbox/put_text method"
+ },
+ "services/emrex/put_elmo": {
+  "brief": "Upload an ELMO.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "elmo": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "XML in ELMO format."
+   }
+  },
+  "fields": {},
+  "returns": "Same response as services/blobbox/put_text method"
+ },
+ "services/emrex/save_as_document": {
+  "brief": "Save ELMO file as document",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "blob_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Blob ID"
+   },
+   "signature": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Signature of document"
+   },
+   "release_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Release date of document"
+   },
+   "description": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Description of document"
+   }
+  },
+  "fields": {
+   "document_id": {
+    "text": "ID of created document"
+   }
+  }
+ }
+}

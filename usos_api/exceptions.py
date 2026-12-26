@@ -55,7 +55,8 @@ def decode_answer(service: str, body: bytes) -> Any:
         return json.loads(body)
     except ValueError:
         raise USOSAPIException(
-            f"The answer of {service} is not JSON.", status=200
+            f"The answer of {service} is not JSON, use download() to get it.",
+            status=200,
         ) from None
 
 

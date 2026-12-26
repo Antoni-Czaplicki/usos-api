@@ -1,0 +1,340 @@
+{
+ "services/payments/choose_installment_plan": {
+  "brief": "Choose installment plan for a given payment",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "payment_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of payment"
+   },
+   "plan_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of installment plan"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/payments/installment": {
+  "brief": "An installment object",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "installment_plan_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an installment plan"
+   },
+   "number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "number of installment"
+   }
+  },
+  "fields": {
+   "amount": {
+    "text": "amount of an installment"
+   },
+   "payment_date": {
+    "text": "a payment date"
+   },
+   "description": {
+    "text": "a langdict object with description"
+   },
+   "installment_plan_id": {
+    "text": "ID of a plan"
+   },
+   "number": {
+    "text": "number of installment"
+   }
+  }
+ },
+ "services/payments/installment_plan": {
+  "brief": "Installments plans",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "installment_plan_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a plan"
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a plan"
+   },
+   "is_default": {
+    "text": "True if selected plan is default one"
+   },
+   "currency": {
+    "text": "currency of a plan"
+   },
+   "installments": {
+    "text": "List of installments associated with plan",
+    "object": "services/payments/installment"
+   }
+  }
+ },
+ "services/payments/payment": {
+  "brief": "An object representing users payment",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of installment plan"
+   },
+   "type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Payment type\nPossible values: dormitory, tuition_fee, deposit, interest, retake_of_study_period, conditional_promotion, course_registration, course_retake, credit_point, token, others."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|user|saldo_amount|chosen_installment_plan|who_chose_plan|date_of_plan_choice|available_installment_plans|type|description|state|account_number|payment_deadline|bonus_deadline|bonus_amount|has_bonus|interest|total_amount|currency|faculty|default_choice_date|debt_type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Payment ID. Might be null in case of virtual payments"
+   },
+   "user": {
+    "text": "User that payment is defined for",
+    "object": "services/users/user"
+   },
+   "saldo_amount": {
+    "text": "Current saldo of payment"
+   },
+   "chosen_installment_plan": {
+    "text": "If a plan is chosen field contains object representing installment plan",
+    "object": "services/payments/installment_plan"
+   },
+   "who_chose_plan": {
+    "text": "User who have chosen installment plan",
+    "object": "services/users/user"
+   },
+   "date_of_plan_choice": {
+    "text": "Date of choice of installment plan"
+   },
+   "available_installment_plans": {
+    "text": "List of available installment plans for this payment",
+    "object": "services/payments/installment_plan"
+   },
+   "type": {
+    "text": "One of following values"
+   },
+   "description": {
+    "text": "A langdict object, at this moment always only \"pl\" key may be not null"
+   },
+   "state": {
+    "text": "One of following values"
+   },
+   "account_number": {
+    "text": "Bank account number for payment"
+   },
+   "payment_deadline": {
+    "text": "Payment date"
+   },
+   "bonus_deadline": {
+    "text": "Deadline for bonus"
+   },
+   "bonus_amount": {
+    "text": "Bonus amount"
+   },
+   "has_bonus": {
+    "text": "Does the payment have bonus"
+   },
+   "interest": {
+    "text": "Interests for today"
+   },
+   "total_amount": {
+    "text": "Total amount of money to pay, with bonus and interest"
+   },
+   "currency": {
+    "text": "Payment currency"
+   },
+   "faculty": {
+    "text": "Payment faculty"
+   },
+   "default_choice_date": {
+    "text": "Date when default plan will be chosen automatically"
+   },
+   "debt_type": {
+    "text": "Type of the payment object\nPossible values:\n- installment_plan\n- charged_installment\n- charged_interest"
+   }
+  }
+ },
+ "services/payments/remittance": {
+  "brief": "An object representing remittance",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of remittance"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|remaining|description|amount|status|is_settled|date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Remittance ID"
+   },
+   "user": {
+    "text": "User that remittance is defined for",
+    "object": "services/users/user"
+   },
+   "remaining": {
+    "text": "Remaining amount"
+   },
+   "description": {
+    "text": "Description"
+   },
+   "amount": {
+    "text": "Remittance amount"
+   },
+   "status": {
+    "text": "Status"
+   },
+   "is_settled": {
+    "text": "Is remittance settled"
+   },
+   "date": {
+    "text": "Date of remittance"
+   },
+   "currency": {
+    "text": "Payment currency"
+   },
+   "faculty": {
+    "text": "Payment faculty"
+   }
+  }
+ },
+ "services/payments/user_accounts": {
+  "brief": "Get access token issuer's banking accounts",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {},
+  "fields": {
+   "account_number": {
+    "text": "Account number"
+   },
+   "account_owner": {
+    "text": "Account owner"
+   },
+   "name": {
+    "text": "Account name"
+   },
+   "title_prefix": {
+    "text": "Account title prefix"
+   },
+   "faculty": {
+    "text": "Faculty owning account"
+   },
+   "currency": {
+    "text": "Account currency"
+   },
+   "swift": {
+    "text": "Swift code of the account. Might be null"
+   }
+  }
+ },
+ "services/payments/user_payments": {
+  "brief": "Get access token issuer's payments",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|user|saldo_amount|chosen_installment_plan|who_chose_plan|date_of_plan_choice|available_installment_plans|type|description|state|account_number|payment_deadline|bonus_deadline|bonus_amount|has_bonus|interest|total_amount|currency|faculty|default_choice_date|debt_type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of payment method."
+   }
+  },
+  "fields": {},
+  "returns": "List of objects returned by method payment"
+ },
+ "services/payments/user_remittances": {
+  "brief": "Get access token issuer's remittances",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "payments"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|remaining|description|amount|status|is_settled|date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of remittance method."
+   }
+  },
+  "fields": {},
+  "returns": "List of objects returned by method remittance"
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "services/geo/building": {
+  "brief": "Get information on a given building",
+  "beta": false,
+  "deprecated": {
+   "by": "services/geo/building2"
+  },
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "building_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the building."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|location",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "building ID"
+   },
+   "name": {
+    "text": "the building's name, in Polish only\nDeprecated. Use the building2 to get the name in a proper LangDict object"
+   },
+   "location": {
+    "text": "this will be always null\nThis field had a major bug - latitude and longitude were switched places! We decided to fix this by returning null every time, which will make your app perceive the building as a building with no location. We think it's safer than continuing the previous behavior. Please use the building2 method to get the location of the building"
+   }
+  }
+ },
+ "services/geo/building2": {
+  "brief": "Get information on a given building",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "building_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the building."
+   },
+   "langpref": {
+    "required": false,
+    "default": "en",
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order of data and other display properties of the returned fields."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|location",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "building ID"
+   },
+   "name": {
+    "text": "LangDict object with the building's name"
+   },
+   "profile_url": {
+    "text": "building's USOSweb URL"
+   },
+   "postal_address": {
+    "text": "string; short, plain-text postal address of the building, or null if the address is unknown"
+   },
+   "campus_name": {
+    "text": "a LangDict object with the name of the building's campus, or null if the building is not part of any campus (or the data is missing)\nIn general, campus name should be short (~20 characters), but some institutions don't follow that guideline (e.g. names contain lists of streets, etc.)"
+   },
+   "erp_id": {
+    "text": "Building's ERP id\nThis field has been replaced by hr_id field"
+   },
+   "hr_id": {
+    "text": "Building's HR ID"
+   },
+   "location": {
+    "text": "geographical location of the building or null if location is unknown\nLocation is presented in a form of a dictionary with two fields:\n- long - longitude, a floating point number, measured in degrees (east - positive),\n- lat - latitude, a floating point number, measured in degrees (north - positive)"
+   },
+   "marker_style": {
+    "text": "BETA suggested map marker style\nSome institutions may suggest specific styles for the markers used on the map of their buildings. This object describes these suggestions.\nCurrently, only one subfield is present - color. It contains a suggested color for the marker in a hexadecimal RGB format, e.g. #000000 for black"
+   },
+   "phone_numbers": {
+    "text": "list of strings, each string represents one phone number specified for this building (in undocumented format)\nNote, that this field is dynamically calculated. We \"guess\" which phone numbers are best suited to be returned here (if there are too many, then we try to pick one or two we think best)"
+   },
+   "static_map_urls": {
+    "text": "Maps showing the building's location\nA set of map images, showing the surroundings of the building (with the building marked in the center). Use the {% subfield_selector %} to choose the map size(s).\nCurrently available subfields:\n- 100x100 - 100px x 100px,\n- 200x200 - 200px x 200px,\n- 300x300 - 300px x 300px,\n- 400x200 - 400px x 200px,\n- 600x300 - 600px x 300px,\n- 800x400 - 800px x 400px,\n- 1000x250 - 1000px x 250px.\n  Every one of these fields may contain null and you should be prepared for that (some buildings don't have a location).\nEven when it's not null, the URL is NOT guaranteed to be valid. For example, if our tile-map backend fails on us, then the URL will lead you to a HTTP 404 page. We will try to return null if we expect the URL to be invalid, but we do not guarantee this.\nThe image which the URL points to, should be cached according to its Cache-Control and Expires headers. If you're displaying the image in a browser then you don't have to worry about the caching yourself (the browser will cache it for you)"
+   },
+   "photo_urls": {
+    "text": "URLs of the photo of building\nThe URLs of the photo of the building, in various dimensions, or a set URLs of placeholder images if this building does not have a photo. Use the subfield selector to choose the wanted size/dimensions of the building.\nCurrently available subfields:\n- screen - full-screen version of the photo, the dimensions are undocumented and may vary on building and/or USOS API version (since screens are getting bigger in time).\n  The image which the URL points to, should be cached according to its Cache-Control and Expires headers. If you're displaying the image in a browser then you don't have to worry about the caching yourself (the browser will cache it for you)"
+   },
+   "related_faculties": {
+    "secondary": true,
+    "text": "list of faculties related to this building\nEach item on the list is a faculty object, as defined in the services/fac/faculty method. You can use the subfield selector to access specific faculty fields.\nIf you supply name as one of the subfields, then the faculties on this list will be ordered by name (see also the langpref parameter). This behavior may change (e.g. we may decide to put more important faculties up front)"
+   },
+   "all_phone_numbers": {
+    "secondary": true,
+    "text": "List of all phone numbers associated with a building",
+    "object": "services/phones/phone_number"
+   },
+   "rooms": {
+    "secondary": true,
+    "text": "List of all rooms associated with a building",
+    "object": "services/geo/room"
+   }
+  }
+ },
+ "services/geo/building_index": {
+  "brief": "Get the list of all buildings.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|location",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of building2 method."
+   },
+   "fac_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Pipe-separated list of faculty IDs. If given, then the result will contain only such buildings which are related to one of more of the given faculties."
+   }
+  },
+  "fields": {},
+  "returns": "Unordered list of dictionaries. Each dictionary will contain a building description (as described in the building2 method) with the chosen fields."
+ },
+ "services/geo/buildings": {
+  "brief": "Get information on multiple buildings",
+  "beta": false,
+  "deprecated": {
+   "by": "services/geo/buildings2"
+  },
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "building_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of building IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|location",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of building method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your building_ids will be mapped to dictionary's keys, and each value will contain the description of a building, as defined in the building method."
+ },
+ "services/geo/buildings2": {
+  "brief": "Get information on multiple buildings.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "building_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of building IDs."
+   },
+   "langpref": {
+    "required": false,
+    "default": "en",
+    "type": null,
+    "text": "As described in the building2 method."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|location",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of building2 method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your building_ids will be mapped to dictionary's keys, and each value will contain the description of a building, as defined in the building2 method."
+ },
+ "services/geo/room": {
+  "brief": "Get information on a given room.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "room_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the room."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|number|building_id|building_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "room ID"
+   },
+   "number": {
+    "text": "string, a room number (e.x. \"104B\")"
+   },
+   "building_id": {
+    "text": "ID of a parent building\nThis field is deprecated. You are advised to use the building field instead"
+   },
+   "building_name": {
+    "text": "a LangDict object with the name of a parent building\nThis field is deprecated. You are advised to use the building field instead"
+   },
+   "building": {
+    "text": "Building where the room is located",
+    "object": "services/geo/building2"
+   },
+   "type": {
+    "text": "type of the room\nCurrently two values are possible:\n- D - didactics room,\n- P - staff member's office"
+   },
+   "capacity": {
+    "text": "approximate number of people that would fit into the room or null if this number is unknown"
+   },
+   "attributes": {
+    "text": "attributes of the room\nA dictionary of the following structure:\n- id - ID of the attribute\n- description - langdict, description of the attribute\n- count - count of objects in the room described by the attribute or null if this number is unknown or does not apply"
+   },
+   "staff": {
+    "secondary": true,
+    "text": "List of people assigned to this room",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/geo/rooms": {
+  "brief": "Get information on multiple rooms.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "room_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of room IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|number|building_id|building_name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of room method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary: your room_ids will be mapped to dictionary's keys, and each value will contain the description of a room, as defined in the room method."
+ },
+ "services/geo/staticmap": {
+  "brief": "Get a map of the surroundings of a given point",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "lat": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Latitude of the image center."
+   },
+   "long": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Longitude of the image center."
+   },
+   "zoom": {
+    "required": false,
+    "default": "15",
+    "type": null,
+    "text": "Zoom level to use (0..18)."
+   },
+   "width": {
+    "required": false,
+    "default": "200",
+    "type": null,
+    "text": "The width of the result image, in pixels (1..800)."
+   },
+   "height": {
+    "required": false,
+    "default": "200",
+    "type": null,
+    "text": "The height of the result image, in pixels (1..800)."
+   }
+  },
+  "fields": {},
+  "returns": "- HTTP 404 response, if some of the required tiles could not be fetched.\n- If successful, a HTTP 200 response with the image. Currently, the image is returned in JPEG format, but this may change without notice. You should be ready to handle other common formats, like PNG or GIF."
+ }
+}

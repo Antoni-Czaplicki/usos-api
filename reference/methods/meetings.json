@@ -1,0 +1,1132 @@
+{
+ "services/meetings/accept_participant": {
+  "brief": "Accept participant to specific meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "participant_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Participant ID"
+   },
+   "message_lang_code": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/available_meetings": {
+  "brief": "Get all meetings available for user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|comment|open",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meetings, as described in meeting."
+ },
+ "services/meetings/cart": {
+  "brief": "Get user meetings cart",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of participant method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meeting participant entries, as described in participant."
+ },
+ "services/meetings/course_meetings": {
+  "brief": "Search for specific course meetings for student",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Course ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|comment|open",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
+   }
+  },
+  "fields": {},
+  "returns": "List of course meetings, as described in meeting."
+ },
+ "services/meetings/courses_with_meetings": {
+  "brief": "Search for student course units with meetings",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of services/courses/unit method."
+   }
+  },
+  "fields": {},
+  "returns": "List of course units with meetings, as described in services/courses/unit."
+ },
+ "services/meetings/delete_note": {
+  "brief": "Delete private or public note.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "note_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Note ID"
+   },
+   "note_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Note type\nPossible values: private, public."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/generate_meeting_dates": {
+  "brief": "Generate meeting dates",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "start_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Start date"
+   },
+   "end_date": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "End date"
+   },
+   "number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Number of meeting dates"
+   },
+   "frequency": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Type of frequency\nPossible values: daily, weekly, week_days, weekends, biweekly_odd, biweekly_even, monthly."
+   },
+   "use_calendar": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean, should calendar be used"
+   },
+   "week_day": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Number of week day (if needed by frequency)"
+   },
+   "fac_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Faculty ID"
+   },
+   "start_even": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Start from even week"
+   }
+  },
+  "fields": {},
+  "returns": "List of dates."
+ },
+ "services/meetings/get_meeting_substantiations": {
+  "brief": "Get meeting substantiations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "faculty ID"
+   },
+   "with_parents": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "boolean, should parent faculties be also selected?"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|message|type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of substantiation method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meeting substantiations, as described in substantiation."
+ },
+ "services/meetings/get_note": {
+  "brief": "Get meeting note.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty ID"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Term ID"
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID"
+   },
+   "note_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "type of note\nPossible values: private, public."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|creation_date|content",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of note"
+   },
+   "creation_date": {
+    "text": "datetime of creation"
+   },
+   "content": {
+    "text": "Note content"
+   }
+  }
+ },
+ "services/meetings/get_rejection_substantiations": {
+  "brief": "Get meeting rejection substantiations",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "faculty ID"
+   },
+   "with_parents": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "boolean, should parent faculties be also selected?"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|message|type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of substantiation method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meeting substantiations, as described in substantiation."
+ },
+ "services/meetings/lecturer": {
+  "brief": "Search for meetings for lecturer",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|comment|open",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
+   }
+  },
+  "fields": {},
+  "returns": "List of lecturer meetings, as described in meeting."
+ },
+ "services/meetings/lecturer_meeting_dates": {
+  "brief": "Search for meeting dates of specified meeting conducted by user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
+   }
+  },
+  "fields": {},
+  "returns": "List of dates for meeting, as described in meeting_date."
+ },
+ "services/meetings/meeting": {
+  "brief": "Get information about a single meeting.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|comment|open",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of meeting"
+   },
+   "name": {
+    "text": "LangDict, meeting name"
+   },
+   "comment": {
+    "text": "LangDict, meeting comment"
+   },
+   "faculty": {
+    "text": "meeting faculty",
+    "object": "services/fac/faculty"
+   },
+   "term": {
+    "text": "term assigned to meeting or null if no term was assigned",
+    "object": "services/terms/term"
+   },
+   "lecturer": {
+    "text": "Lecturer",
+    "object": "services/users/user"
+   },
+   "open": {
+    "text": "boolean, is meeting open?"
+   },
+   "can_i_attend": {
+    "text": "boolean, can I attend?\nUser can attend the meeting if the meeting is open or they are a participant of one of the groups assigned to meeting"
+   },
+   "state": {
+    "text": "meeting state\nPossible values:\n- active\n- in_preparation\n- closed\n- archived"
+   },
+   "substantiation_mode": {
+    "text": "substantiation choice mode\nPossible values:\n- this_faculty_only - user can use only justifications from faculty of the meeting\n- this_faculty_and_parents - user can use justifications from faculty of the meeting and parents"
+   },
+   "auto_accept": {
+    "text": "boolean, are requests accepted automatically?"
+   },
+   "groups": {
+    "text": "groups assigned to meeting",
+    "object": "services/groups/group"
+   },
+   "soonest_datetime": {
+    "text": "datetime, start of soonest meeting date (see meeting_date) or null if this meeting does not have any future dates"
+   }
+  }
+ },
+ "services/meetings/meeting_all_dates": {
+  "brief": "Search for all meeting dates for specific meeting.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
+   }
+  },
+  "fields": {},
+  "returns": "List of all meeting dates for meeting, as defined in meeting_date method."
+ },
+ "services/meetings/meeting_date": {
+  "brief": "Get information about single meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_date_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of meeting date"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "id"
+   },
+   "comment": {
+    "text": "LangDict, meeting date comment"
+   },
+   "start_time": {
+    "text": "datetime, start time"
+   },
+   "end_time": {
+    "text": "datetime, end time"
+   },
+   "registration_start_time": {
+    "text": "datetime, registration start time"
+   },
+   "registration_end_time": {
+    "text": "datetime, registration end time"
+   },
+   "seats_limit": {
+    "text": "seats limit"
+   },
+   "reserve_seats_limit": {
+    "text": "seserve seats limit"
+   },
+   "meeting": {
+    "text": "meeting",
+    "object": "services/meetings/meeting"
+   },
+   "registered_participants_count": {
+    "text": "number of registered participants"
+   },
+   "accepted_participants_count": {
+    "text": "number of participants in the main list"
+   },
+   "waiting_participants_count": {
+    "text": "number of participants in the reserve list"
+   },
+   "user_status": {
+    "text": "registration status of user\nPossible values:\n- accepted - user is accepted to meeting\n- waiting - user is waiting for acceptance\n- rejected - user has been rejected\n- token_created - registration token has been generated\n- null - user has not registered to meeting"
+   },
+   "can_i_sign_up": {
+    "text": "boolean, can I sign up for meeting?"
+   },
+   "can_i_sign_out": {
+    "text": "boolean, can I sign out from meeting?"
+   },
+   "room": {
+    "text": "room assigned to meeting date or null if no room was assigned",
+    "object": "services/geo/room"
+   }
+  }
+ },
+ "services/meetings/meeting_date_participants": {
+  "brief": "Get meeting date participants.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_date_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting date ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of participant method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meeting date participants, as descibed in participant."
+ },
+ "services/meetings/meeting_dates": {
+  "brief": "Get information about multiple meeting dates",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_date_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of meeting date"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your meeting_date_ids to meeting date objects, as defined in the meeting_date method."
+ },
+ "services/meetings/meetings": {
+  "brief": "Get information about a multiple meetings.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting IDs"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|comment|open",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your meeting_ids to meeting objects, as defined in the meeting method or null if meeting with such ID does not exist."
+ },
+ "services/meetings/note": {
+  "brief": "Get meeting note instance.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting note ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|creation_date|private_note|public_note",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID"
+   },
+   "faculty": {
+    "text": "faculty associated with note or null if no faculty is associated",
+    "object": "services/fac/faculty"
+   },
+   "term": {
+    "text": "term assigned to note or null if no term was assigned",
+    "object": "services/terms/term"
+   },
+   "user": {
+    "text": "user regarding the note",
+    "object": "services/users/user"
+   },
+   "creation_date": {
+    "text": "datetime of creation"
+   },
+   "private_note": {
+    "text": "string, private note"
+   },
+   "public_note": {
+    "text": "string, public note"
+   }
+  }
+ },
+ "services/meetings/open_meeting_dates": {
+  "brief": "Search for open meeting dates for specific lecturer",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "lecturer_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Lecturer ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
+   }
+  },
+  "fields": {},
+  "returns": "List of open meeting dates for lecturer, as defined in meeting_date method."
+ },
+ "services/meetings/participant": {
+  "brief": "Get information about meeting participant.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "participant_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Participant ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Participant ID"
+   },
+   "is_external": {
+    "text": "boolean, is participant from outside of university?\nParticipant is defined as from outside of university if they were registered with name and email instead of USOS user record. See also sign_up_non_usos_person"
+   },
+   "user": {
+    "text": "user participant or null if participant is external (as defined in is_external field)",
+    "object": "services/users/user"
+   },
+   "meeting_date": {
+    "text": "meeting date for this participant entry",
+    "object": "services/meetings/meeting_date"
+   },
+   "external_first_name": {
+    "text": "first name of externally registered participant or null if participant is not external"
+   },
+   "external_last_name": {
+    "text": "first name of externally registered participant or null if participant is not external"
+   },
+   "external_email": {
+    "text": "email address of externally registered participant or null if participant is not external or email was not provided"
+   },
+   "external_contact": {
+    "text": "extra contact data of externally registered participant or null if participant is not external or extra contact data was not provided"
+   },
+   "status": {
+    "text": "registration status\nPossible values:\n- accepted - user is accepted to meeting\n- waiting - user is waiting for acceptance\n- rejected - user has been rejected\n- token_created - registration token has been generated"
+   },
+   "is_reserve": {
+    "text": "boolean, is user on reserve list?"
+   },
+   "lecturer_actions": {
+    "text": "allowed actions for lecturer"
+   },
+   "user_actions": {
+    "text": "allowed actions for user"
+   },
+   "public_notes": {
+    "text": "list of note instances which have a public note for participant",
+    "object": "services/meetings/note"
+   },
+   "private_notes": {
+    "text": "list of note instances which have a private note for participant\nNote that this field can be only accessed by meeting lecturer. Otherwise it will always return empty list",
+    "object": "services/meetings/note"
+   },
+   "substantiation": {
+    "text": "substantiation for meeting or null if no substantiation was provided",
+    "object": "services/meetings/substantiation"
+   },
+   "rejection_substantiation": {
+    "text": "substantiation for rejection or null if no substantiation was provided",
+    "object": "services/meetings/substantiation"
+   },
+   "substantiation_message": {
+    "text": "custom substantiation message or null if it was not provided"
+   },
+   "rejection_substantiation_message": {
+    "text": "custom substantiation rejection message or null if it was not provided"
+   },
+   "number_in_queue": {
+    "text": "integer, position of user in meeting queue or null if user is rejected"
+   }
+  }
+ },
+ "services/meetings/participants": {
+  "brief": "Get information about multiple meeting participants.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "participant_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of participant IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of participant method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary that will map your participant_ids to participant objects, as defined in the participant method."
+ },
+ "services/meetings/put_note": {
+  "brief": "Create or edit meeting note",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty ID"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Term ID"
+   },
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID"
+   },
+   "note_type": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "type of note\nPossible values: private, public."
+   },
+   "content": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Note content"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/reject_participant": {
+  "brief": "Reject participant from specific meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "participant_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Participant ID"
+   },
+   "substantiation_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Rejection substantiation ID"
+   },
+   "substantiation_message": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Rejection substantiation message"
+   },
+   "message_lang_code": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/search_meeting_dates": {
+  "brief": "Search for dates fot specific meeting for student",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting ID"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meeting dates for specific meeting, as described in meeting_date"
+ },
+ "services/meetings/sign_off": {
+  "brief": "Sign off from specific meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_date_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting date ID"
+   },
+   "message_lang_code": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language code for message about changing the order in the list\nPossible values: pl, en."
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/sign_up": {
+  "brief": "Sign up for specific meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_date_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting date ID"
+   },
+   "substantiation_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Substantiation ID"
+   },
+   "substantiation_message": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Substantiation message"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/sign_up_non_usos_person": {
+  "brief": "Sign up non USOS person for specific meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "meeting_date_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting date ID"
+   },
+   "first_name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "First name"
+   },
+   "last_name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Last name"
+   },
+   "status": {
+    "required": false,
+    "default": "accepted",
+    "type": null,
+    "text": "user registration status\nPossible values: accepted, waiting."
+   },
+   "email": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "E-mail address"
+   },
+   "contact_data": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Contact data"
+   },
+   "substantiation_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Substantiation ID"
+   },
+   "substantiation_message": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Substantiation message"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/sign_up_specific_user": {
+  "brief": "Sign up specific user for specific meeting date",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID"
+   },
+   "meeting_date_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Meeting date ID"
+   },
+   "status": {
+    "required": false,
+    "default": "accepted",
+    "type": null,
+    "text": "user registration status\nPossible values: accepted, waiting."
+   },
+   "substantiation_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Substantiation ID"
+   },
+   "substantiation_message": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Substantiation message"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ },
+ "services/meetings/substantiation": {
+  "brief": "Get substantiation object",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of substantiation"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|message|type",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "id"
+   },
+   "name": {
+    "text": "LangDict, name of substantiation"
+   },
+   "message": {
+    "text": "LangDict, message for user"
+   },
+   "type": {
+    "text": "type of substantiation\nPossible values:\n- meeting - this is substantiation for meeting acceptance\n- rejection - this is substantiation for rejection of meeting"
+   },
+   "faculty": {
+    "text": "An associated faculty",
+    "object": "services/fac/faculty"
+   }
+  }
+ },
+ "services/meetings/user_calendar": {
+  "brief": "Search lecturer's meeting dates",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "lecturer_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Lecturer ID"
+   },
+   "start": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Start date, today if empty"
+   },
+   "days": {
+    "required": false,
+    "default": "7",
+    "type": null,
+    "text": "Days count"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|comment|start_time|end_time|registration_start_time|registration_end_time|seats_limit|reserve_seats_limit|meeting",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of meeting_date method."
+   }
+  },
+  "fields": {},
+  "returns": "List of meeting date objects, as described in meeting_date"
+ }
+}

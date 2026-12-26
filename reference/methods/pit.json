@@ -1,0 +1,91 @@
+{
+ "services/pit/fetch_pdf": {
+  "brief": "Download document",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Document's ID"
+   }
+  },
+  "fields": {},
+  "returns": "File in PDF format containing PIT."
+ },
+ "services/pit/pit": {
+  "brief": "Get PIT details.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "PIT's ID"
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "PIT's ID"
+   },
+   "type_code": {
+    "text": "string, the official code/ID of the type of this PIT declaration; every PIT declaration has its type, these types (and its codes) are defined by the Polish government"
+   },
+   "user": {
+    "text": "PIT's owner",
+    "object": "services/users/user"
+   },
+   "year": {
+    "text": "Tax year of PIT declaration"
+   },
+   "status": {
+    "text": "Status of document. Possible values: in_preparation, in_preparation_confirmation_required, ready, in_delivery, sent, corrected"
+   },
+   "document_id": {
+    "text": "ID of document"
+   },
+   "delivery_confirmation_date": {
+    "text": "If delivery is confirmed, data in USOS API format is returned"
+   }
+  }
+ },
+ "services/pit/user": {
+  "brief": "User's PITs",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "pits": {
+    "text": "List of user's pits",
+    "object": "services/pit/pit"
+   }
+  }
+ }
+}

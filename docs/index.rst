@@ -21,6 +21,8 @@ Setup Instructions
 
    quickstart
    full-docs
+   coverage
+   design
 
 
 Indices and tables

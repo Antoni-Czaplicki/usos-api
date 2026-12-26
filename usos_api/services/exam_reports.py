@@ -59,6 +59,8 @@ class ExamReportService:
         """
         Get class group and grades in given group for given exam report.
 
+        USOS API: `examrep2/class_group <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#class_group>`__, scopes: ``grades``.
+
         :param examrep_id: ID of exam report.
         :param course_unit_id: ID of course unit.
         :param group_number: Group number.
@@ -82,6 +84,8 @@ class ExamReportService:
         """
         Get exam reports that allow the access token issuer to update a student's grades.
 
+        USOS API: `examrep2/examinee <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#examinee>`__, scopes: ``grades``.
+
         :param user_id: ID of the student.
         :param fields: Selector of result fields you are interested in.
         :return: List of exam report objects.
@@ -100,6 +104,8 @@ class ExamReportService:
     ) -> ExamReport2:
         """
         Get information about an exam report.
+
+        USOS API: `examrep2/examrep <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#examrep>`__.
 
         :param examrep_id: ID of exam report.
         :param fields: Selector of result fields you are interested in.
@@ -120,6 +126,8 @@ class ExamReportService:
     ) -> ExamReport2Session:
         """
         Get information about an exam report session.
+
+        USOS API: `examrep2/examrep_session <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#examrep_session>`__.
 
         :param examrep_id: ID of exam report.
         :param examrep_session_number: Exam report session number.
@@ -144,6 +152,8 @@ class ExamReportService:
         """
         Get access information for an exam report session.
 
+        USOS API: `examrep2/examrep_session_access <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#examrep_session_access>`__, scopes: ``grades``.
+
         :param examrep_id: ID of exam report.
         :param examrep_session_number: Exam report session number.
         :param access_type: Access type requested by the API parameter named ``type``.
@@ -167,6 +177,8 @@ class ExamReportService:
         """
         Get information about an exam report type.
 
+        USOS API: `examrep2/examrep_type <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#examrep_type>`__.
+
         :param examrep_type_id: ID of exam report type.
         :param fields: Selector of result fields you are interested in.
         :return: A dictionary of selected fields and their values.
@@ -185,6 +197,8 @@ class ExamReportService:
     ) -> GradeType:
         """
         Get information about a grade type.
+
+        USOS API: `examrep2/grade_type <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#grade_type>`__.
 
         :param grade_type_id: ID of grade type.
         :param fields: Selector of result fields you are interested in.
@@ -205,6 +219,8 @@ class ExamReportService:
     ) -> GradeValue:
         """
         Get information about a grade value.
+
+        USOS API: `examrep2/grade_value <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#grade_value>`__.
 
         :param grade_type_id: ID of grade type.
         :param order_key: Grade value order key.
@@ -227,6 +243,8 @@ class ExamReportService:
     ) -> list[ExamReport2]:
         """
         Get exam reports that the access token issuer can access.
+
+        USOS API: `examrep2/grader <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#grader>`__, scopes: ``grades``.
 
         :param only_writable: Whether to return only writable exam reports.
         :param active_terms_only: Whether to return only exam reports from active terms.
@@ -251,6 +269,8 @@ class ExamReportService:
         """
         Get information about a student's grade in an exam report session.
 
+        USOS API: `examrep2/student_grade <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#student_grade>`__, scopes: ``grades``.
+
         :param examrep_id: ID of exam report.
         :param examrep_session_number: Exam report session number.
         :param student_id: ID of student.
@@ -274,6 +294,8 @@ class ExamReportService:
     ) -> list[ExamReport2StudentGrade]:
         """
         Get information about all of a student's grades from a single exam report.
+
+        USOS API: `examrep2/student_grades <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#student_grades>`__, scopes: ``grades``.
 
         :param examrep_id: ID of exam report.
         :param student_id: ID of student.
@@ -301,6 +323,8 @@ class ExamReportService:
     ) -> EmptyResponse:
         """
         Update a student's grade in an exam report session.
+
+        USOS API: `examrep2/update_student_grade <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#update_student_grade>`__, scopes: ``grades_write``.
 
         :param student_id: ID of student.
         :param examrep_id: ID of exam report.
@@ -333,6 +357,8 @@ class ExamReportService:
         """
         Get the access token issuer's grade in an exam report session.
 
+        USOS API: `examrep2/user_grade <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#user_grade>`__, scopes: ``grades``.
+
         :param examrep_id: ID of exam report.
         :param examrep_session_number: Exam report session number.
         :param fields: Selector of result fields you are interested in.
@@ -356,6 +382,8 @@ class ExamReportService:
         Get legacy exam report information related to a course edition.
 
         This wraps ``services/examrep/course_edition``.
+
+        USOS API: `examrep/course_edition <https://apps.usos.pwr.edu.pl/developers/api/services/examrep/#course_edition>`__.
 
         :param course_id: Course ID.
         :param term_id: Academic term ID.
@@ -381,6 +409,8 @@ class ExamReportService:
 
         This wraps ``services/examrep/course_edition2``.
 
+        USOS API: `examrep/course_edition2 <https://apps.usos.pwr.edu.pl/developers/api/services/examrep/#course_edition2>`__.
+
         :param course_id: Course ID.
         :param term_id: Academic term ID.
         :param fields: Selector of result fields you are interested in.
@@ -404,6 +434,8 @@ class ExamReportService:
 
         This wraps ``services/examrep/exam``.
 
+        USOS API: `examrep/exam <https://apps.usos.pwr.edu.pl/developers/api/services/examrep/#exam>`__.
+
         :param exam_id: Exam report ID.
         :param fields: Selector of result fields you are interested in.
         :return: A dictionary of selected fields and their values.
@@ -425,6 +457,8 @@ class ExamReportService:
         Get legacy exam report session information.
 
         This wraps ``services/examrep/exam_session``.
+
+        USOS API: `examrep/exam_session <https://apps.usos.pwr.edu.pl/developers/api/services/examrep/#exam_session>`__.
 
         :param exam_id: Exam report ID.
         :param number: Exam session number.
@@ -449,6 +483,8 @@ class ExamReportService:
 
         This wraps ``services/examrep/user``.
 
+        USOS API: `examrep/user <https://apps.usos.pwr.edu.pl/developers/api/services/examrep/#user>`__.
+
         :param term_ids: Academic term IDs.
         :param fields: Selector of result fields you are interested in.
         :return: A dictionary mapping term IDs to course IDs to exam report groups.
@@ -469,6 +505,8 @@ class ExamReportService:
         Get the current user's legacy exam reports as raw API dictionaries.
 
         This wraps ``services/examrep/user2``.
+
+        USOS API: `examrep/user2 <https://apps.usos.pwr.edu.pl/developers/api/services/examrep/#user2>`__.
 
         :param term_ids: Academic term IDs. If omitted, the API default is used.
         :param fields: Selector of result fields you are interested in.

@@ -93,6 +93,24 @@ You can also use the USOSClient without the context manager, but remember to clo
    await client.close()
 
 
+For more detailed usage, please refer to the full documentation.
+
+Methods without their own function
+----------------------------------
+
+:doc:`coverage` lists all methods of the API and the functions this library has for them. You can call every other
+method by its name, with the parameters from the `reference <https://apps.usos.pwr.edu.pl/developers/api/>`_:
+
+.. code-block:: python
+
+    # The timetable of the current user for the next three days
+    activities = await client.call(
+        "tt/user", start=date.today(), days=3, fields=["start_time", "end_time", "name"]
+    )
+
+    # Some methods answer with a file instead of JSON
+    calendar = await client.download("tt/upcoming_ical", user_id="1234", lang="en")
+
 Errors
 ------
 
@@ -138,5 +156,3 @@ For everything else make your own ``ssl.SSLContext``:
    client = USOSClient(api_base_address, consumer_key, consumer_secret, ssl_context=context)
 
 Do not switch the verification off: the access token would go to whoever answers.
-
-For more detailed usage, please refer to the full documentation.

@@ -1,0 +1,208 @@
+{
+ "services/internships/create_company": {
+  "brief": "Create a new company.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "name_pl": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Company name in Polish"
+   },
+   "country": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Country part of the address"
+   },
+   "name_en": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Company name in English"
+   },
+   "nip": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Polish tax number"
+   },
+   "parent_company_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of parent company"
+   },
+   "www": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "WWW address"
+   },
+   "email": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "E-mail address"
+   },
+   "street": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Street part of the address"
+   },
+   "building_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Building number part of the address"
+   },
+   "apartment_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Apartment number part of the address"
+   },
+   "postal_code": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Postal code part of the address"
+   },
+   "foreign_postal_code": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Foreign postal code part of the address"
+   },
+   "city": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "City part of the address"
+   },
+   "phone_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Telephone number"
+   },
+   "fac_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of the faculty of the internship"
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- company_id - ID of the created company."
+ },
+ "services/internships/update_company": {
+  "brief": "Update an existing company.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "company_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of the company"
+   },
+   "name_pl": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Company name in Polish"
+   },
+   "name_en": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Company name in English"
+   },
+   "nip": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Polish tax number"
+   },
+   "parent_company_id": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "ID of parent company"
+   },
+   "www": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "WWW address"
+   },
+   "email": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "E-mail address"
+   },
+   "street": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Street part of the address"
+   },
+   "building_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Building number part of the address"
+   },
+   "apartment_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Apartment number part of the address"
+   },
+   "postal_code": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Postal code part of the address"
+   },
+   "foreign_postal_code": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Foreign postal code part of the address"
+   },
+   "city": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "City part of the address"
+   },
+   "country": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Country part of the address"
+   },
+   "phone_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Telephone number"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success."
+ }
+}

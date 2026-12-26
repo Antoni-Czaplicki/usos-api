@@ -1,0 +1,96 @@
+{
+ "services/terms/search": {
+  "brief": "Search for terms.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "query": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. Query is not tokenized and (as a whole) is matched against any part of term name or id. Proper tokenization will likely be added in the future.\nReturns all terms that satisfy other criteria if omitted."
+   },
+   "min_finish_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Date string (YYYY-MM-DD). If given, then only those terms which are finished on this day (inclusive), or later, will be returned."
+   },
+   "max_start_date": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Date string (YYYY-MM-DD). If given, then only those terms which start on this day (inclusive), or earlier, will be returned."
+   }
+  },
+  "fields": {},
+  "returns": "List of terms objects as defined in the term method."
+ },
+ "services/terms/term": {
+  "brief": "Get information on a single term.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an Academic Term."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- id - an ID of the term,\n- order_key - long int, used for ordering Academic Term objects (should not be displayed for users),\n- name - a LangDict object with the name of a term,\n- start_date - a Date string, the first day of this Academic Term,\n- end_date - a Date string, the last day of classes in this Academic Term,\n- finish_date - a Date string, the last day of this Academic Term (this day is part of this Academic Term.\n- is_active - true if Academic Term is marked as active\n  Method will end with a 400 error, if referenced term cannot be found."
+ },
+ "services/terms/terms": {
+  "brief": "Get information on multiple terms.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "term_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of Academic Term IDs."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary. Your term_ids will be mapped to the keys of this dictionary, each value will contain a dictionary describing a term (as defined in the term method). If term does not exist, it's key will be mapped to null."
+ },
+ "services/terms/terms_index": {
+  "brief": "Get the list of all terms.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "term_type": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "One of following values: year, semester, trimester"
+   },
+   "active_only": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "List only active terms"
+   }
+  },
+  "fields": {},
+  "returns": "The list of dictionaries, each dictionary describes one term (as defined in the term method. Returned items will be ordered by their order_key (ascending)."
+ }
+}

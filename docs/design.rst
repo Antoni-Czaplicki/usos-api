@@ -1,0 +1,40 @@
+How this library is built
+=========================
+
+The USOS API has almost 600 methods and describes itself, but it gives most types only as text ("a LangDict object
+with the name", "ID of the course"). Code generated from that would be guessed and hard to read. Code written by hand
+for everything would be too much to look after. So the library has three parts:
+
+1. **A general call.** ``client.call("module/method", …)`` reaches every method, also those added later, and returns
+   the answer as it came.
+2. **Functions and models written by hand** for what applications use, in ``usos_api/services`` and
+   ``usos_api/models``.
+3. **A saved copy of the reference** in ``reference/`` and a script that compares the code with it. The tests workflow
+   runs the script, so a wrong name or a missing argument is found without a server.
+
+Rules
+-----
+
+- *Field selectors*: a function takes ``fields`` as a list or as text (``["id", "name"]`` or ``"id|name"``) and passes
+  it on. Without it the function or the API chooses the fields. Fields you did not ask for are ``None``.
+- *Scopes*: the docstring names the scopes a function needs; the application asks for them with ``set_scopes``.
+- *Texts in two languages* are ``LangDict`` objects, *dates* are ``date`` and ``datetime`` objects without a time
+  zone, because the API sends local time.
+- *Parameters* are written by ``usos_api/encoding.py`` only.
+- *IDs* are text in new models, as the reference asks for.
+- *Unknown fields* in an answer are ignored. The API adds fields without notice.
+
+Adding a method
+---------------
+
+1. Read its reference: ``uv run scripts/reference.py show tt/student``.
+2. Write the function next to the others of its module, and a model if it returns a new object.
+3. Add a test with a made-up answer.
+4. Run ``uv run scripts/reference.py check`` and ``uv run scripts/reference.py coverage``.
+
+Refreshing the reference
+------------------------
+
+``uv run scripts/update_reference.py --cache /tmp/usos-reference`` downloads the reference and the list of
+installations again; it needs no key and takes a few minutes. ``git diff reference/`` then shows what has changed, and
+``uv run scripts/reference.py check`` shows what that means for the code.

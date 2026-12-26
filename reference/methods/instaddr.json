@@ -1,0 +1,216 @@
+{
+ "services/instaddr/all": {
+  "brief": "Get a list of all institutional addresses.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of inst_address method."
+   }
+  },
+  "fields": {},
+  "returns": "A list of dictionaries describing institutional addresses (as returned by inst_address method)."
+ },
+ "services/instaddr/create": {
+  "brief": "Create institutional address.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "LangDict with the name of the institutional address. No more than 100 characters.\nCurrently English name of the institutional address is ignored."
+   },
+   "email": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Email of the institutional address. No more than 100 characters."
+   },
+   "fac_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Faculty ID. Only administrators from this faculty will be able to modify it and change assigned users."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- inst_address_id - institutional address ID."
+ },
+ "services/instaddr/delete": {
+  "brief": "Delete institutional addresses.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "inst_address_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of institutional address IDs."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- matched - a list of instututional address IDs which were actually deleted."
+ },
+ "services/instaddr/inst_address": {
+  "brief": "Get information on a given institutional address.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "inst_address_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Institutional address ID."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "institutional address ID"
+   },
+   "name": {
+    "text": "name of the institutional address (a LangDict object)"
+   },
+   "email": {
+    "text": "institutional address email"
+   },
+   "faculty": {
+    "text": "faculty of the institutional address",
+    "object": "services/fac/faculty"
+   },
+   "assigned_users": {
+    "secondary": true,
+    "text": "list of users that can send messages from this institutional address",
+    "object": "services/users/user"
+   }
+  }
+ },
+ "services/instaddr/inst_addresses": {
+  "brief": "Get information on multiple institutional addresses.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "inst_address_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of institutional address IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of inst_address method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping institutional address IDs to dictionaries describing the addresses (as returned by inst_address method). If specified address could not be found, null is returned instead of a dictionary."
+ },
+ "services/instaddr/update": {
+  "brief": "Update an institutional address.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "inst_address_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Institutional address ID."
+   },
+   "name": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "LangDict with the name of the institutional address. No more than 100 characters.\nCurrently English name of the institutional address is ignored."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/instaddr/update_user": {
+  "brief": "Update user institutional addresses.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "User ID."
+   },
+   "inst_address_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of institutional address IDs."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/instaddr/user": {
+  "brief": "Get user's institutional addresses.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|name|email",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of inst_address method."
+   },
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   }
+  },
+  "fields": {},
+  "returns": "A list of dictionaries describing institutional addresses (as returned by inst_address method)."
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "services/examrep/course_edition": {
+  "brief": "Get exams and grades related to given course edition",
+  "beta": false,
+  "deprecated": {
+   "by": "services/examrep/course_edition2"
+  },
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of academic term"
+   },
+   "fields": {
+    "required": false,
+    "default": "course_exam|course_units_exams",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "course_exam": {
+    "text": "Exam related to course or null if doesn't exist",
+    "object": "services/examrep/exam"
+   },
+   "course_units_exams": {
+    "text": "Dictionary mapping course unit ID to exam related exam",
+    "object": "services/examrep/exam"
+   }
+  }
+ },
+ "services/examrep/course_edition2": {
+  "brief": "Get exams and grades related to given course edition",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "course_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of course"
+   },
+   "term_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of academic term"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|type_id|type_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
+   }
+  },
+  "fields": {
+   "course_exams": {
+    "text": "Array of exam reports related to course or null if doesn't exist",
+    "object": "services/examrep/exam"
+   },
+   "course_units_exams": {
+    "text": "Dictionary mapping course unit ID to arrays of related exam reports",
+    "object": "services/examrep/exam"
+   }
+  }
+ },
+ "services/examrep/exam": {
+  "brief": "Get info about exam.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|type_id|type_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of an exam report"
+   },
+   "description": {
+    "text": "description of an exam report (LangDict object)"
+   },
+   "type_id": {
+    "text": "ID an exam report type object"
+   },
+   "type_description": {
+    "text": "description of an exam report type (LangDict object)"
+   },
+   "counts_into_average": {
+    "text": "boolean, indicates if grade from this exam report is counted into average"
+   },
+   "grade_type": {
+    "text": "object describing grade type for given exam report",
+    "object": "services/grades/grade_type"
+   },
+   "term_id": {
+    "text": "ID of the academic term related to en exam report"
+   },
+   "is_editable": {
+    "text": "true if any of related exam session is editable"
+   },
+   "course_unit": {
+    "text": "Course unit object if exam report is related to a course unit",
+    "object": "services/courses/unit"
+   },
+   "course": {
+    "text": "Course related to given exam report",
+    "object": "services/courses/course"
+   },
+   "sessions": {
+    "secondary": true,
+    "text": "Exam sessions related to given exam report",
+    "object": "services/examrep/exam_session"
+   },
+   "grades_distribution": {
+    "secondary": true,
+    "text": "List of objects of the following structure:\nList of objects of the following structure:\n- grade_symbol - symbol of a grade\n- percentage - percentage of all final grades with this value (empty grades are omitted)"
+   }
+  }
+ },
+ "services/examrep/exam_session": {
+  "brief": "Get info about exam sessions related to en exam.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "exam_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of an exam report"
+   },
+   "number": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "number of exam session"
+   },
+   "fields": {
+    "required": false,
+    "default": "number|examrep_id|status|description|deadline|is_editable",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "number": {
+    "text": "number of exam session"
+   },
+   "examrep_id": {
+    "text": "ID of exam report"
+   },
+   "status": {
+    "text": "exam session's status"
+   },
+   "description": {
+    "text": "description of an exam session (LangDict object)"
+   },
+   "deadline": {
+    "text": "a datetime string, date when exam session becomes expired"
+   },
+   "is_editable": {
+    "text": "true if exam session is not expired yet, and has status allowing edition"
+   },
+   "grades": {
+    "secondary": true,
+    "text": "Dictionary mapping IDs of participants of the course their grades",
+    "object": "services/grades/grade"
+   },
+   "issuer_grades": {
+    "secondary": true,
+    "text": "Access token issuer grades",
+    "object": "services/grades/grade"
+   }
+  }
+ },
+ "services/examrep/user": {
+  "brief": "Get exams and grades related to given course edition",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "term_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of academic term"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|type_id|type_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping academic term IDs to dictionary mapping course id to list of course exams objects.\nEach course exams object contains the following fields:\n- course_grades - list of general exam reports\n- course_units_grades - dictionary mapping unit IDs to class exam report"
+ },
+ "services/examrep/user2": {
+  "brief": "Get exams and grades related to given course edition",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|type_id|type_description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of exam method."
+   },
+   "term_ids": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of academic term"
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping academic term IDs to dictionary mapping course id to list of exam reports."
+ }
+}

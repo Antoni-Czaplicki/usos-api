@@ -21,6 +21,8 @@ class RegistrationService:
         """
         Get user registrations.
 
+        USOS API: `registrations/user_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#user_registrations>`__, scopes: ``studies``.
+
         :param active_only: Whether to return only active registrations.
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
         :return: The user registrations.
@@ -39,6 +41,8 @@ class RegistrationService:
     ) -> Registration:
         """
         Get a registration.
+
+        USOS API: `registrations/registration <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#registration>`__.
 
         :param registration_id: The ID of the registration.
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
@@ -63,6 +67,8 @@ class RegistrationService:
         """
         Register to a course.
 
+        USOS API: `registrations/register <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#register>`__, scopes: ``studies``.
+
         :param round_id: Registration round ID.
         :param course_id: Course code.
         :param term_id: Cycle code.
@@ -70,22 +76,20 @@ class RegistrationService:
         :param user_stage_id: User stage ID (optional).
         :return: Empty dict on success.
         """
-        data = {
-            "round_id": round_id,
-            "course_id": course_id,
-            "term_id": term_id,
-        }
-        if user_programme_id:
-            data["user_programme_id"] = user_programme_id
-        if user_stage_id:
-            data["user_stage_id"] = user_stage_id
-
-        response = await self.connection.post("services/registrations/register", **data)
-        return response
+        return await self.connection.post(
+            "services/registrations/register",
+            round_id=round_id,
+            course_id=course_id,
+            term_id=term_id,
+            user_programme_id=user_programme_id or None,
+            user_stage_id=user_stage_id or None,
+        )
 
     async def get_courses_cart(self, fields: list[str] = None) -> list[CoursesCart]:
         """
         Get user courses cart with registrations information.
+
+        USOS API: `registrations/courses_cart <https://apps.usos.pwr.edu.pl/developers/api/services/registrations/#courses_cart>`__.
 
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
         :return: A CoursesCartResponse object.

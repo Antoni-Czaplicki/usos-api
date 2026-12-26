@@ -1,0 +1,843 @@
+{
+ "services/mailclient/attachment": {
+  "brief": "Get information on a given attachment.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "attachment_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Attachment ID."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|filename",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "attachment ID"
+   },
+   "filename": {
+    "text": "filename of the attachment"
+   },
+   "size": {
+    "text": "size of the attachment (in bytes)"
+   },
+   "description": {
+    "text": "description of the attachment"
+   },
+   "url": {
+    "text": "URL address of the attachment"
+   }
+  }
+ },
+ "services/mailclient/attachments": {
+  "brief": "Get information on multiple attachments.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "attachment_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of attachment IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|filename",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of attachment method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping attachment IDs to dictionaries describing the attachments (as returned by attachment method). If specified message could not be found, null is returned instead of a dictionary."
+ },
+ "services/mailclient/case_category": {
+  "brief": "Get a single case category",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "case_category_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of case category"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of case category"
+   },
+   "name": {
+    "text": "LangDict, name of category"
+   },
+   "description": {
+    "text": "LangDict, description"
+   }
+  }
+ },
+ "services/mailclient/cases_categories": {
+  "brief": "Get emails of cases categories.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "active_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Filter only to active emails"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|email|email_description|is_active|faculty",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id"
+   },
+   "email": {
+    "text": "Email"
+   },
+   "email_description": {
+    "text": "LangDict, email description"
+   },
+   "is_active": {
+    "text": "boolean, is email active"
+   },
+   "faculty": {
+    "text": "an associated faculty",
+    "object": "services/fac/faculty"
+   },
+   "case_category": {
+    "text": "dictionary describing case category",
+    "object": "services/mailclient/case_category"
+   }
+  }
+ },
+ "services/mailclient/copy_message": {
+  "brief": "Create a copy of a message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- message_id - message ID of the copy."
+ },
+ "services/mailclient/create_and_send_message": {
+  "brief": "Create and send a simple message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "subject": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Subject of the message. No more than 200 characters."
+   },
+   "content": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Content of the message. No more than 15000 characters."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language of headers and signatures added by USOS API to the message before sending. Accepted values are pl and en."
+   },
+   "primary_group_ids": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "List of primary group IDs that should be included in recipients list."
+   },
+   "custom_group_ids": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "List of custom group IDs should be included in recipients list."
+   },
+   "user_ids": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "List of user IDs that should be included in recipients list."
+   },
+   "emails": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "List of email addresses that are part of this group."
+   },
+   "send_summary": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Should the summary report (as described in services/mailing/send_simple_message method) be sent to the user?"
+   },
+   "send_to_myself": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Should the copy of the message be sent to the user?"
+   },
+   "content_format": {
+    "required": false,
+    "default": "plain",
+    "type": null,
+    "text": "Format of the message content.\nPossible values: plain, html."
+   }
+  },
+  "fields": {},
+  "returns": "Dictionary with a single message_id key - the ID of the newly sent message. In case of bad request, you will get HTTP 400 with error description."
+ },
+ "services/mailclient/create_message": {
+  "brief": "Create a new message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "subject": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Subject of the message. No more than 200 characters."
+   },
+   "from_inst_address_id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Institutional address ID from which the message should be sent, or null if user's email address should be used instead.\nMost users do not have any institutional address assigned so in most cases this value will be null."
+   },
+   "content": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Content of the message. No more than 15000 characters."
+   },
+   "content_format": {
+    "required": false,
+    "default": "plain",
+    "type": null,
+    "text": "Format of the message content.\nPossible values: plain, html."
+   },
+   "send_summary": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Should the summary report (as described in services/mailing/send_simple_message method) be sent to the user?"
+   },
+   "send_to_myself": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Should the copy of the message be sent to the user?"
+   },
+   "attachments_lifetime": {
+    "required": false,
+    "default": "14",
+    "type": null,
+    "text": "The number of days the attachments should be available for.\nThe time starts counting from the moment the message is sent. After this time attachments will be automatically deleted."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- message_id - created message ID."
+ },
+ "services/mailclient/delete_attachments": {
+  "brief": "Delete message attachments.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "attachment_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of attachment IDs."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- matched - a list of message IDs which were actually deleted."
+ },
+ "services/mailclient/delete_messages": {
+  "brief": "Delete messages.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of message IDs which should be deleted."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- matched - a list of message IDs which were actually deleted."
+ },
+ "services/mailclient/message": {
+  "brief": "Get information on a given message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|subject",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "message ID"
+   },
+   "from_inst_address": {
+    "text": "dictionary describing institutional address, which this message will be sent from, or null if user's email address should be used instead",
+    "object": "services/instaddr/inst_address"
+   },
+   "subject": {
+    "text": "subject of the message"
+   },
+   "status": {
+    "text": "status of the message\nPossible values:\n- draft - message is a draft;\n- pending - send_message has been called, but a sending process has not finished yet;\n- error - the sending process has been completed, but USOS API encountered problems for some of the recipients;\n- sent - the message has been successfully sent to all recipients"
+   },
+   "date": {
+    "text": "the date of last modification; in case of sent messages this will be the date the message was sent"
+   },
+   "send_summary": {
+    "secondary": true,
+    "text": "true if the summary report (as described in services/mailing/send_simple_message method) should be sent to the user, false otherwise"
+   },
+   "send_to_myself": {
+    "secondary": true,
+    "text": "true if the copy of the message be sent to the user, false otherwise"
+   },
+   "content": {
+    "secondary": true,
+    "text": "content of the message"
+   },
+   "content_format": {
+    "secondary": true,
+    "text": "format of the message content - either plain or html"
+   },
+   "attachments_lifetime": {
+    "secondary": true,
+    "text": "the number of days the attachments are available for"
+   },
+   "recipients_valid": {
+    "secondary": true,
+    "text": "is the list of recipients up-to-date? (always true for sent messages)"
+   },
+   "recipients_count": {
+    "secondary": true,
+    "text": "the total number of recipients of the message; this includes users who do not have an email address"
+   },
+   "emails_count": {
+    "secondary": true,
+    "text": "the number of recipients the message will be (or was) really sent; this excludes users who do not have an email address"
+   },
+   "attachments": {
+    "secondary": true,
+    "text": "a list of dictionaries describing message attachments",
+    "object": "services/mailclient/attachment"
+   }
+  }
+ },
+ "services/mailclient/message_address_limit": {
+  "brief": "Get the maximum number of recipient addresses allowed",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {},
+  "fields": {},
+  "returns": "Returns the dictionary with one key limit and one value — the current value of the recipient address limit used in methods: send_message, create_and_send_message and refresh_recipients. If this value is null, then there is no limit."
+ },
+ "services/mailclient/messages": {
+  "brief": "Get information on multiple messages.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of message IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|subject",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of message method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary mapping message IDs to dictionaries describing the messages (as returned by message method). If specified message could not be found, null is returned instead of a dictionary."
+ },
+ "services/mailclient/put_attachment": {
+  "brief": "Upload an attachment.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "data": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The file to be attached.\nImportant: Currently there are no size limits for the attachments, but they might be in the future! However, you may assume that the maximum allowed size for a single attachment will never drop below 100 MB."
+   },
+   "filename": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "The name of a file. No more than 100 characters. If omitted, the value will be taken from data field, but still character limit is implied."
+   },
+   "content_type": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "Uploaded file content type. If you omit this argument, USOS API will try to guess it."
+   },
+   "description": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Attachment description. No more than 200 characters."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary of the following structure:\n- attachment_id - attachment ID."
+ },
+ "services/mailclient/recipients": {
+  "brief": "Get a list of recipients.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "email": {
+    "text": "email of the recipient or null if the email could not be determined"
+   },
+   "user": {
+    "text": "dictionary describing user or null if the recipient does not refer to any user",
+    "object": "services/users/user"
+   },
+   "status": {
+    "text": "the status of the sending process for this specific recipient\nPossible values:\n- null - the message is not being currently sent to the recipient (it is a draft or email is null)\n- pending - the message is waiting to be sent to the recipient;\n- error - the message could not be sent to the recipient;\n- sent - the message has been successfully sent to the recipient"
+   }
+  }
+ },
+ "services/mailclient/recipients_group": {
+  "brief": "Get information on a given recipients group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "fields": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "primary_groups": {
+    "text": "list of dictionaries describing primary groups that were added to this group",
+    "object": "services/prgroups/primary_group"
+   },
+   "custom_groups": {
+    "text": "list of dictionaries describing custom groups that were added to this group; each dictionary contains primary fields described in this section",
+    "object": "services/csgroups/custom_group"
+   },
+   "users": {
+    "text": "list of dictionaries describing users that were added to this group",
+    "object": "services/users/user"
+   },
+   "emails": {
+    "text": "list of individual email addresses added to this group"
+   }
+  }
+ },
+ "services/mailclient/refresh_recipients": {
+  "brief": "Regenerate recipients list.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "email_source": {
+    "required": false,
+    "default": "primary_only",
+    "type": null,
+    "text": "Choose which email addresses will be used to send a message. Possible choices:\n- primary_only (default) - user's primary email;\n- alt_only - user's alternative email (see method services/users/user for details);\n- primary_preferred - if user doesn't have a primary email, alternative will be used;\n- alt_preferred - if user doesn't have an alternative email, primary will be used"
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/mailclient/retry_send_message": {
+  "brief": "Retry sending a message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language of headers and signatures added by USOS API to the message before sending. Accepted values are pl and en."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/mailclient/send_message": {
+  "brief": "Send a message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "lang": {
+    "required": false,
+    "default": "pl",
+    "type": null,
+    "text": "Language of headers and signatures added by USOS API to the message before sending. Accepted values are pl and en."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/mailclient/update_attachment": {
+  "brief": "Update an attachment.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "attachment_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Attachment ID."
+   },
+   "description": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Attachment description. No more than 200 characters."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/mailclient/update_message": {
+  "brief": "Update a message.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "subject": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Subject of the message. No more than 200 characters."
+   },
+   "from_inst_address_id": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Institutional address ID from which the message should be sent, or null if user's email address should be used instead.\nMost users do not have any institutional address assigned so in most cases this value will be null."
+   },
+   "content": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Content of the message. No more than 15000 characters."
+   },
+   "content_format": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Format of the message content.\nPossible values: plain, html."
+   },
+   "send_summary": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Should the summary report (as described in services/mailing/send_simple_message method) be sent to the user?"
+   },
+   "send_to_myself": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "Should the copy of the message be sent to the user?"
+   },
+   "attachments_lifetime": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "The number of days the attachments should be available for.\nThe time starts counting from the moment the message is sent. After this time attachments will be automatically deleted."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/mailclient/update_recipients_group": {
+  "brief": "Update a recipients group.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "message_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Message ID."
+   },
+   "primary_group_ids": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of primary group IDs that are part of this group."
+   },
+   "custom_group_ids": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of custom group IDs that are part of this group."
+   },
+   "user_ids": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of user IDs that are part of this group."
+   },
+   "emails": {
+    "required": false,
+    "default": "(unchanged)",
+    "type": null,
+    "text": "List of email addresses that are part of this group."
+   },
+   "strict": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Should a nonexistent object referenced by primary_group_ids, custom_group_ids or user_ids argument cause an error? If set to false, all invalid references will be silently discarded."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/mailclient/user": {
+  "brief": "Get user's messages.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "mailclient"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "id|subject",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector must contain subset of primary fields, which are described in the returns section of message method."
+   },
+   "status": {
+    "required": false,
+    "default": "",
+    "type": null,
+    "text": "List of status values (draft, pending, sent, error). All messages with different status will be filtered out."
+   }
+  },
+  "fields": {},
+  "returns": "A list od dictionaries describing messages. Each dictionary contains keys listed in the fields argument."
+ }
+}

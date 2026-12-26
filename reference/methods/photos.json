@@ -1,0 +1,158 @@
+{
+ "services/photos/can_see_photo": {
+  "brief": "Check if one user can view other user's photo.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   }
+  },
+  "fields": {
+   "can_see_photo": {
+    "text": "a boolean, true if and only if photo of user with given ID exists and requester has access to display this photo"
+   },
+   "errors": {
+    "text": "a list of dictionaries. Empty list will be returned if can_see_photo equals to true\nEach dictionary has following structure:\n- error - a name of error. At this moment two kinds of errors may appear.\n  Possible values: object_forbidden, photo_not_found.\n  It is guaranteed that an error object_forbidden will be placed at the beginning of errors list only if this error is raised.\n- message - a description of error"
+   }
+  }
+ },
+ "services/photos/delete_photo": {
+  "brief": "Delete user's photo.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ },
+ "services/photos/my_photo_visibility": {
+  "brief": "Get information on the visibility of the user's photo.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "photo"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "desc_for_user",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "desc_for_user": {
+    "text": "Response to the question: \"Who can see my photo?\"\nA LangDict object. A short paragraph of text (one or two sentences). It is intended to be read by the user himself (that is, the user who is on the photo). You should not display it to any other users.\nKeep in mind that the underlying permissions model can change in such a way that the level field becomes deprecated. The desc_for_user description however - will stay up-to-date. Consider using it instead of parsing the level on your own!"
+   }
+  }
+ },
+ "services/photos/photo": {
+  "brief": "Get user's photo.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "blank_photo": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean. By default, if you are not allowed to see the photo, then this method will return a HTTP 400 error response. Set this parameter to true if you want to receive a blank placeholder image instead."
+   },
+   "transform": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Important: Photo transformations are allowed only for Administrative Consumers. However, you can still use some basic photo transformations with the photo_urls field of the services/users/user method.\nBoolean. If set to false (default):\n- USOS API will respond with the original photo, exactly as it is stored in our database, without any kind of processing. Such images can be quite big (and this applies to the blank photo placeholder too).\n- We do NOT guarantee that the original raw file will be valid, nor that it will be in a JPEG format.\n  If set to true:\n- USOS API will process, resize and validate the photo before it is returned to you.\n- The output will always be in the JPEG format.\n- If USOS API encounters any problems while loading the original image file, then it will respond with an empty placeholder image.\n- Please note that the image processing library that we use often fails to load images which seem to be perfectly valid when opened in different viewers. This causes USOS API to return blank placeholder in place of a valid image. We are investigating this problem. (If this is important in your case, then don't use transform.)"
+   },
+   "max_width": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "This parameter is required if you're using transform.\nInteger in the 1..1000 range. The maximum width of the image you want to get, in pixels. The aspect ratio will be kept while resizing."
+   },
+   "max_height": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "This parameter is required if you're using transform.\nInteger in the 1..1000 range. The maximum height of the image you want to get, in pixels. The aspect ratio will be kept while resizing."
+   },
+   "enlarge": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean. By default, the photos are resized only if they are too large (if they don't fit in the dimensions you have provided). If you set this to true, then we will also enlarge smaller photos."
+   },
+   "cover": {
+    "required": false,
+    "default": "false",
+    "type": null,
+    "text": "Boolean.\nBy default, the photos are resized so that the entire photo fits inside the dimensions you have provided. This means that one of the dimensions (width or height) can be smaller than the max_width or max_height.\nSetting this to true forces the width and height to match your dimensions exactly, while the aspect ratio will still be kept. That means that the result may be cropped (we will decide which part of the image is best to be returned).\nIf you set this to true, then you must also set the enlarge parameter to true."
+   }
+  },
+  "fields": {},
+  "returns": "If you are allowed to see the photo, then you will receive a binary stream with the photo content. If not, you will receive a HTTP 400 error response.\nYou can use the can_see_photo method to check if you will be able to get the photo. You can also set the blank_photo to true - if you do, you will get a HTTP 200 response regardless of your permissions."
+ },
+ "services/photos/settings": {
+  "brief": "Get current photo settings.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {
+   "max_photo_file_size": {
+    "text": "an integer, maximum size (in bytes) of photo file"
+   },
+   "allow_to_upload_photo": {
+    "text": "a boolean value. This parameter indicates whether users are allowed to upload photo"
+   },
+   "approve_photo_automatically": {
+    "text": "a boolean value. This parameter indicates whether photos uploaded by users will be approved automatically, without administrator review"
+   }
+  }
+ },
+ "services/photos/update_photo": {
+  "brief": "Update user's photo.",
+  "beta": true,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "photo": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A file with photo."
+   }
+  },
+  "fields": {},
+  "returns": "An empty dictionary returned if the method has been executed successfully. Some keys may be added in the future."
+ }
+}

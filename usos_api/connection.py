@@ -151,16 +151,30 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
-        headers = {"Content-Type": "application/x-www-form-urlencoded"}
-        url = f"{self.base_address}{service}"
+        return decode_answer(service, await self._post(service, kwargs))
+
+    async def download(self, service: str, **kwargs: Any) -> bytes:
+        """
+        Call a method that answers with a file, for example a calendar or a photo.
+
+        :param service: The service to call.
+        :param kwargs: The parameters to pass.
+        :return: The content of the file.
+        """
+        return await self._post(service, kwargs)
+
+    async def _post(self, service: str, params: dict[str, Any]) -> bytes:
         url, headers, body = self.auth_manager.sign_request(
-            url, http_method="POST", body=encode_params(kwargs), headers=headers
+            f"{self.base_address}{service}",
+            http_method="POST",
+            body=encode_params(params),
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
         )
         async with send(
             self._open_session, "POST", url, data=body, headers=headers
         ) as response:
             await self._handle_response_errors(response)
-            return decode_answer(service, await response.read())
+            return await response.read()
 
     async def _handle_response_errors(self, response: aiohttp.ClientResponse):
         """

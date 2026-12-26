@@ -1,0 +1,446 @@
+{
+ "services/cards/card": {
+  "brief": "Get information on a given card.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "contact_chip_uid": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Unique ID of integrated circuit card"
+   },
+   "contactless_chip_uid": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Unique ID of contacless smart card"
+   },
+   "fields": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Pipe separated list of requested fields"
+   },
+   "barcode_number": {
+    "required": false,
+    "default": null,
+    "type": null,
+    "text": "Barcode printed on a card"
+   }
+  },
+  "fields": {
+   "user": {
+    "secondary": true,
+    "text": "dictionaries describing the owner of selected card; each dictionary contains fields from primary section in {method_link 'services/users/user'} method"
+   },
+   "id": {
+    "secondary": true,
+    "text": "ID of a card"
+   },
+   "contact_chip_uid": {
+    "secondary": true,
+    "text": "unique ID of integrated circuit card"
+   },
+   "contactless_chip_uid": {
+    "secondary": true,
+    "text": "unique ID of contacless smart card"
+   },
+   "barcode_number": {
+    "secondary": true,
+    "text": "barcode printed on a card"
+   },
+   "type": {
+    "secondary": true,
+    "text": "type of card, one of: 'student', 'phd', 'staff', 'graduate', 'academic_teacher'"
+   },
+   "expiration_date": {
+    "secondary": true,
+    "text": "ID card expiration date"
+   },
+   "date_of_issue": {
+    "secondary": true,
+    "text": "card's date of issue"
+   },
+   "student_number": {
+    "secondary": true,
+    "text": "Student number printed on a card"
+   }
+  }
+ },
+ "services/cards/check_orders_status": {
+  "brief": "Get information about student card and related mcard (mLegitymacje)",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {},
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/cards/make_mcard_order": {
+  "brief": "Create new mStudentCard order",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {},
+  "fields": {
+   "success": {
+    "text": "True if order was registered successfully"
+   }
+  }
+ },
+ "services/cards/mark_student_card_prolonged": {
+  "brief": "Uprade student card status as to be prolonged",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "date_prolonged": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Date that will be saved"
+   },
+   "id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a card"
+   },
+   "contact_chip_uid": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Unique ID of integrated circuit card"
+   },
+   "contactless_chip_uid": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Unique ID of contacless smart card"
+   },
+   "barcode_number": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Barcode printed on a card"
+   }
+  },
+  "fields": {},
+  "returns": "Empty dict on success"
+ },
+ "services/cards/mcard": {
+  "brief": "Get information about student card and related mcard (mLegitymacje)",
+  "beta": false,
+  "deprecated": {
+   "by": "services/cards/mcard2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "why_cannot_order|why_cannot_revoke|orders",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "why_cannot_order": {
+    "text": "If an order is not allowed, langdict with message"
+   },
+   "why_cannot_revoke": {
+    "text": "Langdict with message"
+   },
+   "orders": {
+    "text": "If order is already made details will be returned",
+    "object": "services/cards/mcard_order"
+   }
+  }
+ },
+ "services/cards/mcard2": {
+  "brief": "Get information about student card and related mcard (mLegitymacje)",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "why_cannot_order|why_cannot_revoke|expected_expiration_date|latest_order|orders",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "why_cannot_order": {
+    "text": "If an order is not allowed, langdict with message"
+   },
+   "why_cannot_revoke": {
+    "text": "Langdict with message"
+   },
+   "expected_expiration_date": {
+    "text": "Expected expiration date if new mcard was ordered"
+   },
+   "latest_order": {
+    "text": "The latest orded made by user",
+    "object": "services/cards/mcard_order2"
+   },
+   "orders": {
+    "text": "If order is already made details will be returned",
+    "object": "services/cards/mcard_order2"
+   }
+  }
+ },
+ "services/cards/mcard_order": {
+  "brief": "Get details of mStudentCard order",
+  "beta": false,
+  "deprecated": {
+   "by": "services/cards/mcard_order2"
+  },
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {
+   "order_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of an order"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|order_date|status|token|distribution_pass|student_number|expiration_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "Id of an order"
+   },
+   "order_date": {
+    "text": "Datetime string with time of order"
+   },
+   "status": {
+    "text": "one of following values: pending, in_progress, ready_to_receive, error, received, revoked"
+   },
+   "token": {
+    "text": "If order has status 'ready' token for mObywatel app will be returned"
+   },
+   "distribution_pass": {
+    "text": "If order has status 'ready' distribution password will be returned"
+   },
+   "student_number": {
+    "text": "Student number related to mcard"
+   },
+   "expiration_date": {
+    "text": "Expiration date of mcard"
+   }
+  }
+ },
+ "services/cards/mcard_order2": {
+  "brief": "Get details of mStudentCard order",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {
+   "order_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of an order"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|order_date|status|token|distribution_pass|student_number|expiration_date",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the order"
+   },
+   "order_date": {
+    "text": "Datetime string with time of order"
+   },
+   "status": {
+    "text": "status of the order\nPossible values:\n- pending - the order is waiting to be sent to the external service\n- in_progress - the order is being processed by the external service\n- ready_to_receive - the order is completed and the card is waiting to be installed on the user's device\n- received - the card is installed on the user's device\n- error - an error occurred\n- revoked_by_me - the card has been revoked by the user\n- revoked - the card has been revoked by the system"
+   },
+   "token": {
+    "text": "If order has status 'ready' token for mObywatel app will be returned"
+   },
+   "distribution_pass": {
+    "text": "If order has status 'ready' distribution password will be returned"
+   },
+   "student_number": {
+    "text": "Student number related to mcard"
+   },
+   "expiration_date": {
+    "text": "Expiration date of mcard"
+   }
+  }
+ },
+ "services/cards/revoke_mcard": {
+  "brief": "Revoke existing mStudentCard or mStudentCard order",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {
+   "order_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Identifier of an order"
+   }
+  },
+  "fields": {
+   "success": {
+    "text": "True if order was registered successfully"
+   }
+  }
+ },
+ "services/cards/student_card_data": {
+  "brief": "Get data required to write new structure on ELS card",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": true,
+  "consumer": "required",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "certificate|system_key|card_key|structure|expiration_date|date_of_write|student_number|can_be_written|card",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   },
+   "id": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "ID of a card"
+   },
+   "contact_chip_uid": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Unique ID of integrated circuit card"
+   },
+   "contactless_chip_uid": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Unique ID of contacless smart card"
+   },
+   "barcode_number": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "Barcode printed on a card"
+   }
+  },
+  "fields": {
+   "certificate": {
+    "text": "Certificate in structure's signature"
+   },
+   "system_key": {
+    "text": "Key used in structure's signature"
+   },
+   "card_key": {
+    "text": "Key that allows write data on a card"
+   },
+   "structure": {
+    "text": "Structure that is written or has to be written on a card"
+   },
+   "expiration_date": {
+    "text": "Expiration date of a structure"
+   },
+   "date_of_write": {
+    "text": "Date of write of a structure"
+   },
+   "student_number": {
+    "text": "Student number printed on a card"
+   },
+   "can_be_written": {
+    "text": "True if new structure may be written on a card"
+   },
+   "card": {
+    "text": "Card object related",
+    "object": "services/cards/card"
+   }
+  }
+ },
+ "services/cards/user": {
+  "brief": "Get information on a user's ID cards.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {},
+  "fields": {},
+  "returns": "Array of dictionaries describing cards of access token issuer. Note that will be returned only:\n- student and phd cards that are not cancelled\n- staff cards that are not cancelled and not expired\n  each dictionary contains fields from card method"
+ },
+ "services/cards/user_cards": {
+  "brief": "Get all student's cards data",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [
+   "cards"
+  ],
+  "arguments": {
+   "fields": {
+    "required": false,
+    "default": "certificate|system_key|card_key|structure|expiration_date|date_of_write|student_number|can_be_written|card",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_card_data method."
+   }
+  },
+  "fields": {},
+  "returns": "Return all student's cards data, also inactive."
+ }
+}

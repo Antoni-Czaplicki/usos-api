@@ -22,6 +22,8 @@ class UserService:
         """
         Get a user by their ID or the currently authorized user.
 
+        USOS API: `users/user <https://apps.usos.pwr.edu.pl/developers/api/services/users/#user>`__.
+
         :param user_id: The ID of the user to get. If None, the currently authorized user will be returned.
         :param fields: The fields to include in the response. Whole list of fields can be found `here <https://apps.usos.pwr.edu.pl/developers/api/services/users/#user>`_.
         :return: The user.

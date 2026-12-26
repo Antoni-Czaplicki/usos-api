@@ -21,6 +21,8 @@ class GradeService:
         """
         Get grades by terms.
 
+        USOS API: `grades/terms2 <https://apps.usos.pwr.edu.pl/developers/api/services/grades/#terms2>`__, scopes: ``grades``.
+
         :param term_ids: The IDs of the terms to get grades for, or a single term ID.
         :param fields: The fields to include in the response.
         :return: The grades.

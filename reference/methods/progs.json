@@ -1,0 +1,291 @@
+{
+ "services/progs/programme": {
+  "brief": "Get information on a given study programme.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "programme_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a programme."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the programme"
+   },
+   "name": {
+    "text": "a LangDict object with the name of the programme"
+   },
+   "description": {
+    "text": "again, a LangDict object with the name of the programme\nThis field is deprecated because its name was misleading. It does not contain the description of the programme. Its value is very short and contains only the name of the programme. Currently it is an alias of the name field"
+   },
+   "faculty": {
+    "text": "a faculty object, or null\nThis is the faculty which administers this study programme. The object is of the same structure as the one described in the services/fac/faculty method. If no faculty administers this programme, then null will be returned",
+    "object": "services/fac/faculty"
+   },
+   "all_faculties": {
+    "text": "a faculty object, or null\nList of faculties related to programme"
+   },
+   "mode_of_studies": {
+    "text": "a LangDict object with a short, human-readable representation of the studies-mode provided by the programme (e.g. full-time)"
+   },
+   "level_of_studies": {
+    "text": "a LangDict object with a short, human-readable representation of the level of the programme (e.g. first cycle programme)"
+   },
+   "duration": {
+    "text": "a LangDict object with a short, human-readable representation of the duration of the programme (e.g. 3-year studies)"
+   },
+   "professional_status": {
+    "text": "a LangDict object with the description of qualifications that will be acquired after graduation from this programme"
+   },
+   "level": {
+    "text": "One of following values: first_cycle, second_cycle, third_cycle, phd_school, long_cycle"
+   }
+  }
+ },
+ "services/progs/programmes": {
+  "brief": "Get information on multiple study programmes.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "programme_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "List of programme IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|description",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of programme method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary.\n- Your programme_ids will be mapped to the keys of the dictionary.\n- The values will be either null (if the programme doesn't exist), or a dictionary in the same format as the one returned in the programme method."
+ },
+ "services/progs/search": {
+  "brief": "Search for programmes.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "optional",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "lang": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "A code of the preferred language (\"pl\" or \"en\"). It may influence the order and other properties of the returned matches (in particular, the language used in the match field)."
+   },
+   "fields": {
+    "required": false,
+    "default": "items[programme[id]|match]|next_page",
+    "type": null,
+    "text": "A selector of result fields you are interested in."
+   },
+   "query": {
+    "required": false,
+    "default": "(empty string)",
+    "type": null,
+    "text": "The search query. The most obvious value for this field is the programme title, but we'll try to be smart about it."
+   },
+   "num": {
+    "required": false,
+    "default": "6",
+    "type": null,
+    "text": "The number of search results to return. The maximum allowed value of num is 20."
+   },
+   "start": {
+    "required": false,
+    "default": "0",
+    "type": null,
+    "text": "Zero-based offset of the first item that should be included in the response. (Or, in other words, the number of items to strip from the beginning of the items-list.)\nNote, that currently no more than 100 items will be returned for any query, even if more than 100 matches were found."
+   }
+  },
+  "fields": {
+   "items": {
+    "text": "a list of items which have matched your query\nThe length of this list is limited to num items. You can access further results by specifying the start argument.\nEach item on this list is a dictionary of the following structure (you can choose more fields with a subfield selector):\n- programme - the programme object, as described in the programme method.\n- match - programme name with matching fragments highlighted with HTML <b> tag.\n  The match may also contain other content, depending on your query, e.g. programme ID"
+   },
+   "next_page": {
+    "text": "boolean, indicates if there is a next page of results for this query"
+   }
+  }
+ },
+ "services/progs/search_history_affect": {
+  "brief": "Add a programme to search history.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "required",
+  "scopes": [],
+  "arguments": {
+   "programme_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "The ID of the programme you want saved to the search history."
+   }
+  },
+  "fields": {},
+  "returns": "Currently, it always returns {\"success\": true}."
+ },
+ "services/progs/stage": {
+  "brief": "Get stage info",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "ignored",
+  "token": "ignored",
+  "scopes": [],
+  "arguments": {
+   "id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a stage"
+   },
+   "fields": {
+    "required": false,
+    "default": "id|name",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of a stage"
+   },
+   "name": {
+    "text": "Langdict"
+   }
+  }
+ },
+ "services/progs/student": {
+  "brief": "Get information on student programmes of a given user.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "user_id": {
+    "required": false,
+    "default": "(access token issuer)",
+    "type": null,
+    "text": "ID of a user."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|programme",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_programme method."
+   },
+   "active_only": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "By default, you will get only student programmes with the status equal to active or graduated_before_diploma. Set this to false if you want to include all student programmes. Please note, that only these student programmes which you have access to will be included. And even if you have access to a student programme, some of its fields may still be hidden (see the student_programme method for details)."
+   },
+   "old_programs": {
+    "required": false,
+    "default": "true",
+    "type": null,
+    "text": "Get only programs which ended in past"
+   }
+  },
+  "fields": {},
+  "returns": "List of student_programme objects."
+ },
+ "services/progs/student_programme": {
+  "brief": "Get information on a given student programme.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "student_programme_id": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "ID of a student programme.\nIf the student programme does not exist or you don't have the access to view it, you will get a HTTP 400 response."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|programme",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section."
+   }
+  },
+  "fields": {
+   "id": {
+    "text": "ID of the student programme"
+   },
+   "user": {
+    "text": "an object describing the user of this student_programme"
+   },
+   "programme": {
+    "text": "an object describing the programme",
+    "object": "services/progs/programme"
+   },
+   "status": {
+    "text": "status of the student programme\nIf you don't have access to read this field, you will receive null. If you do have access, then it will be a string - one of the following codes:\n- active - the student is currently studying on this programme,\n- cancelled - the student has been removed from this programme,\n- graduated_end_of_study - the student has successfully graduated the programme, and the programme doesn't end with a diploma exam,\n- graduated_before_diploma - the student has successfully graduated the programme, and the programme does end with a diploma exam, but the student didn't pass this exam yet,\n- graduated_diploma - the student has successfully graduated the programme, and the programme does end with a diploma exam, and the student did pass this exam"
+   },
+   "admission_date": {
+    "text": "date of admission of a student on this programme or null if it is unknown or you don't have access to see this field"
+   },
+   "stages": {
+    "text": "List of stages for acquired progamms"
+   },
+   "is_primary": {
+    "text": "True if this programme is marked as his/her primary programme"
+   }
+  }
+ },
+ "services/progs/student_programmes": {
+  "brief": "Get information on multiple student programmes.",
+  "beta": false,
+  "deprecated": null,
+  "administrative_only": false,
+  "consumer": "required",
+  "token": "optional",
+  "scopes": [],
+  "arguments": {
+   "student_programme_ids": {
+    "required": true,
+    "default": null,
+    "type": null,
+    "text": "Pipe-separated list of student programme IDs."
+   },
+   "fields": {
+    "required": false,
+    "default": "id|programme",
+    "type": null,
+    "text": "Selector of result fields you are interested in. The selector may contain any subset of fields, which are described in the returns section of student_programme method."
+   }
+  },
+  "fields": {},
+  "returns": "A dictionary.\n- Your student_programme_ids will be mapped to the keys of the dictionary.\n- The values will be either:\n  - null - if the student programme does not exist or you don't have access to it,\n  - a dictionary in the same format as the one returned in the student_programme method."
+ }
+}
