@@ -2,7 +2,7 @@
 Compare the library with the saved copy of the USOS API reference.
 
     uv run scripts/reference.py check             # used by the tests workflow
-    uv run scripts/reference.py docs              # write the three generated pages again
+    uv run scripts/reference.py docs              # write the two generated pages again
     uv run scripts/reference.py show tt/student   # read the reference of a method
 
 It needs no network. ``scripts/update_reference.py`` refreshes the copy.
@@ -37,7 +37,6 @@ from usos_api.models.base import Unconfirmed, USOSModel  # noqa: E402
 
 COVERAGE = ROOT / "docs" / "coverage.rst"
 UNCONFIRMED = ROOT / "docs" / "unconfirmed-types.rst"
-INSTALLATIONS = ROOT / "docs" / "installations.rst"
 PAGES = "https://apps.usos.pwr.edu.pl/developers/api"
 
 # Fields that the library adds itself.
@@ -166,11 +165,12 @@ def load() -> dict[str, dict[str, Any]]:
     return methods
 
 
-def load_installations() -> dict[str, Any]:
-    answer: dict[str, Any] = json.loads(
-        (ROOT / "reference" / "installations.json").read_text()
+def load_source() -> dict[str, str]:
+    """Read which server the saved reference comes from, its version and the date."""
+    source: dict[str, str] = json.loads(
+        (ROOT / "reference" / "source.json").read_text()
     )
-    return answer
+    return source
 
 
 @dataclass
@@ -508,13 +508,7 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
     for name, where in OTHER.items():
         functions[name].add(where)
 
-    saved = load_installations()
-    installations = saved["installations"]
-    missing: dict[str, int] = defaultdict(int)
-    for installation in installations:
-        for name in installation["missing"]:
-            missing[name] += 1
-
+    source = load_source()
     modules: dict[str, list[str]] = defaultdict(list)
     for name in methods:
         modules[name.split("/")[1]].append(name)
@@ -534,8 +528,8 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
         "can be called with",
         ":py:meth:`client.call() <usos_api.client.USOSClient.call>`.",
         "",
-        f"The USOS API has {len(methods)} methods (version {saved['version']}, "
-        f"{saved['source']}, {saved['date']}).",
+        f"The USOS API has {len(methods)} methods (version {source['version']}, "
+        f"{source['server']}, {source['date']}).",
         f"{len(usable)} of them are open to ordinary applications and not deprecated, "
         f"and {len(usable & set(functions))} of those have a function.",
         "",
@@ -543,8 +537,6 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
         "",
         "- *beta*: may change without notice",
         "- *administrator*: needs a consumer key with administrative rights",
-        f"- *38 / {len(installations)}*: only 38 of the {len(installations)} servers "
-        "we asked have the method",
         "",
     ]
     for module, names in sorted(modules.items()):
@@ -559,9 +551,6 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
                 notes.append("deprecated")
             elif method["beta"]:
                 notes.append("beta")
-            if missing[name]:
-                have = len(installations) - missing[name]
-                notes.append(f"{have} / {len(installations)}")
             short = name.split("/", 2)[2]
             where = ", ".join(function_link(f) for f in sorted(functions[name]))
             link = f"`{short} <{PAGES}/services/{module}/#{short}>`__"
@@ -594,54 +583,6 @@ def unconfirmed_page(unconfirmed: list[str]) -> str:
     lines += ["", "Other types than in the reference", "-" * 33, ""]
     different = NOT_IN_REFERENCE | DIFFERENT | DIFFERENT_ARGUMENTS
     lines += [f"- ``{where}``: {why}" for where, why in different.items()]
-    return "\n".join(lines) + "\n"
-
-
-def installations_page() -> str:
-    """List the known servers and the methods that some of them do not have."""
-    saved = load_installations()
-    installations = saved["installations"]
-    lacking: dict[str, set[str]] = defaultdict(set)
-    for installation in installations:
-        for name in installation["missing"]:
-            lacking[name].add(installation["version"])
-    count = {
-        name: sum(name not in i["missing"] for i in installations) for name in lacking
-    }
-    lines = [
-        ".. Written by scripts/reference.py docs, do not edit.",
-        "",
-        "Servers of the universities",
-        "===========================",
-        "",
-        f"What {len(installations)} servers answered on {saved['date']}. "
-        f"Another {len(saved['not_answering'])} from the list of {saved['source']} "
-        "did not answer.",
-        "",
-        ":doc:`universities` explains how to work with several of them.",
-        "",
-        ".. csv-table::",
-        "   :header: University, Address, Version, Missing methods, Own methods",
-        "   :widths: 40 30 12 9 9",
-        "",
-    ]
-    for i in installations:
-        row = (i["name"], i["base_url"], i["version"], len(i["missing"]))
-        lines.append("   " + ",".join(f'"{cell}"' for cell in (*row, i["additional"])))
-    lines += [
-        "",
-        "Methods that some servers do not have",
-        "-------------------------------------",
-        "",
-        ".. csv-table::",
-        "   :header: Method, Servers that have it, Versions without it",
-        "   :widths: 45 15 40",
-        "",
-    ]
-    for name, versions in sorted(lacking.items()):
-        have = f"{count[name]} / {len(installations)}"
-        short = name.removeprefix("services/")
-        lines.append(f'   "{short}","{have}","{", ".join(sorted(versions))}"')
     return "\n".join(lines) + "\n"
 
 
@@ -683,7 +624,6 @@ def main() -> int:
     pages = {
         COVERAGE: coverage(methods),
         UNCONFIRMED: unconfirmed_page(unconfirmed),
-        INSTALLATIONS: installations_page(),
     }
     if options.command == "docs":
         for file, text in pages.items():

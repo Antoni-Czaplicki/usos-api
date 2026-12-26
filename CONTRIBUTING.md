@@ -22,7 +22,7 @@ Never put answers with the data of real people in an issue, a test or a commit.
 uv run --group docs sphinx-build docs docs/_build
 ```
 
-The pages of the services and the models are made from the code during the build. `coverage.rst`, `installations.rst` and
+The pages of the services and the models are made from the code during the build. `coverage.rst` and
 `unconfirmed-types.rst` come from `uv run scripts/reference.py docs`.
 
 ## Release

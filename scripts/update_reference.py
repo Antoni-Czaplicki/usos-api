@@ -1,9 +1,9 @@
 """
 Save a copy of the public USOS API reference in ``reference/``.
 
-The API describes itself without signing in. This script asks one server for all of its methods and every known
-installation for its version and list of methods. It sends one request at a time to a server, waits between requests
-and keeps the raw answers in a cache folder, so a second run asks only for what is missing.
+The API describes itself without signing in. This script asks one server for all of its methods. It sends one request
+at a time, waits between requests and keeps the raw answers in a cache folder, so a second run asks only for what is
+missing.
 
     uv run scripts/update_reference.py --cache /tmp/usos-reference
 
@@ -19,7 +19,6 @@ import time
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +26,7 @@ from usos_api.transport import new_ssl_context
 
 REFERENCE = Path(__file__).resolve().parents[1] / "reference"
 DEFAULT_SERVER = "https://apps.usos.pwr.edu.pl/"
-PAUSE = 0.3  # seconds between two requests to the same server
+PAUSE = 0.3  # seconds between two requests
 METHOD_FIELDS = (
     "name|description|brief_description|auth_options|arguments|returns|errors"
     "|result_fields|beta|deprecated"
@@ -143,22 +142,6 @@ def convert(method: dict[str, Any]) -> dict[str, Any]:
     return converted
 
 
-def describe_installation(base_url: str, cache: Path) -> dict[str, Any] | None:
-    """Ask an installation for its version and its methods; None if it does not answer."""
-    base_url = base_url.replace("http://", "https://")
-    try:
-        about = get(base_url, "services/apisrv/installation", cache)
-        index = get(base_url, "services/apiref/method_index", cache)
-    except (OSError, ValueError):
-        return None
-    return {
-        "base_url": base_url,
-        "name": about["institution_name"]["en"],
-        "version": about["machine_version"],
-        "methods": {method["name"] for method in index},
-    }
-
-
 def write(file: Path, data: Any) -> None:
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
@@ -186,41 +169,16 @@ def main() -> None:
     for module, methods in modules.items():
         write(REFERENCE / "methods" / f"{module}.json", methods)
 
-    known = {name for methods in modules.values() for name in methods}
-    urls = [
-        entry["base_url"]
-        for entry in get(options.server, "services/apisrv/installations", options.cache)
-    ]
-    # Different servers may be asked at the same time, each gets two requests.
-    with ThreadPoolExecutor(8) as pool:
-        answers = list(
-            pool.map(lambda url: describe_installation(url, options.cache), urls)
-        )
-    installations = [
-        {
-            "base_url": answer["base_url"],
-            "name": answer["name"],
-            "version": answer["version"],
-            "missing": sorted(known - answer["methods"]),
-            "additional": len(answer["methods"] - known),
-        }
-        for answer in answers
-        if answer
-    ]
     about = get(options.server, "services/apisrv/installation", options.cache)
     write(
-        REFERENCE / "installations.json",
+        REFERENCE / "source.json",
         {
-            "source": options.server,
+            "server": options.server,
             "version": about["machine_version"],
             "date": datetime.date.today().isoformat(),
-            "not_answering": sorted(
-                url for url, answer in zip(urls, answers, strict=True) if not answer
-            ),
-            "installations": sorted(installations, key=lambda i: str(i["base_url"])),
         },
     )
-    print(f"{len(known)} methods, {len(installations)} of {len(urls)} installations")
+    print(f"{len(index)} methods")
 
 
 if __name__ == "__main__":

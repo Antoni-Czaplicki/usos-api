@@ -55,7 +55,6 @@ Start with :doc:`quickstart`, which also shows where to get the key. If you are 
    api/errors
    api/helper
    coverage
-   installations
    unconfirmed-types
 
 .. toctree::

@@ -13,7 +13,6 @@ Notes in the tables:
 
 - *beta*: may change without notice
 - *administrator*: needs a consumer key with administrative rights
-- *38 / 45*: only 38 of the 45 servers we asked have the method
 
 adm_documents
 -------------
@@ -51,7 +50,7 @@ apisrv
    "`consumer <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#consumer>`__",":py:meth:`api_server_service.get_consumer_info <usos_api.services.APIServerService.get_consumer_info>`",""
    "`installation <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installation>`__","``detect_installation``",""
    "`installations <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#installations>`__",":py:meth:`api_server_service.get_installations <usos_api.services.APIServerService.get_installations>`",""
-   "`mobile_usos_config <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__",":py:meth:`api_server_service.get_mobile_usos_config <usos_api.services.APIServerService.get_mobile_usos_config>`","38 / 45"
+   "`mobile_usos_config <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__",":py:meth:`api_server_service.get_mobile_usos_config <usos_api.services.APIServerService.get_mobile_usos_config>`",""
    "`now <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#now>`__",":py:meth:`api_server_service.get_server_time <usos_api.services.APIServerService.get_server_time>`, ``test_connection``",""
 
 apistlog
@@ -73,29 +72,29 @@ attendance
 
    "`attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance>`__",":py:meth:`attendance_service.get_attendances <usos_api.services.AttendanceService.get_attendances>`","beta"
    "`attendance_list <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_list>`__","","deprecated"
-   "`attendance_list2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_list2>`__",":py:meth:`attendance_service.get_attendance_list <usos_api.services.AttendanceService.get_attendance_list>`","beta, 41 / 45"
+   "`attendance_list2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_list2>`__",":py:meth:`attendance_service.get_attendance_list <usos_api.services.AttendanceService.get_attendance_list>`","beta"
    "`attendance_lists <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_lists>`__","","deprecated"
-   "`attendance_lists2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_lists2>`__",":py:meth:`attendance_service.get_attendance_lists <usos_api.services.AttendanceService.get_attendance_lists>`","beta, 41 / 45"
-   "`attendance_registration_config <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_registration_config>`__",":py:meth:`attendance_service.get_registration_config <usos_api.services.AttendanceService.get_registration_config>`","beta, 17 / 45"
-   "`attendance_summaries <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_summaries>`__",":py:meth:`attendance_service.get_summaries <usos_api.services.AttendanceService.get_summaries>`","beta, 41 / 45"
+   "`attendance_lists2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_lists2>`__",":py:meth:`attendance_service.get_attendance_lists <usos_api.services.AttendanceService.get_attendance_lists>`","beta"
+   "`attendance_registration_config <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_registration_config>`__",":py:meth:`attendance_service.get_registration_config <usos_api.services.AttendanceService.get_registration_config>`","beta"
+   "`attendance_summaries <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#attendance_summaries>`__",":py:meth:`attendance_service.get_summaries <usos_api.services.AttendanceService.get_summaries>`","beta"
    "`change_list_mode <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#change_list_mode>`__",":py:meth:`attendance_service.change_list_mode <usos_api.services.AttendanceService.change_list_mode>`","beta"
-   "`course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#course_unit>`__",":py:meth:`attendance_service.get_lists_of_course_unit <usos_api.services.AttendanceService.get_lists_of_course_unit>`","beta, 41 / 45"
+   "`course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#course_unit>`__",":py:meth:`attendance_service.get_lists_of_course_unit <usos_api.services.AttendanceService.get_lists_of_course_unit>`","beta"
    "`create_attendance_list <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#create_attendance_list>`__",":py:meth:`attendance_service.create_attendance_list <usos_api.services.AttendanceService.create_attendance_list>`","beta"
    "`create_from_tt <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#create_from_tt>`__","","deprecated"
-   "`create_from_tt2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#create_from_tt2>`__",":py:meth:`attendance_service.create_lists_from_timetable <usos_api.services.AttendanceService.create_lists_from_timetable>`","beta, 41 / 45"
-   "`delete_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#delete_attendance>`__",":py:meth:`attendance_service.delete_attendance <usos_api.services.AttendanceService.delete_attendance>`","beta, 41 / 45"
+   "`create_from_tt2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#create_from_tt2>`__",":py:meth:`attendance_service.create_lists_from_timetable <usos_api.services.AttendanceService.create_lists_from_timetable>`","beta"
+   "`delete_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#delete_attendance>`__",":py:meth:`attendance_service.delete_attendance <usos_api.services.AttendanceService.delete_attendance>`","beta"
    "`delete_list <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#delete_list>`__",":py:meth:`attendance_service.delete_attendance_list <usos_api.services.AttendanceService.delete_attendance_list>`","beta"
-   "`get_qr_code <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#get_qr_code>`__",":py:meth:`attendance_service.get_qr_code <usos_api.services.AttendanceService.get_qr_code>`","beta, 17 / 45"
+   "`get_qr_code <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#get_qr_code>`__",":py:meth:`attendance_service.get_qr_code <usos_api.services.AttendanceService.get_qr_code>`","beta"
    "`group <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#group>`__","","deprecated"
-   "`group2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#group2>`__",":py:meth:`attendance_service.get_lists_of_group <usos_api.services.AttendanceService.get_lists_of_group>`","beta, 41 / 45"
-   "`register_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#register_attendance>`__",":py:meth:`attendance_service.register_attendance <usos_api.services.AttendanceService.register_attendance>`","beta, 17 / 45"
-   "`student_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#student_attendances>`__",":py:meth:`attendance_service.get_student_attendances <usos_api.services.AttendanceService.get_student_attendances>`","beta, 41 / 45"
+   "`group2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#group2>`__",":py:meth:`attendance_service.get_lists_of_group <usos_api.services.AttendanceService.get_lists_of_group>`","beta"
+   "`register_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#register_attendance>`__",":py:meth:`attendance_service.register_attendance <usos_api.services.AttendanceService.register_attendance>`","beta"
+   "`student_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#student_attendances>`__",":py:meth:`attendance_service.get_student_attendances <usos_api.services.AttendanceService.get_student_attendances>`","beta"
    "`update_attendance <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendance>`__",":py:meth:`attendance_service.update_attendance <usos_api.services.AttendanceService.update_attendance>`","beta"
-   "`update_attendance_registration_config <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendance_registration_config>`__",":py:meth:`attendance_service.update_registration_config <usos_api.services.AttendanceService.update_registration_config>`","beta, 17 / 45"
-   "`update_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendances>`__",":py:meth:`attendance_service.update_attendances <usos_api.services.AttendanceService.update_attendances>`","beta, 41 / 45"
-   "`update_student_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_student_attendances>`__",":py:meth:`attendance_service.update_student_attendances <usos_api.services.AttendanceService.update_student_attendances>`","beta, 41 / 45"
+   "`update_attendance_registration_config <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendance_registration_config>`__",":py:meth:`attendance_service.update_registration_config <usos_api.services.AttendanceService.update_registration_config>`","beta"
+   "`update_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_attendances>`__",":py:meth:`attendance_service.update_attendances <usos_api.services.AttendanceService.update_attendances>`","beta"
+   "`update_student_attendances <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#update_student_attendances>`__",":py:meth:`attendance_service.update_student_attendances <usos_api.services.AttendanceService.update_student_attendances>`","beta"
    "`user <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#user>`__","","deprecated"
-   "`user2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#user2>`__",":py:meth:`attendance_service.get_lists_of_lecturer <usos_api.services.AttendanceService.get_lists_of_lecturer>`","beta, 41 / 45"
+   "`user2 <https://apps.usos.pwr.edu.pl/developers/api/services/attendance/#user2>`__",":py:meth:`attendance_service.get_lists_of_lecturer <usos_api.services.AttendanceService.get_lists_of_lecturer>`","beta"
 
 blobbox
 -------
@@ -157,10 +156,10 @@ committees
    :header: Method, Function, Notes
    :widths: 28 54 18
 
-   "`committee <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committee>`__",":py:meth:`committee_service.get_committee <usos_api.services.CommitteeService.get_committee>`","beta, 43 / 45"
-   "`committees_index <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committees_index>`__",":py:meth:`committee_service.get_committees <usos_api.services.CommitteeService.get_committees>`","beta, 43 / 45"
-   "`function <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#function>`__",":py:meth:`committee_service.get_function <usos_api.services.CommitteeService.get_function>`","beta, 43 / 45"
-   "`member <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#member>`__","","administrator, beta, 43 / 45"
+   "`committee <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committee>`__",":py:meth:`committee_service.get_committee <usos_api.services.CommitteeService.get_committee>`","beta"
+   "`committees_index <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#committees_index>`__",":py:meth:`committee_service.get_committees <usos_api.services.CommitteeService.get_committees>`","beta"
+   "`function <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#function>`__",":py:meth:`committee_service.get_function <usos_api.services.CommitteeService.get_function>`","beta"
+   "`member <https://apps.usos.pwr.edu.pl/developers/api/services/committees/#member>`__","","administrator, beta"
 
 courses
 -------
@@ -247,7 +246,7 @@ crstests
    "`subscribe <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#subscribe>`__",":py:meth:`course_test_service.subscribe <usos_api.services.CourseTestService.subscribe>`","beta"
    "`task_node <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#task_node>`__","","beta"
    "`task_node_details <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#task_node_details>`__",":py:meth:`course_test_service.get_task_details <usos_api.services.CourseTestService.get_task_details>`",""
-   "`test_algorithm <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#test_algorithm>`__",":py:meth:`course_test_service.test_algorithm <usos_api.services.CourseTestService.test_algorithm>`","41 / 45"
+   "`test_algorithm <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#test_algorithm>`__",":py:meth:`course_test_service.test_algorithm <usos_api.services.CourseTestService.test_algorithm>`",""
    "`unsubscribe <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#unsubscribe>`__",":py:meth:`course_test_service.unsubscribe <usos_api.services.CourseTestService.unsubscribe>`","beta"
    "`update_grades <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_grades>`__",":py:meth:`course_test_service.update_grades <usos_api.services.CourseTestService.update_grades>`","beta"
    "`update_points <https://apps.usos.pwr.edu.pl/developers/api/services/crstests/#update_points>`__",":py:meth:`course_test_service.update_points <usos_api.services.CourseTestService.update_points>`","beta"
@@ -672,19 +671,19 @@ mobility
    "`delete_decisions_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_decisions_course>`__",":py:meth:`mobility_service.delete_decision_course <usos_api.services.MobilityService.delete_decision_course>`",""
    "`delete_decisions_points <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_decisions_points>`__",":py:meth:`mobility_service.delete_decision_points <usos_api.services.MobilityService.delete_decision_points>`",""
    "`delete_external_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_external_course>`__",":py:meth:`mobility_service.delete_external_course <usos_api.services.MobilityService.delete_external_course>`",""
-   "`delete_external_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_external_unit>`__",":py:meth:`mobility_service.delete_external_course_unit <usos_api.services.MobilityService.delete_external_course_unit>`","44 / 45"
+   "`delete_external_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_external_unit>`__",":py:meth:`mobility_service.delete_external_course_unit <usos_api.services.MobilityService.delete_external_course_unit>`",""
    "`delete_la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_la>`__",":py:meth:`mobility_service.delete_learning_agreement <usos_api.services.MobilityService.delete_learning_agreement>`",""
    "`delete_version <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#delete_version>`__",":py:meth:`mobility_service.delete_version <usos_api.services.MobilityService.delete_version>`",""
    "`external_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_course>`__",":py:meth:`mobility_service.get_external_course <usos_api.services.MobilityService.get_external_course>`",""
-   "`external_course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_course_unit>`__",":py:meth:`mobility_service.get_external_course_unit <usos_api.services.MobilityService.get_external_course_unit>`","44 / 45"
+   "`external_course_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_course_unit>`__",":py:meth:`mobility_service.get_external_course_unit <usos_api.services.MobilityService.get_external_course_unit>`",""
    "`external_user <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#external_user>`__",":py:meth:`mobility_service.get_external_user <usos_api.services.MobilityService.get_external_user>`",""
-   "`fetch_pdf <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#fetch_pdf>`__",":py:meth:`mobility_service.get_agreement_pdf <usos_api.services.MobilityService.get_agreement_pdf>`","beta, 40 / 45"
+   "`fetch_pdf <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#fetch_pdf>`__",":py:meth:`mobility_service.get_agreement_pdf <usos_api.services.MobilityService.get_agreement_pdf>`","beta"
    "`institution <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#institution>`__",":py:meth:`mobility_service.get_institution <usos_api.services.MobilityService.get_institution>`",""
    "`la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#la>`__",":py:meth:`mobility_service.get_learning_agreement <usos_api.services.MobilityService.get_learning_agreement>`",""
    "`la_to_decision <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#la_to_decision>`__",":py:meth:`mobility_service.link_decision <usos_api.services.MobilityService.link_decision>`",""
    "`la_version <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#la_version>`__",":py:meth:`mobility_service.get_version <usos_api.services.MobilityService.get_version>`",""
-   "`language <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#language>`__",":py:meth:`mobility_service.get_language <usos_api.services.MobilityService.get_language>`","44 / 45"
-   "`languages_index <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#languages_index>`__",":py:meth:`mobility_service.get_languages_index <usos_api.services.MobilityService.get_languages_index>`","44 / 45"
+   "`language <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#language>`__",":py:meth:`mobility_service.get_language <usos_api.services.MobilityService.get_language>`",""
+   "`languages_index <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#languages_index>`__",":py:meth:`mobility_service.get_languages_index <usos_api.services.MobilityService.get_languages_index>`",""
    "`mobility <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#mobility>`__",":py:meth:`mobility_service.get_mobility <usos_api.services.MobilityService.get_mobility>`",""
    "`points_type <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#points_type>`__",":py:meth:`mobility_service.get_points_type <usos_api.services.MobilityService.get_points_type>`",""
    "`points_type_index <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#points_type_index>`__",":py:meth:`mobility_service.get_points_types_index <usos_api.services.MobilityService.get_points_types_index>`",""
@@ -695,7 +694,7 @@ mobility
    "`update_decision_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_decision_course>`__",":py:meth:`mobility_service.update_decision_course <usos_api.services.MobilityService.update_decision_course>`",""
    "`update_decision_points <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_decision_points>`__",":py:meth:`mobility_service.update_decision_points <usos_api.services.MobilityService.update_decision_points>`",""
    "`update_external_course <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_course>`__",":py:meth:`mobility_service.update_external_course <usos_api.services.MobilityService.update_external_course>`",""
-   "`update_external_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_unit>`__",":py:meth:`mobility_service.update_external_course_unit <usos_api.services.MobilityService.update_external_course_unit>`","44 / 45"
+   "`update_external_unit <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_unit>`__",":py:meth:`mobility_service.update_external_course_unit <usos_api.services.MobilityService.update_external_course_unit>`",""
    "`update_external_user <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_external_user>`__",":py:meth:`mobility_service.update_external_user <usos_api.services.MobilityService.update_external_user>`",""
    "`update_la <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_la>`__",":py:meth:`mobility_service.update_learning_agreement <usos_api.services.MobilityService.update_learning_agreement>`",""
    "`update_la_status <https://apps.usos.pwr.edu.pl/developers/api/services/mobility/#update_la_status>`__",":py:meth:`mobility_service.update_learning_agreement_status <usos_api.services.MobilityService.update_learning_agreement_status>`",""
@@ -848,7 +847,7 @@ pwr_diploma
    :header: Method, Function, Notes
    :widths: 28 54 18
 
-   "`student_data_test <https://apps.usos.pwr.edu.pl/developers/api/services/pwr_diploma/#student_data_test>`__","","administrator, 1 / 45"
+   "`student_data_test <https://apps.usos.pwr.edu.pl/developers/api/services/pwr_diploma/#student_data_test>`__","","administrator"
 
 registrations
 -------------
