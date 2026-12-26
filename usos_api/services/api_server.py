@@ -2,9 +2,9 @@ import re
 from datetime import datetime
 
 from usos_api.installation import Installation
-from usos_api.models.consumer import Consumer
+from ..models import Consumer, MobileUSOSConfig
 
-from .base import Service
+from .base import Fields, Service
 
 
 class APIServerService(Service):
@@ -68,3 +68,20 @@ class APIServerService(Service):
             )
             for server in response
         ]
+
+    async def get_mobile_usos_config(
+        self,
+        fields: Fields = None,
+    ) -> MobileUSOSConfig:
+        """
+        Get the settings of Mobile USOS: which modules the university has turned on.
+
+        USOS API: `apisrv/mobile_usos_config <https://apps.usos.pwr.edu.pl/developers/api/services/apisrv/#mobile_usos_config>`__.
+
+        :param fields: The fields you want to get.
+        :return: The settings.
+        """
+        response = await self.connection.post(
+            "services/apisrv/mobile_usos_config", fields=fields
+        )
+        return MobileUSOSConfig.model_validate(response)

@@ -166,7 +166,7 @@ method by its name, with the parameters from the `reference <https://apps.usos.p
 
 .. code-block:: python
 
-    dormitories = await client.call("housing/dormitory_index", fields=["id", "name"])
+    course = await client.call("courses/course2", course_id="W04ITE-SI0001", fields=["id", "name"])
 
     # Some methods answer with a file instead of JSON
     tax_form = await client.download("pit/fetch_pdf", id="1234")

@@ -430,3 +430,59 @@ async def test_several_programmes(anonymous, usos):
         found = await anonymous.programme_service.get_programmes(ids)
         assert list(found) == ["A", "B"]
         assert usos.last.params["programme_ids"] == "A|B"
+
+
+async def test_theses_of_users(client, usos):
+    usos.answer(
+        "services/theses/users",
+        {"1": {"authored_theses": [{"id": "7"}]}, "2": None},
+    )
+    theses = await client.thesis_service.get_theses_of_users(["1", "2"], fields=["id"])
+    assert [thesis.id for thesis in theses["1"]] == ["7"]
+    assert "2" not in theses
+    assert usos.last.params == {"user_ids": "1|2", "fields": "authored_theses[id]"}
+
+
+async def test_attachment(client, usos):
+    usos.answer("services/mailclient/put_attachment", {"attachment_id": 5})
+    content = bytes(range(256))
+    attachment_id = await client.mail_service.add_attachment(
+        "3", content, "zażółć & 1.pdf", description="a|b = c"
+    )
+    assert attachment_id == "5"
+    assert usos.last.params == {
+        "message_id": "3",
+        "filename": "zażółć & 1.pdf",
+        "description": "a|b = c",
+    }
+    assert usos.last.files == {"data": ("zażółć & 1.pdf", content)}
+
+
+async def test_failed_upload(client, usos):
+    usos.answer("services/mailclient/put_attachment", {"message": "No."}, status=400)
+    with pytest.raises(USOSAPIException, match="No."):
+        await client.mail_service.add_attachment("3", b"file", "file.txt")
+
+
+async def test_questions_of_a_slip(client, usos):
+    usos.answer(
+        "services/slips/slip",
+        {
+            "id": "1",
+            "user_roles": ["client"],
+            "questions": {
+                "4": [{"id": "9", "answer": "Tak", "answer_status": "cleared"}]
+            },
+        },
+    )
+    slip = await client.slip_service.get_slip("1", fields="id|user_roles|questions")
+    assert slip.questions["4"][0].answer == "Tak"
+
+
+async def test_answers_without_an_id(client, usos):
+    usos.answer("services/attendance/create_from_tt2", {})
+    create = client.attendance_service.create_lists_from_timetable
+    assert await create("5", [1, 2], "intramural") is None
+    assert usos.last.params["group_numbers"] == "1|2"
+    usos.answer("services/slips/update_question", {"success": True})
+    assert await client.slip_service.update_question("5", question="Czy?") is None

@@ -14,7 +14,7 @@ class CommitteeFunction(USOSModel):
     described_by = ("committees/function",)
 
     id: str | None = None
-    name: Unconfirmed[str] | None = None
+    name: Unconfirmed[LangDict] | None = None
 
 
 class CommitteeMember(USOSModel):

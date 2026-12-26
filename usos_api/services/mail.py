@@ -1,4 +1,13 @@
-from ..models import Message, MessageAttachment, MessageRecipient, RecipientsGroup
+from ..models import (
+    CaseAddress,
+    CaseCategory,
+    InstitutionalAddress,
+    MailingStatus,
+    Message,
+    MessageAttachment,
+    MessageRecipient,
+    RecipientsGroup,
+)
 from .base import Fields, Service
 
 
@@ -441,3 +450,107 @@ class MailService(Service):
             "services/mailclient/delete_attachments", attachment_ids=attachment_ids
         )
         return [str(matched_id) for matched_id in response["matched"]]
+
+    async def get_institutional_address(
+        self,
+        address_id: str,
+        fields: Fields = None,
+    ) -> InstitutionalAddress:
+        """
+        Get an institutional address, from which several people can write.
+
+        USOS API: `instaddr/inst_address <https://apps.usos.pwr.edu.pl/developers/api/services/instaddr/#inst_address>`__, scopes: ``mailclient``.
+
+        :param address_id: ID of the address.
+        :param fields: The fields you want to get.
+        :return: The address.
+        """
+        response = await self.connection.post(
+            "services/instaddr/inst_address", inst_address_id=address_id, fields=fields
+        )
+        return InstitutionalAddress.model_validate(response)
+
+    async def get_case_addresses(
+        self,
+        active_only: bool | None = None,
+        fields: Fields = None,
+    ) -> list[CaseAddress]:
+        """
+        Get the addresses of the university by the matter in which students write.
+
+        USOS API: `mailclient/cases_categories <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#cases_categories>`__, scopes: ``mailclient``.
+
+        :param active_only: Only addresses in use; true if left out.
+        :param fields: The fields you want to get.
+        :return: The addresses.
+        """
+        response = await self.connection.post(
+            "services/mailclient/cases_categories",
+            active_only=active_only,
+            fields=fields,
+        )
+        return [CaseAddress.model_validate(item) for item in response]
+
+    async def get_case_category(
+        self,
+        category_id: str,
+        fields: Fields = None,
+    ) -> CaseCategory:
+        """
+        Get a category of matters in which students write to the university.
+
+        USOS API: `mailclient/case_category <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#case_category>`__, scopes: ``mailclient``.
+
+        :param category_id: ID of the category.
+        :param fields: The fields you want to get.
+        :return: The category.
+        """
+        response = await self.connection.post(
+            "services/mailclient/case_category",
+            case_category_id=category_id,
+            fields=fields,
+        )
+        return CaseCategory.model_validate(response)
+
+    async def get_mailing_status(
+        self,
+    ) -> MailingStatus:
+        """
+        Get how many e-mails USOS API still has to send.
+
+        USOS API: `mailing/system_status <https://apps.usos.pwr.edu.pl/developers/api/services/mailing/#system_status>`__.
+
+        :return: The state of the queue.
+        """
+        response = await self.connection.post("services/mailing/system_status")
+        return MailingStatus.model_validate(response)
+
+    async def add_attachment(
+        self,
+        message_id: str,
+        content: bytes,
+        filename: str,
+        content_type: str | None = None,
+        description: str | None = None,
+    ) -> str:
+        """
+        Attach a file to the draft of a message.
+
+        USOS API: `mailclient/put_attachment <https://apps.usos.pwr.edu.pl/developers/api/services/mailclient/#put_attachment>`__, scopes: ``mailclient``.
+
+        :param message_id: ID of the message.
+        :param content: The content of the file.
+        :param filename: The name of the file, at most 100 characters.
+        :param content_type: The type of the content, for example ``application/pdf``; the API guesses it if left out.
+        :param description: A description of the file, at most 200 characters.
+        :return: ID of the attachment.
+        """
+        response = await self.connection.upload(
+            "services/mailclient/put_attachment",
+            data=content,
+            message_id=message_id,
+            filename=filename,
+            content_type=content_type,
+            description=description,
+        )
+        return str(response["attachment_id"])

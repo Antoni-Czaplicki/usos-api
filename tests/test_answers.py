@@ -35,6 +35,11 @@ OTHER_WORDS = {
     for where, (kind, _) in reference.IN_OTHER_WORDS.items()
     for described_by in MODELS[where.split(".")[0]].described_by
 } | {"services/exams/condition.grade_value.decimal_value": "str"}
+# Objects for which the wording does not show if there is one or a list of them.
+MANY = {
+    "services/attendance/student_attendances.list": False,
+    "services/mobility/decision.decision_points": True,
+}
 VALUES = {
     "LangDict": {"pl": "tekst", "en": None},
     "bool": False,
@@ -71,7 +76,7 @@ def value_of(name: str, description: dict[str, Any], depth: int) -> Any:
     kind = kind_of(name, text)
     if target not in METHODS and kind not in ("list", "object"):
         return VALUES[kind]
-    if kind == "list" and "possible values" in text.lower():
+    if kind == "list" and re.search("possible (values|roles)", text.lower()):
         return ["CODE"]
     try:
         value = build(target or name, depth + 1) if depth < 2 else {}
@@ -85,6 +90,7 @@ def value_of(name: str, description: dict[str, Any], depth: int) -> Any:
         kind != "object"
     )
     many = kind == "list" or plural or re.search(r"(?i)\b(list|array) of\b", text)
+    many = MANY.get(name, many)
     return in_a_list if many else value
 
 

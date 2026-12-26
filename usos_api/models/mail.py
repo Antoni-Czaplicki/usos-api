@@ -3,7 +3,7 @@ from datetime import datetime
 from .programme import Faculty
 from .user import User
 from .user_group import CustomGroup, PrimaryGroup
-from .base import Unconfirmed, USOSModel
+from .base import USOSModel, Unconfirmed
 from .lang_dict import LangDict
 
 
@@ -81,3 +81,42 @@ class RecipientsGroup(USOSModel):
     custom_groups: list[CustomGroup] | None = None
     users: list[User] | None = None
     emails: list[str] | None = None
+
+
+class CaseCategory(USOSModel):
+    """
+    Class representing a category of matters in which students write to the university.
+    """
+
+    described_by = ("mailclient/case_category",)
+
+    id: str | None = None
+    name: LangDict | None = None
+    description: LangDict | None = None
+
+
+class CaseAddress(USOSModel):
+    """
+    Class representing an address of the university for one category of matters.
+    """
+
+    described_by = ("mailclient/cases_categories",)
+
+    id: str | None = None
+    email: Unconfirmed[str] | None = None
+    email_description: LangDict | None = None
+    is_active: bool | None = None
+    faculty: Faculty | None = None
+    case_category: CaseCategory | None = None
+
+
+class MailingStatus(USOSModel):
+    """
+    Class representing the queue of e-mails that USOS API sends.
+    """
+
+    described_by = ("mailing/system_status",)
+
+    total_pending_message_count: Unconfirmed[int] | None = None
+    my_pending_message_count: Unconfirmed[int] | None = None
+    daemon_running: bool | None = None

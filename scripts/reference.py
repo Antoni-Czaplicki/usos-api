@@ -54,8 +54,17 @@ NOT_IN_REFERENCE = {
     "CourseAttribute2.value_type": _ANSWERS,
     "CourseAttributeValue.label": _ANSWERS,
     "FacultyMatch.match": "in the default value of the argument fields",
+    "SlipTemplateMatch.match": "in the text about the argument fields",
     "ProgrammeStage.code": _OLD,
     "ProgrammeStage.description": _OLD,
+} | {
+    f"{name}.{field}": "in the text about the module crstests"
+    for name, fields in {
+        "NodePoints": "node_id student_id grader_id points last_changed comment",
+        "NodeGrade": "node_id student_id grader_id grade last_changed private_comment"
+        " public_comment",
+    }.items()
+    for field in fields.split()
 }
 
 # Fields whose type is not the one of the reference, and why.
@@ -116,6 +125,11 @@ IN_OTHER_WORDS = {
     "PreviousName.last_name": _NAME,
     "PreviousName.until": ("date", "until - a date on which the name was changed"),
     "ProgrammeMatch.match": _HIGHLIGHTED,
+    "SlipTemplate.name": ("str", "in plaintext (note, that this is NOT a LangDict"),
+    "SlipTemplateMatch.name": (
+        "str",
+        "in plaintext (note, that this is NOT a LangDict",
+    ),
     "Survey.faculty": _FACULTY,
     "Thesis.faculty": _FACULTY,
     "ThesisMatch.match": _HIGHLIGHTED,

@@ -24,6 +24,18 @@ METHODS = reference.load()
 
 # Functions whose answer has another form than their result, with that answer.
 ANSWERS: dict[str, Any] = {
+    "attendance_service.create_attendance_list": {"list_id": 5},
+    "attendance_service.create_lists_from_timetable": {"lists_number": 5},
+    "file_service.get_content_type": {"content_type": "application/pdf"},
+    "housing_service.check_in": {"success": True, "residence_id": 5},
+    "mobility_service.cancel_version": 5,
+    "mobility_service.create_learning_agreement": 5,
+    "mobility_service.create_version": 5,
+    "mobility_service.delete_version": 5,
+    "slip_service.add_question": {"success": True, "question_id": 5},
+    "slip_service.create_template": {"success": True, "tpl_id": 5},
+    "slip_service.issue_slip": {"success": True, "slip_id": 5},
+    "slip_service.update_question": {"success": True, "question_id": 5},
     "api_server_service.get_server_time": '"2026-10-01 08:15:00.000123"',
     "card_service.order_mobile_card": {"success": True},
     "card_service.revoke_mobile_card": {"success": True},
@@ -54,7 +66,9 @@ ELSEWHERE = {
     "group_service.get_groups_for_lecturer",
     "group_service.get_groups_for_participant",
     "group_service.get_groups_for_user",
+    "mail_service.add_attachment",
     "term_service.get_terms",
+    "thesis_service.get_theses_of_users",
     "thesis_service.get_user_theses",
 }
 CALLS = [call for call in reference.find_calls() if call.where not in ELSEWHERE]

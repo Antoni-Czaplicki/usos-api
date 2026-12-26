@@ -189,6 +189,38 @@ class USOSAPIConnection:
         """
         return await self._post(service, kwargs)
 
+    async def upload(self, service: str, data: bytes, **kwargs: Any) -> Any:
+        """
+        Call a method that takes a file, for example ``mailclient/put_attachment``.
+
+        :param service: The service to call.
+        :param data: The content of the file.
+        :param kwargs: The other parameters. The server also gets ``filename`` as the name of the file.
+        :return: The response data.
+        """
+        self._check_method(service)
+        # OAuth does not sign the body of a form with a file, so the other parameters travel in the signed address.
+        url, headers, _ = self.auth_manager.sign_request(
+            f"{self.base_address}{service}?{urlencode(encode_params(kwargs))}",
+            http_method="POST",
+        )
+        form = aiohttp.FormData(quote_fields=False)
+        form.add_field(
+            "data",
+            data,
+            filename=kwargs.get("filename") or "file",
+            content_type="application/octet-stream",
+        )
+        async with send(
+            self._open_session,
+            "POST",
+            URL(url, encoded=True),
+            data=form,
+            headers=headers,
+        ) as response:
+            await self._handle_response_errors(response, service)
+            return decode_answer(service, await response.read())
+
     async def _post(self, service: str, params: dict[str, Any]) -> bytes:
         self._check_method(service)
         url, headers, body = self.auth_manager.sign_request(

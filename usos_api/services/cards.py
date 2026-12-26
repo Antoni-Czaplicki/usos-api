@@ -1,4 +1,4 @@
-from ..models import Card, MobileCard, MobileCardOrder
+from ..models import Card, CardData, MobileCard, MobileCardOrder
 from .base import Fields, Service
 
 
@@ -83,3 +83,20 @@ class CardService(Service):
             "services/cards/revoke_mcard", order_id=order_id
         )
         return bool(response["success"])
+
+    async def get_cards_data(
+        self,
+        fields: Fields = None,
+    ) -> list[CardData]:
+        """
+        Get what is written on the chips of all student cards of the current user, also of those that are not valid any more.
+
+        USOS API: `cards/user_cards <https://apps.usos.pwr.edu.pl/developers/api/services/cards/#user_cards>`__, scopes: ``cards``.
+
+        :param fields: The fields you want to get.
+        :return: The data of the cards.
+        """
+        response = await self.connection.post(
+            "services/cards/user_cards", fields=fields
+        )
+        return [CardData.model_validate(item) for item in response]
