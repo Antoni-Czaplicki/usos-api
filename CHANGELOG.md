@@ -3,7 +3,7 @@
 The versions follow [SemVer](https://semver.org). Before 1.0 a change that can break an application raises the second
 number (0.5 → 0.6), and everything else raises the third (0.6.0 → 0.6.1).
 
-## 0.6.0 - not released
+## 0.6.0 - 2026-12-26
 
 The library now knows the whole USOS API. Everything that worked in 0.5.0 keeps its name and its parameters, but a few
 answers have changed, see "Changes that can break an application".
