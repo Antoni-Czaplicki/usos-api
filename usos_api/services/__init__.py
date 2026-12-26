@@ -28,8 +28,18 @@ from .theses import ThesisService
 from .timetable import TimetableService
 from .user_groups import UserGroupService
 from .users import UserService
+from .attendance import AttendanceService
+from .housing import HousingService
+from .slips import SlipService
+from .mobility import MobilityService
+from .files import FileService
 
 __all__ = [
+    "AttendanceService",
+    "HousingService",
+    "SlipService",
+    "MobilityService",
+    "FileService",
     "NotificationService",
     "PreferenceService",
     "CommitteeService",

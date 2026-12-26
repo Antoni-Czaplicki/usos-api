@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from .user import User
-from .base import Unconfirmed, USOSModel
+from .base import USOSModel, Unconfirmed
 from .lang_dict import LangDict
 
 
@@ -51,3 +51,21 @@ class MobileCard(USOSModel):
     expected_expiration_date: Unconfirmed[datetime] | None = None
     latest_order: MobileCardOrder | None = None
     orders: list[MobileCardOrder] | None = None
+
+
+class CardData(USOSModel):
+    """
+    Class representing what is written on the chip of a student card.
+    """
+
+    described_by = ("cards/student_card_data",)
+
+    certificate: Unconfirmed[str] | None = None
+    system_key: Unconfirmed[str] | None = None
+    card_key: Unconfirmed[str] | None = None
+    structure: Unconfirmed[str] | None = None
+    expiration_date: Unconfirmed[date] | None = None
+    date_of_write: Unconfirmed[datetime] | None = None
+    student_number: Unconfirmed[str] | None = None
+    can_be_written: bool | None = None
+    card: Card | None = None

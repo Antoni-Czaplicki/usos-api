@@ -332,3 +332,40 @@ class UserService(Service):
         """
         response = await self.connection.post("services/photos/my_photo_visibility")
         return LangDict.model_validate(response["desc_for_user"])
+
+    async def change_user(
+        self,
+        user_id: str | None = None,
+        email: str | None = None,
+        alternative_email: str | None = None,
+        homepage_url: str | None = None,
+        phone_numbers: list[str] | None = None,
+        mobile_numbers: list[str] | None = None,
+        room_id: str | None = None,
+        revenue_office_id: str | None = None,
+    ) -> None:
+        """
+        Change the data of a user. An ordinary application can change only ``alternative_email``, with the scope ``edit_user_attrs``; the rest needs an administrative key. What is left out stays as it is.
+
+        USOS API: `users/change <https://apps.usos.pwr.edu.pl/developers/api/services/users/#change>`__.
+
+        :param user_id: ID of the user; the current user if left out.
+        :param email: The e-mail address.
+        :param alternative_email: The second e-mail address.
+        :param homepage_url: The address of the home page.
+        :param phone_numbers: The official phone numbers, at most two, only for employees.
+        :param mobile_numbers: The mobile phone numbers.
+        :param room_id: ID of the office, only for employees.
+        :param revenue_office_id: ID of the tax office.
+        """
+        await self.connection.post(
+            "services/users/change",
+            user_id=user_id,
+            email=email,
+            alt_email=alternative_email,
+            homepage_url=homepage_url,
+            phone_numbers=phone_numbers,
+            mobile_numbers=mobile_numbers,
+            room_id=room_id,
+            revenue_office_id=revenue_office_id,
+        )

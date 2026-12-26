@@ -12,11 +12,14 @@ answers have changed, see "Changes that can break an application".
 
 - `client.call("module/method", …)` and `client.download(…)` reach every method of the API, also those without a
   function of their own.
-- Functions and models for 260 methods, before that for 42. New services: `building_service`, `calendar_service`,
-  `card_service`, `committee_service`, `course_test_service`, `document_service`, `exam_service`, `faculty_service`,
-  `guide_service`, `mail_service`, `meeting_service`, `news_service`, `notification_service`, `payment_service`,
-  `placement_test_service`, `preference_service`, `survey_service`, `thesis_service`, `timetable_service` and
-  `user_group_service`. The services from 0.5.0 have many new functions.
+- Functions and models for 450 methods, before that for 42. These are all methods that an ordinary application can use,
+  except for 20 that [the documentation](https://usos-api.readthedocs.io/en/latest/design.html) names. New services:
+  `attendance_service`, `building_service`, `calendar_service`, `card_service`, `committee_service`,
+  `course_test_service`, `document_service`, `exam_service`, `faculty_service`, `file_service`, `guide_service`,
+  `housing_service`, `mail_service`, `meeting_service`, `mobility_service`, `news_service`, `notification_service`,
+  `payment_service`, `placement_test_service`, `preference_service`, `slip_service`, `survey_service`,
+  `thesis_service`, `timetable_service` and `user_group_service`. The services from 0.5.0 have many new functions.
+- `mail_service.add_attachment()` and `connection.upload()` send files.
 - `Installation` and `client.detect_installation()` for servers with different versions of USOS API. A client is made
   with an address, as before, or with an `Installation`: `USOSClient(installation, key, secret)`.
 - `api_server_service.get_installations()` lists the servers of all universities.
@@ -40,6 +43,8 @@ answers have changed, see "Changes that can break an application".
   `get_legacy_user_exam_reports()` failed on them.
 - `exam_report_service.get_class_group()` kept one grade of a user who has grades in two sessions. All grades are in
   the new field `student_grades`; `grades` stays as it was.
+- `course_service.get_course_edition()` failed when asked for the field `grades`. It is now a `CourseEditionGrades`, as in
+  `grade_service.get_course_edition_grades()`.
 - `Group.relationship_type` tells if the current user is a participant or a lecturer.
 - `connection.test_connection()` returns `False` when the server cannot be reached, and logs the reason as a warning.
 - `CERTIFICATE_VERIFY_FAILED` on macOS for 13 of 45 servers, among them Wrocław Tech. The certificate authorities of

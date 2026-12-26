@@ -1,6 +1,14 @@
 from datetime import date
 
-from ..models import CourseUnit, Meeting, MeetingDate, MeetingParticipant, MeetingReason
+from ..models import (
+    CourseUnit,
+    Meeting,
+    MeetingDate,
+    MeetingNote,
+    MeetingNoteContent,
+    MeetingParticipant,
+    MeetingReason,
+)
 from .base import Fields, Service
 
 
@@ -445,4 +453,267 @@ class MeetingService(Service):
             substantiation_id=reason_id,
             substantiation_message=reason_message,
             message_lang_code=message_lang_code,
+        )
+
+    async def get_dates_of_own_meeting(
+        self,
+        meeting_id: str,
+        fields: Fields = None,
+    ) -> list[MeetingDate]:
+        """
+        Get the dates of a meeting that the current user runs as a lecturer.
+
+        USOS API: `meetings/lecturer_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#lecturer_meeting_dates>`__.
+
+        :param meeting_id: ID of the meeting.
+        :param fields: The fields you want to get.
+        :return: The meeting dates.
+        """
+        response = await self.connection.post(
+            "services/meetings/lecturer_meeting_dates",
+            meeting_id=meeting_id,
+            fields=fields,
+        )
+        return [MeetingDate.model_validate(item) for item in response]
+
+    async def get_participants_by_ids(
+        self,
+        participant_ids: list[str],
+        fields: Fields = None,
+    ) -> dict[str, MeetingParticipant]:
+        """
+        Get several participants of meetings.
+
+        USOS API: `meetings/participants <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#participants>`__.
+
+        :param participant_ids: IDs of the participants.
+        :param fields: The fields you want to get.
+        :return: The participants by ID; those that do not exist are left out.
+        """
+        response = await self.connection.post(
+            "services/meetings/participants",
+            participant_ids=participant_ids,
+            fields=fields,
+        )
+        return {
+            key: MeetingParticipant.model_validate(value)
+            for key, value in response.items()
+            if value is not None
+        }
+
+    async def get_reason(
+        self,
+        reason_id: str,
+        fields: Fields = None,
+    ) -> MeetingReason:
+        """
+        Get a reason for a meeting or for turning somebody down.
+
+        USOS API: `meetings/substantiation <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#substantiation>`__.
+
+        :param reason_id: ID of the reason.
+        :param fields: The fields you want to get.
+        :return: The reason.
+        """
+        response = await self.connection.post(
+            "services/meetings/substantiation", id=reason_id, fields=fields
+        )
+        return MeetingReason.model_validate(response)
+
+    async def get_note(
+        self,
+        note_id: str,
+        fields: Fields = None,
+    ) -> MeetingNote:
+        """
+        Get a note about a user.
+
+        USOS API: `meetings/note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#note>`__.
+
+        :param note_id: ID of the note.
+        :param fields: The fields you want to get.
+        :return: The note.
+        """
+        response = await self.connection.post(
+            "services/meetings/note", id=note_id, fields=fields
+        )
+        return MeetingNote.model_validate(response)
+
+    async def find_note(
+        self,
+        fac_id: str,
+        term_id: str,
+        user_id: str,
+        note_type: str,
+        fields: Fields = None,
+    ) -> MeetingNoteContent:
+        """
+        Get the note about a user from one faculty and one term.
+
+        USOS API: `meetings/get_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#get_note>`__.
+
+        :param fac_id: ID of the faculty.
+        :param term_id: ID of the term.
+        :param user_id: ID of the user whom the note is about.
+        :param note_type: ``private`` or ``public``.
+        :param fields: The fields you want to get.
+        :return: The text of the note.
+        """
+        response = await self.connection.post(
+            "services/meetings/get_note",
+            fac_id=fac_id,
+            term_id=term_id,
+            user_id=user_id,
+            note_type=note_type,
+            fields=fields,
+        )
+        return MeetingNoteContent.model_validate(response)
+
+    async def save_note(
+        self,
+        fac_id: str,
+        term_id: str,
+        user_id: str,
+        note_type: str,
+        content: str,
+    ) -> None:
+        """
+        Write a note about a user. It replaces the note of the same type from the same faculty and term.
+
+        USOS API: `meetings/put_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#put_note>`__.
+
+        :param fac_id: ID of the faculty.
+        :param term_id: ID of the term.
+        :param user_id: ID of the user whom the note is about.
+        :param note_type: ``private`` or ``public``.
+        :param content: The text.
+        """
+        await self.connection.post(
+            "services/meetings/put_note",
+            fac_id=fac_id,
+            term_id=term_id,
+            user_id=user_id,
+            note_type=note_type,
+            content=content,
+        )
+
+    async def delete_note(
+        self,
+        note_id: str,
+        note_type: str,
+    ) -> None:
+        """
+        Delete a note about a user.
+
+        USOS API: `meetings/delete_note <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#delete_note>`__.
+
+        :param note_id: ID of the note.
+        :param note_type: ``private`` or ``public``.
+        """
+        await self.connection.post(
+            "services/meetings/delete_note", note_id=note_id, note_type=note_type
+        )
+
+    async def generate_dates(
+        self,
+        start_date: date,
+        end_date: date,
+        number: int,
+        frequency: str,
+        use_calendar: bool | None = None,
+        week_day: int | None = None,
+        fac_id: str | None = None,
+        start_even: bool | None = None,
+    ) -> list[str]:
+        """
+        Work out the dates of a meeting that repeats. Nothing is saved.
+
+        USOS API: `meetings/generate_meeting_dates <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#generate_meeting_dates>`__.
+
+        :param start_date: The first day of the period.
+        :param end_date: The last day of the period.
+        :param number: How many dates to make.
+        :param frequency: ``daily``, ``weekly``, ``week_days``, ``weekends``, ``biweekly_odd``, ``biweekly_even`` or ``monthly``.
+        :param use_calendar: Leave out the days off in the academic calendar.
+        :param week_day: The number of the day of the week, for frequencies that need it.
+        :param fac_id: ID of the faculty whose calendar is used.
+        :param start_even: Start from an even week.
+        :return: The dates as text.
+        """
+        response = await self.connection.post(
+            "services/meetings/generate_meeting_dates",
+            start_date=start_date,
+            end_date=end_date,
+            number=number,
+            frequency=frequency,
+            use_calendar=use_calendar,
+            week_day=week_day,
+            fac_id=fac_id,
+            start_even=start_even,
+        )
+        return [str(item) for item in response]
+
+    async def sign_up_user(
+        self,
+        user_id: str,
+        meeting_date_id: str,
+        status: str | None = None,
+        reason_id: str | None = None,
+        reason_message: str | None = None,
+    ) -> None:
+        """
+        Sign another user up for a date of a meeting as the lecturer.
+
+        USOS API: `meetings/sign_up_specific_user <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up_specific_user>`__.
+
+        :param user_id: ID of the user.
+        :param meeting_date_id: ID of the date.
+        :param status: ``accepted`` or ``waiting``; the former if left out.
+        :param reason_id: ID of the reason.
+        :param reason_message: The reason in own words.
+        """
+        await self.connection.post(
+            "services/meetings/sign_up_specific_user",
+            user_id=user_id,
+            meeting_date_id=meeting_date_id,
+            status=status,
+            substantiation_id=reason_id,
+            substantiation_message=reason_message,
+        )
+
+    async def sign_up_external_person(
+        self,
+        meeting_date_id: str,
+        first_name: str,
+        last_name: str,
+        status: str | None = None,
+        email: str | None = None,
+        contact_data: str | None = None,
+        reason_id: str | None = None,
+        reason_message: str | None = None,
+    ) -> None:
+        """
+        Sign a person who is not in USOS up for a date of a meeting as the lecturer.
+
+        USOS API: `meetings/sign_up_non_usos_person <https://apps.usos.pwr.edu.pl/developers/api/services/meetings/#sign_up_non_usos_person>`__.
+
+        :param meeting_date_id: ID of the date.
+        :param first_name: The first name.
+        :param last_name: The last name.
+        :param status: ``accepted`` or ``waiting``; the former if left out.
+        :param email: The e-mail address.
+        :param contact_data: Other contact data.
+        :param reason_id: ID of the reason.
+        :param reason_message: The reason in own words.
+        """
+        await self.connection.post(
+            "services/meetings/sign_up_non_usos_person",
+            meeting_date_id=meeting_date_id,
+            first_name=first_name,
+            last_name=last_name,
+            status=status,
+            email=email,
+            contact_data=contact_data,
+            substantiation_id=reason_id,
+            substantiation_message=reason_message,
         )

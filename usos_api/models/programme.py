@@ -2,7 +2,7 @@ from datetime import date
 from typing import Any, ClassVar
 
 
-from .base import Unconfirmed, USOSModel
+from .base import USOSModel, Unconfirmed
 from .lang_dict import LangDict
 
 
@@ -123,3 +123,15 @@ class ProgrammeMatch(USOSModel):
 
     programme: Programme | None = None
     match: str | None = None
+
+
+class FacultyPermission(USOSModel):
+    """
+    Class representing a permission that employees can have in a faculty.
+    """
+
+    described_by = ("facperms/fpclass",)
+
+    id: str | None = None
+    title: LangDict | None = None
+    summary: LangDict | None = None

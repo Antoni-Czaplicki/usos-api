@@ -38,6 +38,11 @@ from .services import (
     TimetableService,
     UserGroupService,
     UserService,
+    AttendanceService,
+    HousingService,
+    SlipService,
+    MobilityService,
+    FileService,
 )
 from .transport import DEFAULT_TIMEOUT
 
@@ -78,6 +83,11 @@ class USOSClient:
     :var CommitteeService committee_service: Committees of the university.
     :var PreferenceService preference_service: Preferences of the current user in USOS.
     :var NotificationService notification_service: Events that the API sends to the server of an application, and messages of the university to its users.
+    :var AttendanceService attendance_service: Attendance lists. The whole module is in beta, and some universities have an older version of it.
+    :var HousingService housing_service: Dormitories. Everything about rooms and residents needs a user who administers a dormitory.
+    :var SlipService slip_service: Electronic slips, for example the clearance slip at the end of studies. The whole module is in beta.
+    :var MobilityService mobility_service: Studies at other universities: exchanges, learning agreements and the decisions about what is recognised afterwards.
+    :var FileService file_service: Files that are kept in USOS API, for example the documents of the user.
 
     :ivar USOSAPIConnection connection: The connection to the USOS API, used for making requests.
     """
@@ -140,6 +150,11 @@ class USOSClient:
         self.committee_service = CommitteeService(self.connection)
         self.preference_service = PreferenceService(self.connection)
         self.notification_service = NotificationService(self.connection)
+        self.attendance_service = AttendanceService(self.connection)
+        self.housing_service = HousingService(self.connection)
+        self.slip_service = SlipService(self.connection)
+        self.mobility_service = MobilityService(self.connection)
+        self.file_service = FileService(self.connection)
 
         self.helper = APIHelper(self)
 

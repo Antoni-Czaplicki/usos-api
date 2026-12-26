@@ -1,6 +1,6 @@
 from datetime import date
 
-from ..models import AdmissionCondition, Exam, ExamGroup, ExaminationSession, ExamSlot
+from ..models import AdmissionCondition, Exam, ExamGroup, ExamSlot, ExaminationSession
 from .base import Fields, Service
 
 
@@ -15,6 +15,9 @@ class ExamService(Service):
     ) -> list[Exam]:
         """
         Get the exams of the current user.
+
+        Without ``fields`` a server can refuse the call, because some of the default fields are only for administrators.
+        ``fields=["id", "name", "groups[number]"]`` works.
 
         USOS API: `exams/student_exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#student_exams>`__, scopes: ``studies``.
 
@@ -78,6 +81,9 @@ class ExamService(Service):
     ) -> list[Exam]:
         """
         Find the exams with registration in a period.
+
+        Without ``fields`` a server can refuse the call, because some of the default fields are only for administrators.
+        ``fields=["id", "name", "groups[number]"]`` works.
 
         USOS API: `exams/search_exams_registrations <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#search_exams_registrations>`__.
 
@@ -237,4 +243,24 @@ class ExamService(Service):
             key: ExaminationSession.model_validate(value)
             for key, value in response.items()
             if value is not None
+        }
+
+    async def get_administered_sessions(
+        self,
+        fields: Fields = None,
+    ) -> dict[str, list[ExaminationSession]]:
+        """
+        Get the examination sessions that the current user administers.
+
+        USOS API: `exams/administrator <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#administrator>`__, scopes: ``staff_perspective``.
+
+        :param fields: The fields you want to get.
+        :return: The examination sessions by the ID of the faculty.
+        """
+        response = await self.connection.post(
+            "services/exams/administrator", fields=fields
+        )
+        return {
+            key: [ExaminationSession.model_validate(item) for item in value]
+            for key, value in response.items()
         }

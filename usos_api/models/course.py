@@ -1,4 +1,4 @@
-from typing import Any, ClassVar, Optional
+from typing import TYPE_CHECKING, Any, ClassVar, Optional
 
 from pydantic import field_validator
 
@@ -8,6 +8,9 @@ from .term import Term
 
 from .base import Unconfirmed, USOSModel
 from .lang_dict import LangDict
+
+if TYPE_CHECKING:
+    from .grade import CourseEditionGrades
 
 
 class CourseAttribute(USOSModel):
@@ -137,7 +140,7 @@ class CourseEdition(USOSModel):
     term: Term | None = None
     course_units: list[CourseUnit] | None = None
     participants: list[dict[str, Any]] | None = None
-    grades: list[dict[str, Any]] | None = None
+    grades: Optional["CourseEditionGrades"] = None
     attributes: list[CourseAttribute] | None = None
 
 

@@ -38,6 +38,7 @@ class Call:
     params: dict[str, str]
     token: str | None
     oauth: dict[str, str]
+    files: dict[str, tuple[str, bytes]] = field(default_factory=dict)
 
 
 @dataclass
@@ -54,7 +55,13 @@ class FakeUSOS:
         return self.calls[-1]
 
     async def handle(self, request: web.Request) -> web.Response:
-        body = await request.text()
+        files = {}
+        if request.content_type == "multipart/form-data":
+            body = ""  # OAuth does not sign it
+            for name, part in (await request.post()).items():
+                files[name] = (part.filename, part.file.read())
+        else:
+            body = await request.text()
         sent = signature.collect_parameters(
             uri_query=request.rel_url.raw_query_string,
             body=body,
@@ -81,7 +88,7 @@ class FakeUSOS:
             + parse_qsl(body, keep_blank_values=True)
         )
         service = request.path[1:]
-        self.calls.append(Call(request.method, service, params, token, oauth))
+        self.calls.append(Call(request.method, service, params, token, oauth, files))
         status, answer = self.answers.get(service, (404, ""))
         if isinstance(answer, str):
             return web.Response(text=answer, status=status, content_type="text/html")

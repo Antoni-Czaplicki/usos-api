@@ -5,7 +5,7 @@ from .group import Group
 from .programme import Faculty
 from .term import Term
 from .user import User
-from .base import Unconfirmed, USOSModel
+from .base import USOSModel, Unconfirmed
 from .lang_dict import LangDict
 
 
@@ -112,3 +112,15 @@ class MeetingParticipant(USOSModel):
     substantiation_message: Unconfirmed[str] | None = None
     rejection_substantiation_message: Unconfirmed[str] | None = None
     number_in_queue: int | None = None
+
+
+class MeetingNoteContent(USOSModel):
+    """
+    Class representing the text of a private or a public note about a user.
+    """
+
+    described_by = ("meetings/get_note",)
+
+    id: str | None = None
+    creation_date: datetime | None = None
+    content: Unconfirmed[str] | None = None
