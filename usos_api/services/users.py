@@ -1,20 +1,12 @@
-from ..connection import USOSAPIConnection
 from ..exceptions import USOSAPIException
 from ..models.user import User
+from .base import Service
 
 
-class UserService:
+class UserService(Service):
     """
     A service for user-related operations.
     """
-
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the user service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_user(
         self, user_id: int | None = None, fields: list[str] | None = None
@@ -43,13 +35,9 @@ class UserService:
                 "has_photo",
                 "photo_urls[original]",
             ]  # Default fields
-        fields = "|".join(fields)
         response = await self.connection.post(
             "services/users/user", user_id=user_id, fields=fields
         )
         if response is None:
             raise USOSAPIException(f"The user {user_id} does not exist.")
-        return self._deserialize_user(response)
-
-    def _deserialize_user(self, data: dict) -> User:
-        return User(**data)
+        return User.model_validate(response)

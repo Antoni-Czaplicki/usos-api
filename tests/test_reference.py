@@ -2,6 +2,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -44,3 +46,53 @@ def test_unknown_methods_are_found():
     assert "services/terms/term is not in the reference" in "\n".join(
         reference.check_calls(methods)
     )
+
+
+def model_problems(method, field, text):
+    """Change the description of a field and look what the check says."""
+    methods = reference.load()
+    methods[f"services/{method}"]["fields"].setdefault(field, {})["text"] = text
+    return "\n".join(reference.check_models(methods, {})[0])
+
+
+def test_changed_types_are_found():
+    found = model_problems("courses/course", "name", "string, name of the course")
+    assert "Course.name is {'LangDict'}, should be str" in found
+
+
+def test_new_fields_are_found():
+    found = model_problems("courses/course", "colour", "a string")
+    assert "Course: the field colour is missing" in found
+
+
+def test_types_that_are_confirmed_now_are_found():
+    found = model_problems("users/user", "first_name", "a string")
+    assert "User.first_name: the type is confirmed, remove Unconfirmed" in found
+
+
+def test_wrong_argument_types_are_found():
+    found = problems(
+        "services/terms/term",
+        lambda m: m["arguments"]["term_id"].update(text="Pipe-separated list of IDs"),
+    )
+    assert "term_service.get_term: term_id should be list" in found
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [
+        ("a LangDict object with the name", "LangDict"),
+        ("list of IDs", "list"),
+        ("BETA boolean, true if it is so", "bool"),
+        ("True if student passes", "bool"),
+        ('datetime string ("yyyy-mm-dd hh:mm:ss" format)', "datetime"),
+        ("a Date string, the first day", "date"),
+        ("ID of a course", "str"),
+        ("user's homepage URL (or null if none)", "str"),
+        ("integer (0, 1 or 2), or null", "int"),
+        ("number of exam session", None),
+        ("comment of the lecturer", None),
+    ],
+)
+def test_wordings_of_types(text, kind):
+    assert reference.stated_type(text) == kind

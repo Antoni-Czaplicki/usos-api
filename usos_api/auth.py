@@ -1,4 +1,5 @@
 import ssl
+from typing import Any, Literal
 from urllib.parse import parse_qsl
 
 import aiohttp
@@ -52,11 +53,11 @@ class AuthManager:
         self.base_address = check_base_address(api_base_address)
         self.consumer_key = consumer_key
         self.consumer_secret = consumer_secret
-        self.access_token = None
-        self.access_token_secret = None
-        self._request_token = None
-        self._request_token_secret = None
-        self._session = None
+        self.access_token: str | None = None
+        self.access_token_secret: str | None = None
+        self._request_token: str | None = None
+        self._request_token_secret: str | None = None
+        self._session: aiohttp.ClientSession | None = None
         self.trust_env = trust_env
         self.timeout = timeout
         self.ssl_context = check_ssl_context(ssl_context)
@@ -71,7 +72,7 @@ class AuthManager:
         await self.open()
         return self
 
-    async def __aexit__(self, exc_type, exc_value, traceback):
+    async def __aexit__(self, exc_type: Any, exc_value: Any, traceback: Any) -> None:
         """
         Exit the manager.
 
@@ -81,13 +82,13 @@ class AuthManager:
         """
         await self.close()
 
-    async def open(self):
+    async def open(self) -> None:
         """
         Open the manager.
         """
         self._session = new_session(self.trust_env, self.timeout, self.ssl_context)
 
-    async def close(self):
+    async def close(self) -> None:
         """
         Close the manager.
         """
@@ -143,7 +144,12 @@ class AuthManager:
             return f"{self.base_address}{self.AUTHORIZE_SUFFIX}?oauth_token={self._request_token}&interactivity=confirm_user"
         return f"{self.base_address}{self.AUTHORIZE_SUFFIX}?oauth_token={self._request_token}"
 
-    async def authorize(self, verifier: str, request_token, request_token_secret):
+    async def authorize(
+        self,
+        verifier: str,
+        request_token: str | None = None,
+        request_token_secret: str | None = None,
+    ) -> tuple[str, str]:
         """
         Authorize the client with verifier and optionally token and token secret.
 
@@ -164,11 +170,12 @@ class AuthManager:
         ) as response:
             await self._handle_response_errors(response)
             data = await self._read_token(response)
-            self.load_access_token(data["oauth_token"], data["oauth_token_secret"])
+            token, token_secret = data["oauth_token"], data["oauth_token_secret"]
+            self.load_access_token(token, token_secret)
             _LOGGER.debug("Authorization successful, received access token")
-            return self.access_token, self.access_token_secret
+            return token, token_secret
 
-    def load_access_token(self, access_token: str, access_token_secret: str):
+    def load_access_token(self, access_token: str, access_token_secret: str) -> None:
         """
         Load the access token and secret into the manager.
 
@@ -184,15 +191,15 @@ class AuthManager:
             resource_owner_secret=self.access_token_secret,
         )
 
-    def get_access_token(self):
+    def get_access_token(self) -> tuple[str | None, str | None]:
         return self.access_token, self.access_token_secret
 
-    def get_request_token(self):
+    def get_request_token(self) -> tuple[str | None, str | None]:
         return self._request_token, self._request_token_secret
 
     def sign_request(
-        self, url: str, http_method: str = "GET", **kwargs
-    ) -> tuple[str, dict, dict]:
+        self, url: str, http_method: Literal["GET", "POST"] = "GET", **kwargs: Any
+    ) -> tuple[str, dict[str, str], Any]:
         """
         Sign a request with the OAuth client.
 
@@ -212,7 +219,7 @@ class AuthManager:
         url, headers, body = client.sign(url, http_method=http_method, **kwargs)
         return url, headers, body
 
-    async def _handle_response_errors(self, response: aiohttp.ClientResponse):
+    async def _handle_response_errors(self, response: aiohttp.ClientResponse) -> None:
         """
         Handle errors in the response.
 
@@ -244,7 +251,7 @@ class AuthManager:
             )
         return data
 
-    async def _revoke_token(self):
+    async def _revoke_token(self) -> None:
         """
         Revoke the current access token.
         """
@@ -256,7 +263,7 @@ class AuthManager:
             await self._handle_response_errors(response)
             _LOGGER.info("Token revoked successfully.")
 
-    async def logout(self):
+    async def logout(self) -> None:
         """
         Log out the user.
         """

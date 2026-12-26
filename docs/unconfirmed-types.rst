@@ -1,0 +1,51 @@
+.. Written by scripts/reference.py docs, do not edit.
+
+Types that are not confirmed
+============================
+
+The reference gives no exact type for these 46 fields and they are not in the public answers we have looked at.
+The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
+
+- ``Consumer``: name, email, is_verified
+- ``CourseEditionConducted``: id
+- ``CoursesCart``: choice_number, registrations_count
+- ``DeprecatedInfo``: present_until
+- ``ExamReport``: type_id
+- ``ExamReport2``: edit_access
+- ``ExamReport2Session``: number, status
+- ``ExamReport2StudentGrade``: comment, private_comment
+- ``ExamReport2UserGrade``: comment
+- ``ExamReportGradeDistributionItem``: grade_symbol, percentage
+- ``ExamReportIssuerGrade``: value_symbol, exam_session_number, comment, private_comment
+- ``ExamReportSession``: number, status
+- ``ExternalIds``: orcid
+- ``Grade``: value_symbol, exam_session_number, comment, private_comment
+- ``PhoneType``: id, description
+- ``Position``: name
+- ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
+- ``Registration``: www_instance
+- ``RegistrationCourse``: limits, www_instance
+- ``RegistrationRound``: rank_code
+- ``RoomAttribute``: count
+- ``StudentProgramme``: admission_date
+- ``User``: first_name, middle_names, last_name, email, alt_email
+
+Other types than in the reference
+---------------------------------
+
+- ``CourseAttribute2.value_type``: in the public answers, see scripts/observe_types.py
+- ``CourseAttributeValue.label``: in the public answers, see scripts/observe_types.py
+- ``ProgrammeStage.code``: was in 0.5.0
+- ``ProgrammeStage.description``: was in 0.5.0
+- ``GradeValue.decimal_value``: a text in grades/grade_type, with the word None for no number; read as a number
+- ``User.id``: text according to the reference, but it was a number in 0.5.0
+- ``Grade.exam_id``: text according to the reference, but it was a number in 0.5.0
+- ``Grade.modification_author``: an ID according to the reference, read as a user with this ID
+- ``ExamReportIssuerGrade.modification_author``: an ID according to the reference, read as a user with this ID
+- ``ExamReport2ClassGroup.grades``: a dictionary with the grades by user, as in 0.5.0
+- ``ExamReport2Session.all_grades``: a dictionary with the grades by user, as in 0.5.0
+- ``EmploymentPosition.faculty``: a faculty; the word LangDict is about its name
+- ``CourseUnit.profile_url``: courses/unit sends a list with one address, the address is used
+- ``ExamReportCourseUnit.profile_url``: as in CourseUnit
+- ``group_service.get_group_by_id.group_id``: an ID is text everywhere else, and it is sent as text anyway
+- ``group_service.get_group_by_id.course_unit_id``: an ID is text everywhere else, and it is sent as text anyway

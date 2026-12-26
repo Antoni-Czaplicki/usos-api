@@ -22,6 +22,7 @@ Setup Instructions
    quickstart
    full-docs
    coverage
+   unconfirmed-types
    design
 
 

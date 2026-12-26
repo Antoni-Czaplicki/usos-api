@@ -69,7 +69,7 @@ class USOSAPIConnection:
         await self.open()
         return self
 
-    async def __aexit__(self, exc_type, exc_value, traceback):
+    async def __aexit__(self, exc_type: Any, exc_value: Any, traceback: Any) -> None:
         """
         Exit the connection.
 
@@ -79,14 +79,14 @@ class USOSAPIConnection:
         """
         await self.close()
 
-    async def open(self):
+    async def open(self) -> None:
         """
         Open the connection.
         """
         self._session = new_session(self.trust_env, self.timeout, self.ssl_context)
         await self.auth_manager.open()
 
-    async def close(self):
+    async def close(self) -> None:
         """
         Close the connection.
         """
@@ -176,7 +176,7 @@ class USOSAPIConnection:
             await self._handle_response_errors(response)
             return await response.read()
 
-    async def _handle_response_errors(self, response: aiohttp.ClientResponse):
+    async def _handle_response_errors(self, response: aiohttp.ClientResponse) -> None:
         """
         Handle errors in the response.
 

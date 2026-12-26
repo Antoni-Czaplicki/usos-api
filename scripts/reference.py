@@ -2,7 +2,7 @@
 Compare the library with the saved copy of the USOS API reference.
 
     uv run scripts/reference.py check             # used by the tests workflow
-    uv run scripts/reference.py coverage          # write docs/coverage.rst again
+    uv run scripts/reference.py docs              # write the two generated pages again
     uv run scripts/reference.py show tt/student   # read the reference of a method
 
 It needs no network. ``scripts/update_reference.py`` refreshes the copy.
@@ -18,17 +18,89 @@ import textwrap
 from collections import defaultdict
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from datetime import date, datetime
+from enum import Enum
 from pathlib import Path
-from typing import Any
+from types import UnionType
+from typing import Annotated, Any, Union, get_args, get_origin, get_type_hints
+
+from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import usos_api.models as models  # noqa: E402
 import usos_api.services as services  # noqa: E402
 from usos_api import USOSClient  # noqa: E402
+from usos_api.models.base import Unconfirmed, USOSModel  # noqa: E402
 
 COVERAGE = ROOT / "docs" / "coverage.rst"
+UNCONFIRMED = ROOT / "docs" / "unconfirmed-types.rst"
 PAGES = "https://apps.usos.pwr.edu.pl/developers/api"
+
+# Fields that the library adds itself.
+LOCAL_FIELDS = {
+    "ExamReport2ClassGroup.student_grades",
+    "Grade.value",
+    "Grade.weight",
+}
+
+# Fields that the reference does not name, and how we know them.
+_ANSWERS = "in the public answers, see scripts/observe_types.py"
+_OLD = "was in 0.5.0"
+NOT_IN_REFERENCE = {
+    "CourseAttribute2.value_type": _ANSWERS,
+    "CourseAttributeValue.label": _ANSWERS,
+    "ProgrammeStage.code": _OLD,
+    "ProgrammeStage.description": _OLD,
+}
+
+# Fields whose type is not the one of the reference, and why.
+_0_5_0 = "text according to the reference, but it was a number in 0.5.0"
+_BY_USER = "a dictionary with the grades by user, as in 0.5.0"
+_AUTHOR = "an ID according to the reference, read as a user with this ID"
+DIFFERENT = {
+    "GradeValue.decimal_value": "a text in grades/grade_type, with the word None for no number; read as a number",
+    "User.id": _0_5_0,
+    "Grade.exam_id": _0_5_0,
+    "Grade.modification_author": _AUTHOR,
+    "ExamReportIssuerGrade.modification_author": _AUTHOR,
+    "ExamReport2ClassGroup.grades": _BY_USER,
+    "ExamReport2Session.all_grades": _BY_USER,
+    "EmploymentPosition.faculty": "a faculty; the word LangDict is about its name",
+    "CourseUnit.profile_url": "courses/unit sends a list with one address, the address is used",
+    "ExamReportCourseUnit.profile_url": "as in CourseUnit",
+}
+
+# The same for arguments.
+_ID = "an ID is text everywhere else, and it is sent as text anyway"
+DIFFERENT_ARGUMENTS = {
+    "group_service.get_group_by_id.group_id": _ID,
+    "group_service.get_group_by_id.course_unit_id": _ID,
+}
+
+# Fields whose type the reference gives in other words than WORDINGS knows: the type and those words.
+_USER_TITLES = ("str", "either plain-text string or null")
+_NAME = ("str", "fields: first_name, last_name and until")
+_CONDUCTED = ("object", "id|course[id|name]|term[id|name]")
+_GROUP_NUMBER = ("int", "number of the group unique with regard to the course unit")
+IN_OTHER_WORDS = {
+    "ClassGroup.number": _GROUP_NUMBER,
+    "Country.id": ("str", "an ISO 3166-1 code of the country"),
+    "CourseEditionConducted.course": _CONDUCTED,
+    "CourseEditionConducted.term": _CONDUCTED,
+    "EmploymentFunction.faculty": ("object", "faculty (id and name fields only)"),
+    "Group.group_number": _GROUP_NUMBER,
+    "Link.programme": ("object", "as in services/progs/programme"),
+    "Link.stage": ("object", "may contain following fields"),
+    "PreviousName.first_name": _NAME,
+    "PreviousName.last_name": _NAME,
+    "PreviousName.until": ("date", "until - a date on which the name was changed"),
+    "Title.after": _USER_TITLES,
+    "Title.before": _USER_TITLES,
+    "User.sex": ("str", "capital M for male, F for female"),
+}
+_UNKNOWN = {"type": None, "default": None, "text": ""}
 
 # Methods that are used by something else than a service.
 OTHER = {
@@ -60,9 +132,29 @@ class Call:
     """A call of an API method that was found in the source of a service."""
 
     method: str
-    arguments: set[str]
+    arguments: dict[str, str | None]  # argument -> parameter of the function
     where: str  # for example user_service.get_user
     function: Callable[..., Any] = field(repr=False)
+
+
+def parameter_in(value: ast.expr) -> str | None:
+    """Find the parameter in ``name`` or ``name or None``."""
+    if isinstance(value, ast.BoolOp):
+        value = value.values[0]
+    return value.id if isinstance(value, ast.Name) else None
+
+
+def stated_argument_type(argument: dict[str, Any]) -> str | None:
+    """Find out the type of an argument, None if the reference does not state one."""
+    if argument["type"]:
+        name = argument["type"].removesuffix("_id")
+        return {"boolean": "bool", "[str]": "list"}.get(name, name)
+    if argument["default"] in ("true", "false"):
+        return "bool"
+    if "pipe-separated" in argument["text"].lower():
+        return "list"
+    kind = stated_type(argument["text"])
+    return kind if kind in ("bool", "date", "datetime") else None
 
 
 def find_calls() -> Iterator[Call]:
@@ -82,7 +174,10 @@ def find_calls() -> Iterator[Call]:
                 ):
                     yield Call(
                         method=str(node.args[0].value),
-                        arguments={keyword.arg or "**" for keyword in node.keywords},
+                        arguments={
+                            keyword.arg or "**": parameter_in(keyword.value)
+                            for keyword in node.keywords
+                        },
                         where=f"{attributes[service]}.{function.__name__}",
                         function=function,
                     )
@@ -108,14 +203,238 @@ def check_calls(methods: dict[str, dict[str, Any]]) -> Iterator[str]:
         if "**" in call.arguments:
             yield f"{call.where}: write the arguments out, ** cannot be checked"
             continue
-        for argument in sorted(call.arguments - set(method["arguments"])):
+        for argument in sorted(set(call.arguments) - set(method["arguments"])):
             yield f"{call.where}: {call.method} has no argument {argument}"
         for argument, description in method["arguments"].items():
             if description["required"] and argument not in call.arguments:
                 yield f"{call.where}: {call.method} needs the argument {argument}"
+        hints = get_type_hints(call.function)
+        for argument, parameter in call.arguments.items():
+            wanted = stated_argument_type(method["arguments"].get(argument, _UNKNOWN))
+            if f"{call.where}.{parameter}" in DIFFERENT_ARGUMENTS or not wanted:
+                continue
+            if parameter in hints and not fits(
+                wanted, read_annotation(hints[parameter])
+            ):
+                yield f"{call.where}: {parameter} should be {wanted}"
         line = reference_line(call.method, method)
         if line not in (call.function.__doc__ or ""):
             yield f"{call.where}: the docstring needs the line\n    {line}"
+
+
+# How the reference words the types that it does give, the first match counts.
+WORDINGS = {
+    "list": r"(an? |the )?(ordered |sorted )?(list|array)\b",
+    "LangDict": r".*\blan[dgi]+(uage)? ?dict",
+    "bool": r"(true|false) (if|when)\b|.*\bboolean\b",
+    "datetime": r"(an? )?date ?time\b|.*yyyy-mm-dd hh|.*\bdate ?time string",
+    "date": r".*yyyy-mm-dd|.*\bdate string|.*a date on which",
+    "int": r"(an? )?(long |positive )?int(eger)?\b",
+    "float": r"(an? )?(float|decimal)\b",
+    "object": r"((an?|the) )?(\"?\w+\"? )?(dictionary|dict|object)\b",
+    "str": r"((an?|either|the) )?(html |plain-text )?string\b|.*\burl\b(?! (of|with) a list)"
+    r"|((an?|the) )?(unique )?(id|identifier) of|(\S+ ){0,2}id$",
+}
+
+# A field with a list of possible values is a text: the values are codes like ``active``.
+POSSIBLE_VALUES = re.compile(
+    r"possible (values|vlaues)|(one|any) of (the )?following (values|codes)|\bone of: '"
+    r"|\beither (be )?\w+(, \w+)*,? or \w+(\.|$)",
+    re.IGNORECASE,
+)
+
+
+def stated_type(text: str) -> str | None:
+    """Find out the type that the description of a field states, None if it does not state one.
+
+    The type stands in the first line or, after a few general words, at the beginning of the second.
+    """
+    for line in text.lower().split("\n")[:2]:
+        if line.startswith((" ", "- ")):
+            break
+        for name, wording in WORDINGS.items():
+            if re.match(wording, line.rstrip(" .,;")):
+                if name == "str" and "yyyy-mm-dd" in text:
+                    return "date"
+                return name
+    return "str" if POSSIBLE_VALUES.search(text) else None
+
+
+def listed_fields(text: str, path: list[str]) -> dict[str, Any]:
+    """Read the fields from a list in a text: ``- name - what it is`` or ``- name: what it is``.
+
+    With a path only the items below the item with that name are read. Without it the items at the top are the fields,
+    and those further down are kept as possible ones, because some lists depend on the type of the object.
+    """
+    fields: dict[str, Any] = {}
+    parents: list[str] = []
+    for line in text.split("\n"):
+        item = re.match(r" *- (.+)", line)
+        level = (len(line) - len(line.lstrip())) // 2
+        if not item:
+            continue
+        name, _, description = (
+            part.strip() for part in re.sub(r"^(\w+):", r"\1 -", item[1]).partition("-")
+        )
+        if parents[:level] == path or not path:
+            if re.fullmatch(r"\w+", name):
+                fields.setdefault(
+                    name, {"text": description, "optional": level > len(path)}
+                )
+        parents[level:] = [name]
+    return fields
+
+
+def described_fields(
+    methods: dict[str, dict[str, Any]], name: str
+) -> tuple[dict[str, Any], str]:
+    """Find the fields of an object and, as a last resort, the text that describes it.
+
+    ``name`` is a method, or a method and a field that is an object itself: ``services/users/user.titles``.
+    """
+    method_name, *path = name.split(".")
+    method = methods[method_name]
+    if not method["fields"]:
+        return listed_fields(method["returns"], path), method["returns"]
+    if not path:
+        return method["fields"], ""
+    text = method["fields"][path[0]]["text"]
+    return listed_fields(text, path[1:]), text
+
+
+def find_models() -> dict[str, type[USOSModel]]:
+    """Find the models that belong to an object of the API."""
+    return {
+        name: model
+        for name in models.__all__
+        if inspect.isclass(model := getattr(models, name))
+        and issubclass(model, USOSModel)
+        and model is not USOSModel
+    }
+
+
+@dataclass
+class Annotation:
+    """The type of a field of a model, in the terms of the reference."""
+
+    kinds: set[str] = field(default_factory=set)
+    models: list[type[USOSModel]] = field(default_factory=list)
+    unconfirmed: bool = False
+
+
+KINDS = {
+    bool: "bool",
+    int: "int",
+    float: "float",
+    str: "str",
+    date: "date",
+    datetime: "datetime",
+    dict: "object",
+    models.LangDict: "LangDict",
+}
+
+
+def read_annotation(annotation: Any, found: Annotation | None = None) -> Annotation:
+    found = found or Annotation()
+    origin, arguments = get_origin(annotation), get_args(annotation)
+    if origin is Annotated:
+        found.unconfirmed |= get_args(Unconfirmed)[1] in arguments
+        read_annotation(arguments[0], found)
+    elif origin in (Union, UnionType):
+        for argument in arguments:
+            read_annotation(argument, found)
+    elif origin is list or origin is dict:
+        found.kinds.add("list" if origin is list else "object")
+        found.models += read_annotation(arguments[-1]).models
+    elif annotation is Any:
+        found.kinds.update(KINDS.values(), {"list"})
+    elif annotation in KINDS:
+        found.kinds.add(KINDS[annotation])
+    elif inspect.isclass(annotation) and issubclass(annotation, Enum):
+        found.kinds |= {type(member.value).__name__ for member in annotation}
+    elif inspect.isclass(annotation) and issubclass(annotation, BaseModel):
+        found.kinds.add("object")
+        if issubclass(annotation, USOSModel):
+            found.models.append(annotation)
+    return found
+
+
+def fits(kind: str, annotation: Annotation) -> bool:
+    """Tell if a value of a kind can be read by a field."""
+    if kind == "int" and "float" in annotation.kinds:
+        return True
+    return kind in annotation.kinds
+
+
+def check_models(
+    methods: dict[str, dict[str, Any]], observed: dict[str, dict[str, list[str]]]
+) -> tuple[list[str], list[str]]:
+    """Compare the fields of the models with the reference.
+
+    Returns the problems and the fields whose type is not confirmed.
+    """
+    problems: list[str] = []
+    unconfirmed: list[str] = []
+    for model_name, model in find_models().items():
+        names = [name.removeprefix("services/") for name in model.described_by]
+        if not names:
+            problems.append(f"{model_name}: say in described_by what describes it")
+            continue
+        described: dict[str, Any] = {}
+        texts = ""
+        kinds: dict[str, set[str]] = defaultdict(set)
+        for name in names:
+            fields, text = described_fields(methods, f"services/{name}")
+            described = fields | described
+            texts += text
+            for key, seen in observed.get(f"services/{name}", {}).items():
+                kinds[key].update(seen)
+        for name, description in described.items():
+            known = name in model.model_fields or description.get("optional")
+            if not known and name.isidentifier():
+                problems.append(f"{model_name}: the field {name} is missing")
+        for name, info in model.model_fields.items():
+            where = f"{model_name}.{name}"
+            if where in LOCAL_FIELDS | set(NOT_IN_REFERENCE):
+                continue
+            if name not in described and not re.search(rf"\b{name}\b", texts):
+                problems.append(f"{where} is not in the reference of {names}")
+                continue
+            description = described.get(name, {"text": ""})
+            annotation = read_annotation(info.annotation)
+            for metadata in info.metadata:
+                annotation.unconfirmed |= metadata is get_args(Unconfirmed)[1]
+            stated = stated_type(description["text"])
+            if where in IN_OTHER_WORDS:
+                stated, words = IN_OTHER_WORDS[where]
+                if words not in description["text"] + texts:
+                    problems.append(f"{where}: the reference does not say {words!r}")
+            wanted = kinds[name] or ({stated} if stated else set())
+            if where in DIFFERENT:
+                continue
+            for kind in sorted(wanted):
+                if not fits(kind, annotation):
+                    problems.append(f"{where} is {annotation.kinds}, should be {kind}")
+            target = description.get("object")
+            if target and not (annotation.kinds & {"object", "list"}):
+                problems.append(f"{where} should be an object of {target}")
+            if target and annotation.models:
+                references = {
+                    f"services/{name}" if "/" in name else name
+                    for found in annotation.models
+                    for name in found.described_by
+                }
+                if target not in references:
+                    problems.append(f"{where} should be an object of {target}")
+            confirmed = bool(wanted or target)
+            if annotation.unconfirmed == confirmed:
+                problems.append(
+                    f"{where}: the type is {'' if confirmed else 'not '}confirmed, "
+                    f"{'remove' if confirmed else 'use'} Unconfirmed[…]"
+                )
+            if not confirmed:
+                unconfirmed.append(where)
+    return problems, unconfirmed
 
 
 def coverage(methods: dict[str, dict[str, Any]]) -> str:
@@ -143,7 +462,7 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
     }
 
     lines = [
-        ".. Written by scripts/reference.py coverage, do not edit.",
+        ".. Written by scripts/reference.py docs, do not edit.",
         "",
         "Coverage",
         "========",
@@ -185,6 +504,31 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def unconfirmed_page(unconfirmed: list[str]) -> str:
+    """List the fields for which the reference gives no exact type."""
+    fields: dict[str, list[str]] = defaultdict(list)
+    for where in unconfirmed:
+        model, name = where.split(".")
+        fields[model].append(name)
+    lines = [
+        ".. Written by scripts/reference.py docs, do not edit.",
+        "",
+        "Types that are not confirmed",
+        "============================",
+        "",
+        f"The reference gives no exact type for these {len(unconfirmed)} fields and they are "
+        "not in the public answers we have looked at.",
+        "The type in the code is the most likely one. A value that does not fit is kept "
+        "as it came and raises no error.",
+        "",
+    ]
+    lines += [f"- ``{m}``: {', '.join(names)}" for m, names in sorted(fields.items())]
+    lines += ["", "Other types than in the reference", "-" * 33, ""]
+    different = NOT_IN_REFERENCE | DIFFERENT | DIFFERENT_ARGUMENTS
+    lines += [f"- ``{where}``: {why}" for where, why in different.items()]
+    return "\n".join(lines) + "\n"
+
+
 def show(name: str, method: dict[str, Any]) -> None:
     """Print the reference of one method."""
     print(name, "-", method["brief"])
@@ -207,7 +551,7 @@ def show(name: str, method: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "coverage", "show"])
+    parser.add_argument("command", choices=["check", "docs", "show"])
     parser.add_argument("method", nargs="?", help="only for show")
     options = parser.parse_args()
     methods = load()
@@ -218,16 +562,24 @@ def main() -> int:
             parser.error(f"{name} is not in the reference")
         show(name, methods[name])
         return 0
-    if options.command == "coverage":
-        COVERAGE.write_text(coverage(methods))
+    observed = json.loads((ROOT / "reference" / "observed.json").read_text())
+    problems, unconfirmed = check_models(methods, observed)
+    pages = {
+        COVERAGE: coverage(methods),
+        UNCONFIRMED: unconfirmed_page(unconfirmed),
+    }
+    if options.command == "docs":
+        for file, text in pages.items():
+            file.write_text(text)
         return 0
 
-    problems = list(check_calls(methods))
-    if COVERAGE.read_text() != coverage(methods):
-        problems.append("docs/coverage.rst is old, run scripts/reference.py coverage")
+    problems += check_calls(methods)
+    for file, text in pages.items():
+        if not file.exists() or file.read_text() != text:
+            problems.append(f"{file.name} is old, run scripts/reference.py docs")
     for problem in problems:
         print(problem)
-    print(f"{len(problems)} problems")
+    print(f"{len(problems)} problems, {len(unconfirmed)} types not confirmed")
     return 1 if problems else 0
 
 

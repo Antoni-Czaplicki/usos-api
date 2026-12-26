@@ -95,7 +95,7 @@ class USOSClient:
         await self.open()
         return self
 
-    async def __aexit__(self, exc_type, exc_value, traceback):
+    async def __aexit__(self, exc_type: Any, exc_value: Any, traceback: Any) -> None:
         """
         Exit the client.
 
@@ -169,7 +169,10 @@ class USOSClient:
         )
 
     async def authorize(
-        self, verifier: str, request_token: str = None, request_token_secret: str = None
+        self,
+        verifier: str,
+        request_token: str | None = None,
+        request_token_secret: str | None = None,
     ) -> tuple[str, str]:
         """
         Authorize the client with verifier and optionally token and token secret.
@@ -199,7 +202,7 @@ class USOSClient:
             callback_url, confirm_user
         )
 
-    def load_access_token(self, access_token: str, access_token_secret: str):
+    def load_access_token(self, access_token: str, access_token_secret: str) -> None:
         """
         Load the access token and secret into the client.
 
@@ -210,7 +213,7 @@ class USOSClient:
             access_token, access_token_secret
         )
 
-    def load_access_token_from_json(self, json_data: dict):
+    def load_access_token_from_json(self, json_data: dict[str, str]) -> None:
         """
         Load the access token and secret from a JSON object.
 

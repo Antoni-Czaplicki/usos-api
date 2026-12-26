@@ -1,22 +1,16 @@
-from ..connection import USOSAPIConnection
+from typing import Any
+
 from ..models import CoursesCart, Registration
+from .base import Service
 
 
-class RegistrationService:
+class RegistrationService(Service):
     """
     A service for registration-related operations.
     """
 
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the registration service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
-
     async def get_user_registrations(
-        self, active_only: bool = True, fields: list[str] = None
+        self, active_only: bool = True, fields: list[str] | None = None
     ) -> list[Registration]:
         """
         Get user registrations.
@@ -27,17 +21,15 @@ class RegistrationService:
         :param fields: Selector of result fields you are interested in (optional, default is specified fields).
         :return: The user registrations.
         """
-        fields = "|".join(fields) if fields else None
-
         response = await self.connection.post(
             "services/registrations/user_registrations",
-            fields=fields,
+            fields=fields or None,
             active_only=active_only,
         )
-        return [Registration(**registration) for registration in response]
+        return [Registration.model_validate(registration) for registration in response]
 
     async def get_registration(
-        self, registration_id: str, fields: list[str] = None
+        self, registration_id: str, fields: list[str] | None = None
     ) -> Registration:
         """
         Get a registration.
@@ -49,21 +41,21 @@ class RegistrationService:
         :return: The registration.
         """
 
-        fields = "|".join(fields) if fields else None
-
         response = await self.connection.post(
-            "services/registrations/registration", id=registration_id, fields=fields
+            "services/registrations/registration",
+            id=registration_id,
+            fields=fields or None,
         )
-        return Registration(**response)
+        return Registration.model_validate(response)
 
     async def register_to_course(
         self,
         round_id: str,
         course_id: str,
         term_id: str,
-        user_programme_id: str = None,
-        user_stage_id: str = None,
-    ) -> dict:
+        user_programme_id: str | None = None,
+        user_stage_id: str | None = None,
+    ) -> dict[str, Any]:
         """
         Register to a course.
 
@@ -76,7 +68,7 @@ class RegistrationService:
         :param user_stage_id: User stage ID (optional).
         :return: Empty dict on success.
         """
-        return await self.connection.post(
+        response: dict[str, Any] = await self.connection.post(
             "services/registrations/register",
             round_id=round_id,
             course_id=course_id,
@@ -84,8 +76,11 @@ class RegistrationService:
             user_programme_id=user_programme_id or None,
             user_stage_id=user_stage_id or None,
         )
+        return response
 
-    async def get_courses_cart(self, fields: list[str] = None) -> list[CoursesCart]:
+    async def get_courses_cart(
+        self, fields: list[str] | None = None
+    ) -> list[CoursesCart]:
         """
         Get user courses cart with registrations information.
 
@@ -108,9 +103,7 @@ class RegistrationService:
                 "registration_status",
                 "active_registration_round_id",
             ]
-        fields = "|".join(fields)
-
         response = await self.connection.post(
-            "services/registrations/courses_cart", fields=fields
+            "services/registrations/courses_cart", fields=fields or None
         )
-        return [CoursesCart(**course) for course in response]
+        return [CoursesCart.model_validate(course) for course in response]

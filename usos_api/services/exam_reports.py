@@ -1,7 +1,6 @@
 from datetime import date, datetime
 from typing import TypeAlias
 
-from ..connection import USOSAPIConnection
 from ..models.exam_report import (
     ExamReport,
     ExamReport2,
@@ -22,6 +21,7 @@ from ..models.exam_report import (
     parse_legacy_user_exam_reports,
     parse_user_exam_reports,
 )
+from .base import Service
 
 EmptyResponse: TypeAlias = dict[str, object]
 
@@ -36,18 +36,10 @@ def _bool_param(value: bool) -> str:
     return str(value).lower()
 
 
-class ExamReportService:
+class ExamReportService(Service):
     """
     A service for exam report-related operations.
     """
-
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the exam report service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_class_group(
         self,
@@ -58,6 +50,8 @@ class ExamReportService:
     ) -> ExamReport2ClassGroup:
         """
         Get class group and grades in given group for given exam report.
+
+        ``student_grades`` of the result has the grades of all sessions. ``grades`` keeps only the last one of each user.
 
         USOS API: `examrep2/class_group <https://apps.usos.pwr.edu.pl/developers/api/services/examrep2/#class_group>`__, scopes: ``grades``.
 
@@ -336,7 +330,7 @@ class ExamReportService:
         :param date_acquisition: Grade acquisition date.
         :return: Empty dictionary on success.
         """
-        return await self.connection.post(
+        response: EmptyResponse = await self.connection.post(
             "services/examrep2/update_student_grade",
             student_id=student_id,
             examrep_id=examrep_id,
@@ -347,6 +341,7 @@ class ExamReportService:
             date_modified=date_modified,
             date_acquisition=date_acquisition,
         )
+        return response
 
     async def get_user_grade(
         self,
@@ -512,11 +507,12 @@ class ExamReportService:
         :param fields: Selector of result fields you are interested in.
         :return: Raw dictionary mapping term IDs to course IDs to exam report lists.
         """
-        return await self.connection.post(
+        response: RawUserExamReportsByTerm = await self.connection.post(
             "services/examrep/user2",
             term_ids=_join_fields(term_ids),
             fields=_join_fields(fields),
         )
+        return response
 
     async def get_user_exam_reports(
         self,

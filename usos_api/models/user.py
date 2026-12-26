@@ -1,27 +1,35 @@
 from datetime import date
 from enum import Enum
+from typing import Any
 
-from pydantic import BaseModel
+from pydantic import ConfigDict
+
 
 from .course import CourseEditionConducted
+from .base import OrText, Unconfirmed, USOSModel
 from .lang_dict import LangDict
-from .programme import StudentProgramme
+from .geo import Room
+from .programme import Faculty, StudentProgramme
 
 
-class PreviousName(BaseModel):
+class PreviousName(USOSModel):
     """
     Class representing a user's previous name along with the date until which it was used.
     """
+
+    described_by = ("users/user.previous_names",)
 
     first_name: str | None = None
     last_name: str | None = None
     until: date | None = None
 
 
-class Title(BaseModel):
+class Title(USOSModel):
     """
     Class representing a user's academic titles.
     """
+
+    described_by = ("users/user.titles",)
 
     before: str | None = None
     after: str | None = None
@@ -38,51 +46,61 @@ class EmailAccess(Enum):
     PLAINTEXT = "plaintext"
 
 
-class EmploymentFunction(BaseModel):
+class EmploymentFunction(USOSModel):
     """
     Class representing an employment function of a user.
     """
 
+    described_by = ("users/employment_functions",)
+
     function: LangDict | None = None
-    faculty: dict | None = None
+    faculty: dict[str, Any] | None = None
     is_official: bool | None = None
 
 
-class Position(BaseModel):
+class Position(USOSModel):
     """
     Class representing an employment position.
     """
 
+    described_by = ("users/position",)
+
     id: str | None = None
-    name: LangDict | None = None
-    employment_group: dict | None = None
+    name: Unconfirmed[LangDict] | None = None
+    employment_group: dict[str, Any] | None = None
 
 
-class EmploymentPosition(BaseModel):
+class EmploymentPosition(USOSModel):
     """
     Class representing an employment position of a user.
     """
 
+    described_by = ("users/employment_positions",)
+
     position: Position | None = None
-    faculty: LangDict | None = None
+    faculty: Faculty | None = None
 
 
-class PostalAddress(BaseModel):
+class PostalAddress(USOSModel):
     """
     Class representing a postal address of a user.
     """
 
+    described_by = ("users/user.postal_addresses",)
+
     type: str | None = None
-    type_name: str | None = None
+    type_name: LangDict | None = None
     address: str | None = None
 
 
-class ExternalIds(BaseModel):
+class ExternalIds(USOSModel):
     """
     Class representing external IDs of a user.
     """
 
-    orcid: str | None = None
+    described_by = ("users/user.external_ids",)
+
+    orcid: Unconfirmed[str] | None = None
     pbn_id: str | None = None
 
 
@@ -115,22 +133,45 @@ class Sex(Enum):
     FEMALE = "F"
 
 
-class User(BaseModel):
+class Country(USOSModel):
+    """
+    Class representing a country of which a user is a citizen.
+    """
+
+    described_by = ("users/user.citizenship",)
+
+    id: str | None = None  # ISO 3166-1 code
+
+
+class BirthCertificateData(USOSModel):
+    """
+    Class representing the personal data in the official documents of a user who uses another name or sex.
+
+    The reference does not name the fields, so all that the server sends are kept, see ``model_extra``.
+    """
+
+    model_config = ConfigDict(extra="allow")
+    described_by = ("users/user.birth_certificate_data",)
+
+
+class User(USOSModel):
     """
     Class representing a User with various attributes.
     """
 
+    described_by = ("users/user", "users/user2")
+
     id: int | None = None
-    first_name: str | None = None
-    middle_names: str | None = None
-    last_name: str | None = None
+    first_name: Unconfirmed[str] | None = None
+    middle_names: Unconfirmed[str] | None = None
+    last_name: Unconfirmed[str] | None = None
     previous_names: list[PreviousName] = []
-    sex: Sex | None = None
+    sex: OrText[Sex] | None = None
     titles: Title | None = None
     student_status: StudentStatus | None = None
     staff_status: StaffStatus | None = None
-    email_access: EmailAccess | None = None
-    email: str | None = None
+    email_access: OrText[EmailAccess] | None = None
+    email: Unconfirmed[str] | None = None
     email_url: str | None = None
     has_email: bool | None = None
     homepage_url: str | None = None
@@ -140,20 +181,21 @@ class User(BaseModel):
     office_hours: LangDict | None = None
     interests: LangDict | None = None
     has_photo: bool | None = None
-    photo_urls: dict[str, str] = {}
+    photo_urls: dict[str, str | None] = {}
     student_number: str | None = None
     pesel: str | None = None
     birth_date: date | None = None
     revenue_office_id: str | None = None
-    citizenship: str | None = None
-    room: str | None = None
+    citizenship: Country | None = None
+    room: Room | None = None
     student_programmes: list[StudentProgramme] = []
     employment_functions: list[EmploymentFunction] = []
     employment_positions: list[EmploymentPosition] = []
     course_editions_conducted: list[CourseEditionConducted] = []
     postal_addresses: list[PostalAddress] = []
-    alt_email: str | None = None
+    alt_email: Unconfirmed[str] | None = None
     can_i_debug: bool = False
     external_ids: ExternalIds | None = None
     phd_student_status: int | None = None
     library_card_id: str | None = None
+    birth_certificate_data: BirthCertificateData | None = None

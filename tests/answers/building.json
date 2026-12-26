@@ -1,0 +1,49 @@
+{
+ "server": "usosapps.uw.edu.pl",
+ "method": "services/geo/building2",
+ "answer": {
+  "id": "8011",
+  "name": {
+   "pl": "Studium WF - Warszawskie Towarzystwo Wioślarskie",
+   "en": "Studium WF - Warszawskie Towarzystwo Wioślarskie"
+  },
+  "erp_id": "XWB",
+  "location": {
+   "long": 21.044821,
+   "lat": 52.226446
+  },
+  "campus_name": {
+   "pl": "Zajęcia Terenowe po za obiektami UW",
+   "en": null
+  },
+  "marker_style": {
+   "color": "#FE7569"
+  },
+  "static_map_urls": {},
+  "photo_urls": {},
+  "profile_url": "https://usosweb.uw.edu.pl/kontroler.php?_action=katalog2/jednostki/pokazBudynek&bud_kod=8011",
+  "phone_numbers": [],
+  "all_phone_numbers": [],
+  "postal_address": "Zaruskiego 12, 00-468 Warszawa (Śródmieście), Polska",
+  "related_faculties": [
+   {
+    "id": "40230000",
+    "name": {
+     "pl": "Studium Wychowania Fizycznego i Sportu",
+     "en": "Physical Education Centre"
+    }
+   }
+  ],
+  "rooms": [
+   {
+    "id": "443",
+    "number": "wioślarstwo",
+    "building_id": "8011",
+    "building_name": {
+     "pl": "Studium WF - Warszawskie Towarzystwo Wioślarskie",
+     "en": "Studium WF - Warszawskie Towarzystwo Wioślarskie"
+    }
+   }
+  ]
+ }
+}

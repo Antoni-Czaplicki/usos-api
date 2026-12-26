@@ -1,23 +1,24 @@
-from ..connection import USOSAPIConnection
+from typing import Any, TypedDict
+
 from ..models import Grade
+from .base import Service
 
 
-class GradeService:
+class CourseGrades(TypedDict):
+    """The grades of a course: by course unit and exam session, and for the whole course."""
+
+    course_units_grades: dict[str, dict[str, Grade]]
+    course_grades: list[Grade]
+
+
+class GradeService(Service):
     """
     A service for grade-related operations.
     """
 
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the grade service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
-
     async def get_grades_by_terms(
-        self, term_ids: list[str] | str, fields: list[str] = None
-    ) -> dict[str, dict[str, dict[str, dict[str, Grade] | list[Grade]]]]:
+        self, term_ids: list[str] | str, fields: list[str] | None = None
+    ) -> dict[str, dict[str, CourseGrades]]:
         """
         Get grades by terms.
 
@@ -46,22 +47,19 @@ class GradeService:
         )
 
         new_response = {}
-        term_id: str
         for term_id, courses in response.items():
             new_response[term_id] = self._process_courses(courses or {})
 
         return new_response
 
-    def _process_courses(
-        self, courses: dict
-    ) -> dict[str, dict[str, dict[str, Grade] | list[Grade]]]:
+    def _process_courses(self, courses: dict[str, Any]) -> dict[str, CourseGrades]:
         """
         Process courses to extract grades.
 
         :param courses: The courses to process.
         :return: The processed courses with grades.
         """
-        processed_courses = {}
+        processed_courses: dict[str, CourseGrades] = {}
         for course_id, grades in courses.items():
             course_units_grades = self._process_course_units_grades(
                 grades["course_units_grades"] or {}
@@ -74,7 +72,7 @@ class GradeService:
         return processed_courses
 
     def _process_course_units_grades(
-        self, course_units_grades: dict
+        self, course_units_grades: dict[str, Any]
     ) -> dict[str, dict[str, Grade]]:
         """
         Process course units grades.
@@ -92,7 +90,7 @@ class GradeService:
             }
         return processed_units_grades
 
-    def _process_course_grades(self, course_grades: list) -> list[Grade]:
+    def _process_course_grades(self, course_grades: list[Any]) -> list[Grade]:
         """
         Process course grades.
 

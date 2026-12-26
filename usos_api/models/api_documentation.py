@@ -1,16 +1,20 @@
+from .base import Unconfirmed, USOSModel
 from typing import Any
 
-from pydantic import BaseModel
 
+class AuthOptions(USOSModel):
+    described_by = ("apiref/method.auth_options",)
 
-class AuthOptions(BaseModel):
     consumer: str | None = None
     token: str | None = None
     administrative_only: bool | None = None
     ssl_required: bool | None = None
+    scopes: list[str] | None = None
 
 
-class Argument(BaseModel):
+class Argument(USOSModel):
+    described_by = ("apiref/method.arguments",)
+
     name: str | None = None
     is_required: bool | None = None
     is_deprecated: bool | None = None
@@ -18,19 +22,25 @@ class Argument(BaseModel):
     description: str | None = None
 
 
-class ResultField(BaseModel):
+class ResultField(USOSModel):
+    described_by = ("apiref/method.result_fields",)
+
     name: str | None = None
     description: str | None = None
     is_primary: bool | None = None
     is_secondary: bool | None = None
 
 
-class DeprecatedInfo(BaseModel):
+class DeprecatedInfo(USOSModel):
+    described_by = ("apiref/method.deprecated",)
+
     deprecated_by: str | None = None
-    present_until: str | None = None
+    present_until: Unconfirmed[str] | None = None
 
 
-class APIMethodInfo(BaseModel):
+class APIMethodInfo(USOSModel):
+    described_by = ("apiref/method",)
+
     name: str | None = None
     short_name: str | None = None
     description: str | None = None
@@ -48,12 +58,16 @@ class APIMethodInfo(BaseModel):
     is_internal: bool | None = None
 
 
-class APIMethodIndexItem(BaseModel):
+class APIMethodIndexItem(USOSModel):
+    described_by = ("apiref/method_index",)
+
     name: str | None = None
     brief_description: str | None = None
 
 
-class APIModuleInfo(BaseModel):
+class APIModuleInfo(USOSModel):
+    described_by = ("apiref/module",)
+
     name: str | None = None
     title: str | None = None
     brief_description: str | None = None
@@ -63,6 +77,8 @@ class APIModuleInfo(BaseModel):
     beta: bool | None = None
 
 
-class ScopeInfo(BaseModel):
+class ScopeInfo(USOSModel):
+    described_by = ("apiref/scopes",)
+
     key: str | None = None
     developers_description: str | None = None

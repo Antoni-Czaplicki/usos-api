@@ -1,0 +1,52 @@
+{
+ "server": "usosapps.uw.edu.pl",
+ "method": "services/geo/room",
+ "answer": {
+  "id": "3024",
+  "number": "106",
+  "type": "staff_members_room",
+  "capacity": null,
+  "building_id": "1226",
+  "attributes": [
+   {
+    "id": "internet_bez",
+    "description": {
+     "pl": "Internet bezprzewodowy",
+     "en": ""
+    },
+    "count": null
+   },
+   {
+    "id": "internet_sta_lacz",
+    "description": {
+     "pl": "Internet (stałe łącze)",
+     "en": ""
+    },
+    "count": 1
+   },
+   {
+    "id": "komputer",
+    "description": {
+     "pl": "Stanowisko komputerowe",
+     "en": ""
+    },
+    "count": 1
+   }
+  ],
+  "building": {
+   "id": "1226",
+   "name": {
+    "pl": "Budynek dydaktyczny - Krakowskie  Przedmieście 3",
+    "en": "Teaching and Learning Facility – 3 Krakowskie Przedmieście Street"
+   },
+   "location": {
+    "long": 21.016894,
+    "lat": 52.239227
+   }
+  },
+  "building_name": {
+   "pl": "Budynek dydaktyczny - Krakowskie  Przedmieście 3",
+   "en": "Teaching and Learning Facility – 3 Krakowskie Przedmieście Street"
+  }
+ }
+}

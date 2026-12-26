@@ -1,19 +1,11 @@
-from ..connection import USOSAPIConnection
 from ..models import Term
+from .base import Service
 
 
-class TermService:
+class TermService(Service):
     """
     A service for term-related operations.
     """
-
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the term service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_term(self, term_id: str) -> Term:
         """
@@ -25,7 +17,7 @@ class TermService:
         :return: The term.
         """
         response = await self.connection.post("services/terms/term", term_id=term_id)
-        return Term(**response)
+        return Term.model_validate(response)
 
     async def get_terms(self, term_ids: list[str]) -> list[Term]:
         """
@@ -40,4 +32,4 @@ class TermService:
             return []
 
         response = await self.connection.post("services/terms/terms", term_ids=term_ids)
-        return [Term(**term) for term in response.values() if term]
+        return [Term.model_validate(term) for term in response.values() if term]

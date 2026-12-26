@@ -4,20 +4,13 @@ from usos_api.models.api_documentation import (
     APIModuleInfo,
     ScopeInfo,
 )
+from .base import Service
 
 
-class APIDocumentationService:
+class APIDocumentationService(Service):
     """
     A service for API documentation fetching.
     """
-
-    def __init__(self, connection):
-        """
-        Initialize the API documentation service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_method_info(
         self, method: str, fields: list[str] | None = None
@@ -38,7 +31,7 @@ class APIDocumentationService:
         response = await self.connection.post(
             "services/apiref/method", name=method, fields=fields
         )
-        return APIMethodInfo(**response)
+        return APIMethodInfo.model_validate(response)
 
     async def get_method_index(self) -> list[APIMethodIndexItem]:
         """
@@ -49,7 +42,7 @@ class APIDocumentationService:
         :return: List of objects representing the methods.
         """
         response = await self.connection.post("services/apiref/method_index")
-        return [APIMethodIndexItem(**item) for item in response]
+        return [APIMethodIndexItem.model_validate(item) for item in response]
 
     async def get_module_info(self, module_name: str) -> APIModuleInfo:
         """
@@ -65,7 +58,7 @@ class APIDocumentationService:
         response = await self.connection.post(
             "services/apiref/module", name=module_name
         )
-        return APIModuleInfo(**response)
+        return APIModuleInfo.model_validate(response)
 
     async def get_scopes(self) -> list[ScopeInfo]:
         """
@@ -76,4 +69,4 @@ class APIDocumentationService:
         :return: List of scope information objects.
         """
         response = await self.connection.post("services/apiref/scopes")
-        return [ScopeInfo(**scope) for scope in response]
+        return [ScopeInfo.model_validate(scope) for scope in response]

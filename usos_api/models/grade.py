@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Optional
 
-from pydantic import BaseModel, field_validator
+from pydantic import field_validator
 
 from . import CourseEdition
 from .course import CourseUnit
@@ -10,19 +10,22 @@ from .usos_bool import USOSBool
 if TYPE_CHECKING:
     from .user import User
 
+from .base import Unconfirmed, USOSModel
 from .lang_dict import LangDict
 
 
-class Grade(BaseModel):
+class Grade(USOSModel):
+    described_by = ("grades/grade",)
+
     value: float | None = None
-    value_symbol: str | None = None
+    value_symbol: Unconfirmed[str] | None = None
     passes: USOSBool | None = None
     value_description: LangDict | None = None
     exam_id: int | None = None
-    exam_session_number: int | None = None
+    exam_session_number: Unconfirmed[int] | None = None
     counts_into_average: USOSBool | None = None
-    comment: str | None = None
-    private_comment: str | None = None
+    comment: Unconfirmed[str] | None = None
+    private_comment: Unconfirmed[str] | None = None
     grade_type_id: str | None = None
     date_modified: datetime | None = None
     date_acquisition: datetime | None = None
@@ -53,5 +56,5 @@ class Grade(BaseModel):
         if isinstance(value, dict):
             return User.model_validate(value)
         if isinstance(value, str | int):
-            return User(id=value)
+            return User.model_validate({"id": value})
         raise ValueError("Expected user object, user id or None.")

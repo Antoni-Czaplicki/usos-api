@@ -1,7 +1,7 @@
 from typing import Optional, TypeAlias, TypedDict
 
-from ..connection import USOSAPIConnection
 from ..models import Course, CourseEdition, Term
+from .base import Service
 
 
 class LangDictData(TypedDict, total=False):
@@ -17,18 +17,10 @@ CourseClassTypesIndex: TypeAlias = dict[str, CourseClassTypeDescription]
 CourseEctsByTerm: TypeAlias = dict[str, dict[str, float | None]]
 
 
-class CourseService:
+class CourseService(Service):
     """
     A service for course-related operations.
     """
-
-    def __init__(self, connection: USOSAPIConnection):
-        """
-        Initialize the course service.
-
-        :param connection: The connection to use.
-        """
-        self.connection = connection
 
     async def get_user_courses_ects(self) -> CourseEctsByTerm:
         """
@@ -69,7 +61,7 @@ class CourseService:
             "services/courses/courses", course_ids=course_ids_str, fields=fields_str
         )
 
-        return [Course(**course) for course in response.values() if course]
+        return [Course.model_validate(course) for course in response.values() if course]
 
     async def get_user_course_editions(
         self,
@@ -94,11 +86,11 @@ class CourseService:
             active_terms_only=active_terms_only,
         )
 
-        terms = {term["id"]: Term(**term) for term in response["terms"]}
+        terms = {term["id"]: Term.model_validate(term) for term in response["terms"]}
         ongoing_terms = {term_id for term_id, term in terms.items() if term.is_ongoing}
 
         return [
-            CourseEdition(**course_edition)
+            CourseEdition.model_validate(course_edition)
             for term_id, course_editions in response["course_editions"].items()
             if not ongoing_terms_only or term_id in ongoing_terms
             for course_edition in course_editions
@@ -112,4 +104,7 @@ class CourseService:
 
         :return: A dictionary mapping class type IDs to class type descriptions.
         """
-        return await self.connection.post("services/courses/classtypes_index")
+        response: CourseClassTypesIndex = await self.connection.post(
+            "services/courses/classtypes_index"
+        )
+        return response
