@@ -16,8 +16,9 @@ Get a key
 An application identifies itself with a *consumer key* and a *consumer secret*. Every university gives out its own, and
 they work only on its server.
 
-Find the server in :doc:`the list <installations>` and open ``/developers/`` there, for example
-https://apps.usos.uj.edu.pl/developers/ at the Jagiellonian University. You get the key as soon as you send the form.
+Find the server in `the list of USOS <https://apps.usos.edu.pl/developers/api/definitions/installations/>`__ and open
+``/developers/`` there, for example https://apps.usos.uj.edu.pl/developers/ at the Jagiellonian University. You get the
+key as soon as you send the form.
 Some universities, Wrocław Tech among them, have closed this page (*403 Forbidden*). There you have to ask the people who
 run USOS.
 

@@ -48,8 +48,9 @@ class APIServerService(Service):
 
     async def get_installations(self) -> list[Installation]:
         """
-        Get the public USOS API servers of all universities. Each server has a list of its own: in December
-        2026 Warsaw listed 82 servers and Wrocław 54. Ask a server that is kept up to date.
+        Get the public USOS API servers of all universities. Each server has a list of its own, and
+        some of these lists are old. The current one is `in the documentation of the USOS API
+        <https://apps.usos.edu.pl/developers/api/definitions/installations/>`__. Do not call methods on that server.
 
         The servers write their addresses with ``http://``. You get them with ``https://``, ready for a client:
         ``USOSClient(installation, consumer_key, consumer_secret)``.

@@ -2,7 +2,8 @@ Different universities
 ======================
 
 Every university has its own server with its own version of the USOS API. To switch, change the address and the key.
-:doc:`installations` lists the servers and the methods they lack.
+The current list of servers is `in the documentation of the USOS API
+<https://apps.usos.edu.pl/developers/api/definitions/installations/>`__.
 
 Let users choose their university
 ---------------------------------
