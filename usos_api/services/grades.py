@@ -13,7 +13,7 @@ class CourseGrades(TypedDict):
 
 class GradeService(Service):
     """
-    A service for grade-related operations.
+    Final grades of the current user, and the types of grades.
     """
 
     async def get_grades_by_terms(

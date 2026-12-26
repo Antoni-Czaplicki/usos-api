@@ -6,7 +6,7 @@ from .base import Service
 
 class TermService(Service):
     """
-    A service for term-related operations.
+    Academic years, semesters and trimesters.
     """
 
     async def get_term(self, term_id: str) -> Term:

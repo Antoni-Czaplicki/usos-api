@@ -27,7 +27,7 @@ CourseEctsByTerm: TypeAlias = dict[str, dict[str, float | None]]
 
 class CourseService(Service):
     """
-    A service for course-related operations.
+    Courses, their editions in a term, their units (lecture, laboratory…) and class groups, and ECTS points.
     """
 
     async def get_user_courses_ects(self) -> CourseEctsByTerm:

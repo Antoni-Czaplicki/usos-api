@@ -14,7 +14,7 @@ from .base import Fields, Service
 
 class UserService(Service):
     """
-    A service for user-related operations.
+    People: the current user, other students and staff, employment, and photos.
     """
 
     async def get_user(

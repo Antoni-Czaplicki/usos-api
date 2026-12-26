@@ -38,7 +38,7 @@ def _bool_param(value: bool) -> str:
 
 class ExamReportService(Service):
     """
-    A service for exam report-related operations.
+    Exam reports, where lecturers enter final grades: sessions, grades and their distribution.
     """
 
     async def get_class_group(

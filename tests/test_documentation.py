@@ -14,9 +14,11 @@ ROOT = Path(__file__).parents[1]
 
 
 def examples() -> list[str]:
-    guide = (ROOT / "docs" / "quickstart.rst").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    blocks = re.findall(r"\.\. code-block:: python\n\n((?:[ ]+.*\n|\n)+)", guide)
+    blocks = []
+    for page in sorted((ROOT / "docs").glob("*.rst")):
+        text = page.read_text(encoding="utf-8")
+        blocks += re.findall(r"\.\. code-block:: python\n\n((?:[ ]+.*\n|\n)+)", text)
     blocks += re.findall(r"```python\n(.*?)```", readme, re.DOTALL)
     return [textwrap.dedent(block) for block in blocks]
 
@@ -30,6 +32,7 @@ def test_example(example):
         if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
             continue
         *_, owner, name = ast.unparse(node.func).split(".")
+        owner = {"mail": "mail_service"}.get(owner, owner)
         if owner == "client" or owner.endswith("_service"):
             target = client if owner == "client" else getattr(client, owner)
             names = {keyword.arg: keyword.value for keyword in node.keywords}

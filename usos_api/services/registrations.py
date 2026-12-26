@@ -17,7 +17,7 @@ from .base import Fields, Service
 
 class RegistrationService(Service):
     """
-    A service for registration-related operations.
+    Registrations for courses: rounds, the cart, tokens and rankings.
     """
 
     async def get_user_registrations(

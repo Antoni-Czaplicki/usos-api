@@ -1,118 +1,118 @@
 .. Written by scripts/reference.py docs, do not edit.
 
-Types that are not confirmed
-============================
+Unconfirmed types
+=================
 
-The reference gives no exact type for these 336 fields and they are not in the public answers we have looked at.
-The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
+The reference of the USOS API does not say what type these 336 fields have. The type in the code is the most likely one.
+If a server sends something else, you get that value as it came and no error.
 
-- ``Activity``: group_number, slot_number
-- ``AlgorithmResult``: result
-- ``Attendance``: comment
-- ``AttendanceList``: group_number, has_any_entries
-- ``AttendanceQRCode``: code, expire_date
-- ``AttendanceRegistrationConfig``: warden, is_qr_allowed, is_code_allowed, qr_lifespan, start_date, end_date, code
-- ``AttendanceSummary``: attendances, absences, justified_absences, unknown, total_attendance, lists_number, has_unresolved_entries
-- ``BankAccount``: account_number, account_owner, name, title_prefix, faculty, currency, swift
-- ``CalendarEvent``: id
-- ``Card``: barcode_number, expiration_date, date_of_issue, student_number
-- ``CardData``: certificate, system_key, card_key, structure, expiration_date, date_of_write, student_number
-- ``CaseAddress``: email
-- ``CommitteeFunction``: name
-- ``CommitteeMember``: start_date, end_date, comment
-- ``Consumer``: name, email, is_verified
-- ``CourseEditionConducted``: id
-- ``CourseTestNode``: stats
-- ``CoursesCart``: choice_number, registrations_count
-- ``CustomGroup``: name
-- ``DeprecatedInfo``: present_until
-- ``DistributionChannel``: name
-- ``Document``: published_date, delivered_date
-- ``DormitoryAssignment``: number_of_places
-- ``DormitoryRoom``: number
-- ``EventChannel``: is_mandatory, send_by_default
-- ``EventChannelPreference``: schedule
-- ``EventSubscription``: event_type
-- ``EventType``: default_message
-- ``Exam``: code, preferences_limit, micro_round_length, micro_break_length, students_count
-- ``ExamGroup``: number
-- ``ExamReport``: type_id
-- ``ExamReport2``: edit_access
-- ``ExamReport2Session``: number, status
-- ``ExamReport2StudentGrade``: comment, private_comment
-- ``ExamReport2UserGrade``: comment
-- ``ExamReportGradeDistributionItem``: grade_symbol, percentage
-- ``ExamReportIssuerGrade``: value_symbol, exam_session_number, comment, private_comment
-- ``ExamReportSession``: number, status
-- ``ExamSlot``: number, capacity, attendees_count, start, end
-- ``ExternalCourse``: name, name_en, comment, code, ects_credits, status, grade, grades_count, grades_sum
-- ``ExternalCourseUnit``: grade, hours_count
-- ``ExternalIds``: orcid
-- ``FolderNodeDetails``: points_min, points_max
-- ``Grade``: value_symbol, exam_session_number, comment, private_comment
-- ``GradeNodeDetails``: grade_type
-- ``GuideEntry``: title
-- ``GuidePage``: title
-- ``Installment``: amount, payment_date, number
-- ``InstallmentPlan``: currency
-- ``InstitutionalAddress``: email
-- ``LearningAgreement``: academic_year, eqf_level, latest_significant_version_id, technical_info, status
-- ``LearningAgreementApproval``: full_name, position, email
-- ``LearningAgreementComponent``: number, points_count, los_id, los_code, course_name, ects_credits, changes_description
-- ``LearningAgreementVersion``: status_description, comment, diff_from
-- ``MailingStatus``: total_pending_message_count, my_pending_message_count
-- ``MeetingDate``: seats_limit, reserve_seats_limit, registered_participants_count, accepted_participants_count, waiting_participants_count
-- ``MeetingNoteContent``: content
-- ``MeetingParticipant``: external_first_name, external_last_name, external_email, external_contact, lecturer_actions, user_actions, substantiation_message, rejection_substantiation_message
-- ``Message``: subject, date, content, attachments_lifetime, recipients_valid, recipients_count, emails_count
-- ``MessageAttachment``: filename, size, description
-- ``MessageRecipient``: email
-- ``MobileCard``: expected_expiration_date
-- ``MobileCardOrder``: token, distribution_pass, student_number, expiration_date
-- ``MobileUSOSConfig``: contact_email, usosweb_domain, enable_grades, enable_examreps, enable_tests, enable_employee_tests, enable_timetable, enable_calendar, enable_groups, enable_student_surveys, enable_employee_surveys, enable_mcards, enable_eid, enable_payments, enable_guide, enable_news, enable_map, enable_buildings, enable_qr_scanner, enable_theses, enable_attendance, enable_administrative_docs, enable_registrations, calendar_hide_links, calendar_hide_exam_sessions, calendar_hide_breaks, calendar_hide_holidays, calendar_hide_rector_days, calendar_hide_registrations, payments_show_accounts_tab, eid_show_user_id, usos_mail_show_extra_tabs, map_show_building_id, news_no_faculties_tab, enforce_biometric_for_staff, enforce_biometric_for_all, nfc_salt
-- ``Mobility``: why_cannot_create_la, esi, start_date, end_date, extended_date, isced_code, declared_language_level, mobility_window, application_year_of_study, year_of_study
-- ``MobilityChangeReason``: description
-- ``MobilityCourseMatch``: ects_credits
-- ``MobilityDecision``: state, decision_type, decision_date, deadline_date, substate, comment
-- ``MobilityDecisionCourse``: decision_type, credits, achievements, comment
-- ``MobilityDecisionPoints``: count, decision_type, comment
-- ``MobilityExternalUser``: first_name, last_name, email
-- ``MobilityInstitution``: erasmus_code, country_name
-- ``MobilityLanguage``: iso_code
-- ``NodeStats``: value, number_of_values
-- ``NotificationSchedule``: days
-- ``NotifierStatus``: total_pending_events_count
-- ``Payment``: id, saldo_amount, date_of_plan_choice, account_number, payment_deadline, bonus_deadline, bonus_amount, has_bonus, interest, total_amount, currency, faculty, default_choice_date
-- ``PhoneType``: id, description
-- ``PlacementTestResult``: value
-- ``Position``: name
-- ``Preference``: value
-- ``PreferenceItem``: value
-- ``PrimaryGroup``: auto_assigned
-- ``Ranking``: code, is_summary, course_group_flag, ranking_code, precision
-- ``RegisteredDevice``: instance_name, fcm_registration_token, last_success
-- ``Registration``: www_instance
-- ``RegistrationCourse``: limits, www_instance
-- ``RegistrationRound``: rank_code
-- ``RegistrationRoundCourse``: registrations_count, user_choice_number
-- ``Remittance``: remaining, description, amount, status, is_settled, date, currency, faculty
-- ``RoomAttribute``: count
-- ``SharedFile``: user_id, blob_id, filename, content_type
-- ``Slip``: template, student_programme, state, issuers_comment
-- ``SlipItem``: answerer_user_id
-- ``SlipQuestion``: question, desc_for_answerers, regexp_cleared, regexp_rejected, quick_answers
-- ``SlipTemplate``: lang, desc_for_issuers, fac, connected_tpl_ids, connected_tpl_ids_deep
-- ``SlipTemplateMatch``: lang, desc_for_issuers, fac, connected_tpl_ids, connected_tpl_ids_deep
-- ``SlipTemplateStats``: active, closed
-- ``Statement``: send_after, sent_at
-- ``StudentPoints``: points, automatic_points, automatic_error, comment, last_changed
-- ``StudentProgramme``: admission_date
-- ``StudentTestGrade``: automatic_error, private_comment, comment
-- ``Survey``: can_i_fill_out, did_i_fill_out
-- ``TaskNodeDetails``: points_precision
-- ``TokenRegistrationCourse``: limits
-- ``TokenRegistrationRound``: selection_limit, is_dedicated, is_exchange, is_only_entitled, micro_round_length, micro_break_length, is_prioritized, first_round_scale
-- ``User``: first_name, middle_names, last_name, email, alt_email
+- :py:class:`~usos_api.models.Activity`: group_number, slot_number
+- :py:class:`~usos_api.models.AlgorithmResult`: result
+- :py:class:`~usos_api.models.Attendance`: comment
+- :py:class:`~usos_api.models.AttendanceList`: group_number, has_any_entries
+- :py:class:`~usos_api.models.AttendanceQRCode`: code, expire_date
+- :py:class:`~usos_api.models.AttendanceRegistrationConfig`: warden, is_qr_allowed, is_code_allowed, qr_lifespan, start_date, end_date, code
+- :py:class:`~usos_api.models.AttendanceSummary`: attendances, absences, justified_absences, unknown, total_attendance, lists_number, has_unresolved_entries
+- :py:class:`~usos_api.models.BankAccount`: account_number, account_owner, name, title_prefix, faculty, currency, swift
+- :py:class:`~usos_api.models.CalendarEvent`: id
+- :py:class:`~usos_api.models.Card`: barcode_number, expiration_date, date_of_issue, student_number
+- :py:class:`~usos_api.models.CardData`: certificate, system_key, card_key, structure, expiration_date, date_of_write, student_number
+- :py:class:`~usos_api.models.CaseAddress`: email
+- :py:class:`~usos_api.models.CommitteeFunction`: name
+- :py:class:`~usos_api.models.CommitteeMember`: start_date, end_date, comment
+- :py:class:`~usos_api.models.Consumer`: name, email, is_verified
+- :py:class:`~usos_api.models.CourseEditionConducted`: id
+- :py:class:`~usos_api.models.CourseTestNode`: stats
+- :py:class:`~usos_api.models.CoursesCart`: choice_number, registrations_count
+- :py:class:`~usos_api.models.CustomGroup`: name
+- :py:class:`~usos_api.models.DeprecatedInfo`: present_until
+- :py:class:`~usos_api.models.DistributionChannel`: name
+- :py:class:`~usos_api.models.Document`: published_date, delivered_date
+- :py:class:`~usos_api.models.DormitoryAssignment`: number_of_places
+- :py:class:`~usos_api.models.DormitoryRoom`: number
+- :py:class:`~usos_api.models.EventChannel`: is_mandatory, send_by_default
+- :py:class:`~usos_api.models.EventChannelPreference`: schedule
+- :py:class:`~usos_api.models.EventSubscription`: event_type
+- :py:class:`~usos_api.models.EventType`: default_message
+- :py:class:`~usos_api.models.Exam`: code, preferences_limit, micro_round_length, micro_break_length, students_count
+- :py:class:`~usos_api.models.ExamGroup`: number
+- :py:class:`~usos_api.models.ExamReport`: type_id
+- :py:class:`~usos_api.models.ExamReport2`: edit_access
+- :py:class:`~usos_api.models.ExamReport2Session`: number, status
+- :py:class:`~usos_api.models.ExamReport2StudentGrade`: comment, private_comment
+- :py:class:`~usos_api.models.ExamReport2UserGrade`: comment
+- :py:class:`~usos_api.models.ExamReportGradeDistributionItem`: grade_symbol, percentage
+- :py:class:`~usos_api.models.ExamReportIssuerGrade`: value_symbol, exam_session_number, comment, private_comment
+- :py:class:`~usos_api.models.ExamReportSession`: number, status
+- :py:class:`~usos_api.models.ExamSlot`: number, capacity, attendees_count, start, end
+- :py:class:`~usos_api.models.ExternalCourse`: name, name_en, comment, code, ects_credits, status, grade, grades_count, grades_sum
+- :py:class:`~usos_api.models.ExternalCourseUnit`: grade, hours_count
+- :py:class:`~usos_api.models.ExternalIds`: orcid
+- :py:class:`~usos_api.models.FolderNodeDetails`: points_min, points_max
+- :py:class:`~usos_api.models.Grade`: value_symbol, exam_session_number, comment, private_comment
+- :py:class:`~usos_api.models.GradeNodeDetails`: grade_type
+- :py:class:`~usos_api.models.GuideEntry`: title
+- :py:class:`~usos_api.models.GuidePage`: title
+- :py:class:`~usos_api.models.Installment`: amount, payment_date, number
+- :py:class:`~usos_api.models.InstallmentPlan`: currency
+- :py:class:`~usos_api.models.InstitutionalAddress`: email
+- :py:class:`~usos_api.models.LearningAgreement`: academic_year, eqf_level, latest_significant_version_id, technical_info, status
+- :py:class:`~usos_api.models.LearningAgreementApproval`: full_name, position, email
+- :py:class:`~usos_api.models.LearningAgreementComponent`: number, points_count, los_id, los_code, course_name, ects_credits, changes_description
+- :py:class:`~usos_api.models.LearningAgreementVersion`: status_description, comment, diff_from
+- :py:class:`~usos_api.models.MailingStatus`: total_pending_message_count, my_pending_message_count
+- :py:class:`~usos_api.models.MeetingDate`: seats_limit, reserve_seats_limit, registered_participants_count, accepted_participants_count, waiting_participants_count
+- :py:class:`~usos_api.models.MeetingNoteContent`: content
+- :py:class:`~usos_api.models.MeetingParticipant`: external_first_name, external_last_name, external_email, external_contact, lecturer_actions, user_actions, substantiation_message, rejection_substantiation_message
+- :py:class:`~usos_api.models.Message`: subject, date, content, attachments_lifetime, recipients_valid, recipients_count, emails_count
+- :py:class:`~usos_api.models.MessageAttachment`: filename, size, description
+- :py:class:`~usos_api.models.MessageRecipient`: email
+- :py:class:`~usos_api.models.MobileCard`: expected_expiration_date
+- :py:class:`~usos_api.models.MobileCardOrder`: token, distribution_pass, student_number, expiration_date
+- :py:class:`~usos_api.models.MobileUSOSConfig`: contact_email, usosweb_domain, enable_grades, enable_examreps, enable_tests, enable_employee_tests, enable_timetable, enable_calendar, enable_groups, enable_student_surveys, enable_employee_surveys, enable_mcards, enable_eid, enable_payments, enable_guide, enable_news, enable_map, enable_buildings, enable_qr_scanner, enable_theses, enable_attendance, enable_administrative_docs, enable_registrations, calendar_hide_links, calendar_hide_exam_sessions, calendar_hide_breaks, calendar_hide_holidays, calendar_hide_rector_days, calendar_hide_registrations, payments_show_accounts_tab, eid_show_user_id, usos_mail_show_extra_tabs, map_show_building_id, news_no_faculties_tab, enforce_biometric_for_staff, enforce_biometric_for_all, nfc_salt
+- :py:class:`~usos_api.models.Mobility`: why_cannot_create_la, esi, start_date, end_date, extended_date, isced_code, declared_language_level, mobility_window, application_year_of_study, year_of_study
+- :py:class:`~usos_api.models.MobilityChangeReason`: description
+- :py:class:`~usos_api.models.MobilityCourseMatch`: ects_credits
+- :py:class:`~usos_api.models.MobilityDecision`: state, decision_type, decision_date, deadline_date, substate, comment
+- :py:class:`~usos_api.models.MobilityDecisionCourse`: decision_type, credits, achievements, comment
+- :py:class:`~usos_api.models.MobilityDecisionPoints`: count, decision_type, comment
+- :py:class:`~usos_api.models.MobilityExternalUser`: first_name, last_name, email
+- :py:class:`~usos_api.models.MobilityInstitution`: erasmus_code, country_name
+- :py:class:`~usos_api.models.MobilityLanguage`: iso_code
+- :py:class:`~usos_api.models.NodeStats`: value, number_of_values
+- :py:class:`~usos_api.models.NotificationSchedule`: days
+- :py:class:`~usos_api.models.NotifierStatus`: total_pending_events_count
+- :py:class:`~usos_api.models.Payment`: id, saldo_amount, date_of_plan_choice, account_number, payment_deadline, bonus_deadline, bonus_amount, has_bonus, interest, total_amount, currency, faculty, default_choice_date
+- :py:class:`~usos_api.models.PhoneType`: id, description
+- :py:class:`~usos_api.models.PlacementTestResult`: value
+- :py:class:`~usos_api.models.Position`: name
+- :py:class:`~usos_api.models.Preference`: value
+- :py:class:`~usos_api.models.PreferenceItem`: value
+- :py:class:`~usos_api.models.PrimaryGroup`: auto_assigned
+- :py:class:`~usos_api.models.Ranking`: code, is_summary, course_group_flag, ranking_code, precision
+- :py:class:`~usos_api.models.RegisteredDevice`: instance_name, fcm_registration_token, last_success
+- :py:class:`~usos_api.models.Registration`: www_instance
+- :py:class:`~usos_api.models.RegistrationCourse`: limits, www_instance
+- :py:class:`~usos_api.models.RegistrationRound`: rank_code
+- :py:class:`~usos_api.models.RegistrationRoundCourse`: registrations_count, user_choice_number
+- :py:class:`~usos_api.models.Remittance`: remaining, description, amount, status, is_settled, date, currency, faculty
+- :py:class:`~usos_api.models.RoomAttribute`: count
+- :py:class:`~usos_api.models.SharedFile`: user_id, blob_id, filename, content_type
+- :py:class:`~usos_api.models.Slip`: template, student_programme, state, issuers_comment
+- :py:class:`~usos_api.models.SlipItem`: answerer_user_id
+- :py:class:`~usos_api.models.SlipQuestion`: question, desc_for_answerers, regexp_cleared, regexp_rejected, quick_answers
+- :py:class:`~usos_api.models.SlipTemplate`: lang, desc_for_issuers, fac, connected_tpl_ids, connected_tpl_ids_deep
+- :py:class:`~usos_api.models.SlipTemplateMatch`: lang, desc_for_issuers, fac, connected_tpl_ids, connected_tpl_ids_deep
+- :py:class:`~usos_api.models.SlipTemplateStats`: active, closed
+- :py:class:`~usos_api.models.Statement`: send_after, sent_at
+- :py:class:`~usos_api.models.StudentPoints`: points, automatic_points, automatic_error, comment, last_changed
+- :py:class:`~usos_api.models.StudentProgramme`: admission_date
+- :py:class:`~usos_api.models.StudentTestGrade`: automatic_error, private_comment, comment
+- :py:class:`~usos_api.models.Survey`: can_i_fill_out, did_i_fill_out
+- :py:class:`~usos_api.models.TaskNodeDetails`: points_precision
+- :py:class:`~usos_api.models.TokenRegistrationCourse`: limits
+- :py:class:`~usos_api.models.TokenRegistrationRound`: selection_limit, is_dedicated, is_exchange, is_only_entitled, micro_round_length, micro_break_length, is_prioritized, first_round_scale
+- :py:class:`~usos_api.models.User`: first_name, middle_names, last_name, email, alt_email
 
 Other types than in the reference
 ---------------------------------

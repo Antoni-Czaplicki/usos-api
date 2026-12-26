@@ -4,7 +4,7 @@ from .base import Fields, Service
 
 class ProgrammeService(Service):
     """
-    A service for programme-related operations.
+    Programmes of study, and the programmes a student is enrolled in.
     """
 
     async def get_student_programmes(

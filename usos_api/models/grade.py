@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Optional
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 
 from . import CourseEdition
 from .course import CourseUnit
@@ -17,7 +17,10 @@ from .lang_dict import LangDict
 class Grade(USOSModel):
     described_by = ("grades/grade",)
 
-    value: float | None = None
+    value: float | None = Field(
+        default=None,
+        description="The grade as a number, made from value_symbol; None for grades like NK or zal",
+    )
     value_symbol: Unconfirmed[str] | None = None
     passes: USOSBool | None = None
     value_description: LangDict | None = None
@@ -34,8 +37,9 @@ class Grade(USOSModel):
     unit: CourseUnit | None = None
     exam_report: dict[str, Any] | None = None
     user: Optional["User"] = None
-    weight: float | None = (
-        None  # Not returned by USOS API but is here to make it easier to work with grades
+    weight: float | None = Field(
+        default=None,
+        description="ECTS points of the course. Only client.helper fills it in, the USOS API does not send it",
     )
 
     def __init__(self, **data: Any):

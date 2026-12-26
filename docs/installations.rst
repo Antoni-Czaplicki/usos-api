@@ -1,9 +1,11 @@
 .. Written by scripts/reference.py docs, do not edit.
 
-Installations
-=============
+Servers of the universities
+===========================
 
-The servers from the list of https://apps.usos.pwr.edu.pl/, asked on 2026-12-25. Other servers list more, see ``api_server_service.get_installations()``. 45 servers answered, 9 did not. See :doc:`quickstart` for how to work with different servers.
+What 45 servers answered on 2026-12-25. Another 9 from the list of https://apps.usos.pwr.edu.pl/ did not answer.
+
+:doc:`universities` explains how to work with several of them.
 
 .. csv-table::
    :header: University, Address, Version, Missing methods, Own methods

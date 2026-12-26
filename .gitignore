@@ -79,6 +79,8 @@ instance/
 
 # Sphinx documentation
 docs/_build/
+docs/api/services/
+docs/api/models/
 
 # PyBuilder
 .pybuilder/

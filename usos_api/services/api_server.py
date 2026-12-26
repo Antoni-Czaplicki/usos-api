@@ -9,7 +9,7 @@ from .base import Fields, Service
 
 class APIServerService(Service):
     """
-    A service for APIServer-related operations.
+    The server itself: its time, the consumer key, and the list of all universities.
     """
 
     async def get_consumer_info(self, fields: list[str] | None = None) -> Consumer:

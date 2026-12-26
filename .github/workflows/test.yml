@@ -36,6 +36,16 @@ jobs:
       - run: uv run --no-sync mypy
       - run: uv run --no-sync python scripts/reference.py check
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked --group docs
+      - run: uv run --no-sync sphinx-build --fail-on-warning --keep-going docs docs/_build
+
   package:
     runs-on: ubuntu-latest
     steps:

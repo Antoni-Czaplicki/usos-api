@@ -33,6 +33,7 @@ answers have changed, see "Changes that can break an application".
   type checkers (`py.typed`).
 - `usos_api.__version__`.
 - The library has a license: MIT.
+- New documentation, with guides, examples, and a table of fields for every model.
 
 ### Fixed
 

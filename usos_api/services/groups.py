@@ -47,7 +47,7 @@ def _with_fields(fields: list[str], *required: str) -> list[str]:
 
 class GroupService(Service):
     """
-    A service for group-related operations.
+    Class groups with their lecturers and participants.
     """
 
     async def get_groups_by_ids(

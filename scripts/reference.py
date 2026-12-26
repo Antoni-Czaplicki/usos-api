@@ -2,7 +2,7 @@
 Compare the library with the saved copy of the USOS API reference.
 
     uv run scripts/reference.py check             # used by the tests workflow
-    uv run scripts/reference.py docs              # write the two generated pages again
+    uv run scripts/reference.py docs              # write the three generated pages again
     uv run scripts/reference.py show tt/student   # read the reference of a method
 
 It needs no network. ``scripts/update_reference.py`` refreshes the copy.
@@ -20,6 +20,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import Enum
+from functools import cache
 from pathlib import Path
 from types import UnionType
 from typing import Annotated, Any, Union, get_args, get_origin, get_type_hints
@@ -202,10 +203,16 @@ def stated_argument_type(argument: dict[str, Any]) -> str | None:
     return kind if kind in ("bool", "date", "datetime", "list") else None
 
 
+@cache
+def service_attributes() -> dict[type, str]:
+    """The name that each service has in the client."""
+    client = USOSClient("https://usos.example/", "", "")
+    return {type(value): name for name, value in vars(client).items()}
+
+
 def find_calls() -> Iterator[Call]:
     """Find every ``self.connection.post("services/…", …)`` in the services."""
-    client = USOSClient("https://usos.example/", "", "")
-    attributes = {type(value): name for name, value in vars(client).items()}
+    attributes = service_attributes()
     for name in services.__all__:
         service = getattr(services, name)
         for _, function in inspect.getmembers(service, inspect.isfunction):
@@ -482,6 +489,17 @@ def check_models(
     return problems, unconfirmed
 
 
+def function_link(where: str) -> str:
+    """Link ``grade_service.get_grade`` to its description; other names stay as they are."""
+    attribute, _, function = where.rpartition(".")
+    for name in services.__all__:
+        service = getattr(services, name)
+        if attribute and attribute == service_attributes()[service]:
+            path = f"usos_api.services.{name}.{function}"
+            return f":py:meth:`{where} <{path}>`"
+    return f"``{where}``"
+
+
 def coverage(methods: dict[str, dict[str, Any]]) -> str:
     """Describe in a table which function covers which method."""
     functions: dict[str, set[str]] = defaultdict(set)
@@ -512,23 +530,26 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
         "Coverage",
         "========",
         "",
-        f"The reference of {saved['source']} (version {saved['version']}, "
-        f"{saved['date']}) has {len(methods)} methods.",
-        f"{len(usable)} of them can be used by an ordinary application and are not "
-        "deprecated.",
-        f"{len(usable & set(functions))} of these have their own function. "
-        "Every other method can be called with",
-        ":meth:`client.call() <usos_api.client.USOSClient.call>`.",
+        "Which function calls which method of the USOS API. A method without a function "
+        "can be called with",
+        ":py:meth:`client.call() <usos_api.client.USOSClient.call>`.",
         "",
-        "Notes: *beta* methods may change; *administrator* methods need a consumer "
-        "key with administrative rights;",
-        f"*n* / {len(installations)} is the number of installations that have the "
-        "method, given when some do not have it.",
+        f"The USOS API has {len(methods)} methods (version {saved['version']}, "
+        f"{saved['source']}, {saved['date']}).",
+        f"{len(usable)} of them are open to ordinary applications and not deprecated, "
+        f"and {len(usable & set(functions))} of those have a function.",
+        "",
+        "Notes in the tables:",
+        "",
+        "- *beta*: may change without notice",
+        "- *administrator*: needs a consumer key with administrative rights",
+        f"- *38 / {len(installations)}*: only 38 of the {len(installations)} servers "
+        "we asked have the method",
         "",
     ]
     for module, names in sorted(modules.items()):
         lines += [module, "-" * len(module), "", ".. csv-table::"]
-        lines += ["   :header: Method, Function, Notes", "   :widths: 35 45 20", ""]
+        lines += ["   :header: Method, Function, Notes", "   :widths: 28 54 18", ""]
         for name in names:
             method = methods[name]
             notes = []
@@ -542,7 +563,7 @@ def coverage(methods: dict[str, dict[str, Any]]) -> str:
                 have = len(installations) - missing[name]
                 notes.append(f"{have} / {len(installations)}")
             short = name.split("/", 2)[2]
-            where = ", ".join(f"``{f}``" for f in sorted(functions[name]))
+            where = ", ".join(function_link(f) for f in sorted(functions[name]))
             link = f"`{short} <{PAGES}/services/{module}/#{short}>`__"
             lines.append(f'   "{link}","{where}","{", ".join(notes)}"')
         lines.append("")
@@ -558,16 +579,18 @@ def unconfirmed_page(unconfirmed: list[str]) -> str:
     lines = [
         ".. Written by scripts/reference.py docs, do not edit.",
         "",
-        "Types that are not confirmed",
-        "============================",
+        "Unconfirmed types",
+        "=================",
         "",
-        f"The reference gives no exact type for these {len(unconfirmed)} fields and they are "
-        "not in the public answers we have looked at.",
-        "The type in the code is the most likely one. A value that does not fit is kept "
-        "as it came and raises no error.",
+        f"The reference of the USOS API does not say what type these {len(unconfirmed)} "
+        "fields have. The type in the code is the most likely one.",
+        "If a server sends something else, you get that value as it came and no error.",
         "",
     ]
-    lines += [f"- ``{m}``: {', '.join(names)}" for m, names in sorted(fields.items())]
+    lines += [
+        f"- :py:class:`~usos_api.models.{model}`: {', '.join(names)}"
+        for model, names in sorted(fields.items())
+    ]
     lines += ["", "Other types than in the reference", "-" * 33, ""]
     different = NOT_IN_REFERENCE | DIFFERENT | DIFFERENT_ARGUMENTS
     lines += [f"- ``{where}``: {why}" for where, why in different.items()]
@@ -588,14 +611,14 @@ def installations_page() -> str:
     lines = [
         ".. Written by scripts/reference.py docs, do not edit.",
         "",
-        "Installations",
-        "=============",
+        "Servers of the universities",
+        "===========================",
         "",
-        f"The servers from the list of {saved['source']}, asked on {saved['date']}. "
-        "Other servers list more, see ``api_server_service.get_installations()``. "
-        f"{len(installations)} servers answered, "
-        f"{len(saved['not_answering'])} did not. See :doc:`quickstart` for how to work with "
-        "different servers.",
+        f"What {len(installations)} servers answered on {saved['date']}. "
+        f"Another {len(saved['not_answering'])} from the list of {saved['source']} "
+        "did not answer.",
+        "",
+        ":doc:`universities` explains how to work with several of them.",
         "",
         ".. csv-table::",
         "   :header: University, Address, Version, Missing methods, Own methods",

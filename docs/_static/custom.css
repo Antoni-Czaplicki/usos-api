@@ -1,0 +1,31 @@
+/* Tables as wide as the text, with lines only between the rows */
+table.docutils {
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+table.docutils th {
+  background: none;
+  border-bottom: 1px solid var(--color-foreground-border);
+  text-align: left;
+}
+table.docutils td,
+table.docutils th {
+  border-left: 0;
+  border-right: 0;
+  padding-left: 0;
+  padding-right: 1rem;
+  vertical-align: top;
+}
+table.docutils p {
+  text-align: left;
+}
+/* Long names of functions and fields break instead of making the table wider than the page */
+table.docutils code,
+table.docutils .xref {
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
