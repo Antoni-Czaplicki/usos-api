@@ -81,7 +81,7 @@ class CourseEdition(BaseModel):
     course_units_ids: list[str] | None = None
     participants: list[dict[str, Any]] | None = None
     grades: list[dict[str, Any]] | None = None
-    attributes: list[dict[str, list[LangDict]]] | None = None
+    attributes: list[CourseAttribute] | None = None
 
 
 class CourseEditionConducted(BaseModel):

@@ -50,11 +50,11 @@ class ExamReportService:
         self.connection = connection
 
     async def get_class_group(
-            self,
-            examrep_id: str | int,
-            course_unit_id: str,
-            group_number: str | int,
-            fields: list[str] | str,
+        self,
+        examrep_id: str | int,
+        course_unit_id: str,
+        group_number: str | int,
+        fields: list[str] | str,
     ) -> ExamReport2ClassGroup:
         """
         Get class group and grades in given group for given exam report.
@@ -75,9 +75,9 @@ class ExamReportService:
         return ExamReport2ClassGroup.model_validate(response)
 
     async def get_examinee_exam_reports(
-            self,
-            user_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        user_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> list[ExamReport2]:
         """
         Get exam reports that allow the access token issuer to update a student's grades.
@@ -94,9 +94,9 @@ class ExamReportService:
         return [ExamReport2.model_validate(report) for report in response]
 
     async def get_exam_report(
-            self,
-            examrep_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> ExamReport2:
         """
         Get information about an exam report.
@@ -113,10 +113,10 @@ class ExamReportService:
         return ExamReport2.model_validate(response)
 
     async def get_exam_report_session(
-            self,
-            examrep_id: str | int,
-            examrep_session_number: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_id: str | int,
+        examrep_session_number: str | int,
+        fields: list[str] | str | None = None,
     ) -> ExamReport2Session:
         """
         Get information about an exam report session.
@@ -135,11 +135,11 @@ class ExamReportService:
         return ExamReport2Session.model_validate(response)
 
     async def get_exam_report_session_access(
-            self,
-            examrep_id: str | int,
-            examrep_session_number: str | int,
-            access_type: str,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_id: str | int,
+        examrep_session_number: str | int,
+        access_type: str,
+        fields: list[str] | str | None = None,
     ) -> list[ExamReportSessionAccess]:
         """
         Get access information for an exam report session.
@@ -160,9 +160,9 @@ class ExamReportService:
         return [ExamReportSessionAccess.model_validate(access) for access in response]
 
     async def get_exam_report_type(
-            self,
-            examrep_type_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_type_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> ExamReportType:
         """
         Get information about an exam report type.
@@ -179,9 +179,9 @@ class ExamReportService:
         return ExamReportType.model_validate(response)
 
     async def get_grade_type(
-            self,
-            grade_type_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        grade_type_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> GradeType:
         """
         Get information about a grade type.
@@ -198,10 +198,10 @@ class ExamReportService:
         return GradeType.model_validate(response)
 
     async def get_grade_value(
-            self,
-            grade_type_id: str | int,
-            order_key: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        grade_type_id: str | int,
+        order_key: str | int,
+        fields: list[str] | str | None = None,
     ) -> GradeValue:
         """
         Get information about a grade value.
@@ -220,10 +220,10 @@ class ExamReportService:
         return GradeValue.model_validate(response)
 
     async def get_grader_exam_reports(
-            self,
-            only_writable: bool = False,
-            active_terms_only: bool = True,
-            fields: list[str] | str | None = None,
+        self,
+        only_writable: bool = False,
+        active_terms_only: bool = True,
+        fields: list[str] | str | None = None,
     ) -> list[ExamReport2]:
         """
         Get exam reports that the access token issuer can access.
@@ -242,11 +242,11 @@ class ExamReportService:
         return [ExamReport2.model_validate(report) for report in response]
 
     async def get_student_grade(
-            self,
-            examrep_id: str | int,
-            examrep_session_number: str | int,
-            student_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_id: str | int,
+        examrep_session_number: str | int,
+        student_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> ExamReport2StudentGrade:
         """
         Get information about a student's grade in an exam report session.
@@ -267,10 +267,10 @@ class ExamReportService:
         return ExamReport2StudentGrade.model_validate(response)
 
     async def get_student_grades(
-            self,
-            examrep_id: str | int,
-            student_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_id: str | int,
+        student_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> list[ExamReport2StudentGrade]:
         """
         Get information about all of a student's grades from a single exam report.
@@ -289,15 +289,15 @@ class ExamReportService:
         return [ExamReport2StudentGrade.model_validate(grade) for grade in response]
 
     async def update_student_grade(
-            self,
-            student_id: str | int,
-            examrep_id: str | int,
-            examrep_session_number: str | int,
-            value_symbol: str | None = None,
-            comment: str | None = None,
-            private_comment: str | None = None,
-            date_modified: date | datetime | str | None = None,
-            date_acquisition: date | datetime | str | None = None,
+        self,
+        student_id: str | int,
+        examrep_id: str | int,
+        examrep_session_number: str | int,
+        value_symbol: str | None = None,
+        comment: str | None = None,
+        private_comment: str | None = None,
+        date_modified: date | datetime | str | None = None,
+        date_acquisition: date | datetime | str | None = None,
     ) -> EmptyResponse:
         """
         Update a student's grade in an exam report session.
@@ -325,10 +325,10 @@ class ExamReportService:
         )
 
     async def get_user_grade(
-            self,
-            examrep_id: str | int,
-            examrep_session_number: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        examrep_id: str | int,
+        examrep_session_number: str | int,
+        fields: list[str] | str | None = None,
     ) -> ExamReport2UserGrade:
         """
         Get the access token issuer's grade in an exam report session.
@@ -347,10 +347,10 @@ class ExamReportService:
         return ExamReport2UserGrade.model_validate(response)
 
     async def get_course_edition_exam_report(
-            self,
-            course_id: str,
-            term_id: str,
-            fields: list[str] | str | None = None,
+        self,
+        course_id: str,
+        term_id: str,
+        fields: list[str] | str | None = None,
     ) -> LegacyCourseEditionExamReport:
         """
         Get legacy exam report information related to a course edition.
@@ -371,10 +371,10 @@ class ExamReportService:
         return parse_legacy_course_edition_exam_report(response)
 
     async def get_course_edition_exam_reports(
-            self,
-            course_id: str,
-            term_id: str,
-            fields: list[str] | str | None = None,
+        self,
+        course_id: str,
+        term_id: str,
+        fields: list[str] | str | None = None,
     ) -> LegacyCourseEditionExamReport:
         """
         Get legacy exam reports related to a course edition.
@@ -395,9 +395,9 @@ class ExamReportService:
         return parse_legacy_course_edition_exam_report(response)
 
     async def get_legacy_exam_report(
-            self,
-            exam_id: str | int,
-            fields: list[str] | str | None = None,
+        self,
+        exam_id: str | int,
+        fields: list[str] | str | None = None,
     ) -> ExamReport:
         """
         Get legacy exam report information.

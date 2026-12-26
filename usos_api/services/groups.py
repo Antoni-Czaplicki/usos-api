@@ -17,6 +17,13 @@ def _deserialize_term(data: dict) -> Term:
     return Term(**data)
 
 
+def _with_fields(fields: list[str], *required: str) -> list[str]:
+    """
+    Add the fields that are always needed, without changing the caller's list.
+    """
+    return fields + [field for field in required if field not in fields]
+
+
 def _deserialize_group(data: dict, **kwargs) -> Group:
     data.update(kwargs)
     return Group(**data)
@@ -44,50 +51,41 @@ class GroupService:
 
         :param group_ids: The IDs of the groups to get. Each ID should be a tuple of course unit ID and group number.
         :param fields: The fields to include in the response.
-        :return: A dictionary of group IDs to groups.
+        :return: The groups; those that do not exist are left out.
         """
         if not group_ids:
             return []
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name"]
-        if "course_unit_id" not in fields:
-            fields.append("course_unit_id")
-        if "group_number" not in fields:
-            fields.append("group_number")
-        fields = "|".join(fields)
+        fields = _with_fields(fields, "course_unit_id", "group_number")
         response = await self.connection.post(
-            "services/groups/groups", group_ids=group_ids, fields=fields
+            "services/groups/groups",
+            group_ids=[f"({unit_id},{number})" for unit_id, number in group_ids],
+            fields=fields,
         )
-        return [_deserialize_group(group) for group in response.values()]
+        return [_deserialize_group(group) for group in response.values() if group]
 
     async def get_group_by_id(
         self, group_id: str, course_unit_id: str, fields: list[str] = None
-    ) -> list[Group]:
+    ) -> Group:
         """
-        Get group by their ID.
+        Get a group by its number and course unit.
 
-        :param group_id: The ID of the groups to get.
+        :param group_id: The number of the group, unique within the course unit.
         :param course_unit_id: The ID of the course unit.
         :param fields: The fields to include in the response.
-        :return: A dictionary of group IDs to groups.
+        :return: The group.
         """
-        if not group_id or not course_unit_id:
-            return []
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name", "participants"]
-        if "course_unit_id" not in fields:
-            fields.append("course_unit_id")
-        if "group_number" not in fields:
-            fields.append("group_number")
-        fields = "|".join(fields)
+        fields = _with_fields(fields, "course_unit_id", "group_number")
         response = await self.connection.post(
             "services/groups/group",
             group_number=group_id,
             course_unit_id=course_unit_id,
             fields=fields,
         )
-        print(response)
-        return [_deserialize_group(group) for group in response.values()]
+        return _deserialize_group(response)
 
     async def get_groups_for_lecturer(
         self,
@@ -105,17 +103,15 @@ class GroupService:
         :param ongoing_terms_only: Whether to only get groups from ongoing terms (filtered locally based on start and finish dates).
         :param fields: The fields to include in the response.
         :param lang: Either pl or en - resulting list of groups will be sorted by the course name in the specified language.
-        :return: A dictionary with the following fields: 'groups' (list of groups) and 'terms' (list of terms).
+        :return: The groups.
         """
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name"]
-        if "term_id" not in fields:
-            fields.append("term_id")
+        fields = _with_fields(fields, "term_id")
         if active_terms_only and ongoing_terms_only:
             self.logger.warning(
                 "Both active_terms_only and ongoing_terms_only are set to True. It is recommended to use only one of them."
             )
-        fields = "|".join(fields)
         response = await self.connection.post(
             "services/groups/lecturer",
             user_id=user_id,
@@ -128,7 +124,7 @@ class GroupService:
             terms = _filter_ongoing_terms(terms)
         term_ids = set(term.id for term in terms)
         return [
-            _deserialize_group(group)
+            _deserialize_group(group, term_id=term_id)
             for term_id, groups in response["groups"].items()
             if term_id in term_ids
             for group in groups
@@ -150,17 +146,15 @@ class GroupService:
         :param ongoing_terms_only: Whether to only get groups from ongoing terms (filtered locally based on start and finish dates).
         :param fields: The fields to include in the response.
         :param lang: Either pl or en - resulting list of groups will be sorted by the course name in the specified language.
-        :return: A dictionary with the following fields: 'groups' (list of groups) and 'terms' (list of terms).
+        :return: The groups.
         """
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name", "term_id"]
-        if "term_id" not in fields:
-            fields.append("term_id")
+        fields = _with_fields(fields, "term_id")
         if active_terms_only and ongoing_terms_only:
             self.logger.warning(
                 "Both active_terms_only and ongoing_terms_only are set to True. It is recommended to use only one of them."
             )
-        fields = "|".join(fields)
         response = await self.connection.post(
             "services/groups/participant",
             user_id=user_id,
@@ -195,19 +189,15 @@ class GroupService:
         :param ongoing_terms_only: Whether to only get groups from ongoing terms (filtered locally based on start and finish dates).
         :param fields: The fields to include in the response.
         :param lang: Either pl or en - resulting list of groups will be sorted by the course name in the specified language.
-        :return: A dictionary with the following fields: 'groups' (list of groups) and 'terms' (list of terms).
+        :return: The groups.
         """
         if not fields:
             fields = ["course_unit_id", "group_number", "course_name", "term_id"]
-        if "term_id" not in fields:
-            fields.append(
-                "term_id"
-            )  # We need term_id to filter out groups from terms that are not ongoing.
+        fields = _with_fields(fields, "term_id")
         if active_terms_only and ongoing_terms_only:
             self.logger.warning(
                 "Both active_terms_only and ongoing_terms_only are set to True. It is recommended to use only one of them."
             )
-        fields = "|".join(fields)
         response = await self.connection.post(
             "services/groups/user",
             user_id=user_id,

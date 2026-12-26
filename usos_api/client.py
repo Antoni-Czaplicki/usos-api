@@ -1,4 +1,6 @@
 import json
+import os
+import ssl
 
 from .connection import USOSAPIConnection
 from .helper import APIHelper
@@ -15,6 +17,7 @@ from .services import (
     TermService,
     UserService,
 )
+from .transport import DEFAULT_TIMEOUT
 
 _LOGGER = get_logger("USOSClient")
 
@@ -43,17 +46,27 @@ class USOSClient:
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
+        *,
+        timeout: float | None = DEFAULT_TIMEOUT,
+        ssl_context: ssl.SSLContext | None = None,
     ) -> None:
         """
         Initialize the USOS API client.
 
-        :param api_base_address: The base address of the USOS API.
+        :param api_base_address: The base address of the USOS API, for example ``https://apps.usos.edu.pl/``.
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
+        :param timeout: The time in seconds after which a request is given up, None for no limit.
+        :param ssl_context: Your own settings for checking the certificate of the server. Without them the authorities of the computer and of certifi are accepted.
         """
         self.connection = USOSAPIConnection(
-            api_base_address, consumer_key, consumer_secret, trust_env
+            api_base_address,
+            consumer_key,
+            consumer_secret,
+            trust_env,
+            timeout=timeout,
+            ssl_context=ssl_context,
         )
         self.user_service = UserService(self.connection)
         self.group_service = GroupService(self.connection)
@@ -198,7 +211,7 @@ class USOSClient:
         self, file_path: str = "usos_api_access_token.json"
     ) -> None:
         """
-        Save the access token and secret to a JSON file.
+        Save the access token and secret to a JSON file that only the current user can read.
 
         :param file_path: The path to the JSON file.
         """
@@ -211,12 +224,14 @@ class USOSClient:
             "access_token": access_token,
             "access_token_secret": access_token_secret,
         }
-        with open(file_path, "w") as file:
+        descriptor = os.open(file_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with open(descriptor, "w") as file:
+            os.chmod(file_path, 0o600)  # The file may have existed before
             json.dump(json_data, file)
 
     async def test_connection(self) -> bool:
         """
-        Test the connection to the USOS API.
+        Test the connection to the USOS API. The reason of a failure is logged as a warning.
 
         :return: True if the connection is successful, False otherwise.
         """

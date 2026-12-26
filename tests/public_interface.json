@@ -1,0 +1,936 @@
+{
+ "usos_api.USOSClient.__init__": [
+  "self",
+  "api_base_address",
+  "consumer_key",
+  "consumer_secret",
+  "trust_env="
+ ],
+ "usos_api.USOSClient.add_scope": [
+  "self",
+  "scope"
+ ],
+ "usos_api.USOSClient.authorize": [
+  "self",
+  "verifier",
+  "request_token=",
+  "request_token_secret="
+ ],
+ "usos_api.USOSClient.close": [
+  "self"
+ ],
+ "usos_api.USOSClient.get_authorization_url": [
+  "self",
+  "callback_url=",
+  "confirm_user="
+ ],
+ "usos_api.USOSClient.load_access_token": [
+  "self",
+  "access_token",
+  "access_token_secret"
+ ],
+ "usos_api.USOSClient.load_access_token_from_file": [
+  "self",
+  "file_path="
+ ],
+ "usos_api.USOSClient.load_access_token_from_json": [
+  "self",
+  "json_data"
+ ],
+ "usos_api.USOSClient.open": [
+  "self"
+ ],
+ "usos_api.USOSClient.remove_scope": [
+  "self",
+  "scope"
+ ],
+ "usos_api.USOSClient.save_access_token_to_file": [
+  "self",
+  "file_path="
+ ],
+ "usos_api.USOSClient.set_scopes": [
+  "self",
+  "scopes"
+ ],
+ "usos_api.USOSClient.test_connection": [
+  "self"
+ ],
+ "usos_api.helper.APIHelper.__init__": [
+  "self",
+  "client"
+ ],
+ "usos_api.helper.APIHelper.get_user_end_grades_with_weights": [
+  "self",
+  "current_term_only="
+ ],
+ "usos_api.helper.APIHelper.get_user_exam_reports_with_ects": [
+  "self",
+  "term_ids=",
+  "fields="
+ ],
+ "usos_api.connection.USOSAPIConnection.__init__": [
+  "self",
+  "api_base_address",
+  "consumer_key",
+  "consumer_secret",
+  "trust_env="
+ ],
+ "usos_api.connection.USOSAPIConnection.close": [
+  "self"
+ ],
+ "usos_api.connection.USOSAPIConnection.get": [
+  "self",
+  "service",
+  "*kwargs"
+ ],
+ "usos_api.connection.USOSAPIConnection.open": [
+  "self"
+ ],
+ "usos_api.connection.USOSAPIConnection.post": [
+  "self",
+  "service",
+  "*kwargs"
+ ],
+ "usos_api.connection.USOSAPIConnection.test_connection": [
+  "self"
+ ],
+ "usos_api.auth.AuthManager.__init__": [
+  "self",
+  "api_base_address",
+  "consumer_key",
+  "consumer_secret",
+  "trust_env="
+ ],
+ "usos_api.auth.AuthManager.authorize": [
+  "self",
+  "verifier",
+  "request_token",
+  "request_token_secret"
+ ],
+ "usos_api.auth.AuthManager.close": [
+  "self"
+ ],
+ "usos_api.auth.AuthManager.get_access_token": [
+  "self"
+ ],
+ "usos_api.auth.AuthManager.get_authorization_url": [
+  "self",
+  "callback_url",
+  "confirm_user="
+ ],
+ "usos_api.auth.AuthManager.get_request_token": [
+  "self"
+ ],
+ "usos_api.auth.AuthManager.load_access_token": [
+  "self",
+  "access_token",
+  "access_token_secret"
+ ],
+ "usos_api.auth.AuthManager.logout": [
+  "self"
+ ],
+ "usos_api.auth.AuthManager.open": [
+  "self"
+ ],
+ "usos_api.auth.AuthManager.sign_request": [
+  "self",
+  "url",
+  "http_method=",
+  "*kwargs"
+ ],
+ "usos_api.services.APIDocumentationService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.APIDocumentationService.get_method_index": [
+  "self"
+ ],
+ "usos_api.services.APIDocumentationService.get_method_info": [
+  "self",
+  "method",
+  "fields="
+ ],
+ "usos_api.services.APIDocumentationService.get_module_info": [
+  "self",
+  "module_name"
+ ],
+ "usos_api.services.APIDocumentationService.get_scopes": [
+  "self"
+ ],
+ "usos_api.services.APIServerService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.APIServerService.get_consumer_info": [
+  "self",
+  "fields="
+ ],
+ "usos_api.services.CourseService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.CourseService.get_class_types_index": [
+  "self"
+ ],
+ "usos_api.services.CourseService.get_courses": [
+  "self",
+  "course_ids",
+  "fields="
+ ],
+ "usos_api.services.CourseService.get_user_course_editions": [
+  "self",
+  "active_terms_only=",
+  "ongoing_terms_only="
+ ],
+ "usos_api.services.CourseService.get_user_courses_ects": [
+  "self"
+ ],
+ "usos_api.services.ExamReportService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.ExamReportService.get_class_group": [
+  "self",
+  "examrep_id",
+  "course_unit_id",
+  "group_number",
+  "fields"
+ ],
+ "usos_api.services.ExamReportService.get_course_edition_exam_report": [
+  "self",
+  "course_id",
+  "term_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_course_edition_exam_reports": [
+  "self",
+  "course_id",
+  "term_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_exam_report": [
+  "self",
+  "examrep_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_exam_report_session": [
+  "self",
+  "examrep_id",
+  "examrep_session_number",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_exam_report_session_access": [
+  "self",
+  "examrep_id",
+  "examrep_session_number",
+  "access_type",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_exam_report_type": [
+  "self",
+  "examrep_type_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_examinee_exam_reports": [
+  "self",
+  "user_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_grade_type": [
+  "self",
+  "grade_type_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_grade_value": [
+  "self",
+  "grade_type_id",
+  "order_key",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_grader_exam_reports": [
+  "self",
+  "only_writable=",
+  "active_terms_only=",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_legacy_exam_report": [
+  "self",
+  "exam_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_legacy_exam_session": [
+  "self",
+  "exam_id",
+  "number",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_legacy_user_exam_reports": [
+  "self",
+  "term_ids",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_raw_user_exam_reports": [
+  "self",
+  "term_ids=",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_student_grade": [
+  "self",
+  "examrep_id",
+  "examrep_session_number",
+  "student_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_student_grades": [
+  "self",
+  "examrep_id",
+  "student_id",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_user_exam_reports": [
+  "self",
+  "term_ids=",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.get_user_grade": [
+  "self",
+  "examrep_id",
+  "examrep_session_number",
+  "fields="
+ ],
+ "usos_api.services.ExamReportService.update_student_grade": [
+  "self",
+  "student_id",
+  "examrep_id",
+  "examrep_session_number",
+  "value_symbol=",
+  "comment=",
+  "private_comment=",
+  "date_modified=",
+  "date_acquisition="
+ ],
+ "usos_api.services.GradeService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.GradeService.get_grades_by_terms": [
+  "self",
+  "term_ids",
+  "fields="
+ ],
+ "usos_api.services.GroupService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.GroupService.get_group_by_id": [
+  "self",
+  "group_id",
+  "course_unit_id",
+  "fields="
+ ],
+ "usos_api.services.GroupService.get_groups_by_ids": [
+  "self",
+  "group_ids",
+  "fields="
+ ],
+ "usos_api.services.GroupService.get_groups_for_lecturer": [
+  "self",
+  "user_id=",
+  "active_terms_only=",
+  "ongoing_terms_only=",
+  "fields=",
+  "lang="
+ ],
+ "usos_api.services.GroupService.get_groups_for_participant": [
+  "self",
+  "user_id=",
+  "active_terms_only=",
+  "ongoing_terms_only=",
+  "fields=",
+  "lang="
+ ],
+ "usos_api.services.GroupService.get_groups_for_user": [
+  "self",
+  "user_id=",
+  "active_terms_only=",
+  "ongoing_terms_only=",
+  "fields=",
+  "lang="
+ ],
+ "usos_api.services.ProgrammeService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.ProgrammeService.get_student_programmes": [
+  "self",
+  "user_id=",
+  "fields=",
+  "active_only="
+ ],
+ "usos_api.services.TermService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.TermService.get_term": [
+  "self",
+  "term_id"
+ ],
+ "usos_api.services.TermService.get_terms": [
+  "self",
+  "term_ids"
+ ],
+ "usos_api.services.UserService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.UserService.get_user": [
+  "self",
+  "user_id=",
+  "fields="
+ ],
+ "usos_api.services.RegistrationService.__init__": [
+  "self",
+  "connection"
+ ],
+ "usos_api.services.RegistrationService.get_courses_cart": [
+  "self",
+  "fields="
+ ],
+ "usos_api.services.RegistrationService.get_registration": [
+  "self",
+  "registration_id",
+  "fields="
+ ],
+ "usos_api.services.RegistrationService.get_user_registrations": [
+  "self",
+  "active_only=",
+  "fields="
+ ],
+ "usos_api.services.RegistrationService.register_to_course": [
+  "self",
+  "round_id",
+  "course_id",
+  "term_id",
+  "user_programme_id=",
+  "user_stage_id="
+ ],
+ "usos_api.models.User": [
+  "id",
+  "first_name",
+  "middle_names",
+  "last_name",
+  "previous_names",
+  "sex",
+  "titles",
+  "student_status",
+  "staff_status",
+  "email_access",
+  "email",
+  "email_url",
+  "has_email",
+  "homepage_url",
+  "profile_url",
+  "phone_numbers",
+  "mobile_numbers",
+  "office_hours",
+  "interests",
+  "has_photo",
+  "photo_urls",
+  "student_number",
+  "pesel",
+  "birth_date",
+  "revenue_office_id",
+  "citizenship",
+  "room",
+  "student_programmes",
+  "employment_functions",
+  "employment_positions",
+  "course_editions_conducted",
+  "postal_addresses",
+  "alt_email",
+  "can_i_debug",
+  "external_ids",
+  "phd_student_status",
+  "library_card_id"
+ ],
+ "usos_api.models.PreviousName": [
+  "first_name",
+  "last_name",
+  "until"
+ ],
+ "usos_api.models.Title": [
+  "before",
+  "after"
+ ],
+ "usos_api.models.Position": [
+  "id",
+  "name",
+  "employment_group"
+ ],
+ "usos_api.models.EmploymentPosition": [
+  "position",
+  "faculty"
+ ],
+ "usos_api.models.EmailAccess": [
+  "NO_EMAIL",
+  "NO_ACCESS",
+  "REQUIRE_CAPTCHA",
+  "PLAINTEXT"
+ ],
+ "usos_api.models.StaffStatus": [
+  "NOT_STAFF",
+  "NON_ACADEMIC_STAFF",
+  "ACADEMIC_TEACHER"
+ ],
+ "usos_api.models.StudentStatus": [
+  "NOT_STUDENT",
+  "INACTIVE_STUDENT",
+  "ACTIVE_STUDENT"
+ ],
+ "usos_api.models.EmploymentFunction": [
+  "function",
+  "faculty",
+  "is_official"
+ ],
+ "usos_api.models.PostalAddress": [
+  "type",
+  "type_name",
+  "address"
+ ],
+ "usos_api.models.ExternalIds": [
+  "orcid",
+  "pbn_id"
+ ],
+ "usos_api.models.StudentProgramme": [
+  "id",
+  "user",
+  "programme",
+  "status",
+  "admission_date",
+  "stages",
+  "is_primary"
+ ],
+ "usos_api.models.Programme": [
+  "id",
+  "name",
+  "description",
+  "faculty",
+  "all_faculties",
+  "mode_of_studies",
+  "level_of_studies",
+  "duration",
+  "professional_status",
+  "level"
+ ],
+ "usos_api.models.ProgrammeStage": [
+  "id",
+  "name",
+  "code",
+  "description"
+ ],
+ "usos_api.models.Faculty": [
+  "id",
+  "name",
+  "profile_url",
+  "homepage_url",
+  "postal_address",
+  "email",
+  "is_public"
+ ],
+ "usos_api.models.Sex": [
+  "MALE",
+  "FEMALE"
+ ],
+ "usos_api.models.LangDict": [
+  "pl",
+  "en"
+ ],
+ "usos_api.models.CourseAttribute": [
+  "name",
+  "values"
+ ],
+ "usos_api.models.CourseEdition": [
+  "course_id",
+  "course_name",
+  "term_id",
+  "homepage_url",
+  "profile_url",
+  "coordinators",
+  "lecturers",
+  "passing_status",
+  "user_groups",
+  "description",
+  "bibliography",
+  "notes",
+  "course_units_ids",
+  "participants",
+  "grades",
+  "attributes"
+ ],
+ "usos_api.models.Group": [
+  "course_unit_id",
+  "group_number",
+  "class_type",
+  "class_type_id",
+  "group_url",
+  "course_id",
+  "course_name",
+  "course_homepage_url",
+  "course_profile_url",
+  "course_is_currently_conducted",
+  "course_fac_id",
+  "course_lang_id",
+  "term_id",
+  "lecturers",
+  "participants",
+  "group_description",
+  "group_literature",
+  "course_learning_outcomes",
+  "course_description",
+  "course_bibliography",
+  "course_assessment_criteria",
+  "course_practical_placement"
+ ],
+ "usos_api.models.Grade": [
+  "value",
+  "value_symbol",
+  "passes",
+  "value_description",
+  "exam_id",
+  "exam_session_number",
+  "counts_into_average",
+  "comment",
+  "private_comment",
+  "grade_type_id",
+  "date_modified",
+  "date_acquisition",
+  "modification_author",
+  "course_edition",
+  "unit",
+  "exam_report",
+  "user",
+  "weight"
+ ],
+ "usos_api.models.Course": [
+  "id",
+  "name",
+  "homepage_url",
+  "profile_url",
+  "is_currently_conducted",
+  "terms",
+  "fac_id",
+  "lang_id",
+  "ects_credits_simplified",
+  "description",
+  "bibliography",
+  "learning_outcomes",
+  "assessment_criteria",
+  "practical_placement",
+  "attributes",
+  "attributes2"
+ ],
+ "usos_api.models.CourseEditionConducted": [
+  "id",
+  "course",
+  "term"
+ ],
+ "usos_api.models.ExternalObject": [
+  "id",
+  "name"
+ ],
+ "usos_api.models.ExamReport2": [
+  "id",
+  "description",
+  "counts_into_average",
+  "grade_type",
+  "is_general_report",
+  "sessions",
+  "edit_access",
+  "course_edition",
+  "course_unit",
+  "active_sessions"
+ ],
+ "usos_api.models.ExamReport2ClassGroup": [
+  "class_group",
+  "grades"
+ ],
+ "usos_api.models.ExamReport2Session": [
+  "examrep_id",
+  "number",
+  "status",
+  "description",
+  "deadline",
+  "is_open",
+  "is_acquisition_date_required",
+  "all_grades",
+  "issuer_grade",
+  "read_access",
+  "write_access"
+ ],
+ "usos_api.models.ExamReport2StudentGrade": [
+  "grade_value",
+  "comment",
+  "private_comment",
+  "user",
+  "grader",
+  "last_updated",
+  "is_editable",
+  "resignation",
+  "inactive_links",
+  "why_cannot_edit",
+  "date_acquisition",
+  "examrep_session"
+ ],
+ "usos_api.models.ExamReport2UserGrade": [
+  "grade_value",
+  "comment",
+  "user",
+  "grader",
+  "last_updated"
+ ],
+ "usos_api.models.ExamReport": [
+  "id",
+  "description",
+  "type_id",
+  "type_description",
+  "counts_into_average",
+  "term_id",
+  "is_editable",
+  "course_unit",
+  "course",
+  "sessions",
+  "grades_distribution"
+ ],
+ "usos_api.models.ExamReportCourse": [
+  "id",
+  "name"
+ ],
+ "usos_api.models.ExamReportCourseUnit": [
+  "id",
+  "course_id",
+  "course_name",
+  "classtype_id",
+  "term_id"
+ ],
+ "usos_api.models.ExamReportGradeDistributionItem": [
+  "grade_symbol",
+  "percentage"
+ ],
+ "usos_api.models.ExamReportIssuerGrade": [
+  "value_symbol",
+  "passes",
+  "value_description",
+  "exam_id",
+  "exam_session_number",
+  "counts_into_average",
+  "comment",
+  "private_comment",
+  "grade_type_id",
+  "date_modified",
+  "date_acquisition",
+  "modification_author"
+ ],
+ "usos_api.models.ExamReportSession": [
+  "number",
+  "examrep_id",
+  "status",
+  "description",
+  "deadline",
+  "is_editable",
+  "issuer_grades"
+ ],
+ "usos_api.models.ExamReportSessionAccess": [
+  "cause",
+  "groups",
+  "exam_groups",
+  "unassigned"
+ ],
+ "usos_api.models.ExamReportType": [
+  "id",
+  "name",
+  "grade_type"
+ ],
+ "usos_api.models.GradeType": [
+  "id",
+  "name",
+  "values"
+ ],
+ "usos_api.models.GradeValue": [
+  "grade_type",
+  "order_key",
+  "symbol",
+  "passes",
+  "decimal_value",
+  "name"
+ ],
+ "usos_api.models.Term": [
+  "id",
+  "name",
+  "start_date",
+  "end_date",
+  "finish_date",
+  "is_active"
+ ],
+ "usos_api.models.Consumer": [
+  "name",
+  "url",
+  "email",
+  "date_registered",
+  "administrative_methods",
+  "token_scopes"
+ ],
+ "usos_api.models.CourseUnit": [
+  "id",
+  "homepage_url",
+  "profile_url",
+  "learning_outcomes",
+  "assessment_criteria",
+  "topics",
+  "teaching_methods",
+  "bibliography",
+  "course_edition",
+  "class_groups"
+ ],
+ "usos_api.models.UserExamReportsByTerm": [],
+ "usos_api.models.RawUserExamReportsByTerm": [],
+ "usos_api.models.LegacyUserExamReportsByTerm": [],
+ "usos_api.models.LegacyCourseEditionExamReport": [],
+ "usos_api.models.parse_user_exam_reports": [
+  "reports_by_term"
+ ],
+ "usos_api.models.parse_legacy_user_exam_reports": [
+  "reports_by_term"
+ ],
+ "usos_api.models.parse_legacy_course_edition_exam_report": [
+  "exam_report_data"
+ ],
+ "usos_api.models.AuthOptions": [
+  "consumer",
+  "token",
+  "administrative_only",
+  "ssl_required"
+ ],
+ "usos_api.models.Argument": [
+  "name",
+  "is_required",
+  "is_deprecated",
+  "default_value",
+  "description"
+ ],
+ "usos_api.models.ResultField": [
+  "name",
+  "description",
+  "is_primary",
+  "is_secondary"
+ ],
+ "usos_api.models.DeprecatedInfo": [
+  "deprecated_by",
+  "present_until"
+ ],
+ "usos_api.models.APIMethodInfo": [
+  "name",
+  "short_name",
+  "description",
+  "brief_description",
+  "ref_url",
+  "auth_options",
+  "scopes",
+  "arguments",
+  "returns",
+  "errors",
+  "result_fields",
+  "beta",
+  "deprecated",
+  "admin_access",
+  "is_internal"
+ ],
+ "usos_api.models.APIMethodIndexItem": [
+  "name",
+  "brief_description"
+ ],
+ "usos_api.models.APIModuleInfo": [
+  "name",
+  "title",
+  "brief_description",
+  "description",
+  "submodules",
+  "methods",
+  "beta"
+ ],
+ "usos_api.models.ScopeInfo": [
+  "key",
+  "developers_description"
+ ],
+ "usos_api.models.Registration": [
+  "id",
+  "description",
+  "message",
+  "type",
+  "status",
+  "faculty",
+  "is_linkage_required",
+  "www_instance",
+  "rounds",
+  "related_courses"
+ ],
+ "usos_api.models.RegistrationRound": [
+  "id",
+  "name",
+  "status",
+  "registration_mode",
+  "start_date",
+  "end_date",
+  "selection_limit",
+  "is_dedicated",
+  "is_overflow_allowed",
+  "is_exchange",
+  "is_only_entitled",
+  "rank_code",
+  "ranking",
+  "is_processed",
+  "registration"
+ ],
+ "usos_api.models.RegistrationCourse": [
+  "registration_id",
+  "course_id",
+  "term_id",
+  "status",
+  "limits",
+  "www_instance"
+ ],
+ "usos_api.models.Stage": [
+  "id",
+  "name"
+ ],
+ "usos_api.models.Link": [
+  "programme",
+  "stage"
+ ],
+ "usos_api.models.CoursesCart": [
+  "links",
+  "course",
+  "term",
+  "user_registration_status",
+  "is_registration_valid",
+  "choice_number",
+  "limits",
+  "is_linkage_required",
+  "registrations_count",
+  "registration_status",
+  "active_registration_round_id"
+ ],
+ "usos_api.USOSClient services": [
+  "api_documentation_service",
+  "api_server_service",
+  "connection",
+  "course_service",
+  "exam_report_service",
+  "grade_service",
+  "group_service",
+  "helper",
+  "programme_service",
+  "registration_service",
+  "term_service",
+  "user_service"
+ ]
+}

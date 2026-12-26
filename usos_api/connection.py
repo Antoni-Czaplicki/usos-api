@@ -1,10 +1,20 @@
+import ssl
+from typing import Any
 from urllib.parse import urlencode, urlparse
 
 import aiohttp
+from yarl import URL
 
 from .auth import AuthManager
-from .exceptions import USOSAPIException
+from .encoding import encode_params
+from .exceptions import (
+    ConnectionFailedException,
+    USOSAPIException,
+    decode_answer,
+    error_from_response,
+)
 from .logger import get_logger
+from .transport import DEFAULT_TIMEOUT, check_base_address, new_session, send
 
 _LOGGER = get_logger("usos-api")
 _DOWNLOAD_LOGGER = get_logger("usos-api-download")
@@ -21,6 +31,9 @@ class USOSAPIConnection:
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
+        *,
+        timeout: float | None = DEFAULT_TIMEOUT,
+        ssl_context: ssl.SSLContext | None = None,
     ):
         """
         Initialize the USOS API connection.
@@ -29,13 +42,23 @@ class USOSAPIConnection:
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
+        :param timeout: The time in seconds after which a request is given up, None for no limit.
+        :param ssl_context: Your own settings for checking the certificate of the server. Without them the authorities of the computer and of certifi are accepted.
         """
-        self.base_address = api_base_address.rstrip("/") + "/"
+        self.base_address = check_base_address(api_base_address)
         self.auth_manager = AuthManager(
-            self.base_address, consumer_key, consumer_secret, trust_env
+            self.base_address,
+            consumer_key,
+            consumer_secret,
+            trust_env,
+            timeout=timeout,
+            ssl_context=ssl_context,
         )
-        self._session = None
+        self._session: aiohttp.ClientSession | None = None
         self.trust_env = trust_env
+        self.timeout = timeout
+        # The same one for both: reading the lists of authorities takes about 15 ms.
+        self.ssl_context = self.auth_manager.ssl_context
 
     async def __aenter__(self) -> "USOSAPIConnection":
         """
@@ -60,7 +83,7 @@ class USOSAPIConnection:
         """
         Open the connection.
         """
-        self._session = aiohttp.ClientSession(trust_env=self.trust_env)
+        self._session = new_session(self.trust_env, self.timeout, self.ssl_context)
         await self.auth_manager.open()
 
     async def close(self):
@@ -73,14 +96,28 @@ class USOSAPIConnection:
 
     async def test_connection(self) -> bool:
         """
-        Test the connection to the USOS API.
-        :return: True if the connection is successful, False otherwise.
+        Test the connection to the USOS API. The reason of a failure is logged as a warning.
+
+        :return: True if the server answers, False if it reports an error or cannot be reached.
         """
         url = f"{self.base_address}services/apisrv/now"
-        async with self._session.get(url) as response:
-            return response.status == 200
+        try:
+            async with send(self._open_session, "GET", url) as response:
+                if response.status == 200:
+                    return True
+                reason = f"{response.url.host} answered with HTTP {response.status}."
+        except ConnectionFailedException as error:
+            reason = str(error)
+        _LOGGER.warning("The connection test failed. %s", reason)
+        return False
 
-    async def get(self, service: str, **kwargs) -> dict:
+    @property
+    def _open_session(self) -> aiohttp.ClientSession:
+        if self._session is None:
+            raise USOSAPIException("The client is not open. Did you forget to open it?")
+        return self._session
+
+    async def get(self, service: str, **kwargs: Any) -> Any:
         """
         Perform a GET request to the USOS API.
 
@@ -91,20 +128,19 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
-        kwargs = {k: str(v) for k, v in kwargs.items() if v is not None}
-        headers = {}
-        url_parts = [f"{self.base_address}{service}"]
-        query_string = urlparse(url_parts[0]).query
-        url_parts.append("&" if query_string else "?")
-        url_parts.append(urlencode(kwargs))
-        url, headers, body = self.auth_manager.sign_request(
-            "".join(url_parts), headers=headers
-        )
-        async with self._session.get(url, params=kwargs, headers=headers) as response:
+        url = f"{self.base_address}{service}"
+        params = encode_params(kwargs)
+        if params:
+            url += ("&" if urlparse(url).query else "?") + urlencode(params)
+        url, headers, body = self.auth_manager.sign_request(url)
+        # The signature covers the query, so it has to be sent exactly as it was signed.
+        async with send(
+            self._open_session, "GET", URL(url, encoded=True), headers=headers
+        ) as response:
             await self._handle_response_errors(response)
-            return await response.json()
+            return decode_answer(service, await response.read())
 
-    async def post(self, service: str, **kwargs) -> dict:
+    async def post(self, service: str, **kwargs: Any) -> Any:
         """
         Perform a POST request to the USOS API.
 
@@ -115,15 +151,16 @@ class USOSAPIConnection:
         :param kwargs: The parameters to pass.
         :return: The response data.
         """
-        kwargs = {k: str(v) for k, v in kwargs.items() if v is not None}
         headers = {"Content-Type": "application/x-www-form-urlencoded"}
         url = f"{self.base_address}{service}"
         url, headers, body = self.auth_manager.sign_request(
-            url, http_method="POST", body=kwargs, headers=headers
+            url, http_method="POST", body=encode_params(kwargs), headers=headers
         )
-        async with self._session.post(url, data=body, headers=headers) as response:
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
             await self._handle_response_errors(response)
-            return await response.json()
+            return decode_answer(service, await response.read())
 
     async def _handle_response_errors(self, response: aiohttp.ClientResponse):
         """
@@ -133,12 +170,4 @@ class USOSAPIConnection:
         :raises USOSAPIException: If an error occurred.
         """
         if response.status != 200:
-            text = await response.text()
-            if response.status == 401:
-                raise USOSAPIException(
-                    f"HTTP 401: Unauthorized. Your access key probably expired. {text}"
-                )
-            elif response.status == 400:
-                raise USOSAPIException(f"HTTP 400: Bad request: {text}")
-            else:
-                raise USOSAPIException(f"HTTP {response.status}: {text}")
+            raise error_from_response(response.status, await response.text())

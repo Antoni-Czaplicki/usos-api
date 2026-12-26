@@ -26,6 +26,8 @@ class GradeService:
         :return: The grades.
         """
         term_ids = [term_ids] if isinstance(term_ids, str) else term_ids
+        if not term_ids:
+            return {}
         fields = fields or [
             "value_symbol",
             "passes",
@@ -37,14 +39,14 @@ class GradeService:
 
         response = await self.connection.post(
             "services/grades/terms2",
-            term_ids="|".join(term_ids),
-            fields="|".join(fields),
+            term_ids=term_ids,
+            fields=fields,
         )
 
         new_response = {}
         term_id: str
         for term_id, courses in response.items():
-            new_response[term_id] = self._process_courses(courses)
+            new_response[term_id] = self._process_courses(courses or {})
 
         return new_response
 
@@ -60,9 +62,9 @@ class GradeService:
         processed_courses = {}
         for course_id, grades in courses.items():
             course_units_grades = self._process_course_units_grades(
-                grades["course_units_grades"]
+                grades["course_units_grades"] or {}
             )
-            course_grades = self._process_course_grades(grades["course_grades"])
+            course_grades = self._process_course_grades(grades["course_grades"] or [])
             processed_courses[course_id] = {
                 "course_units_grades": course_units_grades,
                 "course_grades": course_grades,

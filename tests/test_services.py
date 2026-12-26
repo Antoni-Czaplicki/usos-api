@@ -1,0 +1,174 @@
+import pytest
+
+from usos_api import USOSAPIException
+
+TERM = {
+    "id": "2026/27-Z",
+    "name": {"pl": "Semestr zimowy", "en": "Winter semester"},
+    "start_date": "2026-10-01",
+    "end_date": "2027-02-04",
+    "finish_date": "2027-03-01",
+    "is_active": True,
+}
+
+
+async def test_group_by_id(client, usos, capsys):
+    usos.answer(
+        "services/groups/group",
+        {
+            "course_unit_id": "72255",
+            "group_number": 1,
+            "course_name": {"pl": "Analiza", "en": "Calculus"},
+            "participants": [{"id": "1", "first_name": "Ada", "last_name": "Nowak"}],
+        },
+    )
+    group = await client.group_service.get_group_by_id("1", "72255")
+    assert group.course_name.en == "Calculus"
+    assert group.participants[0].first_name == "Ada"
+    assert usos.last.params["group_number"] == "1"
+    assert capsys.readouterr().out == ""  # participants must not be printed
+
+
+async def test_groups_by_ids(client, usos):
+    usos.answer(
+        "services/groups/groups",
+        {
+            "(72255,1)": {"course_unit_id": "72255", "group_number": 1},
+            "(72255,99)": None,
+        },
+    )
+    fields = ["course_name"]
+    groups = await client.group_service.get_groups_by_ids(
+        [("72255", "1"), ("72255", "99")], fields
+    )
+    assert usos.last.params["group_ids"] == "(72255,1)|(72255,99)"
+    assert [group.group_number for group in groups] == [1]
+    assert fields == ["course_name"]  # the caller's list stays as it was
+
+
+@pytest.mark.parametrize("who", ["participant", "lecturer", "user"])
+async def test_groups_of_a_person(client, usos, who):
+    usos.answer(
+        f"services/groups/{who}",
+        {
+            "groups": {TERM["id"]: [{"course_unit_id": "72255", "group_number": 1}]},
+            "terms": [TERM],
+        },
+    )
+    get_groups = getattr(client.group_service, f"get_groups_for_{who}")
+    fields = ["course_name"]
+    groups = await get_groups(active_terms_only=True, fields=fields)
+    assert usos.last.params["active_terms"] == "true"
+    assert usos.last.params["fields"] == "course_name|term_id"
+    assert groups[0].term_id == TERM["id"]
+    assert fields == ["course_name"]
+
+
+async def test_terms_that_do_not_exist_are_left_out(client, usos):
+    usos.answer("services/terms/terms", {TERM["id"]: TERM, "NOPE": None})
+    terms = await client.term_service.get_terms([TERM["id"], "NOPE"])
+    assert [term.id for term in terms] == [TERM["id"]]
+
+
+async def test_nothing_is_requested_for_an_empty_list(client, usos):
+    assert await client.term_service.get_terms([]) == []
+    assert await client.grade_service.get_grades_by_terms([]) == {}
+    assert usos.calls == []
+
+
+async def test_user_that_does_not_exist(client, usos):
+    usos.answer("services/users/user", None)
+    with pytest.raises(USOSAPIException, match="does not exist"):
+        await client.user_service.get_user(1)
+
+
+async def test_course_editions_with_attributes(client, usos):
+    usos.answer(
+        "services/courses/user",
+        {
+            "course_editions": {
+                TERM["id"]: [
+                    {
+                        "course_id": "MAT-1",
+                        "attributes": [
+                            {
+                                "name": {"pl": "Forma", "en": "Form"},
+                                "values": [{"pl": "zdalnie", "en": "remote"}],
+                            }
+                        ],
+                    }
+                ]
+            },
+            "terms": [TERM],
+        },
+    )
+    [edition] = await client.course_service.get_user_course_editions()
+    assert edition.attributes[0].name.en == "Form"
+    assert edition.attributes[0].values[0].en == "remote"
+
+
+async def test_grades_with_gaps(client, usos):
+    grade = {"value_symbol": "4,5", "passes": True, "exam_id": 1}
+    usos.answer(
+        "services/grades/terms2",
+        {
+            TERM["id"]: {
+                "MAT-1": {
+                    "course_grades": [{"1": grade, "2": None}],
+                    "course_units_grades": {"72255": [{"1": grade}]},
+                },
+                "WF-1": {"course_grades": None, "course_units_grades": None},
+            },
+            "NOPE": None,
+        },
+    )
+    grades = await client.grade_service.get_grades_by_terms([TERM["id"], "NOPE"])
+    assert grades["NOPE"] == {}
+    courses = grades[TERM["id"]]
+    assert [g.value for g in courses["MAT-1"]["course_grades"]] == [4.5]
+    assert courses["MAT-1"]["course_units_grades"]["72255"]["1"].value == 4.5
+    assert courses["WF-1"] == {"course_grades": [], "course_units_grades": {}}
+
+
+async def test_end_grades_with_weights(client, usos):
+    usos.answer(
+        "services/courses/user_ects_points",
+        {TERM["id"]: {"MAT-1": "6.0", "WF-1": None}, "NOPE": {"OLD": "1"}},
+    )
+    usos.answer("services/terms/terms", {TERM["id"]: TERM, "NOPE": None})
+    usos.answer(
+        "services/grades/terms2",
+        {
+            TERM["id"]: {
+                "MAT-1": {
+                    "course_grades": [{"1": {"value_symbol": "5,0"}}],
+                    "course_units_grades": {},
+                }
+            }
+        },
+    )
+    [grade] = await client.helper.get_user_end_grades_with_weights()
+    assert (grade.value, grade.weight) == (5.0, 6.0)
+    assert grade.course_edition.course_id == "MAT-1"
+
+
+async def test_end_grades_of_a_new_student(client, usos):
+    usos.answer("services/courses/user_ects_points", {})
+    assert await client.helper.get_user_end_grades_with_weights() == []
+
+
+async def test_user_registrations(client, usos):
+    usos.answer("services/registrations/user_registrations", [{"id": "R1"}])
+    [registration] = await client.registration_service.get_user_registrations(
+        active_only=False
+    )
+    assert registration.id == "R1"
+    assert usos.last.params["active_only"] == "false"
+
+
+async def test_method_info_with_fields(client, usos):
+    usos.answer("services/apiref/method", {"name": "services/users/user"})
+    await client.api_documentation_service.get_method_info(
+        "users/user", fields=["name", "arguments"]
+    )
+    assert usos.last.params["fields"] == "name|arguments"

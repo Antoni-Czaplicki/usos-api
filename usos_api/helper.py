@@ -34,7 +34,9 @@ class APIHelper:
                 continue
             for course_id, ects in ects_by_term[term.id].items():
                 grades = (
-                    grades_by_term[term.id].get(course_id, {}).get("course_grades", [])
+                    grades_by_term.get(term.id, {})
+                    .get(course_id, {})
+                    .get("course_grades", [])
                 )
                 for grade in grades:
                     grade.weight = ects

@@ -29,11 +29,11 @@ class TermService:
         """
         Get terms by their IDs.
 
-        :param term_ids: The IDs of the terms to get, or a single term ID.
-        :return: The terms.
+        :param term_ids: The IDs of the terms to get.
+        :return: The terms; those that do not exist are left out.
         """
-
-        term_ids = "|".join(term_ids)
+        if not term_ids:
+            return []
 
         response = await self.connection.post("services/terms/terms", term_ids=term_ids)
-        return [Term(**term) for term in response.values()]
+        return [Term(**term) for term in response.values() if term]

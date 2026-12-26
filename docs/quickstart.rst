@@ -16,7 +16,7 @@ Setting Up
 ----------
 
 Before you can use the USOS API, you need to set up your API keys. These can be obtained from the USOS API website.
-Remember that you need separate keys for each of the USOS serservers you want to access. You can find the list of available servers `here <https://apps.usos.edu.pl/developers/api/definitions/installations/>`_.
+Remember that you need separate keys for each of the USOS servers you want to access. You can find the list of available servers `here <https://apps.usos.edu.pl/developers/api/definitions/installations/>`_.
 
 Preferred way of storing your API keys is to use environment variables. You can use the ``python-dotenv`` package to load them from a `.env` file. Here's an example of how to do it:
 
@@ -74,7 +74,7 @@ Here's a basic example of how to use the USOS API to fetch user data:
    from usos_api.client import USOSClient
 
    async with USOSClient(api_base_address, consumer_key, consumer_secret) as client:
-       load_access_token("access_token", "access_token_secret")
+       client.load_access_token("access_token", "access_token_secret")
        user = await client.user_service.get_user()
        print(user)
 
@@ -87,10 +87,56 @@ You can also use the USOSClient without the context manager, but remember to clo
 
    client = USOSClient(api_base_address, consumer_key, consumer_secret)
    await client.open()
-   load_access_token("access_token", "access_token_secret")
+   client.load_access_token("access_token", "access_token_secret")
    user = await client.user_service.get_user()
    print(user)
    await client.close()
 
+
+Errors
+------
+
+All errors that come from the server or from the connection are kinds of ``USOSAPIException``:
+
+.. code-block:: python
+
+   from usos_api import ConnectionFailedException, USOSAPIException
+
+   try:
+       user = await client.user_service.get_user()
+   except ConnectionFailedException:
+       ...  # no answer: the server is down, the time limit is over, the certificate was not accepted
+   except USOSAPIException as error:
+       print(error.status, error.error, error.reason)  # for example 400 method_forbidden scope_missing
+
+The library sends every request once and does not try again. If you repeat a request after a
+``ConnectionFailedException``, do it only for functions that read: the server may have carried out a change although its
+answer got lost.
+
+A request is given up after 5 minutes. Some answers of USOS take long, but a web application will want a lower limit, in
+seconds:
+
+.. code-block:: python
+
+   client = USOSClient(api_base_address, consumer_key, consumer_secret, timeout=30)
+
+The address of the server has to start with ``https://``, because every request carries the access token. Addresses with
+``http://`` are accepted only for ``localhost``.
+
+Certificates
+------------
+
+The library accepts the certificate authorities of your computer and those of `certifi <https://pypi.org/project/certifi/>`_,
+the list that Firefox uses. You need no settings for that, also on macOS, where the list of some builds of Python is too
+old for several universities. If ``CERTIFICATE_VERIFY_FAILED`` appears anyway, update ``certifi``.
+
+In a network with an authority of its own, add it to your computer or name its file in the variable ``SSL_CERT_FILE``.
+For everything else make your own ``ssl.SSLContext``:
+
+.. code-block:: python
+
+   client = USOSClient(api_base_address, consumer_key, consumer_secret, ssl_context=context)
+
+Do not switch the verification off: the access token would go to whoever answers.
 
 For more detailed usage, please refer to the full documentation.

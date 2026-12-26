@@ -1,4 +1,4 @@
-""" Example of fetching user data from the USOS API. """
+"""Example of fetching user data from the USOS API."""
 
 import asyncio
 import json
@@ -22,10 +22,12 @@ async def fetch_data(api_base_address: str, consumer_key: str, consumer_secret: 
             try:
                 await client.load_access_token_from_file()
                 await client.api_server_service.get_consumer_info()  # Check if the token is valid
-            except:  # noqa
-                print("No token found")
+            except (OSError, ValueError, USOSAPIException):
+                print("No valid token found")
                 print("Please visit the following URL to authorize the client:")
-                client.set_scopes(["studies", "photo"])
+                client.set_scopes(
+                    ["offline_access", "studies", "photo", "email", "grades"]
+                )
                 print(await client.get_authorization_url())
                 verifier = input("Enter the PIN: ")
                 await client.authorize(verifier)
@@ -44,9 +46,6 @@ async def fetch_data(api_base_address: str, consumer_key: str, consumer_secret: 
             print(await client.helper.get_user_end_grades_with_weights())
     except USOSAPIException as e:
         print(f"Error fetching data: {e}")
-    finally:
-        if client:
-            await client.close()
 
 
 async def fetch_documentation(
@@ -67,18 +66,18 @@ async def fetch_documentation(
         for module in modules:
             print(f"Fetching documentation for module {module}")
             module_info = await documentation_service.get_module_info(module)
-            module_info = module_info.dict()
+            module_info = module_info.model_dump()
             module_info["methods_info"] = {}
             for method in module_info["methods"]:
                 print(f"Fetching documentation for method {method}")
                 method_info = await documentation_service.get_method_info(method)
-                module_info["methods_info"][method] = method_info.dict()
+                module_info["methods_info"][method] = method_info.model_dump()
 
             modules_info.append(module_info)
 
     # Combine fetched data
     documentation = {
-        "method_index": [method.dict() for method in method_index],
+        "method_index": [method.model_dump() for method in method_index],
         "modules": [module for module in modules_info],
     }
 

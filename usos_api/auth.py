@@ -1,10 +1,18 @@
-import urllib
+import ssl
+from urllib.parse import parse_qsl
 
 import aiohttp
 from oauthlib.oauth1 import Client
 
-from .exceptions import USOSAPIException
+from .exceptions import USOSAPIException, error_from_response
 from .logger import get_logger
+from .transport import (
+    DEFAULT_TIMEOUT,
+    check_base_address,
+    check_ssl_context,
+    new_session,
+    send,
+)
 
 _LOGGER = get_logger("AuthManager")
 
@@ -27,6 +35,9 @@ class AuthManager:
         consumer_key: str,
         consumer_secret: str,
         trust_env: bool = False,
+        *,
+        timeout: float | None = DEFAULT_TIMEOUT,
+        ssl_context: ssl.SSLContext | None = None,
     ):
         """
         Initialize the authentication manager.
@@ -35,14 +46,20 @@ class AuthManager:
         :param consumer_key: Consumer key obtained from the USOS API.
         :param consumer_secret: Consumer secret obtained from the USOS API.
         :param trust_env: Whether to trust the environment variables for the connection, see https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession for more information.
+        :param timeout: The time in seconds after which a request is given up, None for no limit.
+        :param ssl_context: Your own settings for checking the certificate of the server. Without them the authorities of the computer and of certifi are accepted.
         """
-        self.base_address = api_base_address.rstrip("/") + "/"
+        self.base_address = check_base_address(api_base_address)
         self.consumer_key = consumer_key
         self.consumer_secret = consumer_secret
         self.access_token = None
         self.access_token_secret = None
+        self._request_token = None
+        self._request_token_secret = None
         self._session = None
         self.trust_env = trust_env
+        self.timeout = timeout
+        self.ssl_context = check_ssl_context(ssl_context)
         self._oauth_client = Client(consumer_key, consumer_secret)
 
     async def __aenter__(self) -> "AuthManager":
@@ -68,7 +85,7 @@ class AuthManager:
         """
         Open the manager.
         """
-        self._session = aiohttp.ClientSession(trust_env=self.trust_env)
+        self._session = new_session(self.trust_env, self.timeout, self.ssl_context)
 
     async def close(self):
         """
@@ -76,6 +93,12 @@ class AuthManager:
         """
         if self._session:
             await self._session.close()
+
+    @property
+    def _open_session(self) -> aiohttp.ClientSession:
+        if self._session is None:
+            raise USOSAPIException("The client is not open. Did you forget to open it?")
+        return self._session
 
     async def _generate_request_token(self, callback_url: str) -> None:
         """
@@ -94,9 +117,11 @@ class AuthManager:
         ).sign(
             url, http_method="POST", body=params, headers=headers
         )  # Use a new client to avoid using the access token if it's set
-        async with self._session.post(url, data=body, headers=headers) as response:
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
             await self._handle_response_errors(response)
-            data = dict(urllib.parse.parse_qsl(await response.text()))
+            data = await self._read_token(response)
             self._request_token = data["oauth_token"]
             self._request_token_secret = data["oauth_token_secret"]
             self._oauth_client.resource_owner_key = self._request_token
@@ -134,19 +159,14 @@ class AuthManager:
             self._oauth_client.resource_owner_secret = request_token_secret
         url = f"{self.base_address}{self.ACCESS_TOKEN_SUFFIX}"
         url, headers, body = self._oauth_client.sign(url, http_method="POST")
-        try:
-            async with self._session.post(url, data=body, headers=headers) as response:
-                await self._handle_response_errors(response)
-                data = dict(urllib.parse.parse_qsl(await response.text()))
-                self.load_access_token(data["oauth_token"], data["oauth_token_secret"])
-                _LOGGER.debug("Authorization successful, received access token")
-                return self.access_token, self.access_token_secret
-        except AttributeError as e:
-            if e.args[0] == "'NoneType' object has no attribute 'post'":
-                raise USOSAPIException(
-                    "Authorization failed. Did you forget to open the manager?"
-                )
-            raise
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
+            await self._handle_response_errors(response)
+            data = await self._read_token(response)
+            self.load_access_token(data["oauth_token"], data["oauth_token_secret"])
+            _LOGGER.debug("Authorization successful, received access token")
+            return self.access_token, self.access_token_secret
 
     def load_access_token(self, access_token: str, access_token_secret: str):
         """
@@ -176,16 +196,20 @@ class AuthManager:
         """
         Sign a request with the OAuth client.
 
+        Without an access token the request is signed with the consumer key only, which is enough for the methods that
+        do not need a user.
+
         :param url: The URL to sign.
         :param http_method: The HTTP method to use.
         :param kwargs: Additional parameters to pass.
         :return: The signed URL, headers, and body.
         """
-        if not self.access_token:
-            raise USOSAPIException("Access token not set. Did you forget to authorize?")
-        url, headers, body = self._oauth_client.sign(
-            url, http_method=http_method, **kwargs
+        client = (
+            self._oauth_client
+            if self.access_token
+            else Client(self.consumer_key, client_secret=self.consumer_secret)
         )
+        url, headers, body = client.sign(url, http_method=http_method, **kwargs)
         return url, headers, body
 
     async def _handle_response_errors(self, response: aiohttp.ClientResponse):
@@ -201,13 +225,24 @@ class AuthManager:
                 _LOGGER.error(
                     f"HTTP 401: Unauthorized. Your access key probably expired. Response: {text}"
                 )
-                raise USOSAPIException(
-                    "HTTP 401: Unauthorized. Your access key probably expired."
-                )
-            elif response.status == 400:
-                raise USOSAPIException(f"HTTP 400: Bad request: {text}")
-            else:
-                raise USOSAPIException(f"HTTP {response.status}: {text}")
+            raise error_from_response(response.status, text)
+
+    async def _read_token(self, response: aiohttp.ClientResponse) -> dict[str, str]:
+        """
+        Read the token from an answer.
+
+        :param response: The response to read.
+        :return: The answer, with ``oauth_token`` and ``oauth_token_secret``.
+        :raises USOSAPIException: If the answer has no token, for example because it is an ordinary page.
+        """
+        data = dict(parse_qsl((await response.read()).decode(errors="replace")))
+        if not data.get("oauth_token") or not data.get("oauth_token_secret"):
+            raise USOSAPIException(
+                f"The answer of {response.url.path} has no token. "
+                f"Is {self.base_address} the address of a USOS API server?",
+                status=response.status,
+            )
+        return data
 
     async def _revoke_token(self):
         """
@@ -215,7 +250,9 @@ class AuthManager:
         """
         url = f"{self.base_address}{self.REVOKE_TOKEN_SUFFIX}"
         url, headers, body = self._oauth_client.sign(url, http_method="POST")
-        async with self._session.post(url, data=body, headers=headers) as response:
+        async with send(
+            self._open_session, "POST", url, data=body, headers=headers
+        ) as response:
             await self._handle_response_errors(response)
             _LOGGER.info("Token revoked successfully.")
 
@@ -227,3 +264,7 @@ class AuthManager:
             return
         await self._revoke_token()
         self.access_token = None
+        self.access_token_secret = None
+        self._oauth_client = Client(
+            self.consumer_key, client_secret=self.consumer_secret
+        )
