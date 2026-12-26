@@ -145,6 +145,7 @@ Other types than in the reference
 - ``ExamReport2ClassGroup.grades``: a dictionary with the grades by user, as in 0.5.0
 - ``ExamReport2Session.all_grades``: a dictionary with the grades by user, as in 0.5.0
 - ``EmploymentPosition.faculty``: a faculty; the word LangDict is about its name
+- ``CourseEdition.grades``: one grade according to the reference; the server sends the grades of the course and its units
 - ``CourseUnit.profile_url``: courses/unit sends a list with one address, the address is used
 - ``ExamReportCourseUnit.profile_url``: as in CourseUnit
 - ``course_service.get_course.course_id``: one course; the reference repeats the text of courses/courses

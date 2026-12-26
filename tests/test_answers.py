@@ -82,6 +82,11 @@ def value_of(name: str, description: dict[str, Any], depth: int) -> Any:
         value = build(target or name, depth + 1) if depth < 2 else {}
     except KeyError:  # an object without a list of its fields
         value = {}
+    if name == "services/courses/course_edition.grades":  # as the server sends it
+        return {
+            "course_grades": {"1": value},
+            "course_units_grades": {"1": {"1": value}},
+        }
     in_a_list = [value] if value else []
     if "mapping" in text:
         return {"1": in_a_list if re.search(r"\b(arrays|lists) of", text) else value}

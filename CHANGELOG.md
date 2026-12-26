@@ -43,6 +43,8 @@ answers have changed, see "Changes that can break an application".
   `get_legacy_user_exam_reports()` failed on them.
 - `exam_report_service.get_class_group()` kept one grade of a user who has grades in two sessions. All grades are in
   the new field `student_grades`; `grades` stays as it was.
+- `course_service.get_course_edition()` failed when asked for the field `grades`. It is now a `CourseEditionGrades`, as in
+  `grade_service.get_course_edition_grades()`.
 - `Group.relationship_type` tells if the current user is a participant or a lecturer.
 - `connection.test_connection()` returns `False` when the server cannot be reached, and logs the reason as a warning.
 - `CERTIFICATE_VERIFY_FAILED` on macOS for 13 of 45 servers, among them Wrocław Tech. The certificate authorities of

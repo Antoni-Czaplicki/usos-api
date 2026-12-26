@@ -80,6 +80,7 @@ DIFFERENT = {
     "ExamReport2ClassGroup.grades": _BY_USER,
     "ExamReport2Session.all_grades": _BY_USER,
     "EmploymentPosition.faculty": "a faculty; the word LangDict is about its name",
+    "CourseEdition.grades": "one grade according to the reference; the server sends the grades of the course and its units",
     "CourseUnit.profile_url": "courses/unit sends a list with one address, the address is used",
     "ExamReportCourseUnit.profile_url": "as in CourseUnit",
 }

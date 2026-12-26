@@ -16,6 +16,9 @@ class ExamService(Service):
         """
         Get the exams of the current user.
 
+        Without ``fields`` a server can refuse the call, because some of the default fields are only for administrators.
+        ``fields=["id", "name", "groups[number]"]`` works.
+
         USOS API: `exams/student_exams <https://apps.usos.pwr.edu.pl/developers/api/services/exams/#student_exams>`__, scopes: ``studies``.
 
         :param fields: The fields you want to get.

@@ -114,7 +114,7 @@ class CourseTestNode(USOSModel):
     task_node_details: TaskNodeDetails | None = None
     folder_node_details: FolderNodeDetails | None = None
     grade_node_details: GradeNodeDetails | None = None
-    stats: Unconfirmed[dict[str, Any]] | None = None
+    stats: Unconfirmed[list["NodeStats"]] | None = None
     students_points: StudentPoints | None = None
 
 

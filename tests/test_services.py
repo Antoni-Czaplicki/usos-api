@@ -155,6 +155,29 @@ async def test_grades_of_a_course_edition(client, usos):
     assert grades.course_units_grades["11"] == []
 
 
+async def test_course_edition_with_grades(client, usos):
+    grade = {"value_symbol": "4,5", "exam_id": 1, "exam_session_number": 1}
+    usos.answer(
+        "services/courses/course_edition",
+        {
+            "course_id": "ALG",
+            "grades": {
+                "course_grades": {"1": grade, "2": None},
+                "course_units_grades": {"10": {"1": grade}, "11": None},
+            },
+        },
+    )
+
+    edition = await client.course_service.get_course_edition(
+        "ALG", "2026Z", fields=["course_id", "grades"]
+    )
+
+    assert [grade.value for grade in edition.grades.course_grades] == [4.5]
+    units = edition.grades.course_units_grades
+    assert [grade.value for grade in units["10"]] == [4.5]
+    assert units["11"] == []
+
+
 async def test_grade_that_does_not_exist(client, usos):
     usos.answer("services/grades/grade", None)
 

@@ -16,6 +16,8 @@ from typing import Annotated, Any, Union, get_args, get_origin, get_type_hints
 import pytest
 from pydantic import BaseModel
 
+from usos_api.models import CourseEditionGrades
+
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 
 import reference  # noqa: E402
@@ -90,7 +92,7 @@ def sample(annotation: Any, depth: int = 0) -> Any:
     if inspect.isclass(annotation) and issubclass(annotation, Enum):
         return next(iter(annotation)).value
     if inspect.isclass(annotation) and issubclass(annotation, BaseModel):
-        if depth == 3:
+        if depth == 3 or annotation is CourseEditionGrades:  # not sent as in the model
             return {}
         return {
             name: sample(field.annotation, depth + 1)
