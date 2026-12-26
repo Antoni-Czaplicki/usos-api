@@ -8,7 +8,7 @@ from .api_documentation import (
     ResultField,
     ScopeInfo,
 )
-from .base import USOSModel
+from .base import Page, USOSModel
 from .consumer import Consumer
 from .course import (
     Course,
@@ -51,6 +51,7 @@ from .lang_dict import LangDict
 from .phone import PhoneNumber, PhoneType
 from .programme import (
     Faculty,
+    FacultyMatch,
     FacultyPhoneNumber,
     FacultyStats,
     Programme,
@@ -83,6 +84,7 @@ from .user import (
     Title,
     User,
 )
+from .timetable import Activity
 
 # Fix for circular imports
 CourseAttribute.model_rebuild()
@@ -94,6 +96,7 @@ Group.model_rebuild()
 Room.model_rebuild()
 
 __all__ = [
+    "Activity",
     "ClassGroup",
     "CourseAttribute2",
     "CourseAttributeValue",
@@ -110,6 +113,7 @@ __all__ = [
     "BirthCertificateData",
     "Country",
     "USOSModel",
+    "Page",
     "User",
     "PreviousName",
     "Title",
@@ -125,6 +129,7 @@ __all__ = [
     "Programme",
     "ProgrammeStage",
     "Faculty",
+    "FacultyMatch",
     "Sex",
     "LangDict",
     "CourseAttribute",

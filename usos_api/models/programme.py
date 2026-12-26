@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Any
+from typing import Any, ClassVar
 
 
 from .base import Unconfirmed, USOSModel
@@ -37,7 +37,7 @@ class Faculty(USOSModel):
     Class representing a faculty.
     """
 
-    described_by = ("fac/faculty",)
+    described_by: ClassVar[tuple[str, ...]] = ("fac/faculty",)
 
     id: str | None = None
     name: LangDict | None = None
@@ -54,6 +54,16 @@ class Faculty(USOSModel):
     logo_urls: dict[str, str | None] | None = None
     cover_urls: dict[str, str | None] | None = None
     pdf_factsheet_url: str | None = None
+
+
+class FacultyMatch(Faculty):
+    """
+    Class representing a faculty that was found in a search.
+    """
+
+    described_by: ClassVar[tuple[str, ...]] = ("fac/faculty", "fac/search.items")
+
+    match: str | None = None  # HTML with the found text in <b>
 
 
 class Programme(USOSModel):

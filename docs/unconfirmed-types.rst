@@ -3,9 +3,10 @@
 Types that are not confirmed
 ============================
 
-The reference gives no exact type for these 46 fields and they are not in the public answers we have looked at.
+The reference gives no exact type for these 48 fields and they are not in the public answers we have looked at.
 The type in the code is the most likely one. A value that does not fit is kept as it came and raises no error.
 
+- ``Activity``: group_number, slot_number
 - ``Consumer``: name, email, is_verified
 - ``CourseEditionConducted``: id
 - ``CoursesCart``: choice_number, registrations_count
@@ -35,6 +36,7 @@ Other types than in the reference
 
 - ``CourseAttribute2.value_type``: in the public answers, see scripts/observe_types.py
 - ``CourseAttributeValue.label``: in the public answers, see scripts/observe_types.py
+- ``FacultyMatch.match``: in the default value of the argument fields
 - ``ProgrammeStage.code``: was in 0.5.0
 - ``ProgrammeStage.description``: was in 0.5.0
 - ``GradeValue.decimal_value``: a text in grades/grade_type, with the word None for no number; read as a number

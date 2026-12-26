@@ -95,6 +95,30 @@ You can also use the USOSClient without the context manager, but remember to clo
 
 For more detailed usage, please refer to the full documentation.
 
+Examples
+--------
+
+The functions are grouped in services. Most of them take ``fields``, a list of the fields you need. Without it the API
+answers with a short default set, and the other fields stay ``None``.
+
+.. code-block:: python
+
+    # The timetable of the current user for the next seven days
+    for activity in await client.timetable_service.get_user_timetable():
+        print(activity.start_time, activity.name.en)
+
+    # The timetable of two class groups: the ID of the course unit and the number of the group
+    await client.timetable_service.get_groups_timetable([("1234", 1), ("5678", 2)], days=3)
+
+    # Search functions answer with one page of results; this needs no token
+    page = await client.faculty_service.search_faculties("en", query="computer science", num=20)
+    print([faculty.id for faculty in page.items])
+    if page.next_page:
+        page = await client.faculty_service.search_faculties("en", query="computer science", num=20, start=20)
+
+    # A room and its building
+    room = await client.building_service.get_room("123", fields=["number", "building[id|name]"])
+
 Methods without their own function
 ----------------------------------
 
@@ -103,13 +127,10 @@ method by its name, with the parameters from the `reference <https://apps.usos.p
 
 .. code-block:: python
 
-    # The timetable of the current user for the next three days
-    activities = await client.call(
-        "tt/user", start=date.today(), days=3, fields=["start_time", "end_time", "name"]
-    )
+    dormitories = await client.call("housing/dormitory_index", fields=["id", "name"])
 
     # Some methods answer with a file instead of JSON
-    calendar = await client.download("tt/upcoming_ical", user_id="1234", lang="en")
+    tax_form = await client.download("pit/fetch_pdf", id="1234")
 
 
 Different universities

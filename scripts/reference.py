@@ -52,6 +52,7 @@ _OLD = "was in 0.5.0"
 NOT_IN_REFERENCE = {
     "CourseAttribute2.value_type": _ANSWERS,
     "CourseAttributeValue.label": _ANSWERS,
+    "FacultyMatch.match": "in the default value of the argument fields",
     "ProgrammeStage.code": _OLD,
     "ProgrammeStage.description": _OLD,
 }
@@ -86,6 +87,7 @@ _NAME = ("str", "fields: first_name, last_name and until")
 _CONDUCTED = ("object", "id|course[id|name]|term[id|name]")
 _GROUP_NUMBER = ("int", "number of the group unique with regard to the course unit")
 IN_OTHER_WORDS = {
+    "Activity.room_number": ("str", "or empty string if unknown"),
     "ClassGroup.number": _GROUP_NUMBER,
     "Country.id": ("str", "an ISO 3166-1 code of the country"),
     "CourseEditionConducted.course": _CONDUCTED,
@@ -235,7 +237,7 @@ WORDINGS = {
     "float": r"(an? )?(float|decimal)\b",
     "object": r"((an?|the) )?(\"?\w+\"? )?(dictionary|dict|object)\b",
     "str": r"((an?|either|the) )?(html |plain-text )?string\b|.*\burl\b(?! (of|with) a list)"
-    r"|((an?|the) )?(unique )?(id|identifier) of|(\S+ ){0,2}id$",
+    r"|((an?|the) )?(unique )?(id|identifier) (of|o a)\b|(\S+ ){0,2}id(,? or null.*)?$",
 }
 
 # A field with a list of possible values is a text: the values are codes like ``active``.

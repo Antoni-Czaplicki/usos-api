@@ -1,4 +1,4 @@
-from typing import Annotated, Any, ClassVar, TypeVar
+from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 from pydantic import (
     BaseModel,
@@ -54,3 +54,15 @@ Unconfirmed = Annotated[T, WrapValidator(_keep_other_values)]
 
 #: One of the known values, or the text itself if a server sends a value that is new.
 OrText = Annotated[T | str, Field(union_mode="left_to_right")]
+
+
+class Page(USOSModel, Generic[T]):
+    """
+    A part of a longer list. Ask for the next part with a higher ``start``, as long as ``next_page`` is true.
+    """
+
+    described_by = ("progs/search", "news/search")
+
+    items: list[T] = []
+    next_page: bool | None = None
+    total: int | None = None

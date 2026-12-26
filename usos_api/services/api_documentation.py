@@ -4,6 +4,7 @@ from usos_api.models.api_documentation import (
     APIModuleInfo,
     ScopeInfo,
 )
+
 from .base import Service
 
 
